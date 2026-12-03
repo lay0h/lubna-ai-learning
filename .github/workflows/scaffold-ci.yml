@@ -1,0 +1,23 @@
+name: Scaffold CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  scaffold:
+    name: Scaffold checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Verify starter files and check whitespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in README.md CONTRIBUTING.md .env.example docs/PROJECT_BRIEF.md docs/SYSTEM_ARCHITECTURE.md docs/PRIVACY_AND_SAFETY.md .github/pull_request_template.md; do
+            test -s "$file" || { echo "Missing or empty: $file"; exit 1; }
+          done
+          git diff --check HEAD^ HEAD
