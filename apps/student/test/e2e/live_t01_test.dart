@@ -88,6 +88,7 @@ void main() {
       await awaitText(label);
       final target = find.text(label).first;
       await tester.ensureVisible(target);
+      await tester.pump(const Duration(milliseconds: 100));
       await tester.runAsync(() => tester.tap(target));
       if (next != null) {
         await awaitText(next);
@@ -131,11 +132,11 @@ void main() {
     await enter('رمز الفصل', fixture['code'] as String);
     await tap('إنشاء حساب', next: 'خلّها على ذوقك!');
     await swatch('لافندر');
-    await tap('الإضاءة');
+    await tap('لون الإضاءة');
     await swatch('خوخي');
-    await tap('التوهّج الداخلي');
+    await tap('لون الأجزاء الثانوية');
     await swatch('نعناعي');
-    await tap('الوجه');
+    await tap('لون الشاشة');
     await swatch('أزرق ليلي');
     await tap('تاج');
     await tap('زهرة');
@@ -144,7 +145,9 @@ void main() {
     expect(find.textContaining('يمكنك اختيار ٣ إكسسوارات فقط'), findsOneWidget);
     await tap('التالي', next: 'وش الأشياء اللي تحبها؟');
     await tap('تخطي', next: 'وش تحب تسوي في التعلّم؟');
-    await tap('تخطي', next: 'تعديل رفيقي');
+    await tap('تخطي', next: 'رحلتي');
+    await tester.tap(find.byTooltip('ملفي'));
+    await awaitText('تعديل رفيقي');
     expectColors();
     expect(avatar['accessories'], unorderedEquals(['crown', 'flower', 'moon']));
 
@@ -153,6 +156,8 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     auth = gateway();
     await tester.runAsync(() => tester.pumpWidget(app(auth)));
+    await awaitText('رحلتي');
+    await tester.tap(find.byTooltip('ملفي'));
     await awaitText('تعديل رفيقي');
     expectColors();
     expect(avatar['accessories'], unorderedEquals(['crown', 'flower', 'moon']));
@@ -167,7 +172,9 @@ void main() {
     await tap('أنا طالب', next: 'تسجيل الدخول');
     await enter('اسم المستخدم', fixture['student'] as String);
     await enter('كلمة المرور', fixture['studentPassword'] as String);
-    await tap('تسجيل الدخول', next: 'تعديل رفيقي');
+    await tap('تسجيل الدخول', next: 'رحلتي');
+    await tester.tap(find.byTooltip('ملفي'));
+    await awaitText('تعديل رفيقي');
     expectColors();
     expect(
       avatar['accessories'],

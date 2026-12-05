@@ -17,9 +17,10 @@ enum AccessScreen {
 }
 
 class AccessFlow {
-  AccessFlow(this._auth);
+  AccessFlow(this._auth, {this.localDemoPassword = false});
 
   final AuthGateway _auth;
+  final bool localDemoPassword;
   StudentProfile? _profile;
   StudentProfile? _draft;
   AvatarPreferences _guestAvatar = AvatarPreferences();
@@ -153,6 +154,7 @@ class AccessFlow {
           password,
           classroomCode: classroomCode,
           mock: isMock,
+          localDemo: localDemoPassword,
         ),
       );
       if (errors.isNotEmpty) return false;

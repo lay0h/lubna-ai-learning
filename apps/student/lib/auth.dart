@@ -82,6 +82,7 @@ Map<AuthField, AuthError> validateAccessForm(
   String password, {
   String? classroomCode,
   bool mock = false,
+  bool localDemo = false,
 }) {
   final errors = <AuthField, AuthError>{};
   if (username.trim().isEmpty) {
@@ -92,7 +93,9 @@ Map<AuthField, AuthError> validateAccessForm(
   } else if (classroomCode != null &&
       (mock
           ? !_strongEnough(password)
-          : password.runes.length < 15 || password.runes.length > 128)) {
+          : (password.runes.length < 15 || password.runes.length > 128) &&
+                !(localDemo &&
+                    RegExp(r'^[A-Za-z0-9]{6,128}$').hasMatch(password)))) {
     errors[AuthField.password] = AuthError.weakPassword;
   }
   if (classroomCode != null && classroomCode.trim().isEmpty) {

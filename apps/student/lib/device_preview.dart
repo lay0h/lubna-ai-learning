@@ -24,17 +24,28 @@ enum _Device {
 }
 
 class DevicePreview extends StatefulWidget {
-  const DevicePreview({super.key, required this.app});
+  const DevicePreview({
+    super.key,
+    required this.app,
+    this.startWithPhone = false,
+    this.startLandscape = false,
+  });
 
   final Widget app;
+  final bool startWithPhone;
+  final bool startLandscape;
 
   @override
   State<DevicePreview> createState() => _DevicePreviewState();
 }
 
 class _DevicePreviewState extends State<DevicePreview> {
-  _Device _device = _Device.iPadPro;
-  Orientation _orientation = Orientation.portrait;
+  late _Device _device = widget.startWithPhone
+      ? _Device.iPhone
+      : _Device.iPadPro;
+  late Orientation _orientation = widget.startLandscape
+      ? Orientation.landscape
+      : Orientation.portrait;
 
   @override
   Widget build(BuildContext context) => MaterialApp(

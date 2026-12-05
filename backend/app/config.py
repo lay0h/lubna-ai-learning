@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     auth_identity_limit: int = Field(default=10, ge=1)
     flutter_web_dir: Path | None = None
     allow_loopback_http_cookie: bool = False
+    local_demo_passwords: bool = False
 
     def access_key(self) -> bytes:
         value = self.t01_secret_key

@@ -158,15 +158,32 @@ def register_student(
     data: RegisterStudent,
     settings: Settings,
     now: datetime,
+    *,
+    local_demo: bool = False,
 ) -> IssuedSession:
     name, username_key = username_parts(data.username)
     password = password_value(data.password.get_secret_value())
+    runtime = settings.runtime_url()
+    demo_policy = (
+        local_demo
+        and settings.local_demo_passwords
+        and slug == "synthetic"
+        and runtime.host in {"127.0.0.1", "::1"}
+        and (runtime.database or "").startswith("lubna_dev_")
+        and not runtime.query
+    )
+    strong = password is not None and (
+        len(password) >= 15
+        and bool(password.strip())
+        and len(set(password)) > 1
+        and password.casefold() != username_key
+    )
+    demo = demo_policy and password is not None and bool(
+        re.fullmatch(r"[A-Za-z0-9]{6,128}", password)
+    )
     if (
         password is None
-        or len(password) < 15
-        or not password.strip()
-        or len(set(password)) == 1
-        or password.casefold() == username_key
+        or not (strong or demo)
     ):
         raise AccessError(
             422,

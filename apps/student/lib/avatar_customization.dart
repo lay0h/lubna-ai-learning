@@ -18,10 +18,10 @@ const _catalog = <(String, String, IconData)>[
 ];
 
 const _channels = {
-  AvatarColor.body: 'الجسم',
-  AvatarColor.light: 'الإضاءة',
-  AvatarColor.glow: 'التوهّج الداخلي',
-  AvatarColor.visor: 'الوجه',
+  AvatarColor.body: 'لون الجسم',
+  AvatarColor.glow: 'لون الأجزاء الثانوية',
+  AvatarColor.light: 'لون الإضاءة',
+  AvatarColor.visor: 'لون الشاشة',
 };
 
 const _softColors = <(String, String)>[
@@ -37,6 +37,14 @@ const _softColors = <(String, String)>[
 
 const _visorColors = <(String, String)>[
   ('بنفسجي ليلي', AvatarPreferences.defaultVisor),
+  ('أسود', '#000000'),
+  ('أبيض لؤلؤي', '#fff7ee'),
+  ('لافندر', '#bca6f0'),
+  ('وردي', '#f3a6c9'),
+  ('أزرق', '#80bafb'),
+  ('نعناعي', '#89e0c3'),
+  ('أصفر', '#ffe38b'),
+  ('برتقالي', '#ffa76e'),
   ('أزرق ليلي', '#233951'),
   ('وردي دخاني', '#56314b'),
   ('أخضر غامق', '#1b4845'),

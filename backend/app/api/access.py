@@ -183,6 +183,12 @@ def register_student(
             data,
             request.app.state.settings,
             now,
+            local_demo=(
+                _web(request)
+                and request.url.hostname in {"127.0.0.1", "::1", "localhost"}
+                and request.client is not None
+                and request.client.host in {"127.0.0.1", "::1"}
+            ),
         )
         if _web(request):
             access.revoke(db, school_slug, request.cookies.get("lubna_t01"), now)

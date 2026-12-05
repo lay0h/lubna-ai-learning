@@ -80,6 +80,12 @@ class ApiAuth implements AuthGateway {
 
   String get _storageKey => 'lubna.t01.${_base().toString()}.$school';
 
+  Future<Map<String, dynamic>> learningRequest(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) => _request(method, 'learning/$path', body: body);
+
   Future<T> _onDevice<T>(Future<T> Function() action) async {
     try {
       return await action();

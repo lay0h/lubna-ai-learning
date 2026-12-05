@@ -23,3 +23,5 @@ flutter:
   assets:
     - assets/avatar.html
     - assets/labna-wordmark.png
+    - assets/learning_preview.json
+    - assets/worlds/

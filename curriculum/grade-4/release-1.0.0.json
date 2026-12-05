@@ -1,0 +1,315 @@
+{
+  "version": "1.0.0",
+  "competencyStages": [
+    "getting_started",
+    "explorer",
+    "data",
+    "logic",
+    "trainer",
+    "perception",
+    "communication",
+    "detective",
+    "guardian",
+    "creator"
+  ],
+  "competencyMapping": {},
+  "strands": [
+    "data_and_learning"
+  ],
+  "worlds": [
+    {
+      "id": "discover_ai",
+      "title": "عالم الاكتشاف",
+      "owner": "T02",
+      "lessons": [
+        {
+          "id": "ai-around-me",
+          "title": "الذكاء الاصطناعي حولك"
+        },
+        {
+          "id": "human-vs-ai",
+          "title": "الإنسان والذكاء الاصطناعي"
+        },
+        {
+          "id": "responsible-ai",
+          "title": "الاستخدام المسؤول"
+        },
+        {
+          "id": "explorer-challenge",
+          "title": "تحدي المستكشف"
+        }
+      ],
+      "strands": [
+        "data_and_learning"
+      ]
+    },
+    {
+      "id": "visual_intelligence",
+      "title": "عالم الرؤية",
+      "owner": "T05–T08",
+      "lessons": [
+        {
+          "id": "how-ai-sees",
+          "title": "كيف يرى الذكاء الاصطناعي؟"
+        },
+        {
+          "id": "how-ai-recognises",
+          "title": "كيف يتعرف على الأشياء؟"
+        },
+        {
+          "id": "why-ai-makes-mistakes",
+          "title": "لماذا يخطئ؟"
+        }
+      ],
+      "strands": [
+        "data_and_learning"
+      ]
+    },
+    {
+      "id": "language_lab",
+      "title": "عالم سر الكلام",
+      "owner": "T09–T10",
+      "lessons": [
+        {
+          "id": "patterns",
+          "title": "سر الأنماط"
+        },
+        {
+          "id": "context",
+          "title": "سر السياق"
+        },
+        {
+          "id": "prediction",
+          "title": "سر التوقع"
+        }
+      ],
+      "strands": [
+        "data_and_learning"
+      ]
+    },
+    {
+      "id": "ai_detective",
+      "title": "عالم المحقق الذكي",
+      "owner": "T11",
+      "lessons": [
+        {
+          "id": "underwater",
+          "title": "عالم البحار"
+        },
+        {
+          "id": "space",
+          "title": "عالم الفضاء"
+        },
+        {
+          "id": "animal-museum",
+          "title": "متحف الحيوانات"
+        },
+        {
+          "id": "science-lab",
+          "title": "مختبر العلوم"
+        },
+        {
+          "id": "secret-case",
+          "title": "القضية السرية",
+          "requires": [
+            "underwater",
+            "space",
+            "animal-museum",
+            "science-lab"
+          ]
+        }
+      ],
+      "strands": [
+        "data_and_learning"
+      ]
+    },
+    {
+      "id": "prompt_lab",
+      "title": "عالم الأوامر",
+      "owner": "T12",
+      "lessons": [
+        {
+          "id": "different-prompts",
+          "title": "نفس المهمة، أوامر مختلفة"
+        },
+        {
+          "id": "add-context",
+          "title": "أضف السياق"
+        },
+        {
+          "id": "create-prompt",
+          "title": "اصنع أمرك"
+        },
+        {
+          "id": "prompt-coach",
+          "title": "مدرب الأوامر"
+        },
+        {
+          "id": "refine-compare",
+          "title": "حسّن وقارن"
+        }
+      ],
+      "strands": [
+        "data_and_learning"
+      ]
+    }
+  ],
+  "lessons": {
+    "ai-around-me": {
+      "activity": "discover-ai.ai-around-me",
+      "adapter": "classification",
+      "objectiveId": "DA-01",
+      "objective": "يتعرّف على استخدامات مألوفة للذكاء الاصطناعي في حياته اليومية.",
+      "title": "الذكاء الاصطناعي حولي",
+      "note": "هذه أمثلة على خدمات قد تستخدم الذكاء الاصطناعي، وقد تختلف التقنية المستخدمة من منتج إلى آخر.",
+      "instructions": "لكل شيء: هل يستخدم الذكاء الاصطناعي أم لا؟",
+      "options": [
+        {
+          "id": "ai",
+          "label": "يستخدم الذكاء الاصطناعي"
+        },
+        {
+          "id": "not-ai",
+          "label": "لا يستخدم الذكاء الاصطناعي"
+        }
+      ],
+      "rubric": "da-around-1",
+      "threshold": 6,
+      "items": [
+        {
+          "id": "voice-assistant",
+          "prompt": "مساعد صوتي في الجوال يفهم سؤالك ويجيبك",
+          "answer": "ai",
+          "success": "صحيح! المساعد الصوتي تعلّم من أمثلة كثيرة لأصوات الناس ليفهم الكلام.",
+          "hint": "فكّر مرة أخرى: كيف يفهم الجوال كلامك وأنت تتكلم بطريقتك الخاصة؟"
+        },
+        {
+          "id": "light-switch",
+          "prompt": "مصباح يضيء عندما تضغط المفتاح",
+          "answer": "not-ai",
+          "success": "صحيح! المصباح يتبع قاعدة ثابتة: اضغط = يضيء. لا يتعلّم شيئًا.",
+          "hint": "ليس تمامًا. هل يتعلّم المصباح من الأمثلة، أم يعمل دائمًا بالطريقة نفسها؟"
+        },
+        {
+          "id": "video-suggestions",
+          "prompt": "تطبيق فيديو يقترح عليك مقاطع قد تعجبك",
+          "answer": "ai",
+          "success": "صحيح! التطبيق يتعلّم مما شاهدته من قبل ليقترح مقاطع جديدة.",
+          "hint": "فكّر: كيف يعرف التطبيق أي المقاطع قد تعجبك أنت بالذات؟"
+        },
+        {
+          "id": "calculator",
+          "prompt": "آلة حاسبة تجمع 7 + 5",
+          "answer": "not-ai",
+          "success": "صحيح! الآلة الحاسبة تتبع قواعد الحساب نفسها دائمًا. لا تحتاج أن تتعلّم.",
+          "hint": "ليس تمامًا. الآلة الحاسبة تتبع قواعد ثابتة ولا تتعلّم من الأمثلة."
+        },
+        {
+          "id": "camera-translate",
+          "prompt": "تطبيق يترجم لوحة مكتوبة بلغة أخرى عندما تصوّرها",
+          "answer": "ai",
+          "success": "صحيح! التطبيق يتعرّف على الحروف في الصورة ثم يترجمها، وتعلّم ذلك من أمثلة كثيرة.",
+          "hint": "فكّر مرة أخرى: كيف يقرأ التطبيق الكلمات من صورة؟"
+        },
+        {
+          "id": "alarm-clock",
+          "prompt": "ساعة منبّه ترنّ في السادسة صباحًا",
+          "answer": "not-ai",
+          "success": "صحيح! المنبّه يرنّ في الوقت الذي ضبطته، دون أي تعلّم.",
+          "hint": "ليس تمامًا. المنبّه يعمل حسب الوقت الذي ضبطته أنت فقط."
+        },
+        {
+          "id": "spam-filter",
+          "prompt": "بريد إلكتروني يضع الرسائل المزعجة في مجلد خاص",
+          "answer": "ai",
+          "success": "صحيح! تعلّم البريد من أمثلة كثيرة لرسائل مزعجة ليتعرّف على الرسائل الجديدة المشابهة.",
+          "hint": "فكّر: كيف يعرف البريد أن رسالة جديدة لم يرها من قبل مزعجة؟"
+        },
+        {
+          "id": "door-key",
+          "prompt": "باب يُفتح بمفتاح معدني",
+          "answer": "not-ai",
+          "success": "صحيح! المفتاح والقفل قطعتان تتطابقان، ولا يوجد برنامج يتعلّم.",
+          "hint": "ليس تمامًا. هل يوجد حاسوب أو برنامج في المفتاح المعدني؟"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "phase": "engage",
+          "dialogue": "مرحباً أيها المستكشف! هل تعلم أن الذكاء الاصطناعي قد يكون موجوداً في بعض التطبيقات التي تستخدمها؟ هيا نكتشف أين يمكن أن نجده!",
+          "prompt": "هل سبق أن استخدمت تطبيقاً اقترح عليك مقطع فيديو، أو ساعدك في اختيار طريق، أو أجاب عن سؤال صوتي؟"
+        },
+        {
+          "id": "practice",
+          "phase": "explore",
+          "activity": "discover-ai.ai-around-me"
+        }
+      ]
+    },
+    "how-ai-sees": {
+      "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab",
+      "adapter": "rgb",
+      "objectiveId": "VI-02",
+      "objective": "يغيّر قيم الأحمر والأخضر والأزرق (RGB) ويفسّر تغيّر اللون بخلط الضوء.",
+      "title": "مختبر الألوان",
+      "note": "نحن نخلط ضوءًا وليس ألوانًا مائية: الأحمر والأخضر معًا يعطيان أصفر على الشاشة!",
+      "instructions": "اختر لونًا هدفًا، ثم حرّك المزلاجات حتى يطابقه لونك.",
+      "tolerance": 5,
+      "items": [
+        {
+          "id": "mix-yellow",
+          "prompt": "أصفر",
+          "target": [
+            255,
+            255,
+            0
+          ],
+          "hint": "الأصفر يأتي من ضوأين معًا. جرّب الأحمر والأخضر.",
+          "detail": "الهدف: أحمر 255، أخضر 255، أزرق 0.",
+          "success": "أحسنت! أحمر + أخضر = أصفر."
+        },
+        {
+          "id": "mix-cyan",
+          "prompt": "سماوي",
+          "target": [
+            0,
+            255,
+            255
+          ],
+          "hint": "السماوي يأتي من ضوأين معًا. جرّب الأخضر والأزرق.",
+          "detail": "الهدف: أحمر 0، أخضر 255، أزرق 255.",
+          "success": "رائع! أخضر + أزرق = سماوي."
+        },
+        {
+          "id": "mix-white",
+          "prompt": "أبيض",
+          "target": [
+            255,
+            255,
+            255
+          ],
+          "hint": "ماذا يحدث لو شغّلنا كل الأضواء؟",
+          "detail": "الهدف: أحمر 255، أخضر 255، أزرق 255.",
+          "success": "ممتاز! كل الأضواء بأقوى قوة = أبيض."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "intro",
+          "phase": "engage",
+          "dialogue": "كل بكسل فيه ثلاثة أضواء صغيرة: أحمر وأخضر وأزرق. كل ضوء من 0 (مطفأ) إلى 255 (أقوى ما يمكن).",
+          "prompt": "اختر لونًا هدفًا، ثم حرّك المزلاجات حتى يطابقه لونك."
+        },
+        {
+          "id": "practice",
+          "phase": "explore",
+          "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab"
+        }
+      ]
+    }
+  },
+  "integration": {
+    "tutorTrack": null
+  }
+}

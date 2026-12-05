@@ -91,7 +91,7 @@ void main() {
       expect(
         find.descendant(
           of: password,
-          matching: find.textContaining('استخدم 8 أحرف'),
+          matching: find.textContaining('اختر كلمة مرور أطول'),
         ),
         findsOneWidget,
       );
@@ -300,19 +300,19 @@ void main() {
     expect(tester.getRect(find.byKey(avatarKey)).top, greaterThanOrEqualTo(0));
     await tapText(tester, 'هلال');
     await tapText(tester, 'زهرة');
-    await tapText(tester, 'التوهّج الداخلي');
+    await tapText(tester, 'لون الأجزاء الثانوية');
     final mint = find.byTooltip('نعناعي');
     await tester.ensureVisible(mint);
     await tester.tap(mint);
     await tester.pumpAndSettle();
     expect(avatar['eye'], '#a6e1ce');
-    await tapText(tester, 'الوجه');
+    await tapText(tester, 'لون الشاشة');
     final navy = find.byTooltip('أزرق ليلي');
     await tester.ensureVisible(navy);
     await tester.tap(navy);
     await tester.pumpAndSettle();
     expect(avatar['visor'], '#233951');
-    await tapText(tester, 'الجسم');
+    await tapText(tester, 'لون الجسم');
     await tester.ensureVisible(lavender);
     await tester.tap(lavender);
     await tester.pumpAndSettle();

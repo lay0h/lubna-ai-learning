@@ -82,7 +82,7 @@ class WelcomeScreen extends StatelessWidget {
                           ],
                           const PositionedDirectional(
                             top: 10,
-                            end: 0,
+                            start: 0,
                             child: IgnorePointer(
                               child: LabnaWordmark(width: 96),
                             ),
