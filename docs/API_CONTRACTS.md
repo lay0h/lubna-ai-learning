@@ -1,5 +1,19 @@
 # API contracts
 
+The implemented T01 access endpoints and their current request, session, profile, and error contracts are documented in the [backend guide](../backend/README.md#t01-endpoints). Deployment transport and cross-track conventions are pending T18 confirmation.
+
+## T01 classroom identity
+
+`GET /v1/schools/{school_slug}/auth/session` gives the client its account ID, role, active membership ID, classroom ID and name, and expiry. On the server, `access.authenticate` resolves a `Principal` from the request school and session credential. Its verified membership supplies `school_id`, `classroom_id`, `account_id`, and role. Revalidate the session and compare any requested classroom with the appropriate active membership before reading or writing scoped records.
+
+| Track | T01 identity available to the consuming track |
+| --- | --- |
+| T03 | Student account and active classroom membership for the learning request. |
+| T15 | The same verified school, classroom, and student identifiers for scoped activity data. |
+| T16 | Teacher account and verified active classroom membership. Classroom switching checks the target membership and rotates the session. |
+
+T18 still needs to approve the shared authorization dependency and identity representation, deployment origins and credential transport, reproducible runtime grants and RLS provisioning, and shared retention and audit conventions. Each consuming track owns its scoped authorization tests and workflow contracts. No consumer endpoints are defined by T01.
+
 Proposed contract topics for Sprint 0. Confirm versioning, validation, authorization, and error conventions before selecting endpoints.
 
 - Activity result includes an event ID, activity and objective IDs, rubric version, attempts, hints, and outcome evidence.

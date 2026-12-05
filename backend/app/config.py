@@ -1,0 +1,65 @@
+from pathlib import Path
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL, make_url
+from sqlalchemy.exc import ArgumentError
+
+ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="LUBNA_",
+        env_file=ROOT_ENV,
+        env_file_encoding="utf-8",
+        env_ignore_empty=True,
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+
+    database_url: SecretStr | None = None
+    migration_database_url: SecretStr | None = None
+    t01_secret_key: SecretStr | None = Field(default=None, repr=False)
+    session_ttl_seconds: int = Field(default=1800, ge=1, le=86400)
+    auth_ip_limit: int = Field(default=60, ge=1)
+    auth_identity_limit: int = Field(default=10, ge=1)
+    flutter_web_dir: Path | None = None
+    allow_loopback_http_cookie: bool = False
+
+    def access_key(self) -> bytes:
+        value = self.t01_secret_key
+        if value is None or len(key := value.get_secret_value().encode()) < 32:
+            raise RuntimeError("Set LUBNA_T01_SECRET_KEY to at least 32 bytes.")
+        return key
+
+    @field_validator("database_url", "migration_database_url")
+    @classmethod
+    def validate_database_url(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is not None:
+            try:
+                url = make_url(value.get_secret_value())
+            except (ArgumentError, ValueError):
+                raise ValueError("Expected a PostgreSQL connection URL.") from None
+            if (
+                url.drivername not in {"postgresql", "postgresql+psycopg"}
+                or not url.database
+            ):
+                raise ValueError(
+                    "Expected a PostgreSQL connection URL with a database name."
+                )
+        return value
+
+    def runtime_url(self) -> URL:
+        return self._require_url(self.database_url, "LUBNA_DATABASE_URL")
+
+    def migration_url(self) -> URL:
+        return self._require_url(
+            self.migration_database_url, "LUBNA_MIGRATION_DATABASE_URL"
+        )
+
+    @staticmethod
+    def _require_url(value: SecretStr | None, variable: str) -> URL:
+        if value is None:
+            raise RuntimeError(f"Set {variable} before connecting to PostgreSQL.")
+        return make_url(value.get_secret_value()).set(drivername="postgresql+psycopg")
