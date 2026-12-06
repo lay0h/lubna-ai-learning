@@ -12,6 +12,7 @@ from app.database.cv_training import CVTrainingRun
 from app.schemas.cv import CreateCVRun, CVRunView
 from app.services.access_errors import AccessError
 from app.services.cv_dataset import DatasetContractError, DatasetRegistry
+from app.services.cv_runs import CVTrainingQueueFull
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/cv",
@@ -114,6 +115,17 @@ def create_run(
 
     try:
         manager.submit(run_id, school_slug)
+    except CVTrainingQueueFull:
+        with db.begin():
+            row = db.get(CVTrainingRun, run_id)
+            if row is not None and row.status == "queued":
+                row.status = "failed"
+                row.stage = "failed"
+                row.error = {"code": "TRAINING_QUEUE_FULL"}
+                row.completed_at = datetime.now(UTC)
+        raise AccessError(
+            429, "CV_TRAINING_QUEUE_FULL", "Training is busy. Try again shortly."
+        ) from None
     except RuntimeError:
         with db.begin():
             row = db.get(CVTrainingRun, run_id)
