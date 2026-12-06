@@ -1,5 +1,9 @@
 import asyncio
 import hashlib
+from uuid import UUID, uuid4
+
+from sqlalchemy.orm import Session
+from app.database.micro_challenges import MicroAssignment
 from pathlib import Path
 from threading import Event
 
@@ -41,7 +45,7 @@ def _fake_result(run_id, test_split_sha256='b' * 64):
 def test_cv_run_is_authenticated_scoped_and_returns_private_result(
     database, tmp_path, monkeypatch
 ):
-    settings, _engine, alpha, beta, _ = database
+    settings, engine, alpha, beta, _ = database
     dataset_root = tmp_path / "dataset"
     selected, manifest_sha = _prepare(dataset_root, monkeypatch)
     model_root = tmp_path / "private-models"
@@ -127,6 +131,33 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
             assert summary["test_evaluated"] is True
             assert summary["student_mastery_emitted"] is False
             assert "artifact_path" not in summary
+
+            # A completed model run must not count as student mastery.
+            # Reuse the actual T15 assessment API and T13 evidence projection.
+            for skill in ("t13-label-quality", "t13-prediction-errors"):
+                adaptive = path(alpha, f"learning/adaptive/skills/{skill}")
+                before = await client.get(adaptive, headers=alpha_auth)
+                assert before.status_code == 200, before.text
+                assert before.json()["independent_observations"] == 0
+                mission = await client.post(
+                    path(alpha, f"learning/micro/skills/{skill}/next"),
+                    headers=alpha_auth, json={},
+                )
+                assert mission.status_code == 200, mission.text
+                assignment = mission.json()
+                assert assignment["challenge"]["mode"] == "independent"
+                with Session(engine) as session:
+                    answers = session.get(MicroAssignment, UUID(assignment["id"])).scoring["answer"]
+                attempt_path = path(alpha, f"learning/micro/assignments/{assignment['id']}/attempts")
+                body = {"event": str(uuid4()), "answers": answers}
+                attempt = await client.post(attempt_path, headers=alpha_auth, json=body)
+                assert attempt.status_code == 200, attempt.text
+                assert attempt.json()["independent_observations"] == 1
+                replay = await client.post(attempt_path, headers=alpha_auth, json=body)
+                assert replay.json() == attempt.json()
+                after = await client.get(adaptive, headers=alpha_auth)
+                assert after.json()["independent_observations"] == 1
+
 
     asyncio.run(scenario())
 
