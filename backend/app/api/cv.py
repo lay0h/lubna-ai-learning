@@ -1,9 +1,11 @@
 """T07 student-scoped computer-vision training API."""
 
+import base64
+import hashlib
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Response
 from sqlalchemy import select
 
 from app.api.access import Database, SchoolSlug, SessionToken
@@ -76,8 +78,48 @@ def get_catalog(
             "manifest_sha256": registry.manifest_sha256,
             "category_id": category_id,
             "images_per_class": 10,
+            "preview_available": settings.cv_internal_preview_enabled,
             "classes": classes,
         }
+
+
+@router.get("/assets/{asset_id}/preview")
+def get_asset_preview(
+    asset_id: str,
+    school_slug: SchoolSlug,
+    token: SessionToken,
+    db: Database,
+    request: Request,
+    response: Response,
+):
+    """Internal preview through the existing authenticated JSON bridge."""
+    settings = request.app.state.settings
+    with db.begin():
+        principal(db, school_slug, token)
+        _require_student_enabled(settings)
+        unavailable = AccessError(404, "CV_PREVIEW_UNAVAILABLE", "Image preview unavailable.")
+        if not settings.cv_internal_preview_enabled or settings.cv_dataset_root is None:
+            raise unavailable
+        try:
+            registry = DatasetRegistry(settings.cv_dataset_root)
+            row = registry.by_id.get(asset_id)
+            if row is None or row["split"] != "train":
+                raise unavailable
+            path = registry.resolve_asset(row)
+            # Read bounded bytes once and verify the exact bytes returned.
+            with path.open("rb") as stream:
+                payload = stream.read(2 * 1024 * 1024 + 1)
+            if (
+                len(payload) > 2 * 1024 * 1024
+                or not payload.startswith(b"\xff\xd8\xff")
+                or hashlib.sha256(payload).hexdigest() != row["sha256"]
+            ):
+                raise unavailable
+        except (DatasetContractError, OSError):
+            raise unavailable from None
+        response.headers["Cache-Control"] = "no-store"
+        return {"asset_id": asset_id, "media_type": "image/jpeg",
+                "base64": base64.b64encode(payload).decode("ascii")}
 
 
 def _require_student_enabled(settings) -> None:
