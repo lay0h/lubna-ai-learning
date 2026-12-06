@@ -20,6 +20,66 @@ router = APIRouter(
 )
 
 
+@router.get("/catalog/{category_id}")
+def get_catalog(
+    category_id: str,
+    school_slug: SchoolSlug,
+    token: SessionToken,
+    db: Database,
+    request: Request,
+):
+    """Return a bounded, train-only selection catalog without filesystem paths."""
+    settings = request.app.state.settings
+    if settings.cv_dataset_root is None:
+        raise AccessError(
+            503, "CV_STORAGE_NOT_CONFIGURED", "T07 dataset storage is not configured."
+        )
+
+    with db.begin():
+        principal(db, school_slug, token)
+        try:
+            registry = DatasetRegistry(settings.cv_dataset_root)
+        except DatasetContractError:
+            raise AccessError(
+                503, "CV_DATASET_UNAVAILABLE", "The T05 dataset is unavailable."
+            ) from None
+
+        categories = registry.contract.get("categories", {})
+        class_names = categories.get(category_id)
+        if not isinstance(class_names, list) or len(class_names) < 2:
+            raise AccessError(404, "CV_CATEGORY_NOT_FOUND", "This image category is unavailable.")
+
+        classes = []
+        for class_name in class_names:
+            records = sorted(
+                (
+                    row for row in registry.rows
+                    if row["category_id"] == category_id
+                    and row["class_name"] == class_name
+                    and row["split"] == "train"
+                ),
+                key=lambda row: row["asset_id"],
+            )
+            classes.append({
+                "class_name": class_name,
+                "available_count": len(records),
+                # A deterministic, bounded choice set keeps the bridge payload small.
+                "assets": [
+                    {"asset_id": row["asset_id"], "sample_number": index + 1}
+                    for index, row in enumerate(records[:20])
+                ],
+            })
+
+        return {
+            "dataset_id": registry.contract["dataset_id"],
+            "dataset_version": registry.contract["dataset_version"],
+            "manifest_sha256": registry.manifest_sha256,
+            "category_id": category_id,
+            "images_per_class": 10,
+            "classes": classes,
+        }
+
+
 def _view(row: CVTrainingRun) -> CVRunView:
     return CVRunView(
         run_id=row.id,
