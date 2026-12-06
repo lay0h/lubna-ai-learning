@@ -218,7 +218,19 @@ class _HybridExperienceState extends State<HybridExperience> {
         final runId = message['runId'];
         if (widget.cvRequest == null ||
             runId is! String ||
-            !RegExp(r'^[0-9a-fA-F-]{8}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{12}
+            !RegExp(r'^[0-9a-fA-F-]{8}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{12}$').hasMatch(runId)) {
+          throw const FormatException();
+        }
+        final suffix = switch (action) {
+          'cv-cancel' => '/cancel',
+          'cv-result' => '/result',
+          _ => '',
+        };
+        return widget.cvRequest!(
+          action == 'cv-cancel' ? 'POST' : 'GET',
+          'runs/$runId$suffix',
+        );
+      case 'micro-attempt':
       case 'micro-hint':
       case 'micro-reflection':
         return micro(message);
