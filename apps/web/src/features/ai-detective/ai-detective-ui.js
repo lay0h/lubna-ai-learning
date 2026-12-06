@@ -1,7 +1,10 @@
-// T11 — AI Detective & Evidence: browser UI.
+// T11 — AI Detective & Evidence: browser UI (prototype; T03 may re-skin it inside its lesson shell).
 // Usage: mountAIDetective(root, { content, onResult, storage })
 // Results go to onResult and a window "lubna:activity-result" event (one per case).
 // storage: { get(): string|null, set(string) }. Defaults to localStorage; T03 can pass its own.
+//
+// Layout: one sentence at a time. The evidence step appears only after a verdict is chosen,
+// so the student sees one small decision at a time.
 
 import {
   NO_EVIDENCE,
@@ -42,32 +45,6 @@ function localStore() {
   };
 }
 
-function guide(lines) {
-  return el('div', { class: 'guide' }, [
-    el('div', { class: 'guide-avatar', 'aria-hidden': 'true', text: 'ل' }),
-    el('div', { class: 'guide-bubble' }, [el('p', { class: 'guide-name', text: 'لبنى' }), ...lines.map((l) => el('p', { html: l }))]),
-  ]);
-}
-
-function sourceLink(source) {
-  return el('p', { class: 'source' }, [
-    'المرجع: ',
-    el('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer', dir: 'ltr' }, [source.name]),
-    source.language === 'en' ? ' (بالإنجليزية)' : '',
-  ]);
-}
-
-function feedbackLine() {
-  const p = el('p', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
-  return {
-    node: p,
-    show(kind, text) {
-      p.className = `feedback ${kind}`;
-      p.textContent = (kind === 'ok' ? '✓ ' : kind === 'try' ? '↻ ' : '') + text;
-    },
-  };
-}
-
 export function mountAIDetective(root, { content, onResult, storage = localStore() } = {}) {
   if (!content) throw new Error('mountAIDetective needs content');
   root.classList.add('ai-detective');
@@ -78,192 +55,171 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
   const save = () => storage.set(serializeProgress(progress));
   const setView = (...nodes) => root.replaceChildren(...nodes.filter((n) => n != null && n !== false));
 
+  // ---------- Home ----------
+
   function renderHome() {
     const started = Object.keys(progress.items).length > 0;
     const next = resumeIndex(content, progress);
-    const cards = content.cases.map((c, i) => {
+    const tiles = content.cases.map((c, i) => {
       const st = caseStatus(c, progress);
       const open = isUnlocked(content, c, progress);
-      const state = !open ? 'مقفلة: أنهِ القضايا الأربع أولًا'
-        : st.completed ? `✓ أُغلقت القضية: ${st.correct} من ${st.total}`
-          : st.answered ? `أجبت ${st.answered} من ${st.total}` : 'لم تبدأ بعد';
+      const state = !open ? '🔒 بعد القضايا الأربع' : st.completed ? `✓ ${st.correct} من ${st.total}` : '';
       return el('li', {}, [el('button', {
-        type: 'button', class: `activity-card${st.completed ? ' done' : ''}${open ? '' : ' locked'}`,
+        type: 'button', class: `case-tile${st.completed ? ' done' : ''}${open ? '' : ' locked'}`,
         disabled: !open, onclick: () => renderCase(i),
       }, [
-        el('span', { class: 'card-num', text: open ? String(i + 1) : '🔒', 'aria-hidden': 'true' }),
-        el('span', { class: 'card-title', text: c.title }),
-        el('span', { class: 'card-blurb', text: c.blurb }),
-        el('span', { class: 'card-state', text: state }),
+        el('span', { class: 'tile-title', text: c.title }),
+        el('span', { class: 'tile-blurb', text: c.blurb }),
+        state ? el('span', { class: 'tile-state', text: state }) : null,
       ])]);
     });
     setView(
-      el('header', {}, [el('p', { class: 'eyebrow', text: 'الصف الرابع' }), el('h1', { tabindex: '-1', text: content.title })]),
-      guide(content.intro),
-      verdictGuide(),
+      el('h1', { tabindex: '-1', text: content.title }),
+      el('div', { class: 'guide' }, [
+        el('div', { class: 'guide-avatar', 'aria-hidden': 'true', text: 'ل' }),
+        el('p', { class: 'guide-bubble', html: content.intro.join(' ') }),
+      ]),
       started && next != null
-        ? el('p', {}, [el('button', { type: 'button', class: 'primary', text: 'أكمل من حيث توقّفت', onclick: () => renderCase(next) })])
+        ? el('button', { type: 'button', class: 'primary resume', text: 'أكمل من حيث توقّفت', onclick: () => renderCase(next) })
         : null,
-      el('ol', { class: 'activity-list', 'aria-label': 'القضايا' }, cards),
-      started ? el('p', {}, [el('button', {
+      el('ol', { class: 'case-grid', 'aria-label': 'القضايا' }, tiles),
+      started ? el('button', {
         type: 'button', class: 'link', text: 'ابدأ من جديد',
         onclick: () => { progress = emptyProgress(content); save(); renderHome(); },
-      })]) : null,
+      }) : null,
     );
     root.querySelector('h1').focus();
   }
 
-  function verdictGuide() {
-    return el('section', { class: 'verdict-guide', 'aria-label': 'دليل المحقق' }, [
-      el('h2', { text: 'دليل المحقق' }),
-      el('dl', {}, content.verdicts.flatMap((v) => [
-        el('dt', { class: `v-${v.id}`, text: v.text }), el('dd', { text: v.explain }),
-      ])),
-    ]);
-  }
+  // ---------- One case, one sentence at a time ----------
 
-  function renderCase(index) {
-    const detectiveCase = content.cases[index];
-    const finish = el('button', { type: 'button', class: 'primary', text: 'أغلقت القضية' });
-    const summary = el('p', { class: 'summary', role: 'status', 'aria-live': 'polite' });
-    const refreshFinish = () => { finish.disabled = !caseStatus(detectiveCase, progress).completed; };
+  /**
+   * @param after optional { message: {kind, text}, focus: CSS selector } from the last answer
+   */
+  function renderCase(caseIndex, claimIndex, after = null) {
+    const dc = content.cases[caseIndex];
+    const firstOpen = dc.claims.findIndex((c) => !claimSolved(c.id, progress));
+    const k = claimIndex ?? (firstOpen === -1 ? 0 : firstOpen);
+    const claim = dc.claims[k];
+    const vItem = { id: verdictItemId(claim.id), type: 'verdict', claimId: claim.id };
+    const eItem = { id: evidenceItemId(claim.id), type: 'evidence', claimId: claim.id };
+    const status = caseStatus(dc, progress);
+    const solved = claimSolved(claim.id, progress);
+    const showEvidence = (progress.items[vItem.id]?.attempts ?? 0) > 0;
+    const nextOpen = dc.claims.findIndex((c, i) => i !== k && !claimSolved(c.id, progress));
 
-    const board = el('section', { class: 'evidence-board', 'aria-labelledby': 'board-title' }, [
-      el('h2', { id: 'board-title', text: 'بطاقات الأدلة' }),
-      el('p', { class: 'muted small-note', text: 'صفحات قصيرة من كتاب العلوم. المراجع للمعلّم (بالإنجليزية).' }),
-      ...detectiveCase.evidence.map((e) => el('article', { class: 'evidence-card', id: `card-${e.id}` }, [
-        el('h3', { class: 'card-letter', text: `بطاقة «${e.title}»` }),
-        el('p', { class: 'card-text', text: e.text }),
-        sourceLink(e.source),
-      ])),
-    ]);
-
-    // The child's question and the assistant's whole answer, sentence by sentence.
-    const sentenceMarks = {};
-    const chat = el('section', { class: 'chat', 'aria-label': 'السؤال وإجابة المساعد' }, [
-      el('div', { class: 'bubble kid' }, [
-        el('p', { class: 'who', text: `سألت ${detectiveCase.asker}:` }),
-        el('p', { class: 'said', text: detectiveCase.question }),
-      ]),
+    // The child's question and the assistant's answer; the current sentence is highlighted.
+    const chat = el('div', { class: 'chat' }, [
+      el('p', { class: 'bubble kid' }, [el('b', { text: `${dc.asker}: ` }), dc.question]),
       el('div', { class: 'bubble bot' }, [
-        el('p', { class: 'who', text: 'أجاب المساعد الذكي:' }),
-        el('p', { class: 'said' }, detectiveCase.claims.flatMap((c, i) => {
-          const mark = el('span', { class: 'sent-mark', 'aria-hidden': 'true' });
-          sentenceMarks[c.id] = mark;
-          return [i ? ' ' : null, el('a', { class: 'sentence', href: `#claim-${c.id}` }, [
-            el('span', { class: 'sent-num', text: String(i + 1) }), c.text, mark,
-          ])];
-        })),
+        el('p', { class: 'said' }, [el('b', { text: 'المساعد الذكي: ' }), ...dc.claims.flatMap((c, i) => {
+          const done = claimSolved(c.id, progress);
+          return [i ? ' ' : null, el('button', {
+            type: 'button', class: `sentence${i === k ? ' current' : ''}${done ? ' solved' : ''}`,
+            'aria-current': i === k ? 'true' : null,
+            'aria-label': `الجملة ${i + 1}${done ? '، تم حلّها' : ''}: ${c.text}`,
+            onclick: () => renderCase(caseIndex, i),
+          }, [c.text, done ? el('span', { class: 'tick', 'aria-hidden': 'true', text: ' ✓' }) : null])];
+        })]),
         el('p', { class: 'ai-label', text: content.aiLabel }),
       ]),
     ]);
-    const refreshMarks = () => {
-      for (const c of detectiveCase.claims) sentenceMarks[c.id].textContent = claimSolved(c.id, progress) ? ' ✓' : '';
-    };
 
-    const claims = detectiveCase.claims.map((claim, k) => {
-      const vItem = { id: verdictItemId(claim.id), type: 'verdict', claimId: claim.id };
-      const eItem = { id: evidenceItemId(claim.id), type: 'evidence', claimId: claim.id };
-      const titleId = `claim-${claim.id}`;
-      const rationale = el('div', { class: 'rationale', hidden: true });
+    const cards = el('div', { class: 'cards', role: 'list', 'aria-label': 'بطاقات الأدلة' },
+      dc.evidence.map((e) => el('article', { class: 'ev', role: 'listitem' }, [
+        el('h3', { text: e.title }),
+        el('p', { text: e.text }),
+        el('a', {
+          class: 'ref', href: e.source.url, target: '_blank', rel: 'noopener noreferrer',
+          'aria-label': `مرجع بطاقة ${e.title}، للمعلّم، بالإنجليزية: ${e.source.name}`, text: 'المرجع',
+        }),
+      ])));
 
-      function answerGroup(item, options, labelText, okText, tryText) {
-        const groupLabelId = `${item.id}-label`;
-        const fb = feedbackLine();
-        const buttons = options.map((o) => el('button', {
-          type: 'button', class: 'answer', 'aria-pressed': 'false', 'data-value': o.id,
-          onclick: () => {
-            const res = gradeItem(detectiveCase, item, o.id);
-            progress.items[item.id] = recordAttempt(progress.items[item.id], res);
-            save();
-            show();
-            refreshFinish();
-            refreshMarks();
-          },
-        }, [el('span', { class: 'mark', 'aria-hidden': 'true' }), el('span', { text: o.text })]));
-        function show() {
-          const s = progress.items[item.id];
-          if (!s?.lastAnswer) return;
-          const ok = gradeItem(detectiveCase, item, s.lastAnswer).correct;
-          for (const b of buttons) {
-            const chosen = b.dataset.value === s.lastAnswer;
-            b.setAttribute('aria-pressed', String(chosen));
-            b.classList.toggle('ok', chosen && ok);
-            b.classList.toggle('try', chosen && !ok);
-            b.querySelector('.mark').textContent = chosen ? (ok ? '✓' : '↻') : '';
-          }
-          fb.show(ok ? 'ok' : 'try', ok ? okText : tryText);
-          showRationale();
-        }
-        const node = el('div', { class: 'step' }, [
-          el('p', { class: 'step-label', id: groupLabelId, text: labelText }),
-          el('div', { class: 'answers', role: 'group', 'aria-labelledby': `${titleId} ${groupLabelId}` }, buttons),
-          fb.node,
-        ]);
-        return { node, show };
+    function choiceRow(item, options, name) {
+      const s = progress.items[item.id];
+      const ok = s?.lastAnswer != null && gradeItem(dc, item, s.lastAnswer).correct;
+      return el('div', { class: `choices ${name}`, role: 'group', 'aria-label': name === 'verdict' ? 'الحكم' : 'البطاقة' },
+        options.map((o) => {
+          const chosen = s?.lastAnswer === o.id;
+          return el('button', {
+            type: 'button', class: `choice${chosen ? (ok ? ' ok' : ' try') : ''}`, 'aria-pressed': String(chosen),
+            onclick: () => answer(item, o.id),
+          }, [o.symbol ? el('span', { class: 'sym', 'aria-hidden': 'true', text: o.symbol }) : null, o.text]);
+        }));
+    }
+
+    function answer(item, value) {
+      const res = gradeItem(dc, item, value);
+      progress.items[item.id] = recordAttempt(progress.items[item.id], res);
+      save();
+      let message;
+      let focus;
+      if (item.type === 'verdict') {
+        message = res.correct ? { kind: 'ok', text: 'صحيح! الآن: أي بطاقة تحسمها؟' } : { kind: 'try', text: 'اقرأ البطاقات مرة أخرى.' };
+        focus = res.correct ? '.choices.evidence .choice' : '.choices.verdict .choice[aria-pressed="true"]';
+      } else if (res.correct) {
+        message = { kind: 'ok', text: 'أحسنت!' };
+        focus = '.panel .next, .finish .primary';
+      } else {
+        message = { kind: 'try', text: 'هل هذه البطاقة تتحدث عن الجملة نفسها؟' };
+        focus = '.choices.evidence .choice[aria-pressed="true"]';
       }
+      renderCase(caseIndex, k, { message, focus });
+    }
 
-      function showRationale() {
-        if (!claimSolved(claim.id, progress)) return;
-        const card = detectiveCase.evidence.find((e) => e.id === claim.evidenceId);
-        rationale.replaceChildren(
-          el('p', { class: 'rationale-title', text: 'لماذا؟' }),
-          el('p', { text: claim.rationale }),
-          card ? sourceLink(card.source) : null,
-        );
-        rationale.hidden = false;
-      }
+    const feedback = el('p', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
 
-      const verdict = answerGroup(vItem, content.verdicts,
-        'الخطوة 1: ما حكمك على هذه الجملة؟', 'حكم صحيح!',
-        'ارجع إلى البطاقات: هل توجد بطاقة تقول الشيء نفسه؟ أم عكسه؟ أم لا تتحدث عنه أبدًا؟');
-      const evidence = answerGroup(eItem,
-        [...detectiveCase.evidence.map((e) => ({ id: e.id, text: `بطاقة «${e.title}»` })), { id: NO_EVIDENCE, text: content.noEvidence.text }],
-        'الخطوة 2: أي بطاقة تحسمها؟', 'هذا هو الدليل الصحيح!',
-        'اقرأ البطاقة مرة أخرى: هل تثبت الجملة أو تنفيها فعلًا، أم تتحدث عن شيء قريب منها فقط؟');
-      verdict.show();
-      evidence.show();
+    const panel = el('section', { class: 'panel', 'aria-labelledby': 'step-title' }, [
+      el('p', { class: 'counter', text: `الجملة ${k + 1} من ${dc.claims.length}` }),
+      el('h2', { id: 'step-title', tabindex: '-1' }, [el('q', { text: claim.text })]),
+      el('p', { class: 'ask', text: '1. ما حكمك؟' }),
+      choiceRow(vItem, content.verdicts, 'verdict'),
+      showEvidence ? el('p', { class: 'ask', text: '2. أي بطاقة تحسمها؟' }) : null,
+      showEvidence ? choiceRow(eItem, [...dc.evidence.map((e) => ({ id: e.id, text: e.title })), { id: NO_EVIDENCE, text: content.noEvidence.text }], 'evidence') : null,
+      feedback,
+      solved ? el('p', { class: 'why' }, [el('b', { text: 'لماذا؟ ' }), claim.rationale]) : null,
+      solved && nextOpen !== -1 ? el('button', { type: 'button', class: 'primary next', text: 'الجملة التالية', onclick: () => renderCase(caseIndex, nextOpen) }) : null,
+      el('details', { class: 'help' }, [
+        el('summary', { text: 'ماذا تعني الأحكام؟' }),
+        el('ul', {}, content.verdicts.map((v) => el('li', {}, [el('b', { text: `${v.symbol} ${v.text}: ` }), v.explain]))),
+      ]),
+    ]);
 
-      return el('article', { class: 'claim', id: `claim-${claim.id}` }, [
-        el('h3', { id: titleId }, [
-          el('span', { class: 'qnum', text: String(k + 1) }), ' ',
-          el('span', { class: 'claim-intro', text: 'الجملة: ' }),
-          el('q', { class: 'claim-text', text: claim.text }),
-        ]),
-        verdict.node,
-        evidence.node,
-        rationale,
-      ]);
-    });
-
-    finish.addEventListener('click', () => {
-      const result = buildActivityResult(content, detectiveCase, progress);
-      const { score, maxScore, meetsMastery } = result.outcome;
-      summary.textContent = meetsMastery
-        ? `أحسنت أيها المحقق! ${score} من ${maxScore} إجابات صحيحة.`
-        : `${score} من ${maxScore}. ارجع إلى الأسئلة التي عليها ↻ وافحص الأدلة مرة أخرى.`;
-      onResult?.(result);
-      window.dispatchEvent(new CustomEvent('lubna:activity-result', { detail: result }));
-    });
-    refreshFinish();
-    refreshMarks();
+    const finishMsg = el('p', { class: 'summary', role: 'status', 'aria-live': 'polite' });
+    const finish = status.completed ? el('div', { class: 'finish' }, [
+      el('button', {
+        type: 'button', class: 'primary', text: 'أغلقت القضية',
+        onclick: () => {
+          const result = buildActivityResult(content, dc, progress);
+          const { score, maxScore, meetsMastery } = result.outcome;
+          finishMsg.textContent = meetsMastery ? `أحسنت أيها المحقق! ${score} من ${maxScore}.` : `${score} من ${maxScore}. ارجع إلى الجمل التي ليس عليها ✓.`;
+          onResult?.(result);
+          window.dispatchEvent(new CustomEvent('lubna:activity-result', { detail: result }));
+        },
+      }),
+      el('button', { type: 'button', class: 'secondary', text: 'كل القضايا', onclick: renderHome }),
+      finishMsg,
+    ]) : null;
 
     setView(
       el('nav', { class: 'crumbs' }, [el('button', { type: 'button', class: 'link', text: '→ كل القضايا', onclick: renderHome })]),
-      el('h1', { tabindex: '-1', text: detectiveCase.title }),
+      el('h1', { text: dc.title }),
       chat,
-      detectiveCase.caseNote ? el('p', { class: 'case-note', role: 'note', text: detectiveCase.caseNote }) : null,
-      el('p', { class: 'instructions', text: 'افحص كل جملة: احكم عليها أولًا، ثم اختر البطاقة التي تحسمها.' }),
-      el('div', { class: 'case-layout' }, [board, el('div', { class: 'claims' }, claims)]),
-      el('div', { class: 'finish' }, [
-        el('div', { class: 'actions' }, [
-          finish,
-          el('button', { type: 'button', class: 'secondary', text: 'العودة إلى القضايا', onclick: renderHome }),
-        ]),
-        summary,
-      ]),
+      dc.caseNote ? el('p', { class: 'case-note', role: 'note', text: dc.caseNote }) : null,
+      el('div', { class: 'work' }, [panel, cards]),
+      finish,
     );
-    root.querySelector('h1').focus();
+
+    if (after) {
+      // Set the message after the live region is in the page so screen readers announce it.
+      requestAnimationFrame(() => {
+        feedback.className = `feedback ${after.message.kind}`;
+        feedback.textContent = (after.message.kind === 'ok' ? '✓ ' : '↻ ') + after.message.text;
+      });
+      (root.querySelector(after.focus) ?? root.querySelector('#step-title'))?.focus();
+    } else {
+      root.querySelector('#step-title')?.focus();
+    }
   }
 
   renderHome();

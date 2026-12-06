@@ -192,7 +192,7 @@ test('activity result: per-case outcome with claim ids and cited sources', () =>
   const r = buildActivityResult(content, space, p, { now: new Date('2026-12-06T09:00:00Z'), eventId: 'e1' });
   assert.equal(r.activityId, 'ai-detective.space');
   assert.deepEqual(r.objectiveIds, ['AD-01']);
-  assert.equal(r.rubricVersion, 'ad-case-2');
+  assert.equal(r.rubricVersion, 'ad-case-3');
   assert.equal(r.completed, true);
   assert.deepEqual([r.outcome.score, r.outcome.maxScore, r.outcome.meetsMastery], [8, 8, true]);
   const moonEvidence = r.outcome.items.find((i) => i.itemId === 'moon-fire:evidence');

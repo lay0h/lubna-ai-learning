@@ -12,14 +12,16 @@ Grade 4 lessons where students check claims made by "a smart assistant" against 
 
 ## How a case works
 
-1. A child asks a question («هل الحوت سمكة؟»).
-2. The smart assistant answers with a fluent paragraph of 3–4 sentences, as real AI answers are written. Each sentence is a claim, and the answer is labelled as a pre-authored teaching example.
-3. For each sentence the student gives a **verdict** — مدعوم (a card proves it, even in other words), خاطئ (a card says the opposite) or غير مدعوم (no card decides it) — and then names the **card that decides it**, or "لا توجد بطاقة تحسمه".
-4. When both are right, the **rationale** appears with the card's reference, and the sentence in the answer gets a ✓.
+1. A child asks a short question («هل الحوت سمكة؟»).
+2. The smart assistant answers in 3–4 sentences, as real AI answers are written: confident, mixing true, false and unsupported. Each sentence is a claim, and the answer is labelled as a pre-authored teaching example.
+3. The student works on **one sentence at a time** (it is highlighted in the answer):
+   - **1. ما حكمك؟** ✓ مدعوم / ✗ خاطئ / ؟ غير مدعوم
+   - **2. أي بطاقة تحسمها؟** This step appears only after a verdict is chosen. The options are the card titles or "لا توجد بطاقة".
+4. When both are right, a one-line **«لماذا؟»** appears, the sentence gets a ✓ in the answer, and «الجملة التالية» moves on.
 
-Mastery is 7 of 8 items per case. Retries carry no penalty.
+Mastery is 7 of 8 items per case. Retries carry no penalty. «ماذا تعني الأحكام؟» opens a three-line explanation on demand.
 
-## Design choices (version 1.1)
+## Design choices (content version 1.2)
 
 | Choice | Why |
 |---|---|
@@ -28,7 +30,8 @@ Mastery is 7 of 8 items per case. Retries carry no penalty.
 | 3 cards per case, including **related decoy cards** (dolphins next to whales) | Choosing the evidence takes reading, not guessing. |
 | Verdict mixes **differ between cases** | No answering by elimination. A test checks that always giving one verdict cannot reach mastery, even with every evidence answer right. |
 | The **secret case names sources that do not say what the assistant claims** | This is one of the most important real AI failures: a cited source does not prove a claim until you check it. |
-| Cards are written as **simple Arabic science-book pages**; the English references are for teachers | 9–10-year-olds can read the evidence. |
+| Cards are **one line of simple Arabic**; the small «المرجع» link (English) is for teachers | 9–10-year-olds can read the evidence. |
+| **Short texts, one decision on screen at a time** | Version 1.1 showed every sentence and step at once, which was too much to read. The case page now has about 100 words. |
 
 ## Acceptance: sources and rationale
 
@@ -44,8 +47,8 @@ Mastery is 7 of 8 items per case. Retries carry no penalty.
 |---|---|
 | `ai-detective.js` | Pure logic: items per claim, rubric grading, unlock rules, resume and activity results. No DOM. |
 | `content.v1.js` | Versioned claims, evidence cards, sources and rationales. The Arabic needs teacher review. |
-| `ai-detective-ui.js` | Browser UI: `mountAIDetective(root, { content, onResult, storage })`. |
-| `ai-detective.css` | Styles scoped under `.ai-detective`. The question and answer come first. The evidence board sits beside the sentences from 820px wide and above them on phones. |
+| `ai-detective-ui.js` | Prototype browser UI: `mountAIDetective(root, { content, onResult, storage })`. Inside the app, T03 can render this content in its own LABNA shell. The content and the logic are what carry over. |
+| `ai-detective.css` | Styles scoped under `.ai-detective`. The question and answer come first. The cards sit beside the current sentence from 760px wide and below it on phones. |
 | `index.html` | Standalone demo page. |
 | `ai-detective.test.js` | Unit tests (Node's built-in runner, no dependencies). |
 
@@ -65,4 +68,4 @@ node --test                   # unit tests (Node 18+)
 
 ## Accessibility
 
-RTL Arabic with `lang="ar"`. Every choice is a real button (Tab and Enter), and each group is labelled by the claim and the step. Feedback uses `aria-live` and starts with ✓ or ↻. The locked case is a disabled button with a text explanation. Touch targets are 44px. Checked at 380px and 1000px widths.
+RTL Arabic with `lang="ar"`. Every choice is a real button (Tab and Enter). After an answer, focus moves to the next step (the card choices, or «الجملة التالية»). Feedback uses `aria-live` and starts with ✓ or ↻. The locked case is a disabled button with a text explanation. Touch targets are 44px. Checked at 380px and 1000px widths.
