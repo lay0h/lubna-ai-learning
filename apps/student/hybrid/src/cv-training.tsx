@@ -10,6 +10,7 @@ type Catalog = {
   manifest_sha256: string;
   category_id: Category;
   images_per_class: number;
+  preview_available?: boolean;
   classes: { class_name: string; available_count: number; assets: Asset[] }[];
 };
 type Run = {
@@ -93,6 +94,8 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
   const [loadingResult, setLoadingResult] = useState(false);
   const resultRequested = useRef(false);
   const [error, setError] = useState('');
+  const [preview, setPreview] = useState<{ assetId: string; label: string; src: string } | null>(null);
+  const [previewBusy, setPreviewBusy] = useState(false);
 
   useEffect(() => {
     if (!opened) return;
@@ -100,6 +103,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
     setLoading(true);
     setError('');
     setCatalog(null);
+    setPreview(null);
     setSelected({});
     setRun(null);
     setResult(null);
@@ -152,6 +156,27 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
     });
   }
 
+  async function showPreview(asset: Asset, label: string) {
+    if (previewBusy || loading || !catalog?.preview_available) return;
+    setPreviewBusy(true);
+    setPreview(null);
+    setError('');
+    try {
+      const data = await send<{ asset_id: string; media_type: string; base64: string }>({
+        action: 'cv-preview', assetId: asset.asset_id,
+      });
+      if (data.asset_id !== asset.asset_id || data.media_type !== 'image/jpeg' ||
+          typeof data.base64 !== 'string' || data.base64.length > 2800000 ||
+          !/^[A-Za-z0-9+/]+={0,2}$/.test(data.base64)) throw new Error('Invalid preview');
+      setPreview({ assetId: asset.asset_id, label: label + ' - عينة ' + asset.sample_number,
+        src: 'data:image/jpeg;base64,' + data.base64 });
+    } catch (value) {
+      setError(errorLabel(value));
+    } finally {
+      setPreviewBusy(false);
+    }
+  }
+
   async function start() {
     if (!catalog || !validSelection || loading) return;
     setLoading(true);
@@ -197,7 +222,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
 
   return <section className="cv-training" aria-labelledby="cv-training-title">
     <h2 id="cv-training-title">مختبر تدريب نموذج الصور</h2>
-    <button type="button" aria-expanded={opened} onClick={() => setOpened(value => !value)}>
+    <button type="button" aria-expanded={opened} disabled={previewBusy || loading} onClick={() => setOpened(value => !value)}>
       {opened ? 'إغلاق المختبر' : 'فتح مختبر تدريب الصور'}
     </button>
     {opened && <>
@@ -205,7 +230,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
     <label>
       مجموعة الصور
       {' '}
-      <select value={category} disabled={!!run && (run.status === 'queued' || run.status === 'running')}
+      <select value={category} disabled={loading || previewBusy || (!!run && (run.status === 'queued' || run.status === 'running'))}
         onChange={event => setCategory(event.target.value as Category)}>
         {Object.entries(categoryLabels).map(([value, label]) =>
           <option key={value} value={value}>{label}</option>)}
@@ -223,19 +248,28 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
           <div className="cv-samples">
             {group.assets.map(asset => {
               const checked = (selected[group.class_name] ?? []).includes(asset.asset_id);
-              return <label className="cv-sample" key={asset.asset_id}>
+              return <div className="cv-sample-card" key={asset.asset_id}><label className="cv-sample">
                 <input type="checkbox" checked={checked}
                   disabled={!checked && (selected[group.class_name]?.length ?? 0) >= catalog.images_per_class}
                   onChange={() => toggle(group.class_name, asset.asset_id)} />
                 <span>عينة {asset.sample_number}</span>
-              </label>;
+              </label>
+              {catalog.preview_available && <button type="button" disabled={previewBusy || loading}
+                aria-label={'معاينة ' + (classLabels[group.class_name] ?? group.class_name) + ' - عينة ' + asset.sample_number}
+                onClick={() => void showPreview(asset, classLabels[group.class_name] ?? group.class_name)}>معاينة</button>}
+              </div>;
             })}
           </div>
         </section>)}
       </div>
-      <p className="cv-muted">يتم حاليًا تمرير معرّفات العينات والتحقق منها على الخادم. معاينة الصور نفسها ليست جزءًا من واجهة API الحالية.</p>
+      {catalog.preview_available ? <>
+        <p className="cv-muted">معاينة داخلية لصور التدريب فقط.</p>
+        {previewBusy && <p role="status">جارٍ تحميل الصورة…</p>}
+        {preview && <figure className="cv-preview"><img src={preview.src} alt={preview.label} />
+          <figcaption>{preview.label}</figcaption></figure>}
+      </> : <p className="cv-muted">معاينة الصور غير مفعلة في هذه البيئة.</p>}
       <div className="cv-actions">
-        <button className="primary" type="button" disabled={!validSelection || loading} onClick={() => void start()}>
+        <button className="primary" type="button" disabled={!validSelection || loading || previewBusy} onClick={() => void start()}>
           ابدئي التدريب
         </button>
         <button type="button" disabled={totalSelected === 0 || loading} onClick={() => setSelected({})}>
@@ -291,7 +325,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
           <MicroActivity key={`${run.run_id}-${assessmentSkill}`} skill={assessmentSkill} send={send} cue={cue} />
         </section>
         <div className="cv-actions">
-          <button type="button" onClick={() => { setRun(null); setResult(null); setSelected({}); }}>
+          <button type="button" onClick={() => { setRun(null); setResult(null); resultRequested.current = false; setSelected({}); }}>
             تجربة تدريب جديدة
           </button>
         </div>
