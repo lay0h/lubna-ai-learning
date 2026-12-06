@@ -1,0 +1,273 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { BridgeCommand } from './activity-adapter';
+
+type Category = 'animals' | 'fruits' | 'sports-balls';
+type Asset = { asset_id: string; sample_number: number };
+type Catalog = {
+  dataset_id: string;
+  dataset_version: string;
+  manifest_sha256: string;
+  category_id: Category;
+  images_per_class: number;
+  classes: { class_name: string; available_count: number; assets: Asset[] }[];
+};
+type Run = {
+  run_id: string;
+  status: 'queued' | 'running' | 'completed' | 'cancelled' | 'failed';
+  stage: string;
+  progress: number;
+  selected_count: number;
+  model_id?: string | null;
+  metrics?: Record<string, unknown> | null;
+  error?: { code?: string } | null;
+};
+type Result = {
+  metrics: {
+    test?: {
+      accuracy?: number;
+      macro_f1?: number;
+      confusion_matrix?: number[][];
+    };
+  };
+  predictions?: {
+    asset_id: string;
+    actual_label: string;
+    predicted_label: string;
+    confidence: number;
+    correct: boolean;
+  }[];
+  test_split_sha256?: string;
+  test_evaluated?: boolean;
+  student_mastery_emitted?: boolean;
+};
+type Send = (command: BridgeCommand) => Promise<unknown>;
+
+const categoryLabels: Record<Category, string> = {
+  animals: 'الحيوانات',
+  fruits: 'الفواكه',
+  'sports-balls': 'الكرات الرياضية',
+};
+const classLabels: Record<string, string> = {
+  apple: 'تفاح', cherry: 'كرز', tomato: 'طماطم',
+  cat: 'قط', dog: 'كلب', horse: 'حصان',
+  basketball: 'كرة سلة', football: 'كرة قدم',
+  tennis_ball: 'كرة تنس', volleyball: 'كرة طائرة',
+};
+const stageLabels: Record<string, string> = {
+  queued: 'في قائمة الانتظار',
+  loading_data: 'تحميل بيانات التدريب',
+  extracting_features: 'استخراج خصائص الصور',
+  fitting: 'تدريب النموذج',
+  evaluating_validation: 'تقييم مجموعة التحقق',
+  evaluating_held_out_test: 'تقييم الصور المحجوبة للاختبار',
+  completed: 'اكتمل التدريب',
+  cancelled: 'أُلغي التدريب',
+  failed: 'تعذّر إكمال التدريب',
+};
+
+function percent(value?: number) {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? `${(value * 100).toFixed(1)}٪`
+    : '—';
+}
+function errorLabel(error: unknown) {
+  const code = (error as { message?: string })?.message ?? '';
+  if (code.includes('CV_STORAGE_NOT_CONFIGURED')) return 'بيئة بيانات T05 غير متصلة بالخادم بعد.';
+  if (code.includes('CV_DATASET_UNAVAILABLE')) return 'تعذّر قراءة نسخة بيانات T05 على الخادم.';
+  if (code.includes('CV_DATASET_INVALID')) return 'اختيارات العينات لا تطابق بيانات التدريب المعتمدة.';
+  if (code.includes('CV_TRAINING_QUEUE_FULL')) return 'هناك عمليتا تدريب نشطتان. انتظري قليلًا ثم أعيدي المحاولة.';
+  if (code.includes('CV_SERVICE_UNAVAILABLE')) return 'خدمة التدريب غير متاحة حاليًا.';
+  return 'تعذّر تنفيذ الطلب. تحققي من الاتصال ثم حاولي مجددًا.';
+}
+
+export function CVTrainingPanel({ send }: { send: Send }) {
+  const [category, setCategory] = useState<Category>('animals');
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [run, setRun] = useState<Run | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [loadingResult, setLoadingResult] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError('');
+    setCatalog(null);
+    setSelected({});
+    setRun(null);
+    setResult(null);
+    void send({ action: 'cv-catalog', category })
+      .then(value => { if (active) setCatalog(value as Catalog); })
+      .catch(value => { if (active) setError(errorLabel(value)); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [category, send]);
+
+  useEffect(() => {
+    if (!run || (run.status !== 'queued' && run.status !== 'running')) return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      void send({ action: 'cv-poll', runId: run.run_id })
+        .then(value => { if (active) setRun(value as Run); })
+        .catch(value => { if (active) setError(errorLabel(value)); });
+    }, 1800);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [run, send]);
+
+  useEffect(() => {
+    if (!run || run.status !== 'completed' || result || loadingResult) return;
+    let active = true;
+    setLoadingResult(true);
+    void send({ action: 'cv-result', runId: run.run_id })
+      .then(value => { if (active) setResult(value as Result); })
+      .catch(value => { if (active) setError(errorLabel(value)); })
+      .finally(() => { if (active) setLoadingResult(false); });
+    return () => { active = false; };
+  }, [run, result, loadingResult, send]);
+
+  const totalSelected = useMemo(
+    () => Object.values(selected).reduce((sum, ids) => sum + ids.length, 0),
+    [selected],
+  );
+  const validSelection = !!catalog && catalog.classes.length >= 2 &&
+    catalog.classes.every(group => (selected[group.class_name]?.length ?? 0) === catalog.images_per_class);
+
+  function toggle(className: string, assetId: string) {
+    setSelected(current => {
+      const ids = current[className] ?? [];
+      if (ids.includes(assetId)) {
+        return { ...current, [className]: ids.filter(id => id !== assetId) };
+      }
+      if (ids.length >= (catalog?.images_per_class ?? 10)) return current;
+      return { ...current, [className]: [...ids, assetId] };
+    });
+  }
+
+  async function start() {
+    if (!catalog || !validSelection || loading) return;
+    setLoading(true);
+    setError('');
+    setRun(null);
+    setResult(null);
+    try {
+      const selectedAssetIds = catalog.classes.flatMap(group => selected[group.class_name] ?? []);
+      const created = await send({
+        action: 'cv-start',
+        payload: {
+          dataset_id: catalog.dataset_id,
+          dataset_version: catalog.dataset_version,
+          manifest_sha256: catalog.manifest_sha256,
+          category_id: category,
+          selected_asset_ids: selectedAssetIds,
+        },
+      }) as Run;
+      setRun(created);
+    } catch (value) {
+      setError(errorLabel(value));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function cancel() {
+    if (!run) return;
+    setLoading(true);
+    setError('');
+    try {
+      setRun(await send({ action: 'cv-cancel', runId: run.run_id }) as Run);
+    } catch (value) {
+      setError(errorLabel(value));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const testMetrics = result?.metrics?.test;
+  const mistakes = (result?.predictions ?? []).filter(item => !item.correct).slice(0, 5);
+
+  return <section className="cv-training" aria-labelledby="cv-training-title">
+    <h2 id="cv-training-title">مختبر تدريب نموذج الصور</h2>
+    <p className="cv-muted">اختاري 10 عينات تدريب من كل فئة. يستخدم الخادم صور التدريب فقط، وتبقى مجموعتا التحقق والاختبار منفصلتين.</p>
+    <label>
+      مجموعة الصور
+      {' '}
+      <select value={category} disabled={!!run && (run.status === 'queued' || run.status === 'running')}
+        onChange={event => setCategory(event.target.value as Category)}>
+        {Object.entries(categoryLabels).map(([value, label]) =>
+          <option key={value} value={value}>{label}</option>)}
+      </select>
+    </label>
+
+    {loading && !catalog && <p role="status">جارٍ تحميل قائمة العينات…</p>}
+    {catalog && !run && <>
+      <p className="cv-muted">تم اختيار {totalSelected} من {catalog.classes.length * catalog.images_per_class} عينة مطلوبة.</p>
+      <div className="cv-classes">
+        {catalog.classes.map(group => <section className="cv-class" key={group.class_name}
+          aria-label={classLabels[group.class_name] ?? group.class_name}>
+          <h3>{classLabels[group.class_name] ?? group.class_name}
+            {' '}({selected[group.class_name]?.length ?? 0}/{catalog.images_per_class})</h3>
+          <div className="cv-samples">
+            {group.assets.map(asset => {
+              const checked = (selected[group.class_name] ?? []).includes(asset.asset_id);
+              return <label className="cv-sample" key={asset.asset_id}>
+                <input type="checkbox" checked={checked}
+                  disabled={!checked && (selected[group.class_name]?.length ?? 0) >= catalog.images_per_class}
+                  onChange={() => toggle(group.class_name, asset.asset_id)} />
+                <span>عينة {asset.sample_number}</span>
+              </label>;
+            })}
+          </div>
+        </section>)}
+      </div>
+      <p className="cv-muted">يتم حاليًا تمرير معرّفات العينات والتحقق منها على الخادم. معاينة الصور نفسها ليست جزءًا من واجهة API الحالية.</p>
+      <div className="cv-actions">
+        <button className="primary" type="button" disabled={!validSelection || loading} onClick={() => void start()}>
+          ابدئي التدريب
+        </button>
+        <button type="button" disabled={totalSelected === 0 || loading} onClick={() => setSelected({})}>
+          مسح الاختيارات
+        </button>
+      </div>
+    </>}
+
+    {run && <>
+      <p role="status">حالة التدريب: {stageLabels[run.stage] ?? stageLabels[run.status] ?? run.stage}</p>
+      <div className="cv-progress" role="progressbar" aria-label="تقدم التدريب"
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={run.progress}>
+        <span style={{ width: `${run.progress}%` }} />
+      </div>
+      <p className="cv-muted">{run.progress}% · {run.selected_count} عينة تدريب</p>
+      {(run.status === 'queued' || run.status === 'running') &&
+        <button type="button" disabled={loading} onClick={() => void cancel()}>إلغاء التدريب</button>}
+      {run.status === 'failed' && <p role="alert">تعذّر التدريب ({run.error?.code ?? 'UNKNOWN'}).</p>}
+      {run.status === 'cancelled' && <p role="status">تم إلغاء التدريب.</p>}
+      {loadingResult && <p role="status">جارٍ تحميل نتائج الاختبار…</p>}
+      {result && <>
+        <div className="cv-result">
+          <h3>نتائج النموذج على صور الاختبار المحجوبة</h3>
+          <div className="cv-metrics">
+            <div><small>الدقة</small><strong>{percent(testMetrics?.accuracy)}</strong></div>
+            <div><small>Macro F1</small><strong>{percent(testMetrics?.macro_f1)}</strong></div>
+            <div><small>صور الاختبار</small><strong>{result.predictions?.length ?? 0}</strong></div>
+          </div>
+          <p className="cv-muted">هذه مقاييس للنموذج وليست تقييمًا لمستوى الطالبة.</p>
+          {mistakes.length > 0 && <div>
+            <h3>أمثلة على أخطاء النموذج</h3>
+            <ul>{mistakes.map(item => <li key={item.asset_id}>
+              توقّع {classLabels[item.predicted_label] ?? item.predicted_label} بدلًا من {classLabels[item.actual_label] ?? item.actual_label}
+              {' '}({percent(item.confidence)})
+            </li>)}</ul>
+          </div>}
+        </div>
+        <div className="cv-actions">
+          <button type="button" onClick={() => { setRun(null); setResult(null); setSelected({}); }}>
+            تجربة تدريب جديدة
+          </button>
+        </div>
+      </>}
+    </>}
+    {error && <p role="alert">{error}</p>}
+  </section>;
+}
