@@ -1,9 +1,12 @@
 from pathlib import Path
+from uuid import UUID
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import ArgumentError
+
+from app.services.adaptive_learning import DifficultyBounds
 
 ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
 
@@ -27,6 +30,7 @@ class Settings(BaseSettings):
     flutter_web_dir: Path | None = None
     allow_loopback_http_cookie: bool = False
     local_demo_passwords: bool = False
+    adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(default_factory=dict)
 
     def access_key(self) -> bytes:
         value = self.t01_secret_key
