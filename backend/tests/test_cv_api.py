@@ -115,6 +115,11 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
             assert summary["manifest_sha256"] == manifest_sha
             assert set(summary["selected_asset_ids"]) == set(selected)
             assert summary["split_hashes"]["test"] == summary["test_split_sha256"]
+            assert summary["evaluation_config"]["protocol"] == "t05-fixed-splits-v1"
+            assert summary["evaluation_config"]["validation_split_sha256"] == summary["split_hashes"]["validation"]
+            assert summary["evaluation_config"]["test_split_sha256"] == summary["split_hashes"]["test"]
+            assert summary["evaluation_config"]["test_is_held_out"] is True
+            assert summary["evaluation_config"]["metric_names"] == ["accuracy", "macro_f1"]
             assert summary["model_config"]["backbone"] == "MobileNetV2"
             assert summary["preprocessing"]["image_size"] == [224, 224]
             assert summary["metrics"]["test"]["accuracy"] == 0.88
