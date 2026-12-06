@@ -37,6 +37,7 @@ class _HybridExperienceState extends State<HybridExperience> {
   Map<String, dynamic>? microPending;
   String? microActive;
   bool busy = false;
+  bool cvAvailable = false;
   static const protocolVersion = 1;
   static const asset = 'assets/worlds/hybrid_experience.html';
 
@@ -54,11 +55,21 @@ class _HybridExperienceState extends State<HybridExperience> {
         rootBundle.loadString('assets/avatar.html'),
       ]);
       final data = await widget.request('GET', 'worlds');
+      var canShowCV = false;
+      if (widget.cvRequest != null) {
+        try {
+          final status = await widget.cvRequest!('GET', 'status');
+          canShowCV = status['available'] == true;
+        } catch (_) {
+          canShowCV = false;
+        }
+      }
       if (mounted) {
         setState(() {
           document = assets[0];
           avatar = assets[1];
           worlds = data['worlds'] as List;
+          cvAvailable = canShowCV;
         });
       }
     } catch (exception) {
@@ -414,7 +425,7 @@ class _HybridExperienceState extends State<HybridExperience> {
                   'avatar': avatar,
                   'config': widget.avatar,
                   'reduced': MediaQuery.disableAnimationsOf(context),
-                  'cvAvailable': widget.cvRequest != null,
+                  'cvAvailable': cvAvailable,
                 },
               }),
               receive: receive,
