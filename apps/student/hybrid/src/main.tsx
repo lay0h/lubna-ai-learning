@@ -257,7 +257,7 @@ function App({ data }: { data: Initial }) {
             </li>;
           })}
         </ol>
-        {active.id === 'visual_intelligence' && embedded && data.cvAvailable && <CVTrainingPanel send={request} />}
+        {active.id === 'visual_intelligence' && embedded && data.cvAvailable && <CVTrainingPanel send={request} cue={activityCue} />}
         {busy && <p role="status">جارٍ فتح التحدي…</p>}
       </section>}
       {progress && scene && !practicing && <section className="question story">
