@@ -6,6 +6,7 @@ on:
       - "backend/**"
       - "ai/computer-vision/**"
       - "apps/student/hybrid/**"
+      - "apps/student/lib/**"
       - "docs/T07_CV_MODEL_TRAINING.md"
       - ".github/workflows/t07-cv-validation.yml"
   push:
@@ -57,6 +58,26 @@ jobs:
         env:
           CHROMIUM_CHANNEL: msedge
         run: npm run test:micro
+
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Resolve Flutter dependencies
+        working-directory: apps/student
+        run: flutter pub get
+      - name: Analyze Flutter host and authenticated bridge
+        working-directory: apps/student
+        run: flutter analyze
+      - name: Run Flutter tests
+        working-directory: apps/student
+        run: flutter test
 
   backend:
     runs-on: ubuntu-latest
