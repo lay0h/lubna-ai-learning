@@ -22,3 +22,7 @@ Proposed contract topics for Sprint 0. Confirm versioning, validation, authoriza
 - Teacher actions use classroom scope and record approval decisions.
 
 Coordinate contract changes across T03 and T13–T18. Deduplication and version compatibility need acceptance tests.
+
+## T13 adaptive learning
+
+The student-scoped `GET /v1/schools/{school_slug}/learning/adaptive/skills/{skill_id}` endpoint returns the versioned skill estimate and instructional recommendation from the T03 evidence ledger. See the [T13 guide](T13_ADAPTIVE_LEARNING.md) for the supported skills, evidence rules, and sample response.
