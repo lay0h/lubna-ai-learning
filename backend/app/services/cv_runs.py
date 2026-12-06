@@ -20,6 +20,10 @@ from app.services.cv_model import (
 )
 
 
+class CVTrainingQueueFull(RuntimeError):
+    """The configured number of active and queued runs has been reached."""
+
+
 class CVTrainingManager:
     def __init__(self, session_factory, settings: Settings):
         self._session_factory = session_factory
@@ -37,6 +41,8 @@ class CVTrainingManager:
                 raise RuntimeError("T07 training worker is shutting down.")
             if run_id in self._events:
                 raise RuntimeError("T07 run is already scheduled.")
+            if len(self._events) >= self._settings.cv_max_active_runs:
+                raise CVTrainingQueueFull("T07 training queue is full.")
             event = Event()
             self._events[run_id] = event
         try:
