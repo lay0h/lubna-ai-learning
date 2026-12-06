@@ -14,6 +14,7 @@ on:
     paths:
       - "backend/**"
       - "ai/computer-vision/**"
+      - "apps/student/hybrid/**"
       - "docs/T07_CV_MODEL_TRAINING.md"
       - ".github/workflows/t07-cv-validation.yml"
 
@@ -41,6 +42,8 @@ jobs:
         run: npm test
       - name: Run micro-challenge bridge tests
         working-directory: apps/student/hybrid
+        env:
+          CHROMIUM_CHANNEL: msedge
         run: npm run test:micro
 
   backend:
