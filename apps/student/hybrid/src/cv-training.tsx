@@ -243,6 +243,10 @@ export function CVTrainingPanel({ send }: { send: Send }) {
         <button type="button" disabled={loading} onClick={() => void cancel()}>إلغاء التدريب</button>}
       {run.status === 'failed' && <p role="alert">تعذّر التدريب ({run.error?.code ?? 'UNKNOWN'}).</p>}
       {run.status === 'cancelled' && <p role="status">تم إلغاء التدريب.</p>}
+      {(run.status === 'failed' || run.status === 'cancelled') && <button type="button"
+        onClick={() => { setRun(null); setResult(null); setSelected({}); }}>
+        بدء محاولة جديدة
+      </button>}
       {loadingResult && <p role="status">جارٍ تحميل نتائج الاختبار…</p>}
       {result && <>
         <div className="cv-result">
