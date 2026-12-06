@@ -414,6 +414,7 @@ class _HybridExperienceState extends State<HybridExperience> {
                   'avatar': avatar,
                   'config': widget.avatar,
                   'reduced': MediaQuery.disableAnimationsOf(context),
+                  'cvAvailable': widget.cvRequest != null,
                 },
               }),
               receive: receive,
