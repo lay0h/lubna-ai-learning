@@ -107,6 +107,7 @@ try {
   const shell = page.frameLocator('iframe');
   await shell.getByRole('button', { name: 'فتح مختبر تدريب الصور' }).click();
   await shell.getByText('اختاري 10 عينات تدريب من كل فئة.').waitFor();
+  await shell.locator('.cv-class').first().waitFor();
   for (let index = 0; index < 3; index += 1) {
     const group = shell.locator('.cv-class').nth(index);
     for (let sample = 0; sample < 10; sample += 1) {
