@@ -137,3 +137,24 @@
 .ai-detective .rationale-title { font-weight: 800; color: var(--ok); }
 .ai-detective .feedback.info { color: var(--muted); }
 .ai-detective q { quotes: '«' '»'; }
+
+/* v1.1: question + assistant answer */
+.ai-detective .chat { display: grid; gap: .6rem; margin-bottom: 1rem; }
+.ai-detective .bubble { border-radius: 18px; padding: .7rem 1rem; max-width: 46rem; }
+.ai-detective .bubble p { margin: .1rem 0; }
+.ai-detective .bubble.kid { background: #eef6ff; border: 1px solid #c9ddf5; justify-self: start; }
+.ai-detective .bubble.bot { background: #fff; border: 2px solid #d9b84a; justify-self: end; }
+.ai-detective .who { font-weight: 800; color: var(--muted); font-size: .95rem; }
+.ai-detective .said { font-size: 1.12rem; line-height: 2; }
+.ai-detective .sentence { color: inherit; text-decoration: none; border-bottom: 2px dotted #c9a227; padding-bottom: 1px; }
+.ai-detective .sentence:hover, .ai-detective .sentence:focus-visible { background: #fff7d6; }
+.ai-detective .sent-num {
+  display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: #d9b84a; color: #fff; font-size: .8rem; font-weight: 800; margin-inline-end: .25rem; vertical-align: middle;
+}
+.ai-detective .sent-mark { color: var(--ok); font-weight: 800; }
+.ai-detective .bubble .ai-label { margin-top: .5rem; }
+.ai-detective .case-note { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; padding: .6rem .9rem; font-weight: 600; }
+.ai-detective .small-note { font-size: .85rem; margin: -.3rem 0 .6rem; }
+.ai-detective h3.card-letter { font-size: 1rem; }
+.ai-detective .claim { scroll-margin-top: 1rem; }

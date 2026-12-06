@@ -10,21 +10,33 @@ Grade 4 lessons where students check claims made by "a smart assistant" against 
 | مختبر العلوم (`science-lab`) | boiling and freezing water | open |
 | القضية السرية (`secret-case`) | spiders, honey, day and night | after the four cases are **completed** (attempted, not necessarily mastered) |
 
-For each claim the student makes two scored decisions:
+## How a case works
 
-1. **Verdict**: مدعوم (supported: a card says the same), خاطئ (incorrect: a card says the opposite) or غير مدعوم (unsupported: no card decides it).
-2. **Evidence**: which card decides it, or "لا توجد بطاقة تحسم هذا الادعاء" (no card decides it).
+1. A child asks a question («هل الحوت سمكة؟»).
+2. The smart assistant answers with a fluent paragraph of 3–4 sentences, as real AI answers are written. Each sentence is a claim, and the answer is labelled as a pre-authored teaching example.
+3. For each sentence the student gives a **verdict** — مدعوم (a card proves it, even in other words), خاطئ (a card says the opposite) or غير مدعوم (no card decides it) — and then names the **card that decides it**, or "لا توجد بطاقة تحسمه".
+4. When both are right, the **rationale** appears with the card's reference, and the sentence in the answer gets a ✓.
 
-When both are right, the **rationale** appears with a link to the source. Every case has exactly one claim of each verdict, so choosing the same verdict every time cannot pass. Mastery is 5 of 6 items per case. Retries carry no penalty.
+Mastery is 7 of 8 items per case. Retries carry no penalty.
 
-**Ambiguous case:** the secret case includes «النحل يصنع العسل من رحيق الأزهار لأنه يحب الأطفال». The first half matches the honey card, but the reason has no evidence, so the claim is *unsupported* and the related honey card is **not** the deciding evidence. The tests cover this.
+## Design choices (version 1.1)
+
+| Choice | Why |
+|---|---|
+| Claims are **paraphrased** and some need **inference** («يبقى تحت الماء طوال حياته» against a card that says whales breathe with lungs) | Students must reason, not match words. A test fails if a claim copies a card. |
+| Unsupported claims **sound plausible**, and some are **true in real life** (the ostrich lays the largest egg) | "Unsupported" means *our evidence does not decide it*, not *false*. |
+| 3 cards per case, including **related decoy cards** (dolphins next to whales) | Choosing the evidence takes reading, not guessing. |
+| Verdict mixes **differ between cases** | No answering by elimination. A test checks that always giving one verdict cannot reach mastery, even with every evidence answer right. |
+| The **secret case names sources that do not say what the assistant claims** | This is one of the most important real AI failures: a cited source does not prove a claim until you check it. |
+| Cards are written as **simple Arabic science-book pages**; the English references are for teachers | 9–10-year-olds can read the evidence. |
 
 ## Acceptance: sources and rationale
 
+- **Ambiguous cases** are covered by tests: the true-but-unsupported ostrich egg, and «النحل يصنع العسل لأنه يحب الأطفال، كما تشرح بطاقة «نحل العسل»», where the named card is related but does not decide the claim.
 - Every scored judgment has a reviewable rationale in `content.v1.js`. Every supported or incorrect claim cites one evidence card, and every card links to a public page. Links open in a new tab.
-- The sources were checked on 2026-12-06, and the card wording was kept to what each page says: NOAA Ocean Service, Britannica Kids (octopus, bat), NASA Space Place (Moon, Sun), Smithsonian's National Zoo (ostrich), USGS (boiling), Britannica (freezing, honey), Royal Ontario Museum (spiders) and ESO Supernova (Earth's rotation).
-- The sources are in English and marked "(بالإنجليزية)". Arabic sources suitable for children would be better. The team should replace them where good ones exist.
-- **AI examples are labelled**: every claim card says it is a teaching example written in advance by the team, not text from a real AI.
+- The sources were checked on 2026-12-06, and the card wording was kept to what each page says: NOAA (marine mammals, dolphins), Britannica Kids (octopus, bat), NASA Space Place (Moon, Sun), ESO Supernova (Earth's rotation), Smithsonian's National Zoo (ostrich), U.S. National Park Service (flying squirrels), USGS (boiling, altitude), Britannica (freezing and salt, honey) and the Royal Ontario Museum (spiders).
+- Students read the Arabic cards. The English references are labelled for teachers. Arabic references suitable for children would be better, and the team should add them where good ones exist.
+- **AI examples are labelled**: every assistant answer says it is a teaching example written in advance by the team, not text from a real AI.
 
 ## Files
 
@@ -33,7 +45,7 @@ When both are right, the **rationale** appears with a link to the source. Every 
 | `ai-detective.js` | Pure logic: items per claim, rubric grading, unlock rules, resume and activity results. No DOM. |
 | `content.v1.js` | Versioned claims, evidence cards, sources and rationales. The Arabic needs teacher review. |
 | `ai-detective-ui.js` | Browser UI: `mountAIDetective(root, { content, onResult, storage })`. |
-| `ai-detective.css` | Styles scoped under `.ai-detective`. The evidence board sits beside the claims from 820px wide and stacks above them on phones. |
+| `ai-detective.css` | Styles scoped under `.ai-detective`. The question and answer come first. The evidence board sits beside the sentences from 820px wide and above them on phones. |
 | `index.html` | Standalone demo page. |
 | `ai-detective.test.js` | Unit tests (Node's built-in runner, no dependencies). |
 

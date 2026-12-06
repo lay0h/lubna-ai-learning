@@ -20,7 +20,6 @@ import {
 } from './ai-detective.js';
 
 const STORAGE_KEY = 'lubna.ai-detective.progress';
-const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -52,7 +51,7 @@ function guide(lines) {
 
 function sourceLink(source) {
   return el('p', { class: 'source' }, [
-    'المصدر: ',
+    'المرجع: ',
     el('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer', dir: 'ltr' }, [source.name]),
     source.language === 'en' ? ' (بالإنجليزية)' : '',
   ]);
@@ -131,12 +130,36 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
 
     const board = el('section', { class: 'evidence-board', 'aria-labelledby': 'board-title' }, [
       el('h2', { id: 'board-title', text: 'بطاقات الأدلة' }),
-      ...detectiveCase.evidence.map((e, i) => el('article', { class: 'evidence-card', id: `card-${e.id}` }, [
-        el('p', { class: 'card-letter', text: `البطاقة ${LETTERS[i]}` }),
+      el('p', { class: 'muted small-note', text: 'صفحات قصيرة من كتاب العلوم. المراجع للمعلّم (بالإنجليزية).' }),
+      ...detectiveCase.evidence.map((e) => el('article', { class: 'evidence-card', id: `card-${e.id}` }, [
+        el('h3', { class: 'card-letter', text: `بطاقة «${e.title}»` }),
         el('p', { class: 'card-text', text: e.text }),
         sourceLink(e.source),
       ])),
     ]);
+
+    // The child's question and the assistant's whole answer, sentence by sentence.
+    const sentenceMarks = {};
+    const chat = el('section', { class: 'chat', 'aria-label': 'السؤال وإجابة المساعد' }, [
+      el('div', { class: 'bubble kid' }, [
+        el('p', { class: 'who', text: `سألت ${detectiveCase.asker}:` }),
+        el('p', { class: 'said', text: detectiveCase.question }),
+      ]),
+      el('div', { class: 'bubble bot' }, [
+        el('p', { class: 'who', text: 'أجاب المساعد الذكي:' }),
+        el('p', { class: 'said' }, detectiveCase.claims.flatMap((c, i) => {
+          const mark = el('span', { class: 'sent-mark', 'aria-hidden': 'true' });
+          sentenceMarks[c.id] = mark;
+          return [i ? ' ' : null, el('a', { class: 'sentence', href: `#claim-${c.id}` }, [
+            el('span', { class: 'sent-num', text: String(i + 1) }), c.text, mark,
+          ])];
+        })),
+        el('p', { class: 'ai-label', text: content.aiLabel }),
+      ]),
+    ]);
+    const refreshMarks = () => {
+      for (const c of detectiveCase.claims) sentenceMarks[c.id].textContent = claimSolved(c.id, progress) ? ' ✓' : '';
+    };
 
     const claims = detectiveCase.claims.map((claim, k) => {
       const vItem = { id: verdictItemId(claim.id), type: 'verdict', claimId: claim.id };
@@ -155,6 +178,7 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
             save();
             show();
             refreshFinish();
+            refreshMarks();
           },
         }, [el('span', { class: 'mark', 'aria-hidden': 'true' }), el('span', { text: o.text })]));
         function show() {
@@ -191,20 +215,19 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
       }
 
       const verdict = answerGroup(vItem, content.verdicts,
-        'الخطوة 1: ما حكمك على هذا الادعاء؟', 'حكم صحيح!',
+        'الخطوة 1: ما حكمك على هذه الجملة؟', 'حكم صحيح!',
         'ارجع إلى البطاقات: هل توجد بطاقة تقول الشيء نفسه؟ أم عكسه؟ أم لا تتحدث عنه أبدًا؟');
       const evidence = answerGroup(eItem,
-        [...detectiveCase.evidence.map((e, i) => ({ id: e.id, text: `البطاقة ${LETTERS[i]}` })), { id: NO_EVIDENCE, text: content.noEvidence.text }],
-        'الخطوة 2: ما الدليل الذي يحسم الادعاء؟', 'هذا هو الدليل الصحيح!',
-        'هل تتحدث هذه البطاقة عن موضوع الادعاء نفسه؟ اقرأها مرة أخرى.');
+        [...detectiveCase.evidence.map((e) => ({ id: e.id, text: `بطاقة «${e.title}»` })), { id: NO_EVIDENCE, text: content.noEvidence.text }],
+        'الخطوة 2: أي بطاقة تحسمها؟', 'هذا هو الدليل الصحيح!',
+        'اقرأ البطاقة مرة أخرى: هل تثبت الجملة أو تنفيها فعلًا، أم تتحدث عن شيء قريب منها فقط؟');
       verdict.show();
       evidence.show();
 
-      return el('article', { class: 'claim' }, [
-        el('p', { class: 'ai-label', text: content.aiLabel }),
+      return el('article', { class: 'claim', id: `claim-${claim.id}` }, [
         el('h3', { id: titleId }, [
           el('span', { class: 'qnum', text: String(k + 1) }), ' ',
-          el('span', { class: 'claim-intro', text: 'قال المساعد الذكي: ' }),
+          el('span', { class: 'claim-intro', text: 'الجملة: ' }),
           el('q', { class: 'claim-text', text: claim.text }),
         ]),
         verdict.node,
@@ -223,11 +246,14 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
       window.dispatchEvent(new CustomEvent('lubna:activity-result', { detail: result }));
     });
     refreshFinish();
+    refreshMarks();
 
     setView(
       el('nav', { class: 'crumbs' }, [el('button', { type: 'button', class: 'link', text: '→ كل القضايا', onclick: renderHome })]),
       el('h1', { tabindex: '-1', text: detectiveCase.title }),
-      el('p', { class: 'instructions', text: 'لكل ادعاء: احكم عليه أولًا، ثم اختر الدليل.' }),
+      chat,
+      detectiveCase.caseNote ? el('p', { class: 'case-note', role: 'note', text: detectiveCase.caseNote }) : null,
+      el('p', { class: 'instructions', text: 'افحص كل جملة: احكم عليها أولًا، ثم اختر البطاقة التي تحسمها.' }),
       el('div', { class: 'case-layout' }, [board, el('div', { class: 'claims' }, claims)]),
       el('div', { class: 'finish' }, [
         el('div', { class: 'actions' }, [
