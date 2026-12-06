@@ -300,4 +300,24 @@ def test_cv_status_is_authenticated_and_disabled_by_default(database):
             assert response.status_code == 200
             assert response.json() == {"available": False}
 
+            hidden_catalog = await client.get(
+                path(alpha, "cv/catalog/animals"), headers=auth
+            )
+            assert hidden_catalog.status_code == 404
+            assert hidden_catalog.json()["code"] == "CV_ACTIVITY_UNAVAILABLE"
+
+            hidden_run = await client.post(
+                path(alpha, "cv/runs"),
+                headers=auth,
+                json={
+                    "dataset_id": cv_dataset.DATASET_ID,
+                    "dataset_version": cv_dataset.DATASET_VERSION,
+                    "manifest_sha256": "a" * 64,
+                    "category_id": "animals",
+                    "selected_asset_ids": [f"{index:024x}" for index in range(20)],
+                },
+            )
+            assert hidden_run.status_code == 404
+            assert hidden_run.json()["code"] == "CV_ACTIVITY_UNAVAILABLE"
+
     asyncio.run(scenario())
