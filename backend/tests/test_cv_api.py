@@ -321,3 +321,62 @@ def test_cv_status_is_authenticated_and_disabled_by_default(database):
             assert hidden_run.json()["code"] == "CV_ACTIVITY_UNAVAILABLE"
 
     asyncio.run(scenario())
+
+
+def test_cv_internal_preview_checks_auth_split_and_bytes(database, tmp_path, monkeypatch):
+    import base64
+    import csv
+    import json
+
+    settings, _engine, alpha, beta, _ = database
+    root = tmp_path / "dataset"
+    rows, selected = _write_workspace(root)
+    # Small synthetic JPEG-marker payload; tests byte transport, not image decoding.
+    payload = bytes.fromhex("ffd8ffe000024142ffd9")
+    record = next(row for row in rows if row["asset_id"] == selected[0])
+    image = root / record["prepared_image_path"]
+    image.write_bytes(payload)
+    record["sha256"] = hashlib.sha256(payload).hexdigest()
+    manifest = root / "manifests" / "dataset_manifest.csv"
+    with manifest.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    contract_file = root / "manifests" / "dataset_contract.json"
+    contract = json.loads(contract_file.read_text())
+    contract["dataset_manifest_sha256"] = digest
+    contract_file.write_text(json.dumps(contract))
+    monkeypatch.setattr(cv_dataset, "MANIFEST_SHA256", digest)
+    settings = settings.model_copy(update={
+        "cv_dataset_root": root,
+        "cv_student_enabled": True,
+        "cv_internal_preview_enabled": True,
+    })
+    endpoint = path(alpha, f"cv/assets/{selected[0]}/preview")
+
+    async def scenario():
+        async with client_for(settings) as client:
+            assert (await client.get(endpoint)).status_code == 401
+            auth = authorization((await sign_in(client, alpha, "student"))["session_token"])
+            foreign = authorization((await sign_in(client, beta, "student"))["session_token"])
+            assert (await client.get(endpoint, headers=foreign)).status_code in {401, 403, 404}
+            reply = await client.get(endpoint, headers=auth)
+            assert reply.status_code == 200, reply.text
+            assert reply.headers["cache-control"] == "no-store"
+            assert reply.json() == {
+                "asset_id": selected[0], "media_type": "image/jpeg",
+                "base64": base64.b64encode(payload).decode("ascii"),
+            }
+            for row in rows:
+                if row["split"] != "train":
+                    denied = await client.get(path(alpha, f"cv/assets/{row['asset_id']}/preview"), headers=auth)
+                    assert denied.status_code == 404
+            image.write_bytes(b"tampered")
+            assert (await client.get(endpoint, headers=auth)).status_code == 404
+
+        async with client_for(settings.model_copy(update={"cv_internal_preview_enabled": False})) as client:
+            auth = authorization((await sign_in(client, alpha, "student"))["session_token"])
+            assert (await client.get(endpoint, headers=auth)).status_code == 404
+
+    asyncio.run(scenario())
