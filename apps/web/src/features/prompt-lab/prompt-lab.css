@@ -188,3 +188,8 @@
 .prompt-lab .before-reply summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent); }
 .prompt-lab .before-reply .reply { margin-top: .2rem; }
 .prompt-lab .closing { margin: 1rem 0 0; background: #ecfdf5; border: 1px solid #86efac; border-radius: 12px; padding: .5rem .8rem; font-weight: 700; }
+
+/* The page is designed light. Keep form controls light even when the host page or viewer uses a dark
+   colour scheme; otherwise typed text turns white on the light box and is invisible. */
+.prompt-lab { color-scheme: light; }
+.prompt-lab textarea, .prompt-lab input { color: var(--ink); background-color: #fffef9; caret-color: var(--ink); }
