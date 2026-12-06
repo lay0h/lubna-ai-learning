@@ -43,7 +43,10 @@ export type BridgeCommand =
   | { action: 'checkpoint'; scene: string }
   | { action: 'answer'; item: string; choice: Answer }
   | { action: 'hint'; item: string }
-  | MicroCommand;
+  | MicroCommand
+  | { action: 'cv-catalog'; category: 'animals' | 'fruits' | 'sports-balls' }
+  | { action: 'cv-start'; payload: Record<string, unknown> }
+  | { action: 'cv-poll' | 'cv-cancel' | 'cv-result'; runId: string };
 
 export type AdapterContext = {
   initial: Progress;
