@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BridgeCommand } from './activity-adapter';
+import { MicroActivity } from './micro-activity';
 
 type Category = 'animals' | 'fruits' | 'sports-balls';
 type Asset = { asset_id: string; sample_number: number };
@@ -40,7 +41,7 @@ type Result = {
   test_evaluated?: boolean;
   student_mastery_emitted?: boolean;
 };
-type Send = (command: BridgeCommand) => Promise<unknown>;
+type Send = <T>(command: BridgeCommand) => Promise<T>;
 
 const categoryLabels: Record<Category, string> = {
   animals: 'الحيوانات',
@@ -80,9 +81,10 @@ function errorLabel(error: unknown) {
   return 'تعذّر تنفيذ الطلب. تحققي من الاتصال ثم حاولي مجددًا.';
 }
 
-export function CVTrainingPanel({ send }: { send: Send }) {
+export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'challenge' | 'encourage' | 'celebrate') => void }) {
   const [opened, setOpened] = useState(false);
   const [category, setCategory] = useState<Category>('animals');
+  const [assessmentSkill, setAssessmentSkill] = useState<'t13-label-quality' | 't13-prediction-errors'>('t13-label-quality');
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [run, setRun] = useState<Run | null>(null);
@@ -277,6 +279,17 @@ export function CVTrainingPanel({ send }: { send: Send }) {
             </li>)}</ul>
           </div>}
         </div>
+        <section className="cv-assessment" aria-labelledby="cv-assessment-title">
+          <h3 id="cv-assessment-title">اختبري فهمك بمهمّة جديدة</h3>
+          <p className="cv-muted">نتيجة النموذج لا تقيس تعلّمك. اختاري تحديًا مستقلًا؛ إجابتك وحدها هي دليل التعلّم الذي يسجله T15 ويراجعه T13.</p>
+          <div className="cv-actions" role="group" aria-label="نوع التحدي">
+            <button type="button" aria-pressed={assessmentSkill === 't13-label-quality'}
+              onClick={() => setAssessmentSkill('t13-label-quality')}>تسميات الصور</button>
+            <button type="button" aria-pressed={assessmentSkill === 't13-prediction-errors'}
+              onClick={() => setAssessmentSkill('t13-prediction-errors')}>أخطاء التوقع</button>
+          </div>
+          <MicroActivity key={`${run.run_id}-${assessmentSkill}`} skill={assessmentSkill} send={send} cue={cue} />
+        </section>
         <div className="cv-actions">
           <button type="button" onClick={() => { setRun(null); setResult(null); setSelected({}); }}>
             تجربة تدريب جديدة
