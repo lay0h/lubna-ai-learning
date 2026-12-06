@@ -229,3 +229,8 @@ main{isolation:isolate}
 .cv-metrics>div{padding:.65rem;background:white;border-radius:12px}
 .cv-metrics strong{display:block;font-size:1.1rem}
 .cv-training [role=alert]{color:#8c2f35;margin:.5rem 0}
+
+.cv-sample-card{min-width:0;display:grid;gap:.25rem}
+.cv-sample-card button{font-size:.8rem;padding:.25rem}
+.cv-preview{margin:.75rem 0;text-align:center}
+.cv-preview img{display:block;max-width:100%;width:220px;height:180px;object-fit:contain;margin:auto;border-radius:12px}
