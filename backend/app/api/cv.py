@@ -266,9 +266,11 @@ def get_result(
     school_slug: SchoolSlug,
     token: SessionToken,
     db: Database,
+    request: Request,
 ):
     with db.begin():
         student = principal(db, school_slug, token)
+        _require_student_enabled(request.app.state.settings)
         row = _owned_run(db, student, run_id)
         if row.status != "completed" or row.result is None:
             raise AccessError(409, "CV_RESULT_NOT_READY", "Training results are not ready.")
