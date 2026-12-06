@@ -24,13 +24,13 @@ from app.services.adaptive_learning import (
 )
 from app.services.micro_challenges import (
     Blueprint,
-    choose,
     formative_feedback,
     grade,
     provider_for,
     reflection_category,
 )
 from app.services.micro_evidence import assignment_scope
+from app.services.micro_generation_v2 import MockV2Provider, generate
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/learning/micro", tags=["T15 micro-challenges"]
@@ -183,10 +183,18 @@ def serve(
             current.content["theme"] if current is not None else None
         )
         blueprint = Blueprint(skill_id, skill["labId"], role, instruction.difficulty)
-        selected = choose(
+        version = settings.t15_generation_version
+        provider = (
+            MockV2Provider()
+            if version == "v2" and settings.t15_provider == "mock"
+            else provider_for(settings)
+        )
+        selected = generate(
             blueprint,
             seen,
-            provider_for(settings),
+            provider,
+            version=version,
+            action=instruction.action,
             theme=theme,
             missing_key=settings.t15_provider == "hosted" and not settings.t15_api_key,
         )

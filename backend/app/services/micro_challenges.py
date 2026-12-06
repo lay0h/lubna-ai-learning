@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
+from time import perf_counter
 from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, ValidationError
@@ -50,6 +51,44 @@ class Provider(Protocol):
     def run(self, context: dict) -> str: ...
 
 
+@dataclass
+class GenerationTrace:
+    attempted: bool = False
+    responded: bool = False
+    accepted: bool = False
+    error: str | None = None
+    provider_ms: float | None = None
+    usage: dict | None = None
+    response_model: str | None = None
+    duplicate: bool = False
+
+
+def invoke(provider, context, trace):
+    started = perf_counter()
+    if trace is not None:
+        trace.attempted = True
+    try:
+        if isinstance(provider, HostedProvider):
+            return provider.request(context, trace)
+        result = provider.run(context)
+        if trace is not None:
+            trace.responded = True
+        return result
+    except (ValueError, TypeError, KeyError, IndexError, OSError) as error:
+        if trace is not None:
+            reason = (
+                "timeout"
+                if isinstance(error, TimeoutError)
+                or isinstance(getattr(error, "reason", None), TimeoutError)
+                else "provider_error"
+            )
+            trace.error = "invalid_provider_envelope" if trace.responded else reason
+        raise
+    finally:
+        if trace is not None:
+            trace.provider_ms = round((perf_counter() - started) * 1000, 3)
+
+
 class MockProvider:
     model = "deterministic-mock-v1"
 
@@ -72,15 +111,25 @@ class HostedProvider:
     timeout: float = 3.0
 
     def run(self, context):
+        return self.request(context)
+
+    def request(self, context, trace=None):
+        v2 = context.get("generation_version") == "v2"
         payload = {
             "model": self.model,
             "temperature": 0,
-            "max_completion_tokens": 160,
+            "max_completion_tokens": 300 if v2 else 160,
             "response_format": {"type": "json_object"},
             "messages": [
                 {
                     "role": "system",
                     "content": (
+                        "Create one LUBNA mission proposal following the supplied JSON shape. "
+                        "Compose new facts using the permitted parameters. Choose the exact short Arabic "
+                        "voice pieces from the supplied list. Never supply an answer or add fields."
+                    )
+                    if v2
+                    else (
                         "Compose an educational mission variant using only this closed schema: "
                         "variant (one supplied id), storyline (one supplied key), "
                         "answer (the supplied integer for that variant). Return JSON only. "
@@ -107,10 +156,31 @@ class HostedProvider:
 
         opener = urllib.request.build_opener(NoRedirect())
         with opener.open(request, timeout=self.timeout) as reply:
+            if trace is not None:
+                trace.responded = True
             body = reply.read(65537)
         if len(body) > 65536:
             raise ValueError("Oversize provider response")
-        return json.loads(body)["choices"][0]["message"]["content"]
+        decoded = json.loads(body)
+        if trace is not None and isinstance(decoded, dict):
+            reported_model = decoded.get("model")
+            if isinstance(reported_model, str) and re.fullmatch(
+                r"[A-Za-z0-9.:_/-]{1,128}", reported_model
+            ):
+                trace.response_model = reported_model
+        if (
+            trace is not None
+            and isinstance(decoded, dict)
+            and isinstance(decoded.get("usage"), dict)
+        ):
+            reported = decoded["usage"]
+            counts = {
+                key: reported[key]
+                for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                if type(reported.get(key)) is int and reported[key] >= 0
+            }
+            trace.usage = counts or None
+        return decoded["choices"][0]["message"]["content"]
 
 
 def provider_for(settings):
@@ -273,7 +343,9 @@ def reference_answer(case):
     return int(case["numeric"]["answer"]) if "numeric" in case else case["answer"]
 
 
-def choose(blueprint, used, provider=None, *, theme=None, missing_key=False):
+def choose(
+    blueprint, used, provider=None, *, theme=None, missing_key=False, trace=None
+):
     bank = CONTENT.get(blueprint.skill, [])
     available = [
         case for case in bank if fingerprint(blueprint.skill, case) not in used
@@ -291,7 +363,8 @@ def choose(blueprint, used, provider=None, *, theme=None, missing_key=False):
     if provider is not None and (available or extra):
         variants = {case["id"]: case for case in [*available[:3], *extra[:2]]}
         try:
-            output = provider.run(
+            output = invoke(
+                provider,
                 {
                     "lab": blueprint.lab,
                     "skill": blueprint.skill,
@@ -306,23 +379,39 @@ def choose(blueprint, used, provider=None, *, theme=None, missing_key=False):
                         }
                         for case in variants.values()
                     ],
-                }
+                },
+                trace,
             )
             if not isinstance(output, str) or len(output) > 1024:
                 raise ValueError("Invalid generation length")
             proposed = Generation.model_validate_json(output)
             case = variants.get(proposed.variant)
-            if (
-                case is None
-                or proposed.storyline not in STORIES
-                or proposed.answer != reference_answer(case)
+            if trace is not None and any(
+                candidate["id"] == proposed.variant
+                and fingerprint(blueprint.skill, candidate) in used
+                for candidate in [*bank, *balance_variants(blueprint)]
             ):
-                raise ValueError(
-                    "Variant, style, or answer is outside the verified catalogue"
-                )
-        except (ValueError, TypeError, KeyError, IndexError, OSError, ValidationError):
+                trace.duplicate = True
+                trace.error = "duplicate_facts"
+            if case is None or proposed.storyline not in STORIES:
+                if trace is not None and trace.error is None:
+                    trace.error = "invalid_v1_variant"
+                raise ValueError("Variant or style is outside the verified catalogue")
+            if proposed.answer != reference_answer(case):
+                if trace is not None:
+                    trace.error = "v1_key_mismatch"
+                raise ValueError("Proposal disagrees with the verified key")
+        except ValidationError:
             validation = "generation-rejected-fallback"
+            if trace is not None:
+                trace.error = "malformed_proposal"
+        except (ValueError, TypeError, KeyError, IndexError, OSError):
+            validation = "generation-rejected-fallback"
+            if trace is not None and trace.error is None:
+                trace.error = "invalid_v1_proposal"
         else:
+            if trace is not None:
+                trace.accepted = True
             selected, storyline = case, proposed.storyline
             source = "mock-llm" if isinstance(provider, MockProvider) else "live-llm"
             model = provider.model

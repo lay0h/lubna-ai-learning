@@ -36,6 +36,7 @@ class Settings(BaseSettings):
         default_factory=dict
     )
 
+    t15_generation_version: Literal["v1", "v2"] = "v1"
     t15_provider: Literal["bank", "mock", "hosted"] = "bank"
     t15_url: str = "https://api.openai.com/v1/chat/completions"
     t15_model: str = "gpt-4.1-mini"

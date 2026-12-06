@@ -18,18 +18,11 @@ The published T15 supplemental bank uses all 14 stable T13 skill IDs across the 
 
 T13 chooses the instructional action and difficulty. T15 may add initial optional guided practice, but it does not escalate difficulty or alter unlocks. T13 requires the two latest successful independent observations to be at the difficulty being advanced. A correct retry following a mistake does not cancel the need for support. Each fingerprint uses a canonical skill and scenario ID across presentation, role, difficulty and template version. Rewording, reshuffling options or revising a rubric never creates new evidence eligibility. Keep scenario IDs unchanged when updating wording. For supervised content additions, use a new ID only when the relevant facts actually change.
 
-Provider responses consist of a verified scenario ID, approved story key, and a checkable answer. They can assemble a new mission from those components. The CV generator also offers four distinct numeric dataset compositions with server-computed answers, including when the authored bank is exhausted. Arbitrary provider prose and provider-authored answer keys never reach a learner. Bounds, versioned content, option consistency, canonical fingerprints and server keys are controlled locally. Hosted rejection, timeouts, unavailable keys and bad JSON fall back to an unused authored mission at the same difficulty. When both appropriate generation and fallback are unavailable, the response is `no_fresh_assessment`. Persisted assignments act as the durable per-learner content cache. The system does not call the model again when resuming one.
+V1 selects an existing fact scenario and approved story key. It remains the default and rollback path. V2 composes missions from model-proposed parameters that the server restricts to a trusted template and renders into question text. The provider proposes a bounded Arabic opening and mission phrase. The server supplies all task facts, distractors, scoring, and feedback.
 
-Use deployment secrets or a gitignored local `.env` to configure the provider:
+Set `LUBNA_T15_GENERATION_VERSION=v2` in the local gitignored `.env` or deployment settings to enable V2, keeping the existing provider configuration. The other nine skills still use the authored bank in V2 mode. Timeouts, invalid proposals, and exhausted fact domains fall back to an unused authored mission at the same difficulty. When both sources are exhausted the API returns `no_fresh_assessment`. Resuming an assignment reuses its persisted question and rubric. Switch back to `v1` for new assignments without changing saved data.
 
-```dotenv
-LUBNA_T15_PROVIDER=hosted
-LUBNA_T15_URL=https://api.openai.com/v1/chat/completions
-LUBNA_T15_MODEL=gpt-4.1-mini
-LUBNA_T15_API_KEY=
-```
-
-Set the last value through the secret store. The OpenAI-compatible endpoint and model are configurable. The provider receives only the approved public task and closed variant choices, never a learner name, school, private history, or reflection text. Optional Arabic reflection feedback chooses an approved formative coaching prompt. Only a keyed replay digest and the feedback are stored. No hosted provider call was verified on this branch.
+The provider receives only a template domain, approved phrases, requested skill, difficulty and instructional action. Learner identities, schools, private performance histories, and open reflection text stay in LUBNA. Optional Arabic reflection feedback remains formative. Keep `LUBNA_T15_API_KEY` in a secret store or gitignored local `.env`. The project owner confirmed a successful local hosted V1 request using `gpt-4.1-mini`. This change was evaluated with mocks and local PostgreSQL. For version comparison, hosted setup and review criteria, see [T15 generation evaluation](T15_GENERATION_EVALUATION.md).
 
 ## API and provenance
 
@@ -61,6 +54,4 @@ uv run --locked python ../notebooks/t15_evaluate_generation.py
 
 From `apps/student/hybrid`, run `npm ci` and `npm run build`. In a separate terminal, serve `dist` on `127.0.0.1:4391` using `python -m http.server 4391 -b 127.0.0.1 -d dist`. Set `CHROMIUM_PATH` to a working headless Chromium executable and run `npm run test:micro`. This browser test uses a stub Flutter message host. The backend suite uses a real API session, Alembic and disposable PostgreSQL. Native Flutter/device behavior still needs verification.
 
-The evaluation script checks 126 matrix cells (14 skills × 3 roles × 3 difficulty bands), schema acceptance, deterministic answer keys, scope matching, fallback, and median per-sample duration. It also drains the bank to check per-learner freshness. A mock success measures technical pipeline behavior only. Once approved credentials and cost allowance exist, `--hosted` makes a paid request for each cell. The current script does not collect provider token or cost figures.
-
-Review sample output such as the class-balance decision about 12 ball examples and 2 bag examples, the library-hours evidence task, and the prompt context task with a lab owner. Check correct Arabic phrasing for ages 9–12, the objective mapping and difficulty, whether each question's facts support one defensible key, accessibility, and whether a follow-up really changes the facts. The examples are authored for review. No external educational review, live generation performance, model calibration or learner effectiveness is asserted.
+[T15 generation evaluation](T15_GENERATION_EVALUATION.md) provides the paired mock and explicitly capped hosted commands, report files, and Arabic mission review rubric. Mock evaluation measures technical pipeline behavior. Learner outcomes and calibration require separate evidence.

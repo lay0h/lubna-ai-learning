@@ -30,3 +30,5 @@ The student-scoped `GET /v1/schools/{school_slug}/learning/adaptive/skills/{skil
 ## T15 micro-challenges
 
 T15's student-scoped challenge, attempt, hint, and reflection endpoints are documented in [T15 micro-challenges](T15_MICRO_CHALLENGES.md#api-and-provenance). The adaptive read endpoint consumes trusted T15 evidence in addition to supported T03 evidence. Teacher access and curriculum approval remain separate.
+
+A V2-generated challenge has `template_version: "2"`. A bank fallback retains its original template version and sets the existing `fallback` flag. The assignment ID, rubric contract, answer submission and T13 scope are backward compatible. See the [T15 generation evaluation guide](T15_GENERATION_EVALUATION.md).
