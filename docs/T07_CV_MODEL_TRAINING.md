@@ -36,3 +36,23 @@ The initial runtime budget is configurable and defaults to 120 seconds for the w
 ## Verification status
 
 The Colab handoff records 10/10 selection tests, 7/7 lifecycle tests, selection-impact verification, and Animals test accuracy 90.22% (macro F1 0.9009). Fruits and Sports Balls have validation-only results (48.44% and 79.17% respectively); their held-out test evaluations are still required. The current run reports are experimental evidence, not proof of application integration or classroom readiness.
+
+
+## Authenticated catalog API (integration groundwork)
+
+The backend exposes `GET /v1/schools/{school_slug}/cv/catalog/{category_id}` through the existing authenticated student session boundary.
+
+- The response is bounded to the first 20 training-record identifiers per class and states the required 10 selections per class.
+- It returns asset IDs and sample numbers only. It does not return image bytes, source paths, manifest rows, validation records, or test records.
+- The route requires an authenticated student membership and returns a generic unavailable response if the private T05 workspace cannot be validated.
+- The catalog is integration groundwork for the future ActivityAdapter; it is not an image-delivery endpoint and does not constitute approval to expose candidate images in a classroom.
+- T05 PR #25 remains a draft and explicitly leaves deployment hosting, classroom authorization, and release approval open. Therefore the student-facing image picker, training trigger, progress view, and prediction review must remain gated until the owning team approves the T05 release and provides the image-delivery contract.
+
+The catalog contract is covered by a PostgreSQL-backed API test that verifies authentication, expected class coverage, unique identifiers, train-only membership, and omission of filesystem/image fields. On the latest T07 validation run, backend tests and the migration-chain check passed; the hybrid type-check/build and preview/bridge checks also passed.
+
+## Remaining acceptance work
+
+1. Obtain T05's explicit classroom-release approval and the supported image-delivery contract before enabling image selection in the student UI.
+2. Implement the ActivityAdapter flow for sample selection, run progress, cancellation, and held-out prediction interpretation using the approved delivery contract and Flutter host bridge. Do not connect the browser directly to the model service.
+3. Agree with T08 on a versioned run-summary contract and with T13/T15 on independent assessment events for `image_label_quality` and `model_prediction_interpretation`. Training metrics remain model metrics, not learner mastery.
+4. Complete held-out test evaluation for Fruits and Sports Balls, then run the cross-track accessibility and camera-off parity checks.
