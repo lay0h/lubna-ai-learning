@@ -56,3 +56,17 @@ The catalog contract is covered by a PostgreSQL-backed API test that verifies au
 2. Implement the ActivityAdapter flow for sample selection, run progress, cancellation, and held-out prediction interpretation using the approved delivery contract and Flutter host bridge. Do not connect the browser directly to the model service.
 3. Agree with T08 on a versioned run-summary contract and with T13/T15 on independent assessment events for `image_label_quality` and `model_prediction_interpretation`. Training metrics remain model metrics, not learner mastery.
 4. Complete held-out test evaluation for Fruits and Sports Balls, then run the cross-track accessibility and camera-off parity checks.
+
+
+## Student-side CV training bridge
+
+The existing Flutter ApiAuth client now exposes a dedicated cvRequest method that uses the same authenticated session, school slug, transport, and error handling as the existing learning API. It does not create a second token store or let the React frame call the backend directly.
+
+The existing ActivityAdapter MessagePort now carries typed T07 commands for:
+- Loading the authenticated train-only sample catalog.
+- Submitting exactly the selected training asset IDs to the existing CV run API.
+- Polling a run, requesting cooperative cancellation, and retrieving the completed result.
+
+The React panel is mounted in the existing Visual Intelligence world. It supports category selection, ten sample IDs per class, training status/progress, cancellation, held-out test accuracy and macro-F1, and a short list of prediction mistakes. It explicitly labels model metrics as model metrics, not student mastery evidence. It emits no T13 mastery events.
+
+**Current UI limitation:** the catalog API returns sample identifiers and sample numbers, not image bytes or image URLs. The panel therefore selects the exact train asset IDs but does not yet display image previews. Do not mistake this identifier selector for a completed visual image-review experience. The next integration step is a team-agreed authenticated image-delivery route that preserves T05's checksum and train-only boundaries; no local demo server or browser-to-filesystem path is used by the student app.
