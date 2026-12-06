@@ -60,6 +60,12 @@ jobs:
           CHROMIUM_CHANNEL: msedge
         run: npm run test:micro
 
+      - name: Run T07 CV training bridge tests
+        working-directory: apps/student/hybrid
+        env:
+          CHROMIUM_CHANNEL: msedge
+        run: npm run test:cv
+
 
   flutter:
     runs-on: ubuntu-latest
