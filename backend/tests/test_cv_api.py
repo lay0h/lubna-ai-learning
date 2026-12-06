@@ -105,6 +105,7 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
                 path(alpha, f"cv/runs/{run_id}/result"), headers=alpha_auth
             )
             assert result.status_code == 200, result.text
+            assert result.json()["summary_schema_version"] == "1.0.0"
             assert result.json()["test_evaluated"] is True
             assert result.json()["student_mastery_emitted"] is False
             assert "artifact_path" not in result.json()
