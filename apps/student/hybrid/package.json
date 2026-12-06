@@ -16,7 +16,8 @@
     "build": "tsc --noEmit && vite build && node stage.mjs",
     "frame": "node -e \"require('node:fs').copyFileSync('device-frame.html', '../build/web/device-frame.html')\"",
     "test": "node preview-test.mjs",
-    "test:micro": "node micro-test.mjs"
+    "test:micro": "node micro-test.mjs",
+    "test:cv": "node cv-test.mjs"
   },
   "private": true,
   "devDependencies": {
