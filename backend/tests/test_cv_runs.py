@@ -40,4 +40,4 @@ def test_training_manager_bounds_active_and_queued_runs(monkeypatch):
     manager.shutdown()
 
     assert executor.closed
-    assert executor.submitted[0][2].is_set()
+    assert executor.submitted[0][3].is_set()
