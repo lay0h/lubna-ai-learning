@@ -230,6 +230,7 @@ def test_cv_run_can_be_cancelled_cooperatively(
         update={
             "cv_dataset_root": dataset_root,
             "cv_model_dir": tmp_path / "private-models",
+            "cv_student_enabled": True,
         }
     )
     started = Event()
