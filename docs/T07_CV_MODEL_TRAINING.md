@@ -70,3 +70,10 @@ The existing ActivityAdapter MessagePort now carries typed T07 commands for:
 The React panel is mounted in the existing Visual Intelligence world. It supports category selection, ten sample IDs per class, training status/progress, cancellation, held-out test accuracy and macro-F1, the model ID and fixed test-split fingerprint, and a short list of prediction mistakes. It explicitly labels model metrics as model metrics, not student mastery evidence. It emits no T13 mastery events.
 
 **Current UI limitation:** the catalog API returns sample identifiers and sample numbers, not image bytes or image URLs. The panel therefore selects the exact train asset IDs but does not yet display image previews. Do not mistake this identifier selector for a completed visual image-review experience. The next integration step is a team-agreed authenticated image-delivery route that preserves T05's checksum and train-only boundaries; no local demo server or browser-to-filesystem path is used by the student app.
+
+
+## T07 → T08 run-summary contract v1
+
+T08 can retrieve a completed, membership-scoped run summary from `GET /v1/schools/{school_slug}/cv/runs/{run_id}/result`. The response now identifies `summary_schema_version: "1.0.0"` and carries the run ID, model ID and model hash, T05 dataset/version/manifest identity, selected training asset IDs, validation/test split fingerprints, model and preprocessing configuration, validation/test metrics, and held-out prediction records. Private artifact paths are removed before returning the summary.
+
+T08 should compare two summaries only when their evaluation split fingerprints and evaluation configuration match. A change in selected training IDs or dataset provenance should be displayed as an explicit data change; an improvement must be measured, never promised. The run-summary schema is separate from T13 learning evidence: T07 does not emit mastery events.
