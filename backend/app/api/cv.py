@@ -37,6 +37,7 @@ def get_catalog(
 
     with db.begin():
         principal(db, school_slug, token)
+        _require_student_enabled(settings)
         try:
             registry = DatasetRegistry(settings.cv_dataset_root)
         except DatasetContractError:
@@ -78,6 +79,23 @@ def get_catalog(
             "images_per_class": 10,
             "classes": classes,
         }
+
+
+def _require_student_enabled(settings) -> None:
+    if not settings.cv_student_enabled:
+        raise AccessError(404, "CV_ACTIVITY_UNAVAILABLE", "This learning activity is not available.")
+
+
+@router.get("/status")
+def get_status(
+    school_slug: SchoolSlug,
+    token: SessionToken,
+    db: Database,
+    request: Request,
+):
+    with db.begin():
+        principal(db, school_slug, token)
+        return {"available": request.app.state.settings.cv_student_enabled}
 
 
 def _view(row: CVTrainingRun) -> CVRunView:
@@ -140,6 +158,7 @@ def create_run(
 
     with db.begin():
         student = principal(db, school_slug, token)
+        _require_student_enabled(settings)
         try:
             registry = DatasetRegistry(settings.cv_dataset_root)
             selection = registry.validate_selection(
@@ -209,6 +228,7 @@ def get_run(
 ):
     with db.begin():
         student = principal(db, school_slug, token)
+        _require_student_enabled(request.app.state.settings)
         row = _owned_run(db, student, run_id)
         manager = getattr(request.app.state, "cv_training_manager", None)
         if row.status in {"queued", "running"} and (
@@ -229,6 +249,7 @@ def cancel_run(
     manager = getattr(request.app.state, "cv_training_manager", None)
     with db.begin():
         student = principal(db, school_slug, token)
+        _require_student_enabled(request.app.state.settings)
         row = _owned_run(db, student, run_id)
         if row.status not in {"queued", "running"}:
             raise AccessError(409, "CV_RUN_NOT_CANCELLABLE", "This training run has finished.")
