@@ -74,8 +74,12 @@ def main() -> int:
     output_path = args.output.expanduser().resolve()
     if not dataset_root.is_dir():
         parser.error("--dataset-root must point to the generated T05 workspace.")
-    if not model_dir.is_absolute() or model_dir == dataset_root or dataset_root in model_dir.parents or model_dir in dataset_root.parents:
+    if model_dir == ROOT or ROOT in model_dir.parents:
+        parser.error("--model-dir must be outside the repository.")
+    if model_dir == dataset_root or dataset_root in model_dir.parents or model_dir in dataset_root.parents:
         parser.error("--model-dir must be separate from the T05 dataset workspace.")
+    if output_path == ROOT or ROOT in output_path.parents:
+        parser.error("--output must be outside the repository.")
     if args.budget_seconds < 30 or args.budget_seconds > 600:
         parser.error("--budget-seconds must be between 30 and 600.")
 
