@@ -54,6 +54,14 @@ def _owned_run(db, student, run_id: UUID) -> CVTrainingRun:
     return row
 
 
+def _mark_worker_lost(row: CVTrainingRun) -> None:
+    row.status = "failed"
+    row.stage = "failed"
+    row.error = {"code": "WORKER_RESTARTED"}
+    row.completed_at = datetime.now(UTC)
+    row.updated_at = row.completed_at
+
+
 @router.post("/runs", response_model=CVRunView, status_code=202)
 def create_run(
     data: CreateCVRun,
@@ -105,7 +113,7 @@ def create_run(
         run_id = row.id
 
     try:
-        manager.submit(run_id)
+        manager.submit(run_id, school_slug)
     except RuntimeError:
         with db.begin():
             row = db.get(CVTrainingRun, run_id)
@@ -125,10 +133,17 @@ def get_run(
     school_slug: SchoolSlug,
     token: SessionToken,
     db: Database,
+    request: Request,
 ):
     with db.begin():
         student = principal(db, school_slug, token)
-        return _view(_owned_run(db, student, run_id))
+        row = _owned_run(db, student, run_id)
+        manager = getattr(request.app.state, "cv_training_manager", None)
+        if row.status in {"queued", "running"} and (
+            manager is None or not manager.is_active(run_id)
+        ):
+            _mark_worker_lost(row)
+        return _view(row)
 
 
 @router.post("/runs/{run_id}/cancel", response_model=CVRunView)
@@ -146,7 +161,8 @@ def cancel_run(
         if row.status not in {"queued", "running"}:
             raise AccessError(409, "CV_RUN_NOT_CANCELLABLE", "This training run has finished.")
         if manager is None or not manager.cancel(run_id):
-            raise AccessError(409, "CV_WORKER_NOT_ACTIVE", "The training worker is no longer active.")
+            _mark_worker_lost(row)
+            return _view(row)
         row.cancel_requested_at = datetime.now(UTC)
     return _view(row)
 

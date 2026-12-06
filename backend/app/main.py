@@ -66,9 +66,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             config.access_key()
             engine = create_database_engine(config)
             app.state.t01_sessions = create_session_factory(engine)
-            manager = CVTrainingManager(app.state.t01_sessions, config)
-            manager.recover_stale()
-            app.state.cv_training_manager = manager
+            app.state.cv_training_manager = CVTrainingManager(
+                app.state.t01_sessions, config
+            )
         else:
             app.state.t01_sessions = None
         try:

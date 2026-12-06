@@ -31,21 +31,7 @@ class CVTrainingManager:
         self._lock = Lock()
         self._closed = False
 
-    def recover_stale(self) -> None:
-        """Mark jobs from a previous single-worker process as interrupted."""
-        with self._session_factory() as db, db.begin():
-            rows = db.scalars(
-                select(CVTrainingRun).where(
-                    CVTrainingRun.status.in_(("queued", "running"))
-                )
-            ).all()
-            for row in rows:
-                row.status = "failed"
-                row.stage = "failed"
-                row.error = {"code": "WORKER_RESTARTED"}
-                row.completed_at = datetime.now(UTC)
-
-    def submit(self, run_id: UUID) -> None:
+    def submit(self, run_id: UUID, school_slug: str) -> None:
         with self._lock:
             if self._closed:
                 raise RuntimeError("T07 training worker is shutting down.")
@@ -54,11 +40,15 @@ class CVTrainingManager:
             event = Event()
             self._events[run_id] = event
         try:
-            self._executor.submit(self._execute, run_id, event)
+            self._executor.submit(self._execute, run_id, school_slug, event)
         except Exception:
             with self._lock:
                 self._events.pop(run_id, None)
             raise
+
+    def is_active(self, run_id: UUID) -> bool:
+        with self._lock:
+            return run_id in self._events
 
     def cancel(self, run_id: UUID) -> bool:
         with self._lock:
@@ -75,64 +65,73 @@ class CVTrainingManager:
                 event.set()
         self._executor.shutdown(wait=True, cancel_futures=True)
 
-    def _progress(self, run_id: UUID, stage: str, progress: int) -> None:
-        with self._session_factory() as db, db.begin():
-            row = db.get(CVTrainingRun, run_id)
-            if row is None or row.status != "running":
-                return
-            row.stage = stage
-            row.progress = progress
-            row.updated_at = datetime.now(UTC)
+    def _progress(
+        self, run_id: UUID, school_slug: str, stage: str, progress: int
+    ) -> None:
+        with self._session_factory() as db:
+            db.info["school_slug"] = school_slug
+            with db.begin():
+                row = db.get(CVTrainingRun, run_id)
+                if row is None or row.status != "running":
+                    return
+                row.stage = stage
+                row.progress = progress
+                row.updated_at = datetime.now(UTC)
 
     def _finish(
         self,
         run_id: UUID,
+        school_slug: str,
         *,
         status: str,
         error: dict | None = None,
         result: dict | None = None,
     ) -> None:
-        with self._session_factory() as db, db.begin():
-            row = db.get(CVTrainingRun, run_id)
-            if row is None:
-                return
-            if row.status in {"completed", "cancelled", "failed"}:
-                return
-            row.status = status
-            row.stage = status
-            row.error = error
-            row.completed_at = datetime.now(UTC)
-            row.updated_at = row.completed_at
-            if result is not None:
-                row.result = result
-                row.model_id = result["model_id"]
-                row.model_sha256 = result["model_sha256"]
-                row.artifact_path = result["artifact_path"]
-                row.progress = 100
-
-    def _execute(self, run_id: UUID, cancel_event: Event) -> None:
-        try:
-            with self._session_factory() as db, db.begin():
+        with self._session_factory() as db:
+            db.info["school_slug"] = school_slug
+            with db.begin():
                 row = db.get(CVTrainingRun, run_id)
-                if row is None or row.status != "queued":
+                if row is None:
                     return
-                if row.cancel_requested_at is not None or cancel_event.is_set():
-                    row.status = "cancelled"
-                    row.stage = "cancelled"
-                    row.error = {"code": "TRAINING_CANCELLED"}
-                    row.completed_at = datetime.now(UTC)
+                if row.status in {"completed", "cancelled", "failed"}:
                     return
-                row.status = "running"
-                row.stage = "validating_dataset"
-                row.progress = 1
-                row.started_at = datetime.now(UTC)
-                selection_request = {
-                    "dataset_id": row.dataset_id,
-                    "dataset_version": row.dataset_version,
-                    "manifest_sha256": row.manifest_sha256,
-                    "category_id": row.category_id,
-                    "selected_asset_ids": list(row.selected_asset_ids),
-                }
+                row.status = status
+                row.stage = status
+                row.error = error
+                row.completed_at = datetime.now(UTC)
+                row.updated_at = row.completed_at
+                if result is not None:
+                    row.result = result
+                    row.model_id = result["model_id"]
+                    row.model_sha256 = result["model_sha256"]
+                    row.artifact_path = result["artifact_path"]
+                    row.progress = 100
+
+    def _execute(self, run_id: UUID, school_slug: str, cancel_event: Event) -> None:
+        try:
+            with self._session_factory() as db:
+                db.info["school_slug"] = school_slug
+                with db.begin():
+                    row = db.get(CVTrainingRun, run_id)
+                    if row is None or row.status != "queued":
+                        return
+                    if row.cancel_requested_at is not None or cancel_event.is_set():
+                        row.status = "cancelled"
+                        row.stage = "cancelled"
+                        row.error = {"code": "TRAINING_CANCELLED"}
+                        row.completed_at = datetime.now(UTC)
+                        return
+                    row.status = "running"
+                    row.stage = "validating_dataset"
+                    row.progress = 1
+                    row.started_at = datetime.now(UTC)
+                    selection_request = {
+                        "dataset_id": row.dataset_id,
+                        "dataset_version": row.dataset_version,
+                        "manifest_sha256": row.manifest_sha256,
+                        "category_id": row.category_id,
+                        "selected_asset_ids": list(row.selected_asset_ids),
+                    }
 
             if self._settings.cv_dataset_root is None or self._settings.cv_model_dir is None:
                 raise DatasetContractError("T07 private dataset/model storage is not configured.")
@@ -145,36 +144,43 @@ class CVTrainingManager:
                 model_dir=self._settings.cv_model_dir,
                 cancel_event=cancel_event,
                 budget_seconds=self._settings.cv_runtime_budget_seconds,
-                report=lambda stage, progress: self._progress(run_id, stage, progress),
+                report=lambda stage, progress: self._progress(
+                    run_id, school_slug, stage, progress
+                ),
             )
-            self._finish(run_id, status="completed", result=result)
+            self._finish(run_id, school_slug, status="completed", result=result)
         except CVTrainingCancelled:
             self._finish(
                 run_id,
+                school_slug,
                 status="cancelled",
                 error={"code": "TRAINING_CANCELLED"},
             )
         except CVTrainingTimeout:
             self._finish(
                 run_id,
+                school_slug,
                 status="failed",
                 error={"code": "RUNTIME_BUDGET_EXCEEDED"},
             )
         except DatasetContractError:
             self._finish(
                 run_id,
+                school_slug,
                 status="failed",
                 error={"code": "DATASET_INVALID"},
             )
         except CVRuntimeUnavailable:
             self._finish(
                 run_id,
+                school_slug,
                 status="failed",
                 error={"code": "MODEL_RUNTIME_UNAVAILABLE"},
             )
         except Exception as exc:
             self._finish(
                 run_id,
+                school_slug,
                 status="failed",
                 error={"code": "TRAINING_FAILED", "type": type(exc).__name__},
             )
