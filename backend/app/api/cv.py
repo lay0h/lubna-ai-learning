@@ -257,6 +257,7 @@ def get_result(
             if key != "artifact_path"
         }
         return {
+            "summary_schema_version": "1.0.0",
             "run_id": str(row.id),
             "model_id": row.model_id,
             "dataset_id": row.dataset_id,
