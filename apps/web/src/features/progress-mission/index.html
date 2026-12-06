@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تقدّمي والمهمة النهائية | لُبنى</title>
+  <link rel="stylesheet" href="./progress-mission.css">
+</head>
+<body style="margin:0;background:#fffdf8">
+  <main id="app"></main>
+  <script type="module">
+    import { mountProgressMission } from './progress-mission-ui.js';
+    import { catalog } from './catalog.v1.js';
+    import { mission } from './mission.v1.js';
+    import { demoResults, demoEstimates } from './demo-data.js';
+    mountProgressMission(document.getElementById('app'), {
+      catalog,
+      mission,
+      demo: { results: demoResults, estimates: demoEstimates }, // demo page only: labelled sample data
+      onResult: (result) => console.log('[T17] mission result', result),
+    });
+  </script>
+</body>
+</html>
