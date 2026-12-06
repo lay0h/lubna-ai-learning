@@ -1,0 +1,11 @@
+{
+  "dataset_id": "lubna-interest-collections",
+  "version": "1.0.0-candidate",
+  "status": "candidate",
+  "description": "Candidate classroom image collections. Sample asset records are intentionally not published until the verified metadata package is attached.",
+  "categories": [
+    {"id":"fruits","label":"Fruits","image_count":1500,"samples":[]},
+    {"id":"animals","label":"Animals","image_count":1500,"samples":[]},
+    {"id":"sports-balls","label":"Sports balls","image_count":469,"samples":[]}
+  ]
+}
