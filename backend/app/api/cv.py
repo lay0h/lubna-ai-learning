@@ -266,5 +266,12 @@ def get_result(
             "category_id": row.category_id,
             "selected_asset_ids": row.selected_asset_ids,
             "split_hashes": row.split_hashes,
+            "evaluation_config": {
+                "protocol": "t05-fixed-splits-v1",
+                "validation_split_sha256": row.split_hashes["validation"],
+                "test_split_sha256": row.split_hashes["test"],
+                "metric_names": ["accuracy", "macro_f1"],
+                "test_is_held_out": True,
+            },
             **result,
         }
