@@ -31,7 +31,7 @@ T05 currently sets classroom_release_ready=false and approved_for_classroom_use=
 
 The Colab lifecycle checks establish cooperative cancellation at checkpoints; they do not prove interruption inside a TensorFlow prediction or sklearn fit call. The integrated worker must check cancellation and its runtime deadline between image batches, feature extraction, fitting and evaluation, and record interrupted jobs as cancelled/failed. A process restart must not leave a run permanently marked as running.
 
-The initial runtime budget is configurable and defaults to 120 seconds for the worker. It is a development limit, not a team-approved service-level objective. The deployment must configure LUBNA_CV_DATASET_ROOT and LUBNA_CV_MODEL_DIR to private local/mounted storage. No raw image archive, prepared image, model binary, Colab path, Drive link, token, or student data is committed.
+The initial runtime budget is configurable and defaults to 120 seconds for the worker. The process also caps active plus queued runs at two by default; overload is rejected with a retryable 429 response. Both are development safeguards, not team-approved service-level objectives. The deployment must configure LUBNA_CV_DATASET_ROOT and LUBNA_CV_MODEL_DIR to private local/mounted storage. No raw image archive, prepared image, model binary, Colab path, Drive link, token, or student data is committed.
 
 ## Verification status
 
