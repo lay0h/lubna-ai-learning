@@ -74,6 +74,20 @@ When the panel is enabled, it supports category selection, ten train-only asset 
 **Current UI limitation:** the catalog API returns sample identifiers and sample numbers, not image bytes or image URLs. The panel therefore selects the exact train asset IDs but does not yet display image previews. Do not mistake this identifier selector for a completed visual image-review experience. The next integration step is a team-agreed authenticated image-delivery route that preserves T05's checksum and train-only boundaries; no local demo server or browser-to-filesystem path is used by the student app.
 
 
+## T05 image-preview handoff (proposed, not enabled)
+
+The current T05 V2 manifest contains prepared image paths and checksums, but its release contract is still candidate-only. The local `datasets/t05/serve_demo.py` is explicitly development-only and must not be exposed by the student app.
+
+After T05 publishes a classroom-approved dataset version and confirms its hosting decision, T07 proposes an authenticated same-origin route such as `GET /v1/schools/{school_slug}/cv/assets/{asset_id}/preview`. The route must:
+- authenticate the existing student session and enforce the current school/classroom membership;
+- require the T07 student feature flag and a T05 contract with `classroom_release_ready=true`;
+- accept only an asset whose manifest row is in the `train` split and whose usage rights and classroom approval are explicitly approved;
+- resolve the prepared path under the configured private dataset root, reject traversal/symlink escapes, and verify the prepared-image SHA-256 before serving;
+- stream the image bytes with a fixed image content type and `Cache-Control: no-store`; never return a filesystem path, Drive link, or public object URL;
+- reject validation/test IDs and any unapproved or unknown asset with a generic not-found response.
+
+T05 must provide the approved version, manifest checksum, hosting contract, and classroom-release decision first. The current candidate's pinned manifest and release flag are not silently promoted. The T07 status route and server-side feature gate keep the student panel hidden until this handoff is complete.
+
 ## T07 → T08 run-summary contract v1
 
 T08 can retrieve a completed, membership-scoped run summary from `GET /v1/schools/{school_slug}/cv/runs/{run_id}/result`. The response now identifies `summary_schema_version: "1.0.0"` and carries the run ID, model ID and model hash, T05 dataset/version/manifest identity, selected training asset IDs, validation/test split fingerprints, an explicit fixed-split evaluation protocol and metric list, model and preprocessing configuration, validation/test metrics, and held-out prediction records. Private artifact paths are removed before returning the summary.
