@@ -52,13 +52,16 @@ export const catalog = {
   missionActivityId: 'final-mission.octopus-poster',
 
   // Achievements are earned ONLY from recorded results. Each has a plain rule the tests check.
+  // `accessory` is the avatar accessory it unlocks for Lubna (IDs from the T01/T03 avatar:
+  // glasses, crown, antenna, bowtie, star, flower, heart, leaf, headband, moon). Applying it is T03/T04's
+  // decision; T17 only reports which ones are earned. Names follow the Grade 4 visual guide's rewards.
   achievements: [
-    { id: 'first-step', title: 'الخطوة الأولى', how: 'أكمل أي درس.' },
-    { id: 'explorer', title: 'المستكشف', how: 'أكمل درسًا في كل عالم.' },
-    { id: 'world-discover_ai', title: 'خبير الاكتشاف', how: 'أكمل كل دروس عالم الاكتشاف.' },
-    { id: 'world-visual_intelligence', title: 'نظارة رؤية البكسل', how: 'أتقن درس عالم الرؤية.' },
-    { id: 'world-ai_detective', title: 'شارة المحقق', how: 'أكمل القضية السرية.' },
-    { id: 'world-prompt_lab', title: 'كاتب الأوامر', how: 'أتقن «مدرب الأوامر» و«حسّن وقارن».' },
-    { id: 'mission', title: 'بطل المهمة النهائية', how: 'أكمل المهمة النهائية.' },
+    { id: 'first-step', title: 'الخطوة الأولى', how: 'أكمل أي درس.', accessory: 'star', accessoryName: 'نجمة' },
+    { id: 'explorer', title: 'المستكشف', how: 'أكمل درسًا في كل عالم.', accessory: 'antenna', accessoryName: 'هوائي' },
+    { id: 'world-discover_ai', title: 'خبير الاكتشاف', how: 'أكمل كل دروس عالم الاكتشاف.', accessory: 'headband', accessoryName: 'طوق' },
+    { id: 'world-visual_intelligence', title: 'نظارة رؤية البكسل', how: 'أتقن درس عالم الرؤية.', accessory: 'glasses', accessoryName: 'نظارة' },
+    { id: 'world-ai_detective', title: 'شارة المحقق', how: 'أكمل القضية السرية.', accessory: 'bowtie', accessoryName: 'فيونكة' },
+    { id: 'world-prompt_lab', title: 'كاتب الأوامر', how: 'أتقن «مدرب الأوامر» و«حسّن وقارن».', accessory: 'flower', accessoryName: 'وردة' },
+    { id: 'mission', title: 'بطل المهمة النهائية', how: 'أكمل المهمة النهائية.', accessory: 'crown', accessoryName: 'تاج' },
   ],
 };

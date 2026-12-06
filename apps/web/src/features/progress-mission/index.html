@@ -12,10 +12,12 @@
     import { mountProgressMission } from './progress-mission-ui.js';
     import { catalog } from './catalog.v1.js';
     import { mission } from './mission.v1.js';
+    import { checks } from './checks.v1.js';
     import { demoResults, demoEstimates } from './demo-data.js';
     mountProgressMission(document.getElementById('app'), {
       catalog,
       mission,
+      checks,
       demo: { results: demoResults, estimates: demoEstimates }, // demo page only: labelled sample data
       onResult: (result) => console.log('[T17] mission result', result),
     });

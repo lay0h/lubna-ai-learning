@@ -184,3 +184,33 @@
 .progress-mission .removed { max-width: 420px; margin: 0 auto 1rem; background: #fff1f2; border: 1px dashed #fecdd3; border-radius: 12px; padding: .5rem .9rem; }
 .progress-mission .removed-h { margin: 0; font-weight: 700; }
 .progress-mission .removed ul { margin: .2rem 0 0; padding-inline-start: 1.2rem; color: var(--muted); }
+
+/* v2 */
+.progress-mission .checks-line { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: 0 0 .5rem; }
+.progress-mission .prepost { font-weight: 800; color: #1d4f8c; background: #eef6ff; border: 1px solid #c9ddf5; border-radius: 999px; padding: .1rem .7rem; }
+.progress-mission button.mini { font: inherit; font-size: .9rem; font-weight: 700; min-height: 40px; padding: .2rem .8rem; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+.progress-mission .estimate.secure { color: var(--ok); }
+.progress-mission .estimate.growing { color: #1d4f8c; }
+.progress-mission .estimate.practice { color: var(--try); }
+.progress-mission .accessories { margin: 0 0 .5rem; font-weight: 700; color: #6d28d9; }
+.progress-mission .check-q { border: 0; padding: 0; margin: 0 0 .9rem; }
+.progress-mission .radio { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .2rem .8rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; flex: 1 1 160px; }
+.progress-mission .radio:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.progress-mission .radio input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.progress-mission .goal { margin: 0 0 .6rem; font-weight: 800; background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 12px; padding: .5rem .8rem; }
+.progress-mission .goal::before { content: 'الهدف: '; color: #6d28d9; }
+.progress-mission .prompt-input { width: 100%; font: inherit; font-size: 1.1rem; line-height: 1.7; padding: .6rem .8rem; border: 2px solid var(--line); border-radius: 14px; background: #fffef9; margin-bottom: .5rem; }
+.progress-mission .prompt-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.progress-mission .reply { margin-top: .7rem; }
+.progress-mission .reply.long .reply-body { max-height: 8rem; overflow: auto; border-bottom: 2px dashed #e2c86a; }
+.progress-mission .reply-notes { margin: .3rem 0 0; font-weight: 700; color: var(--try); }
+.progress-mission .history { color: var(--muted); font-weight: 600; margin: .4rem 0 0; }
+.progress-mission .sentence { border-radius: 6px; padding: 0 .15rem; }
+.progress-mission .sentence.current { background: #fde68a; text-decoration: underline 2px #b45309; text-underline-offset: 5px; }
+.progress-mission .sentence.solved:not(.current) { color: var(--muted); }
+.progress-mission .cards { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: .5rem 0; }
+.progress-mission .ask.small { font-size: .98rem; margin-top: .6rem; }
+
+.progress-mission .pre-list { background: #eef6ff; border: 1px solid #c9ddf5; border-radius: 16px; padding: .7rem 1rem; margin-bottom: .9rem; }
+.progress-mission .pre-list .legend { margin: 0 0 .5rem; }
+.progress-mission .pre-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }

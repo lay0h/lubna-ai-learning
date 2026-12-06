@@ -1,13 +1,19 @@
 // Run: cd apps/web/src/features/progress-mission && node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { achievements, addRecord, firstTryVsNow, isValidResult, recordsFrom, scoreGrowth, summarize } from './progress.js';
 import {
-  buildMissionResult, buildPoster, emptyMissionProgress, gradeMissionItem, missionItems, missionStatus, parseMissionProgress,
-  recordMissionAttempt, resumeStep,
+  achievements, addRecord, buildCheckResult, estimateLevel, firstTryVsNow, gradeCheck, isValidResult, prePost, recordsFrom,
+  scoreGrowth, summarize, unlockedAccessories,
+} from './progress.js';
+import {
+  buildMissionResult, buildPoster, emptyMissionProgress, expected, gradeMissionItem, missionItems, missionReply, missionStatus,
+  parseMissionProgress, recordMissionAttempt, resumeStep,
 } from './mission.js';
 import { catalog } from './catalog.v1.js';
 import { mission } from './mission.v1.js';
+import { checks } from './checks.v1.js';
+
+const GOOD_PROMPT = 'اكتب 3 معلومات قصيرة عن الأخطبوط لطلاب الصف الرابع';
 
 let n = 0;
 /** A result in the shared shape. items: [[correct, attempts], ...] */
@@ -87,15 +93,29 @@ test('first try vs now uses only attempted items; prompt score growth comes from
   assert.deepEqual(scoreGrowth(p), [{ itemId: 'bedtime-write', first: 1, last: 4, revisions: 3 }]);
 });
 
-test('T13 estimates are shown only when they rest on an independent observation', () => {
+test('T13 estimates: shown as words (never a raw percentage), only with an independent observation', () => {
   const s = summarize(catalog, [], {
     'DA-01': { mastery_probability: 0.82, independent_observations: 3 },
     'VI-02': { mastery_probability: 0.2, independent_observations: 0 }, // cold start: not shown
     'not-in-catalog': { mastery_probability: 0.9, independent_observations: 5 },
   });
-  assert.deepEqual(lessonOf(s, 'discover-ai.ai-around-me').skills, [{ id: 'DA-01', probability: 0.82, observations: 3 }]);
+  const [da] = lessonOf(s, 'discover-ai.ai-around-me').skills;
+  assert.equal(da.level.text, 'في الطريق');
   assert.deepEqual(lessonOf(s, 'visual-intelligence.g4.l01-how-ai-sees').skills, []);
   assert.equal(lessonOf(s, 'discover-ai.ai-around-me').status, 'not-started'); // an estimate is not a recorded result
+  assert.equal(estimateLevel(0.97).id, 'secure');
+  assert.equal(estimateLevel(0.3).id, 'practice');
+});
+
+test('mastery uses T13 when it has evidence for the lesson, otherwise the activity rubric', () => {
+  const recs = recordsFrom([result('discover-ai.ai-around-me', { mastery: true }), result('discover-ai.human-vs-ai', { mastery: true })]);
+  const s = summarize(catalog, recs, { 'DA-01': { mastery_probability: 0.7, independent_observations: 2 } });
+  const t13 = lessonOf(s, 'discover-ai.ai-around-me');
+  assert.deepEqual([t13.mastered, t13.masterySource], [false, 't13']); // T13 says not yet, even though the activity said yes
+  const act = lessonOf(s, 'discover-ai.human-vs-ai');
+  assert.deepEqual([act.mastered, act.masterySource], [true, 'activity']);
+  const s2 = summarize(catalog, recs, { 'DA-01': { mastery_probability: 0.96, independent_observations: 5 } });
+  assert.equal(lessonOf(s2, 'discover-ai.ai-around-me').mastered, true);
 });
 
 test('achievements follow their rules from recorded results only', () => {
@@ -110,6 +130,53 @@ test('achievements follow their rules from recorded results only', () => {
   assert.equal(got['world-visual_intelligence'], false);
   assert.equal(got['first-step'], true);
   assert.equal(got.explorer, false);
+  assert.deepEqual(unlockedAccessories(achievements(catalog, s)), ['star']);
+  const all2 = summarize(catalog, recordsFrom(catalog.worlds.flatMap((w) => w.lessons.map((l) => result(l.activityId)))));
+  assert.deepEqual(unlockedAccessories(achievements(catalog, all2)).sort(), ['antenna', 'bowtie', 'flower', 'glasses', 'headband', 'star']);
+  const avatarAccessories = ['glasses', 'crown', 'antenna', 'bowtie', 'star', 'flower', 'heart', 'leaf', 'headband', 'moon'];
+  assert.ok(catalog.achievements.every((a) => avatarAccessories.includes(a.accessory)), 'only accessories the avatar supports');
+});
+
+// ---------- Pre/post checks ----------
+
+test('checks: every world has two parallel 3-question forms with valid answers and no repeated question', () => {
+  for (const w of catalog.worlds) {
+    const forms = checks.worlds[w.id];
+    assert.ok(forms, w.id);
+    assert.equal(forms.pre.length, 3);
+    assert.equal(forms.post.length, 3);
+    for (const q of [...forms.pre, ...forms.post]) assert.ok(q.options.some((o) => o.id === q.correct), q.id);
+    const prompts = new Set(forms.pre.map((q) => q.prompt));
+    assert.ok(forms.post.every((q) => !prompts.has(q.prompt) || q.options.map((o) => o.text).join() !== forms.pre.find((p) => p.prompt === q.prompt).options.map((o) => o.text).join()), `${w.id} forms must differ`);
+  }
+});
+
+test('checks: grading needs every answer, and before/after comes from recorded checks only', () => {
+  const qs = checks.worlds.visual_intelligence.pre;
+  assert.equal(gradeCheck(qs, { [qs[0].id]: qs[0].correct }).complete, false);
+  const pre = buildCheckResult(checks, 'visual_intelligence', 'pre', { [qs[0].id]: qs[0].correct, [qs[1].id]: 'black', [qs[2].id]: '8' }, { eventId: 'c1', now: new Date('2026-12-01T08:00:00Z') });
+  assert.equal(isValidResult(pre), true);
+  assert.deepEqual([pre.outcome.score, pre.outcome.maxScore], [1, 3]);
+
+  // Before starting the world: only the pre check is offered.
+  let recs = recordsFrom([]);
+  let pp = prePost(checks, summarize(catalog, recs), recs).visual_intelligence;
+  assert.deepEqual([pp.canTakePre, pp.canTakePost, pp.pre, pp.post], [true, false, null, null]);
+  // After the pre check and a completed lesson: the post check is offered, the pre check is not.
+  recs = recordsFrom([pre, result('visual-intelligence.g4.l01-how-ai-sees')]);
+  pp = prePost(checks, summarize(catalog, recs), recs).visual_intelligence;
+  assert.deepEqual([pp.canTakePre, pp.canTakePost, pp.pre], [false, true, { score: 1, max: 3 }]);
+  const postQs = checks.worlds.visual_intelligence.post;
+  const post = buildCheckResult(checks, 'visual_intelligence', 'post', Object.fromEntries(postQs.map((q) => [q.id, q.correct])));
+  recs = recordsFrom([pre, result('visual-intelligence.g4.l01-how-ai-sees'), post]);
+  pp = prePost(checks, summarize(catalog, recs), recs).visual_intelligence;
+  assert.deepEqual([pp.pre, pp.post, pp.canTakePost], [{ score: 1, max: 3 }, { score: 3, max: 3 }, false]);
+  // A world started without a pre check never offers it later (no "before" after the fact).
+  recs = recordsFrom([result('discover-ai.ai-around-me')]);
+  assert.equal(prePost(checks, summarize(catalog, recs), recs).discover_ai.canTakePre, false);
+  // Check results count as records but not as lessons.
+  assert.equal(summarize(catalog, recordsFrom([pre])).completed, 0);
+  assert.equal(summarize(catalog, recordsFrom([pre])).hasAnyRecord, true);
 });
 
 // ---------- Final mission ----------
@@ -117,8 +184,14 @@ test('achievements follow their rules from recorded results only', () => {
 const answerAll = (progress, right = true) => {
   for (const i of missionItems(mission)) {
     const step = mission.steps.find((s) => s.id === i.stepId);
-    const wrong = (i.options ?? step.verdicts).find((o) => o.id !== i.correct).id;
-    progress.items[i.id] = recordMissionAttempt(progress.items[i.id], gradeMissionItem(mission, i.id, right ? i.correct : wrong));
+    let answer;
+    if (i.type === 'write') answer = GOOD_PROMPT; // the prompt step must be solved to move on
+    else {
+      const want = expected(step, i);
+      const opts = i.type === 'verdict' ? step.verdicts : i.type === 'evidence' ? [...step.cards, step.noCard] : i.options;
+      answer = right ? want : opts.find((o) => o.id !== want).id;
+    }
+    progress.items[i.id] = recordMissionAttempt(progress.items[i.id], gradeMissionItem(mission, i.id, answer));
   }
   return progress;
 };
@@ -126,34 +199,58 @@ const answerAll = (progress, right = true) => {
 test('mission: one step per world, every item has a T13-style skill and a valid answer', () => {
   assert.deepEqual(mission.steps.map((s) => s.world).sort(), catalog.worlds.map((w) => w.id).sort());
   for (const i of missionItems(mission)) {
-    const step = mission.steps.find((s) => s.id === i.stepId);
     assert.ok(i.skillId, i.id);
-    assert.ok((i.options ?? step.verdicts).some((o) => o.id === i.correct), i.id);
+    if (i.type === 'write') continue;
+    const step = mission.steps.find((s) => s.id === i.stepId);
+    const opts = i.type === 'verdict' ? step.verdicts : i.type === 'evidence' ? [...step.cards, step.noCard] : i.options;
+    assert.ok(opts.some((o) => o.id === expected(step, i)), i.id);
   }
   assert.ok(mission.masteryThreshold <= missionItems(mission).length);
-  // The detective step has one claim of each verdict.
-  assert.deepEqual(mission.steps.find((s) => s.id === 'check').items.map((i) => i.correct).sort(), ['incorrect', 'supported', 'unsupported']);
+  const check = mission.steps.find((s) => s.id === 'check');
+  assert.deepEqual(check.claims.map((c) => c.verdict).sort(), ['incorrect', 'supported', 'unsupported']);
+  // A related decoy card decides nothing.
+  assert.ok(check.cards.some((card) => !check.claims.some((c) => c.evidenceId === card.id)));
+});
+
+test('mission prompt step: the student writes the prompt, and a clear prompt produces the reply they then check', () => {
+  const r1 = missionReply(mission, 'اكتب عن الأخطبوط');
+  assert.equal(r1.overflow, true); // no length: long reply
+  const r2 = missionReply(mission, 'اكتب 3 معلومات عن الأخطبوط للعلماء');
+  assert.equal(r2.simple, false); // wrong audience: hard words
+  const r3 = missionReply(mission, GOOD_PROMPT);
+  assert.deepEqual(r3.lines, mission.steps.find((s) => s.id === 'check').claims.map((c) => c.text));
+  assert.equal(missionReply(mission, 'اكتب عن الأخطبوط، رقم جوالي 0551234567'), null);
+  // Grading: unsafe text is not recorded; revisions keep a score history; the text is not kept.
+  assert.equal(gradeMissionItem(mission, 'ask:prompt', 'رقم جوالي 0551234567').reason, 'blocked');
+  assert.deepEqual(recordMissionAttempt({}, gradeMissionItem(mission, 'ask:prompt', 'رقم جوالي 0551234567')), {});
+  let st = recordMissionAttempt(undefined, gradeMissionItem(mission, 'ask:prompt', 'اكتب عن الأخطبوط'));
+  st = recordMissionAttempt(st, gradeMissionItem(mission, 'ask:prompt', GOOD_PROMPT));
+  assert.deepEqual(st.history, [2, 4]);
+  assert.equal(st.correct, true);
+  assert.ok(!JSON.stringify(st).includes('اخطبوط') && !JSON.stringify(st).includes('أخطبوط'));
 });
 
 test('mission: grading, retries and bad answers', () => {
-  assert.equal(gradeMissionItem(mission, 'ask:prompt', 'clear').correct, true);
-  assert.equal(gradeMissionItem(mission, 'ask:prompt', 'vague').correct, false);
-  assert.equal(gradeMissionItem(mission, 'check:smart', 'unsupported').correct, true);
-  assert.equal(gradeMissionItem(mission, 'check:smart', 'nope').reason, 'unknown-option');
-  assert.equal(gradeMissionItem(mission, 'ask:prompt', null).reason, 'no-answer');
-  assert.deepEqual(recordMissionAttempt({}, { correct: false, reason: 'no-answer' }), {});
-  let s = recordMissionAttempt(undefined, gradeMissionItem(mission, 'ask:prompt', 'vague'));
-  s = recordMissionAttempt(s, gradeMissionItem(mission, 'ask:prompt', 'clear'));
-  assert.deepEqual(s, { attempts: 2, correct: true, lastAnswer: 'clear' });
+  assert.equal(gradeMissionItem(mission, 'check:smart:verdict', 'unsupported').correct, true);
+  assert.equal(gradeMissionItem(mission, 'check:smart:evidence', 'none').correct, true);
+  assert.equal(gradeMissionItem(mission, 'check:arms:evidence', 'dolphins').correct, false); // decoy
+  assert.equal(gradeMissionItem(mission, 'check:arms:evidence', 'octopus').correct, true);
+  assert.equal(gradeMissionItem(mission, 'check:smart:verdict', 'nope').reason, 'unknown-option');
+  assert.equal(gradeMissionItem(mission, 'picture:colour', null).reason, 'no-answer');
+  let s = recordMissionAttempt(undefined, gradeMissionItem(mission, 'picture:colour', 'green'));
+  s = recordMissionAttempt(s, gradeMissionItem(mission, 'picture:colour', 'purple'));
+  assert.deepEqual(s, { attempts: 2, correct: true, lastAnswer: 'purple' });
 });
 
 test('mission resume: progress survives a reload and restarts at the first unsolved step', () => {
   const p = emptyMissionProgress(mission);
   assert.equal(resumeStep(mission, p), 0);
-  p.items['ask:prompt'] = recordMissionAttempt(undefined, gradeMissionItem(mission, 'ask:prompt', 'clear'));
-  p.items['check:hearts'] = recordMissionAttempt(undefined, gradeMissionItem(mission, 'check:hearts', 'supported'));
+  p.items['ask:prompt'] = recordMissionAttempt(undefined, gradeMissionItem(mission, 'ask:prompt', GOOD_PROMPT));
+  p.items['check:hearts:verdict'] = recordMissionAttempt(undefined, gradeMissionItem(mission, 'check:hearts:verdict', 'supported'));
+  p.drafts['ask:prompt'] = GOOD_PROMPT;
   const back = parseMissionProgress(JSON.stringify(p), mission);
   assert.deepEqual(back.items, p.items);
+  assert.deepEqual(back.drafts, p.drafts);
   assert.equal(resumeStep(mission, back), 1); // the check step is only partly solved
   assert.equal(buildPoster(mission, back), null);
   for (const raw of [null, '', '{', JSON.stringify({ v: 9 }), JSON.stringify({ ...p, contentVersion: '0.0.0' })]) {

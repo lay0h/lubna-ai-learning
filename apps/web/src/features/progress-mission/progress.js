@@ -62,6 +62,18 @@ export function scoreGrowth(record) {
     .map((i) => ({ itemId: i.itemId, first: i.scoreHistory[0], last: i.scoreHistory.at(-1), revisions: i.scoreHistory.length }));
 }
 
+// ---------- T13 estimates ----------
+
+/** Provisional threshold, the usual Bayesian Knowledge Tracing convention. To be agreed with T13. */
+export const MASTERY_PROBABILITY = 0.95;
+
+/** Words for a T13 estimate, so children never see a raw percentage (teachers can, in T16). */
+export function estimateLevel(p) {
+  if (p >= MASTERY_PROBABILITY) return { id: 'secure', text: 'متمكّن' };
+  if (p >= 0.6) return { id: 'growing', text: 'في الطريق' };
+  return { id: 'practice', text: 'يحتاج تدريبًا أكثر' };
+}
+
 // ---------- Summaries ----------
 
 /**
@@ -80,12 +92,21 @@ export function summarize(catalog, records, estimates = {}) {
         .map((id) => ({ id, estimate: estimates[id] }))
         .filter((s) => s.estimate && Number.isInteger(s.estimate.independent_observations) && s.estimate.independent_observations > 0
           && typeof s.estimate.mastery_probability === 'number')
-        .map((s) => ({ id: s.id, probability: s.estimate.mastery_probability, observations: s.estimate.independent_observations }));
-      if (!r) return { ...l, status: 'not-started', mastered: false, record: null, compare: null, growth: [], skills };
+        .map((s) => ({
+          id: s.id,
+          probability: s.estimate.mastery_probability,
+          observations: s.estimate.independent_observations,
+          level: estimateLevel(s.estimate.mastery_probability),
+        }));
+      if (!r) return { ...l, status: 'not-started', mastered: false, masterySource: null, record: null, compare: null, growth: [], skills };
+      // Mastery: T13's estimate when it exists for this lesson's skills (the track asks to use T13 mastery);
+      // otherwise the activity's own rubric. Either way only for a recorded result.
+      const fromT13 = skills.length > 0;
       return {
         ...l,
         status: r.completed ? 'completed' : 'in-progress',
-        mastered: r.outcome.meetsMastery,
+        mastered: fromT13 ? skills.every((k) => k.probability >= MASTERY_PROBABILITY) : r.outcome.meetsMastery,
+        masterySource: fromT13 ? 't13' : 'activity',
         score: r.outcome.score,
         maxScore: r.outcome.maxScore,
         recordedAt: r.recordedAt,
@@ -113,7 +134,8 @@ export function summarize(catalog, records, estimates = {}) {
     started: sum('started'),
     completed: sum('completed'),
     mastered: sum('mastered'),
-    hasAnyRecord: records.some((r) => worlds.some((w) => w.lessons.some((l) => l.activityId === r.activityId)) || r.activityId === catalog.missionActivityId),
+    hasAnyRecord: records.some((r) => worlds.some((w) => w.lessons.some((l) => l.activityId === r.activityId))
+      || r.activityId === catalog.missionActivityId || r.activityId.startsWith('check.')),
     mission: byActivity.get(catalog.missionActivityId) ?? null,
   };
 }
@@ -134,4 +156,64 @@ export function achievements(catalog, summary) {
     mission: () => summary.mission?.completed === true,
   };
   return catalog.achievements.map((a) => ({ ...a, earned: Boolean(rules[a.id]?.()) }));
+}
+
+// ---------- Pre/post checks ----------
+
+export const checkActivityId = (worldId, form) => `check.${worldId}.${form}`;
+
+/** Grade a pre or post form. answers: { [questionId]: optionId }. Every question must be answered. */
+export function gradeCheck(questions, answers) {
+  const items = questions.map((q) => ({
+    itemId: q.id, correct: answers?.[q.id] === q.correct, attempts: answers?.[q.id] == null ? 0 : 1, hintsUsed: 0, lastAnswer: answers?.[q.id] ?? null,
+  }));
+  return { items, complete: items.every((i) => i.attempts === 1), score: items.filter((i) => i.correct).length, max: items.length };
+}
+
+function newEventId() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return 'evt-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+/** The check as a result in the shared shape (one attempt per question: a check is not practice). */
+export function buildCheckResult(checks, worldId, form, answers, { now = new Date(), eventId = newEventId() } = {}) {
+  const g = gradeCheck(checks.worlds[worldId][form], answers);
+  return {
+    eventId,
+    activityId: checkActivityId(worldId, form),
+    contentVersion: checks.version,
+    rubricVersion: checks.rubricVersion,
+    objectiveIds: [],
+    attempts: g.items.reduce((s, i) => s + i.attempts, 0),
+    hintsUsed: 0,
+    completed: g.complete,
+    outcome: { score: g.score, maxScore: g.max, meetsMastery: g.score === g.max, items: g.items },
+    recordedAt: now.toISOString(),
+  };
+}
+
+/**
+ * Before/after for each world, from recorded check results only.
+ * The pre check is offered only while the world has no recorded lesson result and no pre check;
+ * the post check once at least one lesson in the world is completed and no post check exists yet.
+ */
+export function prePost(checks, summary, records) {
+  const byId = new Map(records.map((r) => [r.activityId, r]));
+  return Object.fromEntries(summary.worlds.filter((w) => checks.worlds[w.id]).map((w) => {
+    const pre = byId.get(checkActivityId(w.id, 'pre')) ?? null;
+    const post = byId.get(checkActivityId(w.id, 'post')) ?? null;
+    return [w.id, {
+      pre: pre && { score: pre.outcome.score, max: pre.outcome.maxScore },
+      post: post && { score: post.outcome.score, max: post.outcome.maxScore },
+      canTakePre: !pre && w.started === 0,
+      canTakePost: !post && w.completed >= 1,
+    }];
+  }));
+}
+
+// ---------- Avatar accessories ----------
+
+/** Accessories for Lubna unlocked by earned achievements (IDs from the T01/T03 avatar). */
+export function unlockedAccessories(earnedList) {
+  return [...new Set(earnedList.filter((a) => a.earned && a.accessory).map((a) => a.accessory))];
 }
