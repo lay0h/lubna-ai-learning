@@ -45,6 +45,7 @@ export type BridgeCommand =
   | { action: 'hint'; item: string }
   | MicroCommand
   | { action: 'cv-catalog'; category: 'animals' | 'fruits' | 'sports-balls' }
+  | { action: 'cv-preview'; assetId: string }
   | { action: 'cv-start'; payload: Record<string, unknown> }
   | { action: 'cv-poll' | 'cv-cancel' | 'cv-result'; runId: string };
 
