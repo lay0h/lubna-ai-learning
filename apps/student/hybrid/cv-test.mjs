@@ -124,8 +124,13 @@ try {
   }
   await shell.getByText('t07-animals-test-model', { exact: false }).waitFor();
   await shell.getByText(testSplit, { exact: false }).waitFor();
+  await shell.getByRole('heading', { name: 'اختبري فهمك بمهمّة جديدة' }).waitFor();
+  await shell.getByRole('button', { name: 'تسميات الصور' }).waitFor();
+  const predictionSkill = shell.getByRole('button', { name: 'أخطاء التوقع' });
+  await predictionSkill.click();
+  assert.equal(await predictionSkill.getAttribute('aria-pressed'), 'true');
   assert.deepEqual(actions, ['cv-catalog', 'cv-start', 'cv-poll', 'cv-result']);
-  console.log('PASS T07 authenticated catalog bridge, exact 10-per-class selection, run polling and held-out result display.');
+  console.log('PASS T07 CV training flow and independent T15 assessment handoff controls.');
 } finally {
   await browser.close();
 }
