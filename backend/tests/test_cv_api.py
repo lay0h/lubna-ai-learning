@@ -1,13 +1,8 @@
 import asyncio
 import hashlib
-import time
 from pathlib import Path
 from threading import Event
-from uuid import UUID
 
-import pytest
-
-from app.config import Settings
 from app.services import cv_dataset
 from app.services.cv_model import CVTrainingCancelled
 from test_access_api import authorization, client_for, database, path, sign_in

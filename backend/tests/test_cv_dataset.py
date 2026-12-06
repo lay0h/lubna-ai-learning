@@ -97,7 +97,7 @@ def _registry(root: Path, monkeypatch):
 
 
 def test_validates_t05_selection_and_fixed_evaluation_splits(tmp_path, monkeypatch):
-    registry, selected, rows = _registry(tmp_path, monkeypatch)
+    registry, selected, _rows = _registry(tmp_path, monkeypatch)
     result = registry.validate_selection(
         dataset_id=DATASET_ID,
         dataset_version=DATASET_VERSION,
@@ -137,7 +137,7 @@ def test_rejects_evaluation_leakage_and_duplicate_selection(tmp_path, monkeypatc
 
 
 def test_rejects_wrong_sample_count_and_unknown_assets(tmp_path, monkeypatch):
-    registry, selected, _ = _registry(tmp_path, monkeypatch)
+    registry, selected, _rows = _registry(tmp_path, monkeypatch)
     with pytest.raises(DatasetContractError, match="exactly 10"):
         registry.validate_selection(
             dataset_id=DATASET_ID,

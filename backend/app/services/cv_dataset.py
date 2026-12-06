@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -101,7 +102,7 @@ class DatasetRegistry:
             raise DatasetContractError("T05 manifest checksum mismatch.")
 
         try:
-            self.rows = list(csv.DictReader(raw.decode("utf-8").splitlines()))
+            self.rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8"))))
         except (UnicodeDecodeError, csv.Error):
             raise DatasetContractError("T05 manifest is not valid UTF-8 CSV.") from None
         if not self.rows:

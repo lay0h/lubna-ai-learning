@@ -1,0 +1,62 @@
+name: T07 CV validation
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - "ai/computer-vision/**"
+      - "docs/T07_CV_MODEL_TRAINING.md"
+      - ".github/workflows/t07-cv-validation.yml"
+  push:
+    branches:
+      - feature/t07-cv-model-training-integration
+    paths:
+      - "backend/**"
+      - "ai/computer-vision/**"
+      - "docs/T07_CV_MODEL_TRAINING.md"
+      - ".github/workflows/t07-cv-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      LUBNA_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_t07
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: latest
+      - name: Create disposable test database
+        run: |
+          psql postgresql://postgres:postgres@127.0.0.1:5432/postgres \
+            -v ON_ERROR_STOP=1 \
+            -c "CREATE DATABASE lubna_test_t07"
+      - name: Install locked backend dependencies
+        working-directory: backend
+        run: uv sync --locked --all-groups
+      - name: Run backend and T07 tests
+        working-directory: backend
+        run: uv run --locked pytest -q
+      - name: Render the complete migration chain
+        working-directory: backend
+        run: uv run --locked alembic upgrade head --sql > /tmp/lubna-migrations.sql
