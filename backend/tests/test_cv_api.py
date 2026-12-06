@@ -105,10 +105,23 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
                 path(alpha, f"cv/runs/{run_id}/result"), headers=alpha_auth
             )
             assert result.status_code == 200, result.text
-            assert result.json()["summary_schema_version"] == "1.0.0"
-            assert result.json()["test_evaluated"] is True
-            assert result.json()["student_mastery_emitted"] is False
-            assert "artifact_path" not in result.json()
+            summary = result.json()
+            assert summary["summary_schema_version"] == "1.0.0"
+            assert summary["run_id"] == run_id
+            assert summary["model_id"] == f"t07-animals-{run_id}"
+            assert summary["model_sha256"] == "a" * 64
+            assert summary["dataset_id"] == cv_dataset.DATASET_ID
+            assert summary["dataset_version"] == cv_dataset.DATASET_VERSION
+            assert summary["manifest_sha256"] == manifest_sha
+            assert summary["selected_asset_ids"] == selected
+            assert summary["split_hashes"]["test"] == "b" * 64
+            assert summary["model_config"]["backbone"] == "MobileNetV2"
+            assert summary["preprocessing"]["image_size"] == [224, 224]
+            assert summary["metrics"]["test"]["accuracy"] == 0.88
+            assert summary["test_split_sha256"] == "b" * 64
+            assert summary["test_evaluated"] is True
+            assert summary["student_mastery_emitted"] is False
+            assert "artifact_path" not in summary
 
     asyncio.run(scenario())
 
