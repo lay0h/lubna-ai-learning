@@ -89,6 +89,7 @@ export function CVTrainingPanel({ send }: { send: Send }) {
   const [result, setResult] = useState<Result | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadingResult, setLoadingResult] = useState(false);
+  const [resultRequested, setResultRequested] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -100,6 +101,7 @@ export function CVTrainingPanel({ send }: { send: Send }) {
     setSelected({});
     setRun(null);
     setResult(null);
+    setResultRequested(false);
     void send({ action: 'cv-catalog', category })
       .then(value => { if (active) setCatalog(value as Catalog); })
       .catch(value => { if (active) setError(errorLabel(value)); })
@@ -119,15 +121,16 @@ export function CVTrainingPanel({ send }: { send: Send }) {
   }, [run, send]);
 
   useEffect(() => {
-    if (!run || run.status !== 'completed' || result || loadingResult) return;
+    if (!run || run.status !== 'completed' || result || loadingResult || resultRequested) return;
     let active = true;
     setLoadingResult(true);
+    setResultRequested(true);
     void send({ action: 'cv-result', runId: run.run_id })
       .then(value => { if (active) setResult(value as Result); })
       .catch(value => { if (active) setError(errorLabel(value)); })
       .finally(() => { if (active) setLoadingResult(false); });
     return () => { active = false; };
-  }, [run, result, loadingResult, send]);
+  }, [run, result, loadingResult, resultRequested, send]);
 
   const totalSelected = useMemo(
     () => Object.values(selected).reduce((sum, ids) => sum + ids.length, 0),
@@ -153,6 +156,7 @@ export function CVTrainingPanel({ send }: { send: Send }) {
     setError('');
     setRun(null);
     setResult(null);
+    setResultRequested(false);
     try {
       const selectedAssetIds = catalog.classes.flatMap(group => selected[group.class_name] ?? []);
       const created = await send({
@@ -250,7 +254,7 @@ export function CVTrainingPanel({ send }: { send: Send }) {
       {run.status === 'failed' && <p role="alert">تعذّر التدريب ({run.error?.code ?? 'UNKNOWN'}).</p>}
       {run.status === 'cancelled' && <p role="status">تم إلغاء التدريب.</p>}
       {(run.status === 'failed' || run.status === 'cancelled') && <button type="button"
-        onClick={() => { setRun(null); setResult(null); setSelected({}); }}>
+        onClick={() => { setRun(null); setResult(null); setResultRequested(false); setSelected({}); }}>
         بدء محاولة جديدة
       </button>}
       {loadingResult && <p role="status">جارٍ تحميل نتائج الاختبار…</p>}
