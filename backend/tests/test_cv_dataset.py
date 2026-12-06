@@ -169,6 +169,11 @@ def test_verifies_asset_path_and_bytes(tmp_path, monkeypatch):
 def test_rejects_manifest_checksum_mismatch(tmp_path, monkeypatch):
     _write_workspace(tmp_path)
     manifest = tmp_path / "manifests" / "dataset_manifest.csv"
+    import app.services.cv_dataset as module
+
+    monkeypatch.setattr(
+        module, "MANIFEST_SHA256", hashlib.sha256(manifest.read_bytes()).hexdigest()
+    )
     manifest.write_text(manifest.read_text() + "\n", encoding="utf-8")
     with pytest.raises(DatasetContractError, match="checksum"):
         DatasetRegistry(tmp_path)
