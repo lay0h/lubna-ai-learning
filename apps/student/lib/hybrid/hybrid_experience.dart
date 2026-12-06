@@ -125,9 +125,9 @@ class _HybridExperienceState extends State<HybridExperience> {
         throw const FormatException();
       }
       final served = await widget.request('POST', 'micro/skills/$skill/next', body: {
-        if (after != null) 'after': after,
+        'after': ?after,
         'practice': message['practice'] == true,
-        if (interest != null) 'interest': interest,
+        'interest': ?interest,
       });
       if (served['id'] is String) {
         microActive = served['id'] as String;
