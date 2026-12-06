@@ -12,7 +12,6 @@ from app.database.cv_training import CVTrainingRun
 from app.schemas.cv import CreateCVRun, CVRunView
 from app.services.access_errors import AccessError
 from app.services.cv_dataset import DatasetContractError, DatasetRegistry
-from app.services.cv_runs import CVQueueFull
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/cv",
@@ -80,21 +79,6 @@ def create_run(
 
     with db.begin():
         student = principal(db, school_slug, token)
-        member = student.membership
-        existing = db.scalar(
-            select(CVTrainingRun.id)
-            .where(
-                CVTrainingRun.school_id == member.school_id,
-                CVTrainingRun.classroom_id == member.classroom_id,
-                CVTrainingRun.membership_id == member.id,
-                CVTrainingRun.status.in_(("queued", "running")),
-            )
-            .limit(1)
-        )
-        if existing is not None:
-            raise AccessError(
-                409, "CV_RUN_IN_PROGRESS", "Finish or cancel the current training run first."
-            )
         try:
             registry = DatasetRegistry(settings.cv_dataset_root)
             selection = registry.validate_selection(
@@ -111,9 +95,9 @@ def create_run(
 
         row = CVTrainingRun(
             id=uuid4(),
-            school_id=member.school_id,
-            classroom_id=member.classroom_id,
-            membership_id=member.id,
+            school_id=student.membership.school_id,
+            classroom_id=student.membership.classroom_id,
+            membership_id=student.membership.id,
             dataset_id=selection.dataset_id,
             dataset_version=selection.dataset_version,
             manifest_sha256=selection.manifest_sha256,
@@ -130,15 +114,6 @@ def create_run(
 
     try:
         manager.submit(run_id, school_slug)
-    except CVQueueFull:
-        with db.begin():
-            row = db.get(CVTrainingRun, run_id)
-            if row is not None and row.status == "queued":
-                row.status = "failed"
-                row.stage = "failed"
-                row.error = {"code": "WORKER_QUEUE_FULL"}
-                row.completed_at = datetime.now(UTC)
-        raise AccessError(429, "CV_QUEUE_FULL", "Training is busy. Try again shortly.") from None
     except RuntimeError:
         with db.begin():
             row = db.get(CVTrainingRun, run_id)
