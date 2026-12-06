@@ -920,7 +920,7 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
     }
     return HybridExperience(
       request: request,
-      cvRequest: gateway is ApiAuth ? gateway.cvRequest : null,
+      cvRequest: switch (gateway) { ApiAuth api => api.cvRequest, _ => null },
       avatar: avatarConfig(),
       onExit: exit,
       onSessionRejected: sessionRejected,
