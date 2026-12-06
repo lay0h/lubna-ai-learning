@@ -5,6 +5,7 @@ on:
     paths:
       - "backend/**"
       - "ai/computer-vision/**"
+      - "apps/student/hybrid/**"
       - "docs/T07_CV_MODEL_TRAINING.md"
       - ".github/workflows/t07-cv-validation.yml"
   push:
@@ -20,6 +21,28 @@ permissions:
   contents: read
 
 jobs:
+  hybrid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/student/hybrid/package-lock.json
+      - name: Install locked hybrid dependencies
+        working-directory: apps/student/hybrid
+        run: npm ci
+      - name: Type-check and build hybrid renderer
+        working-directory: apps/student/hybrid
+        run: npm run build
+      - name: Run hybrid preview tests
+        working-directory: apps/student/hybrid
+        run: npm test
+      - name: Run micro-challenge bridge tests
+        working-directory: apps/student/hybrid
+        run: npm run test:micro
+
   backend:
     runs-on: ubuntu-latest
     services:
