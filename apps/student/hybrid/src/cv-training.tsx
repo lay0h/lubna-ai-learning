@@ -267,6 +267,8 @@ export function CVTrainingPanel({ send }: { send: Send }) {
             <div><small>صور الاختبار</small><strong>{result.predictions?.length ?? 0}</strong></div>
           </div>
           <p className="cv-muted">هذه مقاييس للنموذج وليست تقييمًا لمستوى الطالبة.</p>
+          <p className="cv-muted">معرّف النموذج: <code>{run.model_id ?? '—'}</code></p>
+          <p className="cv-muted">بصمة مجموعة الاختبار الثابتة: <code>{result.test_split_sha256 ?? '—'}</code></p>
           {mistakes.length > 0 && <div>
             <h3>أمثلة على أخطاء النموذج</h3>
             <ul>{mistakes.map(item => <li key={item.asset_id}>
