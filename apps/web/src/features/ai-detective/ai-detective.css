@@ -170,3 +170,11 @@
 
 .ai-detective .finish { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
 .ai-detective .finish .summary { flex-basis: 100%; margin: 0; }
+
+/* Closing habit */
+.ai-detective .habit-open { margin: 0 0 1rem; }
+.ai-detective .habit { background: #ecfdf5; border: 2px solid #86efac; border-radius: 18px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.ai-detective .habit-intro { margin: 0 0 .5rem; font-weight: 800; font-size: 1.1rem; }
+.ai-detective .habit-steps { margin: 0; padding-inline-start: 1.5rem; display: grid; gap: .4rem; font-size: 1.15rem; font-weight: 700; }
+.ai-detective .habit-closing { margin: .6rem 0 0; font-weight: 800; font-size: 1.2rem; color: var(--accent); }
+.ai-detective .habit-try h2 { font-size: 1.15rem; }

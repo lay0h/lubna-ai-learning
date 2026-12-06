@@ -32,6 +32,31 @@ export const content = {
   ],
   noEvidence: { id: 'none', text: 'لا توجد بطاقة' },
 
+  // Closing screen, shown after the secret case: one habit to keep, and one quick try (not scored).
+  takeaway: {
+    title: 'عادة المحقق',
+    intro: 'قبل أن تصدّق أي مساعد ذكي، اسأل نفسك:',
+    steps: [
+      'هل يوجد دليل؟',
+      'هل المصدر يقول ذلك فعلًا؟',
+      'لم تجد دليلًا؟ لا تصدّق ولا تكذّب. اسأل معلّمك أو ابحث في مصدر موثوق.',
+    ],
+    practice: {
+      prompt: 'قال لك المساعد الذكي: «أكل الجزر يجعلك ترى في الظلام». ماذا تفعل؟',
+      options: [
+        { id: 'believe', text: 'أصدّقه' },
+        { id: 'check', text: 'أبحث عن دليل أو أسأل معلّمي' },
+        { id: 'liar', text: 'أقول إنه كاذب' },
+      ],
+      correctOptionId: 'check',
+      feedback: {
+        correct: 'أحسنت! لا دليل أمامك، فتبحث قبل أن تحكم.',
+        incorrect: 'تذكّر الخطوة 3: لا دليل؟ لا تصدّق ولا تكذّب.',
+      },
+    },
+    closing: 'أنت الآن محقق ذكي!',
+  },
+
   cases: [
     {
       id: 'underwater',

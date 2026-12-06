@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   NO_EVIDENCE,
+  allCasesCompleted,
   VERDICTS,
   buildActivityResult,
   caseStatus,
@@ -202,4 +203,17 @@ test('activity result: per-case outcome with claim ids and cited sources', () =>
   assert.equal(r2.outcome.items.find((i) => i.itemId === 'octopus-caves:evidence').evidenceSource, undefined);
   assert.equal(r2.outcome.maxScore, 8);
   assert.equal(r.recordedAt, '2026-12-06T09:00:00.000Z');
+});
+
+test('closing habit: three steps, a quick try, and it opens only when every case is completed', () => {
+  const t = content.takeaway;
+  assert.equal(t.steps.length, 3);
+  assert.ok(t.practice.options.some((o) => o.id === t.practice.correctOptionId));
+  assert.ok(t.practice.feedback.correct && t.practice.feedback.incorrect);
+  const p = emptyProgress(content);
+  assert.equal(allCasesCompleted(content, p), false);
+  for (const c of content.cases.slice(0, 4)) solveCase(p, c);
+  assert.equal(allCasesCompleted(content, p), false);
+  solveCase(p, caseById('secret-case'), false); // completed, even if not mastered
+  assert.equal(allCasesCompleted(content, p), true);
 });

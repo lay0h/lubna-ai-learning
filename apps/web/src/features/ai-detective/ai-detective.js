@@ -98,6 +98,11 @@ export function isUnlocked(content, detectiveCase, progress) {
   });
 }
 
+/** True when every case is completed: the closing habit screen opens. */
+export function allCasesCompleted(content, progress) {
+  return content.cases.every((c) => caseStatus(c, progress).completed);
+}
+
 /** First open case that is not completed, or null. */
 export function resumeIndex(content, progress) {
   const i = content.cases.findIndex((c) => isUnlocked(content, c, progress) && !caseStatus(c, progress).completed);

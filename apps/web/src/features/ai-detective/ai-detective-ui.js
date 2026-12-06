@@ -8,6 +8,7 @@
 
 import {
   NO_EVIDENCE,
+  allCasesCompleted,
   buildActivityResult,
   caseStatus,
   claimSolved,
@@ -83,6 +84,9 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
         ? el('button', { type: 'button', class: 'primary resume', text: 'أكمل من حيث توقّفت', onclick: () => renderCase(next) })
         : null,
       el('ol', { class: 'case-grid', 'aria-label': 'القضايا' }, tiles),
+      allCasesCompleted(content, progress)
+        ? el('button', { type: 'button', class: 'primary habit-open', text: content.takeaway.title, onclick: renderTakeaway })
+        : null,
       started ? el('button', {
         type: 'button', class: 'link', text: 'ابدأ من جديد',
         onclick: () => { progress = emptyProgress(content); save(); renderHome(); },
@@ -197,7 +201,9 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
           window.dispatchEvent(new CustomEvent('lubna:activity-result', { detail: result }));
         },
       }),
-      el('button', { type: 'button', class: 'secondary', text: 'كل القضايا', onclick: renderHome }),
+      allCasesCompleted(content, progress)
+        ? el('button', { type: 'button', class: 'secondary', text: content.takeaway.title, onclick: renderTakeaway })
+        : el('button', { type: 'button', class: 'secondary', text: 'كل القضايا', onclick: renderHome }),
       finishMsg,
     ]) : null;
 
@@ -220,6 +226,43 @@ export function mountAIDetective(root, { content, onResult, storage = localStore
     } else {
       root.querySelector('#step-title')?.focus();
     }
+  }
+
+  // ---------- Closing habit ----------
+
+  function renderTakeaway() {
+    const t = content.takeaway;
+    const fb = el('p', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
+    const buttons = t.practice.options.map((o) => el('button', {
+      type: 'button', class: 'choice', 'aria-pressed': 'false',
+      onclick: () => {
+        const ok = o.id === t.practice.correctOptionId;
+        for (const b of buttons) { b.setAttribute('aria-pressed', 'false'); b.classList.remove('ok', 'try'); }
+        btnFor[o.id].setAttribute('aria-pressed', 'true');
+        btnFor[o.id].classList.add(ok ? 'ok' : 'try');
+        fb.className = `feedback ${ok ? 'ok' : 'try'}`;
+        fb.textContent = (ok ? '✓ ' : '↻ ') + (ok ? t.practice.feedback.correct : t.practice.feedback.incorrect);
+        closing.hidden = !ok;
+      },
+    }, [o.text]));
+    const btnFor = Object.fromEntries(t.practice.options.map((o, i) => [o.id, buttons[i]]));
+    const closing = el('p', { class: 'habit-closing', text: t.closing, hidden: true });
+    setView(
+      el('nav', { class: 'crumbs' }, [el('button', { type: 'button', class: 'link', text: '→ كل القضايا', onclick: renderHome })]),
+      el('h1', { tabindex: '-1', text: t.title }),
+      el('section', { class: 'habit', 'aria-labelledby': 'habit-intro' }, [
+        el('p', { id: 'habit-intro', class: 'habit-intro', text: t.intro }),
+        el('ol', { class: 'habit-steps' }, t.steps.map((step) => el('li', { text: step }))),
+      ]),
+      el('section', { class: 'panel habit-try', 'aria-labelledby': 'habit-q' }, [
+        el('p', { class: 'counter', text: 'جرّب العادة' }),
+        el('h2', { id: 'habit-q', text: t.practice.prompt }),
+        el('div', { class: 'choices', role: 'group', 'aria-labelledby': 'habit-q' }, buttons),
+        fb,
+        closing,
+      ]),
+    );
+    root.querySelector('h1').focus();
   }
 
   renderHome();

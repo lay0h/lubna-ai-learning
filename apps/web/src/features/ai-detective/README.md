@@ -21,6 +21,21 @@ Grade 4 lessons where students check claims made by "a smart assistant" against 
 
 Mastery is 7 of 8 items per case. Retries carry no penalty. «ماذا تعني الأحكام؟» opens a three-line explanation on demand.
 
+## What students learn
+
+| Skill | Where |
+|---|---|
+| A confident AI answer can still be wrong | Every case |
+| Three states, not two: supported, incorrect, **unsupported** (no evidence ≠ false) | Ostrich egg, octopus caves, Moon homes |
+| Reasoning from evidence, not matching words | «يبقى تحت الماء طوال حياته» against «يتنفس برئتيه» |
+| Picking the evidence that decides, not just a related card | Dolphins card next to whales |
+| One counter-example breaks «كل» | «كل الطيور تطير» against the ostrich |
+| A named source must be checked | Secret case |
+
+**Closing habit (عادة المحقق).** After every case is completed, a short screen sums the lesson up as three questions to ask before believing an AI assistant: هل يوجد دليل؟ / هل المصدر يقول ذلك فعلًا؟ / لم تجد دليلًا؟ لا تصدّق ولا تكذّب، اسأل أو ابحث. It ends with one unscored try (the carrot-and-night-vision claim). It opens from the end of the secret case and from the home page.
+
+**Not covered:** finding sources yourself, judging which sources are reliable, and explaining reasoning in your own words. These are candidates for a later lesson or for T12 / T15.
+
 ## Design choices (content version 1.2)
 
 | Choice | Why |
