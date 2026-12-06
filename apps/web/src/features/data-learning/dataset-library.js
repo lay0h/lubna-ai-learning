@@ -1,4 +1,10 @@
 const CATALOG_URL = new URL("./catalog.json", import.meta.url);
+// Configure this base URL in the host to point at the extracted prepared-data package.
+// Example: https://<approved-static-host>/T05_Dataset_Library/
+const DATASET_ASSET_BASE_URL =
+  document.querySelector('meta[name="lubna-dataset-base-url"]')?.content ??
+  window.LUBNA_DATASET_BASE_URL ??
+  "";
 
 const state = { catalog: null, activeCategory: null, selected: new Set() };
 const elements = {
@@ -63,15 +69,21 @@ function renderSamples() {
       renderSelection();
     });
     const content = document.createElement("span");
-    if (sample.preview_url) {
+    const imageUrl = sample.preview_url ??
+      (DATASET_ASSET_BASE_URL && sample.image_path
+        ? new URL(sample.image_path, DATASET_ASSET_BASE_URL.endsWith("/")
+            ? DATASET_ASSET_BASE_URL
+            : DATASET_ASSET_BASE_URL + "/").href
+        : "");
+    if (imageUrl) {
       const image = document.createElement("img");
-      image.src = sample.preview_url;
+      image.src = imageUrl;
       image.alt = sample.label ?? category.label;
       image.loading = "lazy";
       image.onerror = () => image.replaceWith(text("span", "sample-placeholder", "Preview unavailable"));
       content.append(image);
     } else {
-      content.append(text("span", "sample-placeholder", "Image is in the prepared dataset package"));
+      content.append(text("span", "sample-placeholder", "Image preview needs a configured dataset asset host"));
     }
     content.append(
       text("span", "sample-meta", sample.label),
