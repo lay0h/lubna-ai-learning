@@ -214,3 +214,8 @@
 .progress-mission .pre-list { background: #eef6ff; border: 1px solid #c9ddf5; border-radius: 16px; padding: .7rem 1rem; margin-bottom: .9rem; }
 .progress-mission .pre-list .legend { margin: 0 0 .5rem; }
 .progress-mission .pre-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* The page is designed light. Keep form controls light even when the host page or viewer uses a dark
+   colour scheme; otherwise typed text turns white on the light box and is invisible. */
+.progress-mission { color-scheme: light; }
+.progress-mission textarea, .progress-mission input { color: var(--ink); background-color: #fffef9; caret-color: var(--ink); }
