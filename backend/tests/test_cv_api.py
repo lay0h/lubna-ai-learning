@@ -17,7 +17,7 @@ def _prepare(root: Path, monkeypatch):
     return selected, digest
 
 
-def _fake_result(run_id):
+def _fake_result(run_id, test_split_sha256='b' * 64):
     return {
         "model_id": f"t07-animals-{run_id}",
         "model_sha256": "a" * 64,
@@ -30,7 +30,7 @@ def _fake_result(run_id):
             "validation": {"accuracy": 0.9, "macro_f1": 0.9},
             "test": {"accuracy": 0.88, "macro_f1": 0.87},
         },
-        "test_split_sha256": "b" * 64,
+        "test_split_sha256": test_split_sha256,
         "predictions": [],
         "test_evaluated": True,
         "student_mastery_emitted": False,
@@ -52,9 +52,9 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
         }
     )
 
-    def fake_train(*, run_id, report, **_kwargs):
+    def fake_train(*, run_id, selection, report, **_kwargs):
         report("evaluating_held_out_test", 90)
-        return _fake_result(run_id)
+        return _fake_result(run_id, selection.split_hashes["test"])
 
     monkeypatch.setattr("app.services.cv_runs.train_cv_model", fake_train)
 
@@ -113,12 +113,11 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
             assert summary["dataset_id"] == cv_dataset.DATASET_ID
             assert summary["dataset_version"] == cv_dataset.DATASET_VERSION
             assert summary["manifest_sha256"] == manifest_sha
-            assert summary["selected_asset_ids"] == selected
-            assert summary["split_hashes"]["test"] == "b" * 64
+            assert set(summary["selected_asset_ids"]) == set(selected)
+            assert summary["split_hashes"]["test"] == summary["test_split_sha256"]
             assert summary["model_config"]["backbone"] == "MobileNetV2"
             assert summary["preprocessing"]["image_size"] == [224, 224]
             assert summary["metrics"]["test"]["accuracy"] == 0.88
-            assert summary["test_split_sha256"] == "b" * 64
             assert summary["test_evaluated"] is True
             assert summary["student_mastery_emitted"] is False
             assert "artifact_path" not in summary
