@@ -42,6 +42,11 @@ class Settings(BaseSettings):
     t15_model: str = "gpt-4.1-mini"
     t15_api_key: SecretStr | None = Field(default=None, repr=False)
 
+    # T07's image/model runtime is mounted separately from the backend package.
+    cv_dataset_root: Path | None = None
+    cv_model_dir: Path | None = None
+    cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
+
     @field_validator("t15_url")
     @classmethod
     def secure_t15_endpoint(cls, value: str) -> str:
@@ -80,6 +85,13 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "Expected a PostgreSQL connection URL with a database name."
                 )
+        return value
+
+    @field_validator("cv_dataset_root", "cv_model_dir")
+    @classmethod
+    def validate_cv_directories(cls, value: Path | None) -> Path | None:
+        if value is not None and not value.is_absolute():
+            raise ValueError("T07 data and model directories must be absolute paths.")
         return value
 
     def runtime_url(self) -> URL:
