@@ -16,6 +16,7 @@ on:
       - "backend/**"
       - "ai/computer-vision/**"
       - "apps/student/hybrid/**"
+      - "apps/student/lib/**"
       - "docs/T07_CV_MODEL_TRAINING.md"
       - ".github/workflows/t07-cv-validation.yml"
 
