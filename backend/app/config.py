@@ -46,6 +46,7 @@ class Settings(BaseSettings):
     cv_dataset_root: Path | None = None
     cv_model_dir: Path | None = None
     cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
+    cv_max_active_runs: int = Field(default=2, ge=1, le=8)
 
     @field_validator("t15_url")
     @classmethod
