@@ -112,6 +112,56 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
     asyncio.run(scenario())
 
 
+def test_cv_catalog_is_authenticated_and_contains_training_assets_only(
+    database, tmp_path, monkeypatch
+):
+    settings, _engine, alpha, _beta, _ = database
+    dataset_root = tmp_path / "dataset"
+    _selected, _manifest_sha = _prepare(dataset_root, monkeypatch)
+    settings = settings.model_copy(update={"cv_dataset_root": dataset_root})
+
+    async def scenario():
+        async with client_for(settings) as client:
+            anonymous = await client.get(path(alpha, "cv/catalog/animals"))
+            assert anonymous.status_code == 401
+
+            session = await sign_in(client, alpha, "student")
+            auth = authorization(session["session_token"])
+            response = await client.get(
+                path(alpha, "cv/catalog/animals"), headers=auth
+            )
+            assert response.status_code == 200, response.text
+            catalog = response.json()
+            assert catalog["dataset_version"] == cv_dataset.DATASET_VERSION
+            assert catalog["images_per_class"] == 10
+            assert {entry["class_name"] for entry in catalog["classes"]} == {"cat", "dog"}
+
+            registry = cv_dataset.DatasetRegistry(dataset_root)
+            evaluation_ids = {
+                row["asset_id"] for row in registry.rows
+                if row["split"] in {"validation", "test"}
+            }
+            selected_ids = [
+                asset["asset_id"]
+                for entry in catalog["classes"]
+                for asset in entry["assets"]
+            ]
+            assert selected_ids
+            assert len(selected_ids) == len(set(selected_ids))
+            assert set(selected_ids).isdisjoint(evaluation_ids)
+            assert all(
+                len(entry["assets"]) == entry["available_count"] == 10
+                for entry in catalog["classes"]
+            )
+            assert all(
+                set(asset) == {"asset_id", "sample_number"}
+                for entry in catalog["classes"]
+                for asset in entry["assets"]
+            )
+
+    asyncio.run(scenario())
+
+
 def test_cv_run_rejects_validation_asset_before_queueing(
     database, tmp_path, monkeypatch
 ):
