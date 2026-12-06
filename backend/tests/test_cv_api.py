@@ -49,6 +49,7 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
         update={
             "cv_dataset_root": dataset_root,
             "cv_model_dir": model_root,
+            "cv_student_enabled": True,
         }
     )
 
@@ -136,7 +137,7 @@ def test_cv_catalog_is_authenticated_and_contains_training_assets_only(
     settings, _engine, alpha, _beta, _ = database
     dataset_root = tmp_path / "dataset"
     _selected, _manifest_sha = _prepare(dataset_root, monkeypatch)
-    settings = settings.model_copy(update={"cv_dataset_root": dataset_root})
+    settings = settings.model_copy(update={"cv_dataset_root": dataset_root, "cv_student_enabled": True})
 
     async def scenario():
         async with client_for(settings) as client:
@@ -190,6 +191,7 @@ def test_cv_run_rejects_validation_asset_before_queueing(
         update={
             "cv_dataset_root": dataset_root,
             "cv_model_dir": tmp_path / "private-models",
+            "cv_student_enabled": True,
         }
     )
     rows = list(cv_dataset.DatasetRegistry(dataset_root).rows)
@@ -279,5 +281,22 @@ def test_cv_run_can_be_cancelled_cooperatively(
 
             assert current["status"] == "cancelled"
             assert current["error"]["code"] == "TRAINING_CANCELLED"
+
+    asyncio.run(scenario())
+
+
+def test_cv_status_is_authenticated_and_disabled_by_default(database):
+    _settings, _engine, alpha, _beta, _ = database
+
+    async def scenario():
+        async with client_for(_settings) as client:
+            anonymous = await client.get(path(alpha, "cv/status"))
+            assert anonymous.status_code == 401
+
+            session = await sign_in(client, alpha, "student")
+            auth = authorization(session["session_token"])
+            response = await client.get(path(alpha, "cv/status"), headers=auth)
+            assert response.status_code == 200
+            assert response.json() == {"available": False}
 
     asyncio.run(scenario())
