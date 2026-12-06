@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
-from threading import Event, Lock
+from threading import BoundedSemaphore, Event, Lock
 from uuid import UUID
 
 from sqlalchemy import select
@@ -20,6 +20,10 @@ from app.services.cv_model import (
 )
 
 
+class CVQueueFull(Exception):
+    pass
+
+
 class CVTrainingManager:
     def __init__(self, session_factory, settings: Settings):
         self._session_factory = session_factory
@@ -28,14 +32,19 @@ class CVTrainingManager:
             max_workers=1, thread_name_prefix="lubna-t07-cv"
         )
         self._events: dict[UUID, Event] = {}
+        self._slots = BoundedSemaphore(3)  # one running job and at most two queued
         self._lock = Lock()
         self._closed = False
 
     def submit(self, run_id: UUID, school_slug: str) -> None:
+        if not self._slots.acquire(blocking=False):
+            raise CVQueueFull()
         with self._lock:
             if self._closed:
+                self._slots.release()
                 raise RuntimeError("T07 training worker is shutting down.")
             if run_id in self._events:
+                self._slots.release()
                 raise RuntimeError("T07 run is already scheduled.")
             event = Event()
             self._events[run_id] = event
@@ -44,6 +53,7 @@ class CVTrainingManager:
         except Exception:
             with self._lock:
                 self._events.pop(run_id, None)
+            self._slots.release()
             raise
 
     def is_active(self, run_id: UUID) -> bool:
@@ -63,7 +73,8 @@ class CVTrainingManager:
             self._closed = True
             for event in self._events.values():
                 event.set()
-        self._executor.shutdown(wait=True, cancel_futures=True)
+        # Let queued tasks start, observe cancellation, and persist a terminal state.
+        self._executor.shutdown(wait=True, cancel_futures=False)
 
     def _progress(
         self, run_id: UUID, school_slug: str, stage: str, progress: int
@@ -120,6 +131,7 @@ class CVTrainingManager:
                         row.stage = "cancelled"
                         row.error = {"code": "TRAINING_CANCELLED"}
                         row.completed_at = datetime.now(UTC)
+                        row.updated_at = row.completed_at
                         return
                     row.status = "running"
                     row.stage = "validating_dataset"
@@ -187,3 +199,4 @@ class CVTrainingManager:
         finally:
             with self._lock:
                 self._events.pop(run_id, None)
+            self._slots.release()
