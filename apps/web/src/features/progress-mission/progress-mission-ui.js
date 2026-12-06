@@ -158,12 +158,6 @@ export function mountProgressMission(root, {
           el('span', { class: 'badge-how', text: b.earned ? `تفتح: ${b.accessoryName}` : b.how }),
         ]))),
       ]),
-      !showingDemo && s.hasAnyRecord ? el('details', { class: 'testing' }, [
-        el('summary', { text: 'للتجربة فقط' }),
-        confirmButton('امسح كل نتائجي على هذا الجهاز', 'متأكد؟ اضغط مرة ثانية للمسح', () => {
-          records = []; saveRecords(); mp = emptyMissionProgress(mission); saveMission(); renderProgress();
-        }),
-      ]) : null,
       el('section', { class: 'mission-card' }, [
         el('h2', { text: mission.title }),
         el('p', { text: mission.intro }),
