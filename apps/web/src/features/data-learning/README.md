@@ -4,7 +4,7 @@ This feature is a dependency-free browser prototype for the T05 category and sam
 
 ## Run locally
 
-Serve this directory with a static HTTP server and open `index.html`. The page fetches `catalog.json`; opening the HTML directly as a `file://` URL may block the request.
+Serve this directory with a static HTTP server and open `index.html`. The page fetches `catalog.json`; opening the HTML directly as a `file://` URL may block the request. Run `npm test` in this directory to validate the catalog.
 
 ## Verified candidate data package
 
@@ -26,7 +26,7 @@ The metadata ZIP contains the full dataset, class, split, provenance, and licens
 - category IDs, display labels, full image counts, and a small set of catalog example records
 - each example's asset ID, canonical label, split, package-relative image path, source dataset, and usage-rights status
 
-The examples are not the complete image inventory. T07/T08 must consume the full manifests from the metadata package, not infer the dataset from the examples shown in this UI.
+The examples are not the complete image inventory. T07/T08 must consume the full manifests from the metadata package, not infer the dataset from the examples shown in this UI. The UI displays actual image previews only when the host exposes the extracted prepared-data package and configures its base URL.
 
 ## Host integration
 
