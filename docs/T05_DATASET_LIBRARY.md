@@ -1,72 +1,30 @@
 # T05 — Interest-Based Dataset Library
 
-## Purpose
+## Scope and handoff
 
-Provide documented, relevant image collections for classroom experiments. Learners can browse a topic and choose labeled samples. T05 supplies data and selection metadata; it does not train a separate ML model.
+T05 provides relevant labeled image collections and training-sample selection, not a separate trained model. The current candidate is `lubna-interest-collections/2.0.0-candidate`, superseding the 1.0.0 candidate. The V2 notebook reconstructs data from pinned public sources in a fresh Colab CPU workspace, without Google Drive. Follow [the dataset instructions](../datasets/t05/README.md). The original V1 history remains in Git.
 
-## Verified candidate collections
+| Group | Classes | Train | Validation | Test | Total |
+|---|---:|---:|---:|---:|---:|
+| Fruits | 3 | 1050 | 225 | 225 | 1500 |
+| Animals | 3 | 1050 | 225 | 225 | 1500 |
+| Sports balls | 4 | 224 | 48 | 48 | 320 |
+| Total | 10 | 2324 | 498 | 498 | 3320 |
 
-The uploaded metadata and prepared-data ZIPs were inspected and reconciled on 2026-12-06.
-
-| Label | Images | Train | Validation | Test |
-|---|---:|---:|---:|---:|
-| apple | 500 | 361 | 64 | 75 |
-| cherry | 500 | 361 | 64 | 75 |
-| tomato | 500 | 361 | 64 | 75 |
-| cat | 500 | 350 | 75 | 75 |
-| dog | 500 | 350 | 75 | 75 |
-| horse | 500 | 350 | 75 | 75 |
-| basketball | 86 | 60 | 13 | 13 |
-| football | 151 | 105 | 23 | 23 |
-| tennis_ball | 123 | 87 | 18 | 18 |
-| volleyball | 109 | 77 | 16 | 16 |
-| **Total** | **3,469** | **2,462** | **487** | **520** |
-
-Source collections:
-- Fruits: Fruits-360 3-body problem.
-- Animals: Rapidata/Animals-10.
-- Sports balls: AIOmarRehan/Sports-Balls.
-
-## Manifest handoff
-
-The metadata ZIP contains:
-- `dataset_manifest.csv/json`: canonical per-asset inventory and joined metadata.
-- `class_manifest.csv/json`: class counts and split totals.
-- `split_manifest.csv`: asset split assignments.
-- `provenance_manifest.csv`: source URLs, pinned revisions, original labels/splits, and hashes.
-- `licensing_manifest.csv`: per-asset rights review and attribution fields.
-- `dataset_contract.json`: required fields, allowed splits, canonical labels, and usage policy.
-
-The prepared-data ZIP contains the image files under `data/splits/<split>/<class_name>/`. The manifest's absolute Colab paths reconcile exactly after removing the `/content/T05_Dataset_Library/` prefix.
+Fruits and animals have 500 images per class (350/75/75); sports classes have 80 (56/12/12). Source revisions, split identities, paths, and policy are in [dataset_contract.json](../datasets/t05/dataset_contract.json). All prepared images use package-relative JPEG paths.
 
 ## Verification evidence
 
-The uploaded reports and independent ZIP reconciliation confirm:
-- 3,469 manifest records and 3,469 prepared images.
-- All 3,469 prepared paths exist in the ZIP.
-- SHA-256 digests match for all 3,469 images.
-- No invalid or missing images.
-- No duplicate asset IDs, prepared paths, or exact-content duplicate groups.
-- No SHA-256 hash occurs in more than one split.
-- Structural manifest validation passed; provenance, labels, splits, and rights metadata are present for all assets.
+The supplied handoff report records 58,313 target-class source records inspected, 1,578 exact duplicates removed, 3,320 final prepared images verified, zero missing or unexpected images, and zero cross-split perceptual matches at the recorded Hamming threshold of 4. Fruit varieties are isolated across splits, and the selected test set remained fixed during correction. The notebook verifies the exact reference manifest SHA-256 and split IDs. The contributor reported a fresh Colab Run all PASS on 2026-12-06. The four Node tests and Python catalog generation (2,324 train records), corrupt-manifest rejection and local HTTP exclusion/checksum gates were verified against the supplied metadata before this update. These checks do not establish absence of all semantic near-duplicates or manual suitability of every image.
 
-Known limitations from the validation report:
-- Exact-hash checks do not identify near-duplicate images.
-- Sports-Balls project splits are derived from the only source split exposed in this run; they are not official source benchmark splits.
-- Source licenses and image-level rights require human review.
+## Integration contracts
 
-## Rights and classroom release
+- T06 may consume appropriate candidate sample references for internal development; its branch is unchanged.
+- T07 consumes the full generated dataset_manifest.csv with dataset ID/version, prepared_image_path, source and prepared checksums, split and asset_id. Training must use exactly the selected train IDs; validation and test IDs are excluded from fitting. Reject mismatched manifests and IDs. The browser event schema remains unchanged.
+- T08 reuses the same fixed validation/test identities and model settings when comparing controlled training-data changes. Record parent version and sample changes; improvement is measured, not guaranteed.
+- T03/T13/T15: model metrics are experiment evidence, not automatic mastery scores. Shared lesson, authentication and assessment integration requires coordination with the existing branches.
+- T18: verify camera-off parity, accessibility, release policy, and cross-track integration before deployment.
 
-**Current status: candidate only; not approved for classroom use or redistribution.**
+## Remaining release work
 
-All 3,469 assets have `usage_rights_status=REVIEW_REQUIRED` and `approved_for_classroom_use=False`. The source register reports unknown license terms for all three collections, and attribution is still to be confirmed. Technical validation is not legal permission. A responsible reviewer must verify the source terms, underlying image rights, attribution, redistribution permissions, and any conditions before approval.
-
-## Student selection view
-
-The browser feature in `apps/web/src/features/data-learning` renders category counts and catalog example records. On confirmation it emits `lubna:dataset-selected` with dataset ID/version, release status, selected asset IDs, and selected asset metadata. The examples in `catalog.json` are representative records, not the full inventory. The host activity must validate selected IDs against the full manifests and enforce the release gate and classroom authorization.
-
-## Integration
-
-- T07 consumes the dataset ID/version, labels, splits, provenance, and approved asset paths for training experiments.
-- T08 consumes the same versioned manifests and validation evidence for data-quality experiments.
-- T06 may use approved sample assets after paths and rights are verified.
+All assets remain REVIEW_REQUIRED and classroom_release_ready=false. This is a development candidate, not classroom deployment approval. The source inventory, full manifests and images are generated at runtime, not stored in Git. The local server is development-only. Team-authorized deployment storage, host integration, student-scoped backend checks and end-to-end acceptance remain pending. No shared contracts or other track branches are changed by this update.

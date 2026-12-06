@@ -1,43 +1,48 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-
-const catalog = JSON.parse(
-  await readFile(new URL("./catalog.json", import.meta.url), "utf8")
-);
-
-test("candidate catalog has a stable identity and version", () => {
-  assert.equal(catalog.dataset_id, "lubna-interest-collections");
-  assert.ok(catalog.version);
-  assert.equal(catalog.status, "candidate");
+import { validateCatalog, selectionDetail, samplePage, PAGE_SIZE } from "./catalog-model.js";
+const catalog = JSON.parse(await readFile(new URL("./catalog.json", import.meta.url), "utf8"));
+const all = catalog.categories.flatMap(group => group.samples);
+test("V2 preview catalog identity, totals and release gate", () => {
+  assert.equal(validateCatalog(catalog), catalog);
+  assert.equal(catalog.version, "2.0.0-candidate");
+  assert.deepEqual(catalog.totals, { images: 3320, train: 2324, validation: 498, test: 498 });
+  assert.equal(catalog.catalog_mode, "preview");
+  assert.equal(all.length, 80);
+  assert.equal(new Set(all.map(x => x.label)).size, 10);
+  for (const label of new Set(all.map(x => x.label))) assert.equal(all.filter(x => x.label === label).length, 8);
 });
-
-test("category IDs are unique and counts reconcile to catalog totals", () => {
-  const ids = catalog.categories.map(category => category.id);
-  assert.equal(new Set(ids).size, ids.length);
-  assert.equal(catalog.categories.reduce((sum, item) => sum + item.image_count, 0), catalog.totals.images);
-  for (const category of catalog.categories) {
-    assert.ok(category.label);
-    assert.ok(Number.isInteger(category.image_count));
-    assert.ok(category.image_count >= 0);
-    assert.ok(Array.isArray(category.samples));
+test("reject evaluation assets, duplicate IDs, invalid paths and false approval", () => {
+  for (const mutation of [
+    c => c.categories[0].samples[0].split = "test",
+    c => c.categories[0].samples[1] = c.categories[0].samples[0],
+    c => c.categories[0].samples[0].image_path = "../private.jpg",
+    c => c.categories[0].samples[0].approved_for_classroom_use = true,
+    c => c.version = "1.0.0-candidate",
+    c => c.catalog_mode = "full"
+  ]) {
+    const invalid = structuredClone(catalog); mutation(invalid);
+    assert.throws(() => validateCatalog(invalid));
   }
 });
-
-test("catalog examples have unique IDs, valid splits, and package-relative paths", () => {
-  const samples = catalog.categories.flatMap(category => category.samples);
-  const ids = samples.map(sample => sample.asset_id);
-  assert.equal(new Set(ids).size, ids.length);
-  for (const sample of samples) {
-    assert.ok(sample.label);
-    assert.ok(["train", "validation", "test"].includes(sample.split));
-    assert.ok(sample.image_path.startsWith("data/splits/"));
-  }
+test("exact student selection and unchanged browser event contract", () => {
+  const ids = [all[1].asset_id, all[9].asset_id];
+  const result = selectionDetail(catalog, ids);
+  assert.deepEqual(result.selected_asset_ids, ids);
+  assert.deepEqual(result.selected_assets, [all[1], all[9]]);
+  assert.equal(result.dataset_version, catalog.version);
+  assert.equal(result.classroom_release_ready, false);
+  assert.throws(() => selectionDetail(catalog, ["unknown"]));
+  assert.throws(() => selectionDetail(catalog, []));
+  assert.notDeepEqual(selectionDetail(catalog, [all[2].asset_id]).selected_asset_ids, ids);
 });
-
-test("candidate assets are not represented as classroom-approved", () => {
-  assert.equal(catalog.classroom_release_ready, false);
-  assert.ok(catalog.categories.flatMap(category => category.samples)
-    .every(sample => sample.usage_rights_status === "REVIEW_REQUIRED"
-      && sample.approved_for_classroom_use === false));
+test("class filter and pagination", () => {
+  const sports = catalog.categories.find(x => x.id === "sports-balls");
+  assert.equal(samplePage(sports, "", 0).samples.length, PAGE_SIZE);
+  assert.equal(samplePage(sports, "", 1).samples.length, 8);
+  assert.equal(samplePage(sports, "", 99).page, 1);
+  const filtered = samplePage(sports, "football", 0);
+  assert.equal(filtered.samples.length, 8);
+  assert.ok(filtered.samples.every(x => x.label === "football"));
 });

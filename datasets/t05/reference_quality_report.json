@@ -1,0 +1,40 @@
+{
+  "dataset_id": "lubna-interest-collections",
+  "dataset_version": "2.0.0-candidate",
+  "technical_validation_status": "PASS",
+  "statistics": {
+    "original_source_records": 74631,
+    "target_class_records_inspected": 58313,
+    "invalid_source_images": 0,
+    "exact_duplicates_removed": 1578,
+    "final_images": 3320,
+    "total_classes": 10,
+    "split_counts": {
+      "train": 2324,
+      "test": 498,
+      "validation": 498
+    }
+  },
+  "validation": {
+    "exported_images_validated": 3320,
+    "validation_errors": 0,
+    "missing_images": 0,
+    "unexpected_images": 0,
+    "cross_split_perceptual_matches": 0,
+    "perceptual_threshold": 4,
+    "test_set_preserved_during_correction": true
+  },
+  "limitations": {
+    "complete_semantic_duplicate_detection": false,
+    "all_images_manually_reviewed": false,
+    "classroom_release_ready": false,
+    "fresh_runtime_reproduction_verified": false,
+    "downstream_integration_verified": false
+  },
+  "storage": {
+    "runtime": "Google Colab",
+    "google_drive_required": false,
+    "persistent_runtime_storage": false
+  },
+  "manifest_sha256": "fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e"
+}

@@ -37,3 +37,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #e0a12b; outline-
 [dir="rtl"] .section-heading { flex-direction: row; }
 [dir="rtl"] .category-card { text-align: right; }
 @media (max-width: 600px) { .library { padding-top: 24px; } .library__footer { flex-direction: column-reverse; } .button { width: 100%; } }
+#class-filter { margin: 8px 0 16px; padding: 9px 12px; font: inherit; border: 1px solid #b9c5d4; border-radius: 8px; background: white; }
+#class-filter:focus-visible { outline: 3px solid #e0a12b; outline-offset: 3px; }
+.sample-content { flex: 1; min-width: 0; }
+nav.library__footer { position: static; align-items: center; justify-content: center; }
