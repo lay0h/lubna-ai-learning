@@ -71,6 +71,20 @@ export function mountProgressMission(root, {
     return p;
   };
 
+  /** A button that asks for a second press instead of a browser dialog (dialogs are blocked in previews). */
+  function confirmButton(label, confirmLabel, action, cls = 'link') {
+    let armed = false;
+    const btn = el('button', { type: 'button', class: cls, text: label });
+    btn.addEventListener('click', () => {
+      if (!armed) { armed = true; btn.textContent = confirmLabel; btn.classList.add('armed'); return; }
+      action();
+    });
+    btn.addEventListener('blur', () => { armed = false; btn.textContent = label; btn.classList.remove('armed'); });
+    return btn;
+  }
+
+  const restartMission = () => { mp = emptyMissionProgress(mission); saveMission(); renderMission(0); };
+
   // ---------- Progress ----------
 
   function renderProgress() {
@@ -144,6 +158,12 @@ export function mountProgressMission(root, {
           el('span', { class: 'badge-how', text: b.earned ? `تفتح: ${b.accessoryName}` : b.how }),
         ]))),
       ]),
+      !showingDemo && s.hasAnyRecord ? el('details', { class: 'testing' }, [
+        el('summary', { text: 'للتجربة فقط' }),
+        confirmButton('امسح كل نتائجي على هذا الجهاز', 'متأكد؟ اضغط مرة ثانية للمسح', () => {
+          records = []; saveRecords(); mp = emptyMissionProgress(mission); saveMission(); renderProgress();
+        }),
+      ]) : null,
       el('section', { class: 'mission-card' }, [
         el('h2', { text: mission.title }),
         el('p', { text: mission.intro }),
@@ -210,6 +230,7 @@ export function mountProgressMission(root, {
     setView(
       el('nav', { class: 'crumbs' }, [el('button', { type: 'button', class: 'link', text: '→ تقدّمي', onclick: renderProgress })]),
       el('h1', { text: mission.title }),
+      Object.keys(mp.items).length ? el('p', { class: 'restart' }, [confirmButton('ابدأ المهمة من جديد', 'متأكد؟ اضغط مرة ثانية', restartMission)]) : null,
       el('ol', { class: 'steps', 'aria-label': 'خطوات المهمة' }, mission.steps.map((st, i) => el('li', {
         class: `${i === k ? 'current' : ''}${stepSolved(st, mp) ? ' done' : ''}`, 'aria-current': i === k ? 'step' : null,
       }, [`${stepSolved(st, mp) ? '✓ ' : ''}${st.title}`]))),
@@ -384,6 +405,7 @@ export function mountProgressMission(root, {
           onclick: () => { emit(buildMissionResult(mission, mp)); msg.textContent = 'سُجّلت المهمة. شاهد إنجازاتك في صفحة «تقدّمي».'; },
         }),
         el('button', { type: 'button', class: 'secondary', text: 'تقدّمي', onclick: () => { showingDemo = false; renderProgress(); } }),
+        confirmButton('ابدأ المهمة من جديد', 'متأكد؟ اضغط مرة ثانية', restartMission),
         msg,
       ]),
     );

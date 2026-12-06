@@ -219,3 +219,8 @@
    colour scheme; otherwise typed text turns white on the light box and is invisible. */
 .progress-mission { color-scheme: light; }
 .progress-mission textarea, .progress-mission input { color: var(--ink); background-color: #fffef9; caret-color: var(--ink); }
+
+.progress-mission .restart { margin: -.4rem 0 .5rem; }
+.progress-mission button.link.armed { color: #b42318; font-weight: 800; }
+.progress-mission .testing { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+.progress-mission .testing summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
