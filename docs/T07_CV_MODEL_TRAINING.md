@@ -74,6 +74,6 @@ The React panel is mounted in the existing Visual Intelligence world. It support
 
 ## T07 → T08 run-summary contract v1
 
-T08 can retrieve a completed, membership-scoped run summary from `GET /v1/schools/{school_slug}/cv/runs/{run_id}/result`. The response now identifies `summary_schema_version: "1.0.0"` and carries the run ID, model ID and model hash, T05 dataset/version/manifest identity, selected training asset IDs, validation/test split fingerprints, model and preprocessing configuration, validation/test metrics, and held-out prediction records. Private artifact paths are removed before returning the summary.
+T08 can retrieve a completed, membership-scoped run summary from `GET /v1/schools/{school_slug}/cv/runs/{run_id}/result`. The response now identifies `summary_schema_version: "1.0.0"` and carries the run ID, model ID and model hash, T05 dataset/version/manifest identity, selected training asset IDs, validation/test split fingerprints, an explicit fixed-split evaluation protocol and metric list, model and preprocessing configuration, validation/test metrics, and held-out prediction records. Private artifact paths are removed before returning the summary.
 
 T08 should compare two summaries only when their evaluation split fingerprints and evaluation configuration match. A change in selected training IDs or dataset provenance should be displayed as an explicit data change; an improvement must be measured, never promised. The run-summary schema is separate from T13 learning evidence: T07 does not emit mastery events.
