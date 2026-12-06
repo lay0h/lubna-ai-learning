@@ -206,6 +206,14 @@ class _HybridExperienceState extends State<HybridExperience> {
           throw const FormatException();
         }
         return widget.cvRequest!('GET', 'catalog/$category');
+      case 'cv-preview':
+        final assetId = message['assetId'];
+        if (widget.cvRequest == null ||
+            assetId is! String ||
+            !RegExp(r'^[0-9a-f]{24}$').hasMatch(assetId)) {
+          throw const FormatException();
+        }
+        return widget.cvRequest!('GET', 'assets/$assetId/preview');
       case 'cv-start':
         final payload = message['payload'];
         if (widget.cvRequest == null ||
