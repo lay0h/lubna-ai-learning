@@ -67,6 +67,6 @@ The existing ActivityAdapter MessagePort now carries typed T07 commands for:
 - Submitting exactly the selected training asset IDs to the existing CV run API.
 - Polling a run, requesting cooperative cancellation, and retrieving the completed result.
 
-The React panel is mounted in the existing Visual Intelligence world. It supports category selection, ten sample IDs per class, training status/progress, cancellation, held-out test accuracy and macro-F1, and a short list of prediction mistakes. It explicitly labels model metrics as model metrics, not student mastery evidence. It emits no T13 mastery events.
+The React panel is mounted in the existing Visual Intelligence world. It supports category selection, ten sample IDs per class, training status/progress, cancellation, held-out test accuracy and macro-F1, the model ID and fixed test-split fingerprint, and a short list of prediction mistakes. It explicitly labels model metrics as model metrics, not student mastery evidence. It emits no T13 mastery events.
 
 **Current UI limitation:** the catalog API returns sample identifiers and sample numbers, not image bytes or image URLs. The panel therefore selects the exact train asset IDs but does not yet display image previews. Do not mistake this identifier selector for a completed visual image-review experience. The next integration step is a team-agreed authenticated image-delivery route that preserves T05's checksum and train-only boundaries; no local demo server or browser-to-filesystem path is used by the student app.
