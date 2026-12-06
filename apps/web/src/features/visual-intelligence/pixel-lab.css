@@ -199,3 +199,8 @@
 @media (prefers-reduced-motion: reduce) {
   .pixel-lab *, .pixel-lab *::before, .pixel-lab *::after { transition: none !important; animation: none !important; }
 }
+
+/* The page is designed light. Keep form controls light even when the host page or viewer uses a dark
+   colour scheme; otherwise typed text turns white on the light box and is invisible. */
+.pixel-lab { color-scheme: light; }
+.pixel-lab textarea, .pixel-lab input { color: var(--ink); background-color: #fffef9; caret-color: var(--ink); }
