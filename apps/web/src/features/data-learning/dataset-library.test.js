@@ -12,9 +12,10 @@ test("candidate catalog has a stable identity and version", () => {
   assert.equal(catalog.status, "candidate");
 });
 
-test("category IDs are unique and counts are non-negative", () => {
+test("category IDs are unique and counts reconcile to catalog totals", () => {
   const ids = catalog.categories.map(category => category.id);
   assert.equal(new Set(ids).size, ids.length);
+  assert.equal(catalog.categories.reduce((sum, item) => sum + item.image_count, 0), catalog.totals.images);
   for (const category of catalog.categories) {
     assert.ok(category.label);
     assert.ok(Number.isInteger(category.image_count));
@@ -23,6 +24,20 @@ test("category IDs are unique and counts are non-negative", () => {
   }
 });
 
-test("candidate catalog does not claim classroom approval", () => {
-  assert.notEqual(catalog.status, "approved");
+test("catalog examples have unique IDs, valid splits, and package-relative paths", () => {
+  const samples = catalog.categories.flatMap(category => category.samples);
+  const ids = samples.map(sample => sample.asset_id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const sample of samples) {
+    assert.ok(sample.label);
+    assert.ok(["train", "validation", "test"].includes(sample.split));
+    assert.ok(sample.image_path.startsWith("data/splits/"));
+  }
+});
+
+test("candidate assets are not represented as classroom-approved", () => {
+  assert.equal(catalog.classroom_release_ready, false);
+  assert.ok(catalog.categories.flatMap(category => category.samples)
+    .every(sample => sample.usage_rights_status === "REVIEW_REQUIRED"
+      && sample.approved_for_classroom_use === false));
 });
