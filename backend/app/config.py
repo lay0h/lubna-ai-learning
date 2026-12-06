@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     t15_api_key: SecretStr | None = Field(default=None, repr=False)
 
     # T07's image/model runtime is mounted separately from the backend package.
+    # Student access stays off until T05 grants classroom release approval.
+    cv_student_enabled: bool = False
     cv_dataset_root: Path | None = None
     cv_model_dir: Path | None = None
     cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
