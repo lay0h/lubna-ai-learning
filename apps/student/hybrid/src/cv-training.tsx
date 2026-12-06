@@ -81,6 +81,7 @@ function errorLabel(error: unknown) {
 }
 
 export function CVTrainingPanel({ send }: { send: Send }) {
+  const [opened, setOpened] = useState(false);
   const [category, setCategory] = useState<Category>('animals');
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
@@ -91,6 +92,7 @@ export function CVTrainingPanel({ send }: { send: Send }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!opened) return;
     let active = true;
     setLoading(true);
     setError('');
@@ -103,7 +105,7 @@ export function CVTrainingPanel({ send }: { send: Send }) {
       .catch(value => { if (active) setError(errorLabel(value)); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [category, send]);
+  }, [category, send, opened]);
 
   useEffect(() => {
     if (!run || (run.status !== 'queued' && run.status !== 'running')) return;
@@ -189,6 +191,10 @@ export function CVTrainingPanel({ send }: { send: Send }) {
 
   return <section className="cv-training" aria-labelledby="cv-training-title">
     <h2 id="cv-training-title">مختبر تدريب نموذج الصور</h2>
+    <button type="button" aria-expanded={opened} onClick={() => setOpened(value => !value)}>
+      {opened ? 'إغلاق المختبر' : 'فتح مختبر تدريب الصور'}
+    </button>
+    {opened && <>
     <p className="cv-muted">اختاري 10 عينات تدريب من كل فئة. يستخدم الخادم صور التدريب فقط، وتبقى مجموعتا التحقق والاختبار منفصلتين.</p>
     <label>
       مجموعة الصور
@@ -273,5 +279,6 @@ export function CVTrainingPanel({ send }: { send: Send }) {
       </>}
     </>}
     {error && <p role="alert">{error}</p>}
+    </>}
   </section>;
 }
