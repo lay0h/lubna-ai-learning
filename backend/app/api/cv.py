@@ -30,14 +30,13 @@ def get_catalog(
 ):
     """Return a bounded, train-only selection catalog without filesystem paths."""
     settings = request.app.state.settings
-    if settings.cv_dataset_root is None:
-        raise AccessError(
-            503, "CV_STORAGE_NOT_CONFIGURED", "T07 dataset storage is not configured."
-        )
-
     with db.begin():
         principal(db, school_slug, token)
         _require_student_enabled(settings)
+        if settings.cv_dataset_root is None:
+            raise AccessError(
+                503, "CV_STORAGE_NOT_CONFIGURED", "T07 dataset storage is not configured."
+            )
         try:
             registry = DatasetRegistry(settings.cv_dataset_root)
         except DatasetContractError:
@@ -150,15 +149,14 @@ def create_run(
     request: Request,
 ):
     settings = request.app.state.settings
-    manager = getattr(request.app.state, "cv_training_manager", None)
-    if manager is None:
-        raise AccessError(503, "CV_SERVICE_UNAVAILABLE", "The training service is unavailable.")
-    if settings.cv_dataset_root is None or settings.cv_model_dir is None:
-        raise AccessError(503, "CV_STORAGE_NOT_CONFIGURED", "T07 private storage is not configured.")
-
     with db.begin():
         student = principal(db, school_slug, token)
         _require_student_enabled(settings)
+        manager = getattr(request.app.state, "cv_training_manager", None)
+        if manager is None:
+            raise AccessError(503, "CV_SERVICE_UNAVAILABLE", "The training service is unavailable.")
+        if settings.cv_dataset_root is None or settings.cv_model_dir is None:
+            raise AccessError(503, "CV_STORAGE_NOT_CONFIGURED", "T07 private storage is not configured.")
         try:
             registry = DatasetRegistry(settings.cv_dataset_root)
             selection = registry.validate_selection(
