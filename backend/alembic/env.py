@@ -3,7 +3,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
 from app.config import Settings
-from app.database import cv_training, learning, micro_challenges  # noqa: F401
+from app.database import learning, micro_challenges  # noqa: F401
 from app.database.models import SCHEMA, Base
 
 

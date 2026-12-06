@@ -163,6 +163,11 @@ def get_result(
         row = _owned_run(db, student, run_id)
         if row.status != "completed" or row.result is None:
             raise AccessError(409, "CV_RESULT_NOT_READY", "Training results are not ready.")
+        result = {
+            key: value
+            for key, value in row.result.items()
+            if key != "artifact_path"
+        }
         return {
             "run_id": str(row.id),
             "model_id": row.model_id,
@@ -172,5 +177,5 @@ def get_result(
             "category_id": row.category_id,
             "selected_asset_ids": row.selected_asset_ids,
             "split_hashes": row.split_hashes,
-            **row.result,
+            **result,
         }
