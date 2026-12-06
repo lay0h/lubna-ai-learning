@@ -47,9 +47,9 @@ function renderSamples() {
     elements.samples.append(text("p", "empty-state", "Choose a topic to see its labeled images."));
     return;
   }
-  elements.selectionHelp.textContent = `${category.label} · ${category.samples.length} sample records available`;
+  elements.selectionHelp.textContent = `${category.label} · ${category.samples.length} catalog examples shown`;
   if (!category.samples.length) {
-    elements.samples.append(text("p", "empty-state", "No sample records are included in this catalog yet. Rebuild catalog.json from the verified dataset manifest to populate this view."));
+    elements.samples.append(text("p", "empty-state", "No sample records are available for this topic."));
     return;
   }
   for (const sample of category.samples) {
@@ -71,9 +71,13 @@ function renderSamples() {
       image.onerror = () => image.replaceWith(text("span", "sample-placeholder", "Preview unavailable"));
       content.append(image);
     } else {
-      content.append(text("span", "sample-placeholder", "Image preview unavailable"));
+      content.append(text("span", "sample-placeholder", "Image is in the prepared dataset package"));
     }
-    content.append(text("span", "sample-meta", sample.asset_id));
+    content.append(
+      text("span", "sample-meta", sample.label),
+      text("span", "sample-meta", `Split: ${sample.split}`),
+      text("span", "sample-meta", `Asset: ${sample.asset_id}`)
+    );
     label.append(checkbox, content);
     card.append(label);
     elements.samples.append(card);
@@ -93,7 +97,7 @@ async function loadCatalog() {
     if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
     state.catalog = await response.json();
     state.activeCategory = state.catalog.categories?.[0]?.id ?? null;
-    elements.status.textContent = `Catalog ${state.catalog.version ?? "unversioned"} loaded.`;
+    elements.status.textContent = `Candidate catalog ${state.catalog.version} loaded. Classroom use is not approved; samples are for integration preview only.`;
     renderCategories();
     renderSamples();
     renderSelection();
@@ -109,13 +113,19 @@ elements.clear.addEventListener("click", () => {
   renderSelection();
 });
 elements.confirm.addEventListener("click", () => {
+  const selectedAssets = state.catalog.categories
+    .flatMap(category => category.samples)
+    .filter(sample => state.selected.has(sample.asset_id));
   const detail = {
     dataset_id: state.catalog.dataset_id,
     dataset_version: state.catalog.version,
-    selected_asset_ids: [...state.selected]
+    release_status: state.catalog.status,
+    classroom_release_ready: state.catalog.classroom_release_ready,
+    selected_asset_ids: selectedAssets.map(sample => sample.asset_id),
+    selected_assets: selectedAssets
   };
   window.dispatchEvent(new CustomEvent("lubna:dataset-selected", { detail, bubbles: true }));
-  elements.status.textContent = `${detail.selected_asset_ids.length} samples selected. The host activity can now consume the lubna:dataset-selected event.`;
+  elements.status.textContent = `${detail.selected_asset_ids.length} candidate samples selected. The host must enforce the dataset release gate before classroom use.`;
 });
 
 loadCatalog();
