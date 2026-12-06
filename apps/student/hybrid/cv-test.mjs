@@ -115,7 +115,13 @@ try {
     }
   }
   await shell.getByRole('button', { name: 'ابدئي التدريب' }).click();
-  await shell.getByText('نتائج النموذج على صور الاختبار المحجوبة').waitFor({ timeout: 10000 });
+  try {
+    await shell.getByText('نتائج النموذج على صور الاختبار المحجوبة').waitFor({ timeout: 10000 });
+  } catch (error) {
+    console.error('T07 bridge actions:', JSON.stringify(actions));
+    console.error('T07 panel text:', await shell.locator('body').innerText());
+    throw error;
+  }
   await shell.getByText('t07-animals-test-model', { exact: false }).waitFor();
   await shell.getByText(testSplit, { exact: false }).waitFor();
   assert.deepEqual(actions, ['cv-catalog', 'cv-start', 'cv-poll', 'cv-result']);
