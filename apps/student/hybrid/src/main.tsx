@@ -196,16 +196,13 @@ function App({ data }: { data: Initial }) {
     catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   }
-  const supplemental = embedded && (microSkill || active?.id === 'visual_intelligence') ? <>
-    {active?.id === 'visual_intelligence' && <CVTrainingPanel send={request} />}
-    {microSkill && <>
-      <label className="micro-skill-picker">اختر فكرة للمهمّة
-        <select value={microSkill} onChange={event => setMicroChoice(event.target.value)}>
-          {skills?.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-        </select>
-      </label>
-      <MicroActivity key={microSkill} skill={microSkill} send={request} cue={activityCue} />
-    </>}
+  const supplemental = embedded && microSkill ? <>
+    <label className="micro-skill-picker">اختر فكرة للمهمّة
+      <select value={microSkill} onChange={event => setMicroChoice(event.target.value)}>
+        {skills?.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select>
+    </label>
+    <MicroActivity key={microSkill} skill={microSkill} send={request} cue={activityCue} />
   </> : null;
   const state = (node: Node) => stateLabels[node.state] ?? node.state;
   return <main data-world={world ?? 0} className={data.reduced ? 'reduce' : ''}>
@@ -260,6 +257,7 @@ function App({ data }: { data: Initial }) {
             </li>;
           })}
         </ol>
+        {active.id === 'visual_intelligence' && embedded && <CVTrainingPanel send={request} />}
         {busy && <p role="status">جارٍ فتح التحدي…</p>}
       </section>}
       {progress && scene && !practicing && <section className="question story">
