@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة المعلّم | لُبنى</title>
+  <link rel="stylesheet" href="./teacher-dashboard.css">
+</head>
+<body style="margin:0;background:#fffdf8">
+  <main id="app"></main>
+  <script type="module">
+    import { mountTeacherDashboard } from './teacher-dashboard-ui.js';
+    import { catalog } from './catalog.v1.js';
+    import { demoState } from './demo-data.js';
+    // Demo page only: labelled sample data kept on this device. In the app, data and every action go through FastAPI.
+    const KEY = 'lubna.t16.demo';
+    const fresh = () => demoState();
+    const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s?.classrooms ? s : fresh(); } catch { return fresh(); } };
+    const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* this visit only */ } };
+    const initial = fresh();
+    mountTeacherDashboard(document.getElementById('app'), {
+      catalog,
+      loadState: load,
+      saveState: save,
+      demo: { actors: [...initial.teachers, initial.studentActor], reset: fresh },
+    });
+  </script>
+</body>
+</html>
