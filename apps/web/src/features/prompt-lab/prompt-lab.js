@@ -46,18 +46,20 @@ export function gradeItem(content, lesson, itemId, answer) {
       return { correct: p.correct.includes(answer), answer };
     }
     case 'write': {
-      const evaluation = evaluatePrompt(answer, content.rubric);
+      const item = lesson.items.find((i) => i.id === itemId);
+      const evaluation = evaluatePrompt(answer, content.tasks[item.task], content.rubric);
       if (!evaluation.safety.ok) return { correct: false, blocked: evaluation.safety.reason, evaluation };
       return { correct: evaluation.complete, answer: summary(evaluation), evaluation };
     }
     case 'revise': {
-      const before = evaluatePrompt(lesson.before, content.rubric);
+      const task = content.tasks[lesson.task];
+      const before = evaluatePrompt(lesson.before, task, content.rubric);
       if (part === 'improve') {
-        const after = evaluatePrompt(answer, content.rubric);
+        const after = evaluatePrompt(answer, task, content.rubric);
         if (!after.safety.ok) return { correct: false, blocked: after.safety.reason, evaluation: after };
         return { correct: after.score > before.score, answer: summary(after), evaluation: after, before };
       }
-      const after = evaluatePrompt(answer.text, content.rubric);
+      const after = evaluatePrompt(answer.text, task, content.rubric);
       if (!after.safety.ok) return { correct: false, blocked: after.safety.reason };
       const j = gradeJustification(before, after, answer.chosen);
       return { correct: j.correct, reason: j.reason, answer: { chosen: [...(answer.chosen ?? [])].sort(), improved: j.improved } };
@@ -68,7 +70,12 @@ export function gradeItem(content, lesson, itemId, answer) {
 
 /** What we keep about a written prompt: which criteria it met, not the text itself. */
 function summary(evaluation) {
-  return { score: evaluation.score, max: evaluation.max, met: evaluation.criteria.filter((c) => c.met).map((c) => c.id) };
+  return {
+    score: evaluation.score,
+    max: evaluation.max,
+    met: evaluation.criteria.filter((c) => c.met).map((c) => c.id),
+    mismatch: evaluation.criteria.filter((c) => c.state === 'mismatch').map((c) => c.id),
+  };
 }
 
 /**

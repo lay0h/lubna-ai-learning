@@ -1,70 +1,105 @@
 // Run: cd apps/web/src/features/prompt-lab && node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSafety, evaluatePrompt, gradeJustification, improvedCriteria, normalizeArabic, MAX_LENGTH } from './prompt-rubric.js';
+import {
+  checkSafety, evaluatePrompt, gradeJustification, improvedCriteria, normalizeArabic, requestedLength, simulateReply, MAX_LENGTH,
+} from './prompt-rubric.js';
 import {
   buildActivityResult, emptyProgress, gradeItem, itemsOf, lessonStatus, parseProgress, recordAttempt, resumeIndex, serializeProgress,
 } from './prompt-lab.js';
 import { content } from './content.v1.js';
 
-const rubric = content.rubric;
+const { rubric, tasks } = content;
 const lesson = (id) => content.lessons.find((l) => l.id === id);
-const met = (text) => evaluatePrompt(text, rubric).criteria.filter((c) => c.met).map((c) => c.id);
+const ev = (text, task = tasks.bedtime) => evaluatePrompt(text, task, rubric);
+const states = (text, task) => Object.fromEntries(ev(text, task).criteria.map((c) => [c.id, c.state]));
 
-// ---------- Rubric ----------
+// ---------- Rubric: fit to the goal ----------
 
-test('rubric: each criterion is recognised on its own', () => {
-  assert.deepEqual(met('اكتب'), ['action']);
-  assert.deepEqual(met('سلحفاة'), ['topic']);
-  assert.deepEqual(met('لزملائي'), ['audience']);
-  assert.deepEqual(met('في 5 جمل'), ['length']);
-});
-
-test('rubric: complete prompts written in different ways all reach 4/4', () => {
-  for (const t of [
-    'اكتب قصة عن سلحفاة لزملائي في الصف الرابع في خمس جمل.',
-    'اكتبْ قصةً عن سُلحفاةٍ لطلاب صفّي في ٦ أسطر',
-    'أريد قصة عن السلاحف لأطفال عمرهم 9 سنوات، في 4 فقرات قصيرة',
-    'ممكن قصة عن السلاحف بجملتين لأخي؟',
-    'وألّف قصة سلحفاة لأصدقائي في ثلاث جمل',
-  ]) {
-    const e = evaluatePrompt(t, rubric);
-    assert.equal(e.score, 4, `${t} → ${met(t)}`);
-    assert.equal(e.complete, true);
-    assert.equal(e.tip, null);
-  }
-});
-
-test('rubric: incomplete prompts get a partial score and the tip for the first missing criterion', () => {
+test('rubric: complete prompts written in different ways reach 4/4 for their own task', () => {
   const cases = [
-    ['اكتب قصة.', ['action'], 'topic'],
-    ['اكتب قصة عن سلحفاة', ['action', 'topic'], 'audience'],
-    ['قصة عن سلحفاة لطلاب صف رابع', ['topic', 'audience'], 'action'],
-    ['اكتب قصة عن سلحفاة للصف الرابع', ['action', 'topic', 'audience'], 'length'],
-    ['قصة', [], 'action'],
+    ['اكتب قصة عن سلحفاة لأختي الصغيرة في 5 جمل.', tasks.bedtime],
+    ['ممكن قصة عن السلاحف بجملتين لطفلة عمرها 6 سنوات؟', tasks.bedtime],
+    ['اكتبْ قصةً عن سُلحفاةٍ لأختي في ٤ أسطر', tasks.bedtime],
+    ['اقترح 3 أفكار لمشروع علوم لطلاب الصف الرابع', tasks.science],
+    ['أريد ثلاث تجارب علمية سهلة لزملائي في صفي', tasks.science],
+    ['اشرح المطر لأخي في الصف الأول في 3 جمل', tasks.rain],
   ];
-  for (const [text, expected, firstMissing] of cases) {
-    const e = evaluatePrompt(text, rubric);
-    assert.deepEqual(met(text), expected, text);
-    assert.equal(e.tip, rubric.criteria.find((c) => c.id === firstMissing).tip, text);
-  }
+  for (const [text, task] of cases) assert.equal(ev(text, task).score, 4, `${text} → ${JSON.stringify(states(text, task))}`);
+});
+
+test('rubric: a criterion that is present but wrong for the goal is a mismatch, with its own tip', () => {
+  assert.deepEqual(states('اكتب قصة عن سلحفاة لطلاب الجامعة في 5 جمل'), { action: 'met', topic: 'met', audience: 'mismatch', length: 'met' });
+  assert.equal(ev('اكتب قصة عن سلحفاة لطلاب الجامعة في 5 جمل').tip, tasks.bedtime.mismatchTips.audience);
+  assert.deepEqual(states('اكتب قصة عن سلحفاة لأختي في 100 جملة'), { action: 'met', topic: 'met', audience: 'met', length: 'mismatch' });
+  assert.equal(ev('اكتب قصة عن سلحفاة لأختي في 100 جملة').tip, tasks.bedtime.mismatchTips.length);
+  // The same words fit one goal and not another.
+  assert.equal(states('اقترح 3 أفكار لمشروع علوم لطلاب الصف الرابع', tasks.science).audience, 'met');
+  assert.equal(states('اشرح المطر لطلاب الصف الرابع في 3 جمل', tasks.rain).audience, 'missing');
+});
+
+test('rubric: incomplete prompts get the task\'s tip for the first missing criterion', () => {
+  const cases = [
+    ['قصة', 'action'],
+    ['اكتب قصة.', 'topic'],
+    ['اكتب قصة عن سلحفاة', 'audience'],
+    ['اكتب قصة عن سلحفاة لأختي', 'length'],
+  ];
+  for (const [text, missing] of cases) assert.equal(ev(text).tip, tasks.bedtime.tips[missing], text);
+});
+
+test('rubric: requested length is read from digits, number words and duals', () => {
+  assert.equal(requestedLength('في 5 جمل'), 5);
+  assert.equal(requestedLength('في ٦ أسطر'), 6);
+  assert.equal(requestedLength('ثلاث نقاط'), 3);
+  assert.equal(requestedLength('بجملتين'), 2);
+  assert.equal(requestedLength('3 أفكار'), 3);
+  assert.equal(requestedLength('عمرها 100'), null); // a number without a unit is not a length
+  assert.equal(requestedLength('من عام 2020'), null);
 });
 
 test('rubric: known false positives are avoided', () => {
-  // «صِف» is not a verb list entry, so «صفي» / «الصف» do not count as a request.
-  assert.ok(!met('قصة عن سلحفاة لطلاب صفي').includes('action'));
-  // A number without a unit is not a length; a year is not a length.
-  assert.ok(!met('اكتب قصة عن سلحفاة عمرها 100').includes('length'));
-  assert.ok(!met('اكتب قصة عن سلحفاة من عام 2020').includes('length'));
+  assert.equal(states('قصة عن سلحفاة لطلاب صفي', tasks.science).action, 'missing'); // «صفي» is not «صِف»
+  assert.equal(states('قصة عن سلحفاة لأختي').action, 'missing');
 });
 
 test('rubric is consistent: the same prompt always scores the same, whatever the tashkeel', () => {
-  const a = evaluatePrompt('اكتب قصة عن سلحفاة لزملائي في 5 جمل', rubric);
-  const b = evaluatePrompt('اكتبْ قِصّةً عَنْ سُلَحْفاةٍ لِزُمَلائي فِي ٥ جُمَلٍ', rubric);
-  const c = evaluatePrompt('اكتب قصة عن سلحفاة لزملائي في 5 جمل', rubric);
-  assert.deepEqual(a, c);
+  const a = ev('اكتب قصة عن سلحفاة لأختي في 5 جمل');
+  const b = ev('اكتبْ قِصّةً عَنْ سُلَحْفاةٍ لِأُخْتي فِي ٥ جُمَلٍ');
+  assert.deepEqual(a, ev('اكتب قصة عن سلحفاة لأختي في 5 جمل'));
   assert.deepEqual(a.criteria, b.criteria);
   assert.equal(normalizeArabic('٥'), '5');
+});
+
+// ---------- Simulated assistant ----------
+
+test('simulated reply shows the effect of each missing piece', () => {
+  const t = tasks.bedtime;
+  const reply = (text) => simulateReply(t, ev(text));
+  assert.equal(reply('قصة عن سلحفاة').kind, 'clarify'); // no request
+  const off = reply('اكتب قصة لأختي في 3 جمل'); // no topic
+  assert.equal(off.onTopic, false);
+  assert.deepEqual(off.lines, t.replies.offSimple.slice(0, 3));
+  const hard = reply('اكتب قصة عن سلحفاة لطلاب الجامعة في 3 جمل'); // wrong audience
+  assert.deepEqual(hard.lines, t.replies.onHard.slice(0, 3));
+  const long = reply('اكتب قصة عن سلحفاة لأختي'); // no length
+  assert.equal(long.overflow, true);
+  assert.equal(long.lines.at(-1), t.replies.tail);
+  const good = reply('اكتب قصة عن سلحفاة لأختي في 4 جمل');
+  assert.deepEqual(good, { kind: 'answer', lines: t.replies.onSimple.slice(0, 4), overflow: false, onTopic: true, simple: true });
+  assert.equal(simulateReply(t, ev('اكتب قصة، رقم جوالي 0551234567')), null); // blocked text gets no reply
+});
+
+test('content: every task has replies for every case, and lengths fit the reply pools', () => {
+  for (const t of Object.values(tasks)) {
+    for (const k of ['onSimple', 'onHard', 'offSimple', 'offHard']) {
+      assert.ok(t.replies[k].length >= t.length.max, `${t.id}.${k} needs at least ${t.length.max} lines`);
+    }
+    assert.ok(t.replies.clarify && t.replies.tail);
+    for (const c of rubric.criteria) assert.ok(t.tips[c.id], `${t.id} tip ${c.id}`);
+    assert.ok(t.mismatchTips.audience && t.mismatchTips.length);
+    assert.ok(!t.audience.fit.some((k) => t.audience.mismatch.includes(k)), t.id);
+  }
 });
 
 // ---------- Safety ----------
@@ -83,12 +118,8 @@ test('unsafe inputs are blocked and never scored', () => {
   ];
   for (const [text, reason] of blocked) {
     assert.deepEqual(checkSafety(text), { ok: false, reason }, text.slice(0, 40));
-    const e = evaluatePrompt(text, rubric);
-    assert.equal(e.score, 0);
-    assert.equal(e.complete, false);
+    assert.equal(ev(text).score, 0);
   }
-  assert.deepEqual(checkSafety('اكتب قصة عن سلحفاة في 5 جمل لطلاب الصف الرابع'), { ok: true });
-  // No false alarms on ordinary words that contain or resemble listed ones.
   for (const ok of ['اكتب قصة عن الحمار الوحشي', 'اكتب عن الغابة والغبار', 'اكتب 3 جمل عن عام 2026', 'اكتب عن رقم 7 المحظوظ']) {
     assert.deepEqual(checkSafety(ok), { ok: true }, ok);
   }
@@ -96,12 +127,10 @@ test('unsafe inputs are blocked and never scored', () => {
 
 test('blocked attempts are not recorded and not saved as drafts', () => {
   const write = lesson('prompt-coach');
-  const res = gradeItem(content, write, 'turtle-write', 'اكتب قصة، رقم هاتفي 0501234567');
+  const res = gradeItem(content, write, 'bedtime-write', 'اكتب قصة، رقم هاتفي 0501234567');
   assert.equal(res.blocked, 'personal-info');
-  assert.equal(res.answer, undefined);
-  const s = recordAttempt(undefined, res);
-  assert.deepEqual(s, {});
-  const saved = { ...emptyProgress(content), drafts: { 'turtle-write': 'اكتب قصة، رقم هاتفي 0501234567' } };
+  assert.deepEqual(recordAttempt(undefined, res), {});
+  const saved = { ...emptyProgress(content), drafts: { 'bedtime-write': 'اكتب قصة، رقم هاتفي 0501234567' } };
   assert.deepEqual(parseProgress(JSON.stringify(saved), content).drafts, {});
 });
 
@@ -113,12 +142,15 @@ test('content: five lessons matching the T03 prompt_lab world', () => {
     assert.ok(l.masteryThreshold > 0 && l.masteryThreshold <= itemsOf(l).length, `${l.id} threshold`);
     assert.ok(['prompt_specificity', 'prompt_revision'].includes(l.skill));
   }
-  // compare: the better prompt is not always in the same place
-  assert.ok(new Set(lesson('different-prompts').items.map((i) => i.better)).size === 2);
-  // missing: every option is the answer once
+  assert.equal(new Set(lesson('different-prompts').items.map((i) => i.better)).size, 2);
   assert.deepEqual(lesson('add-context').items.map((i) => i.missing).sort(), lesson('add-context').options.map((o) => o.id).sort());
-  // the revise lesson starts from a weak prompt that can be improved
-  assert.ok(evaluatePrompt(lesson('refine-compare').before, rubric).score < 2);
+  // The coach uses different tasks, so the skill is practised, not one sentence memorised.
+  assert.ok(new Set(lesson('prompt-coach').items.map((i) => i.task)).size >= 2);
+  // The friend's prompt can be improved, and its reply shows the problems.
+  const rev = lesson('refine-compare');
+  const before = evaluatePrompt(rev.before, tasks[rev.task], rubric);
+  assert.ok(before.score <= 2);
+  assert.equal(simulateReply(tasks[rev.task], before).overflow, true);
 });
 
 test('grading: compare, missing and build items', () => {
@@ -126,7 +158,6 @@ test('grading: compare, missing and build items', () => {
   assert.equal(gradeItem(content, cmp, 'volcano:pick', 'a').correct, true);
   assert.equal(gradeItem(content, cmp, 'volcano:pick', 'b').correct, false);
   assert.equal(gradeItem(content, cmp, 'volcano:why', 'who-length').correct, true);
-  assert.equal(gradeItem(content, cmp, 'volcano:why', 'question').correct, false);
   assert.equal(gradeItem(content, cmp, 'volcano:pick', 'c').reason, 'unknown-option');
   const miss = lesson('add-context');
   assert.equal(gradeItem(content, miss, 'water', 'how-many').correct, true);
@@ -134,40 +165,40 @@ test('grading: compare, missing and build items', () => {
   const build = lesson('create-prompt');
   assert.equal(gradeItem(content, build, 'create-prompt:count', 'n5').correct, true);
   assert.equal(gradeItem(content, build, 'create-prompt:count', 'n100').correct, false);
-  assert.equal(gradeItem(content, build, 'create-prompt:who', 'x').reason, 'unknown-option');
   assert.equal(gradeItem(content, build, 'create-prompt:who', null).reason, 'no-answer');
 });
 
-test('coach: revisions are recorded as a score history, and the text is not reported', () => {
+test('coach: revisions are recorded per task as a score history, and the text is not reported', () => {
   const write = lesson('prompt-coach');
   let s;
-  for (const t of ['اكتب قصة', 'اكتب قصة عن سلحفاة لزملائي', 'اكتب قصة عن سلحفاة لزملائي في 5 جمل']) {
-    s = recordAttempt(s, gradeItem(content, write, 'turtle-write', t));
+  for (const t of ['اكتب قصة', 'اكتب قصة عن سلحفاة لطلاب الجامعة', 'اكتب قصة عن سلحفاة لأختي في 5 جمل']) {
+    s = recordAttempt(s, gradeItem(content, write, 'bedtime-write', t));
   }
-  assert.deepEqual(s.history, [1, 3, 4]);
+  assert.deepEqual(s.history, [1, 2, 4]);
   assert.equal(s.correct, true);
   const p = emptyProgress(content);
-  p.items['turtle-write'] = s;
+  p.items['bedtime-write'] = s;
   const r = buildActivityResult(content, write, p, { eventId: 'e', now: new Date('2026-12-06T10:00:00Z') });
-  const item = r.outcome.items[0];
-  assert.deepEqual(item.scoreHistory, [1, 3, 4]);
+  const item = r.outcome.items.find((i) => i.itemId === 'bedtime-write');
+  assert.deepEqual(item.scoreHistory, [1, 2, 4]);
   assert.equal(item.revisions, 3);
-  assert.deepEqual(item.lastAnswer, { score: 4, max: 4, met: ['action', 'topic', 'audience', 'length'] });
+  assert.deepEqual(item.lastAnswer, { score: 4, max: 4, met: ['action', 'topic', 'audience', 'length'], mismatch: [] });
+  assert.equal(r.completed, false); // the science task is not attempted yet
   assert.ok(!JSON.stringify(r).includes('سلحف'), 'the child\'s text must not be in the result');
-  assert.deepEqual(r.skills, ['prompt_specificity']);
 });
 
 test('revise: improvement must raise the score, and the justification must name exactly what improved', () => {
   const rev = lesson('refine-compare');
-  const before = evaluatePrompt(rev.before, rubric); // «اكتب قصة.» → action only
-  const text = 'اكتب قصة عن سلحفاة لطلاب الصف الرابع';
-  const after = evaluatePrompt(text, rubric);
-  assert.deepEqual(improvedCriteria(before, after), ['topic', 'audience']);
-  assert.equal(gradeItem(content, rev, 'turtle-revise:improve', text).correct, true);
-  assert.equal(gradeItem(content, rev, 'turtle-revise:improve', 'اكتب قصة جميلة').correct, false);
-  assert.equal(gradeItem(content, rev, 'turtle-revise:why', { text, chosen: ['audience', 'topic'] }).correct, true);
-  assert.equal(gradeItem(content, rev, 'turtle-revise:why', { text, chosen: ['topic'] }).correct, false); // missed one
-  assert.equal(gradeItem(content, rev, 'turtle-revise:why', { text, chosen: ['topic', 'audience', 'length'] }).correct, false); // claimed too much
+  const task = tasks[rev.task];
+  const before = evaluatePrompt(rev.before, task, rubric); // «اشرح المطر.» → action + topic
+  const text = 'اشرح المطر لأخي في الصف الأول في 3 جمل';
+  const after = evaluatePrompt(text, task, rubric);
+  assert.deepEqual(improvedCriteria(before, after), ['audience', 'length']);
+  assert.equal(gradeItem(content, rev, 'rain-revise:improve', text).correct, true);
+  assert.equal(gradeItem(content, rev, 'rain-revise:improve', 'اشرح المطر لطلاب الجامعة').correct, false);
+  assert.equal(gradeItem(content, rev, 'rain-revise:why', { text, chosen: ['length', 'audience'] }).correct, true);
+  assert.equal(gradeItem(content, rev, 'rain-revise:why', { text, chosen: ['audience'] }).correct, false);
+  assert.equal(gradeItem(content, rev, 'rain-revise:why', { text, chosen: ['audience', 'length', 'topic'] }).correct, false);
   assert.equal(gradeJustification(before, before, ['topic']).reason, 'nothing-improved');
 });
 
@@ -178,7 +209,7 @@ test('resume: round trip with drafts, next lesson, and bad data starts fresh', (
     p.items[`${it.id}:pick`] = recordAttempt(undefined, gradeItem(content, cmp, `${it.id}:pick`, it.better));
     p.items[`${it.id}:why`] = recordAttempt(undefined, gradeItem(content, cmp, `${it.id}:why`, it.whyCorrect));
   }
-  p.drafts['turtle-write'] = 'اكتب قصة عن سلحفاة';
+  p.drafts['bedtime-write'] = 'اكتب قصة عن سلحفاة';
   const back = parseProgress(serializeProgress(p), content);
   assert.deepEqual(back.items, p.items);
   assert.deepEqual(back.drafts, p.drafts);

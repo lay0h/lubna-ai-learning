@@ -1,6 +1,6 @@
-// T12 — Prompt Lab: rule-based Arabic prompt rubric and input safety (no DOM, no AI model).
-// The rubric scores what the CHILD wrote against explicit rules. No model output is used as ground truth.
-// Rules are deliberately generous and simple; teachers should review edge cases (see README).
+// T12 — Prompt Lab: rule-based Arabic prompt rubric, input safety and the simulated assistant (no DOM, no AI model).
+// The rubric scores what the CHILD wrote against the task's goal. No model output is used as ground truth.
+// Rules are deliberately simple; teachers should review edge cases (see README).
 
 const TASHKEEL = /[ً-ٰٟۖ-ۭ]/g;
 const TATWEEL = /ـ/g;
@@ -18,7 +18,7 @@ export function normalizeArabic(text) {
     .replace(/[٠-٩]/g, (d) => String(ARABIC_INDIC.indexOf(d)));
 }
 
-/** Words without punctuation, normalised. A leading و or ف joined to a word is also kept as a variant. */
+/** Words without punctuation, normalised. */
 export function words(text) {
   return normalizeArabic(text)
     .split(/[\s.,!?؟،؛:«»"'()\[\]{}\-–—…]+/)
@@ -26,7 +26,7 @@ export function words(text) {
 }
 
 const stripConj = (w) => (w.length > 3 && /^[وف]/.test(w) ? w.slice(1) : w);
-/** Variants of a word without one leading و / ف / ب / ل (e.g. «بجملتين» → «جملتين»). */
+/** The word and, if it has one, the word without a joined و / ف / ب / ل («بجملتين» → «جملتين»). */
 const variants = (w) => [w, ...(w.length > 3 && /^[وفبل]/.test(w) ? [w.slice(1)] : [])];
 
 // ---------- Safety ----------
@@ -39,8 +39,8 @@ const UNKIND_WORDS = ['غبي', 'غبيه', 'اغبياء', 'اكرهك', 'تا�
 
 /**
  * Check a prompt before it is graded or saved.
- * Returns { ok: true } or { ok: false, reason } where reason is
- * 'empty' | 'too-long' | 'personal-info' | 'unkind'. Blocked text is never stored.
+ * Returns { ok: true } or { ok: false, reason }: 'empty' | 'too-long' | 'personal-info' | 'unkind'.
+ * Blocked text is never stored.
  */
 export function checkSafety(text) {
   const raw = String(text ?? '').trim();
@@ -56,48 +56,60 @@ export function checkSafety(text) {
   return { ok: true };
 }
 
-// ---------- Rubric ----------
+// ---------- Length ----------
 
-const NUMBER_WORDS = ['واحد', 'واحده', 'اثنين', 'اثنتين', 'اثنان', 'ثلاث', 'ثلاثه', 'اربع', 'اربعه', 'خمس', 'خمسه', 'ست', 'سته', 'سبع', 'سبعه', 'ثمان', 'ثماني', 'ثمانيه', 'تسع', 'تسعه', 'عشر', 'عشره'];
-const UNIT_STEMS = ['جمل', 'سطر', 'اسطر', 'سطور', 'فقر', 'كلم', 'نقط', 'افكار', 'فكر', 'خطو', 'اسم', 'اسماء', 'سؤال', 'اسئله'];
-const DUAL = ['جملتين', 'سطرين', 'فقرتين', 'كلمتين', 'نقطتين', 'فكرتين', 'خطوتين', 'اسمين', 'سؤالين'];
+const NUMBER_WORDS = {
+  واحد: 1, واحده: 1, اثنين: 2, اثنتين: 2, اثنان: 2, ثلاث: 3, ثلاثه: 3, اربع: 4, اربعه: 4, خمس: 5, خمسه: 5,
+  ست: 6, سته: 6, سبع: 7, سبعه: 7, ثمان: 8, ثماني: 8, ثمانيه: 8, تسع: 9, تسعه: 9, عشر: 10, عشره: 10,
+};
+const UNIT_STEMS = ['جمل', 'سطر', 'اسطر', 'سطور', 'فقر', 'كلم', 'نقط', 'نقاط', 'افكار', 'فكر', 'خطو', 'اسم', 'اسماء', 'سؤال', 'اسئله', 'مشاريع', 'تجارب'];
+const DUAL = ['جملتين', 'سطرين', 'فقرتين', 'كلمتين', 'نقطتين', 'فكرتين', 'خطوتين', 'اسمين', 'سؤالين', 'تجربتين'];
 
-const isNumber = (w) => /^\d+$/.test(w) || NUMBER_WORDS.includes(w);
+const numberValue = (w) => (/^\d+$/.test(w) ? Number(w) : NUMBER_WORDS[w] ?? null);
 const isUnit = (w) => UNIT_STEMS.some((u) => w.startsWith(u) || w.startsWith('ب' + u) || w.startsWith('في' + u));
 
-/** Criterion checks. Each gets the normalised words and the normalised text. */
-const CHECKS = {
-  /** Starts the request with a verb that says what to do. */
-  action: (ws, _norm, rule) => ws.some((w) => rule.verbs.some((v) => stripConj(w).startsWith(v))),
-  /** Mentions the topic of the task. */
-  topic: (_ws, norm, rule) => rule.keywords.some((k) => norm.includes(k)),
-  /** Says who the answer is for. */
-  audience: (_ws, norm, rule) => rule.keywords.some((k) => norm.includes(k)),
-  /** Gives a measurable length: a number before a unit (5 جمل، ثلاث نقاط) or a dual (جملتين). */
-  length: (ws) => ws.some((w, i) => (isNumber(w) && ws.slice(i + 1, i + 3).some(isUnit)) || variants(w).some((v) => DUAL.includes(v))),
-};
+/** The requested length as a number («في 5 جمل» → 5, «بجملتين» → 2), or null when none is given. */
+export function requestedLength(text) {
+  const ws = words(text);
+  for (let i = 0; i < ws.length; i++) {
+    const n = numberValue(ws[i]);
+    if (n != null && ws.slice(i + 1, i + 3).some(isUnit)) return n;
+    if (variants(ws[i]).some((v) => DUAL.includes(stripConj(v)))) return 2;
+  }
+  return null;
+}
+
+// ---------- Rubric ----------
 
 /**
- * Score a prompt against a rubric: { criteria: [{ id, label, tip, ...rule }] }.
- * Returns { safety, criteria: [{ id, met }], score, max, complete, tip }.
+ * Score a prompt against a task's goal.
+ * Each criterion is 'met', 'missing', or 'mismatch' (present but wrong for this goal, such as
+ * «لطلاب الجامعة» when the story is for a little sister, or «100 جملة» for a bedtime story).
+ * Returns { safety, criteria: [{ id, state, met }], score, max, complete, tip, length }.
  * Pure and deterministic: the same text always gets the same result.
  */
-export function evaluatePrompt(text, rubric) {
+export function evaluatePrompt(text, task, rubric) {
   const safety = checkSafety(text);
-  const max = rubric.criteria.length;
+  const ids = rubric.criteria.map((c) => c.id);
+  const max = ids.length;
   if (!safety.ok) {
-    return { safety, criteria: rubric.criteria.map((c) => ({ id: c.id, met: false })), score: 0, max, complete: false, tip: null };
+    return { safety, criteria: ids.map((id) => ({ id, state: 'missing', met: false })), score: 0, max, complete: false, tip: null, length: null };
   }
   const ws = words(text);
   const norm = normalizeArabic(text);
-  const criteria = rubric.criteria.map((c) => {
-    const check = CHECKS[c.id];
-    if (!check) throw new Error(`Unknown criterion ${c.id}`);
-    return { id: c.id, met: Boolean(check(ws, norm, c)) };
-  });
+  const has = (list) => list.some((k) => norm.includes(k));
+  const length = requestedLength(text);
+  const state = {
+    action: ws.some((w) => rubric.verbs.some((v) => stripConj(w).startsWith(v))) ? 'met' : 'missing',
+    topic: has(task.topic) ? 'met' : 'missing',
+    audience: has(task.audience.mismatch) ? 'mismatch' : has(task.audience.fit) ? 'met' : 'missing',
+    length: length == null ? 'missing' : length >= task.length.min && length <= task.length.max ? 'met' : 'mismatch',
+  };
+  const criteria = ids.map((id) => ({ id, state: state[id], met: state[id] === 'met' }));
   const score = criteria.filter((c) => c.met).length;
-  const firstMissing = rubric.criteria.find((c, i) => !criteria[i].met);
-  return { safety, criteria, score, max, complete: score === max, tip: firstMissing ? firstMissing.tip : null };
+  const first = criteria.find((c) => !c.met);
+  const tip = !first ? null : first.state === 'mismatch' ? task.mismatchTips[first.id] : task.tips[first.id];
+  return { safety, criteria, score, max, complete: score === max, tip, length };
 }
 
 /** Criteria met after a revision that were not met before (what the child actually improved). */
@@ -111,4 +123,28 @@ export function gradeJustification(before, after, chosenIds) {
   if (improved.length === 0) return { correct: false, reason: 'nothing-improved', improved };
   const chosen = [...new Set(chosenIds ?? [])].sort();
   return { correct: JSON.stringify(chosen) === JSON.stringify([...improved].sort()), improved };
+}
+
+// ---------- Simulated assistant ----------
+
+/**
+ * Build the pre-written "assistant reply" a prompt would get, so the child can SEE what each
+ * missing piece does. Nothing is generated: every sentence is authored in the task content.
+ * - no request verb  → the assistant asks what to do
+ * - no topic         → the reply is about another topic
+ * - audience missing or wrong → hard words
+ * - length missing or unreasonable → the whole long text plus a "goes on and on" line
+ * Returns { kind: 'clarify' | 'answer', lines: string[], overflow: boolean, onTopic, simple }.
+ */
+export function simulateReply(task, evaluation) {
+  if (!evaluation.safety.ok) return null;
+  const s = Object.fromEntries(evaluation.criteria.map((c) => [c.id, c.state]));
+  if (s.action !== 'met') return { kind: 'clarify', lines: [task.replies.clarify], overflow: false, onTopic: false, simple: true };
+  const onTopic = s.topic === 'met';
+  const simple = s.audience === 'met';
+  const pool = task.replies[onTopic ? (simple ? 'onSimple' : 'onHard') : (simple ? 'offSimple' : 'offHard')];
+  if (s.length === 'met') {
+    return { kind: 'answer', lines: pool.slice(0, Math.min(evaluation.length, pool.length)), overflow: false, onTopic, simple };
+  }
+  return { kind: 'answer', lines: [...pool, task.replies.tail], overflow: true, onTopic, simple };
 }

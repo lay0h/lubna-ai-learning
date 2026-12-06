@@ -172,3 +172,19 @@
 .prompt-lab .check input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
 .prompt-lab .finish { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
 .prompt-lab .finish .summary { flex-basis: 100%; margin: 0; }
+
+/* v2: simulated assistant reply */
+.prompt-lab .reply { margin-top: .9rem; background: #fff; border: 2px solid #e2c86a; border-radius: 16px; padding: .6rem .9rem; }
+.prompt-lab .reply-who { margin: 0 0 .2rem; font-weight: 800; color: #7a5d00; }
+.prompt-lab .reply-body p { margin: .1rem 0; }
+.prompt-lab .reply.long .reply-body { max-height: 9.5rem; overflow: auto; border-bottom: 2px dashed #e2c86a; padding-bottom: .3rem; }
+.prompt-lab .reply-notes { margin: .4rem 0 0; font-weight: 700; color: var(--try); }
+.prompt-lab .checklist li.mismatch { color: #b42318; }
+.prompt-lab .checklist li.mismatch .mark { color: #b42318; }
+.prompt-lab .checklist li.met .mark { color: var(--ok); }
+.prompt-lab .checklist li.missing { color: var(--muted); }
+.prompt-lab .friend { margin: 0 0 .4rem; }
+.prompt-lab .before-reply { margin-bottom: .6rem; }
+.prompt-lab .before-reply summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent); }
+.prompt-lab .before-reply .reply { margin-top: .2rem; }
+.prompt-lab .closing { margin: 1rem 0 0; background: #ecfdf5; border: 1px solid #86efac; border-radius: 12px; padding: .5rem .8rem; font-weight: 700; }

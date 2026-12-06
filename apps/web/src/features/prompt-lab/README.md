@@ -7,29 +7,41 @@ Five short Grade 4 lessons where students learn to write clear Arabic prompts fo
 | 1 | نفس المهمة، أوامر مختلفة (`different-prompts`) | Sees two prompts for the same goal, each with a labelled example answer. Picks the better one, then says why. | `prompt_specificity` | 5 / 6 |
 | 2 | أضف السياق (`add-context`) | Says what a vague prompt is missing: لمن؟ / كم؟ / عن ماذا؟ / بأي شكل؟ | `prompt_specificity` | 3 / 4 |
 | 3 | اصنع أمرك (`create-prompt`) | Builds a prompt from pieces (count, topic, audience, format) and sees it as a sentence. | `prompt_specificity` | 3 / 4 |
-| 4 | مدرب الأوامر (`prompt-coach`) | Writes a prompt for a task. The coach checks four criteria and gives one tip at a time. Every revision is recorded as a score history (for example 1/4 ← 3/4 ← 4/4). | `prompt_specificity` | all 4 criteria |
-| 5 | حسّن وقارن (`refine-compare`) | Improves a friend's weak prompt, sees before and after side by side, then ticks exactly what the revision added. | `prompt_revision` | 2 / 2 |
+| 4 | مدرب الأوامر (`prompt-coach`) | Writes a prompt for **two different tasks** (a bedtime story, science-project ideas). After each send, they **see the reply a simulated assistant would give**, plus the coach's checklist and one tip. They revise until the reply fits the goal. Every revision is recorded (for example 1/4 ← 2/4 ← 4/4). | `prompt_specificity` | both tasks 4/4 |
+| 5 | حسّن وقارن (`refine-compare`) | Sees a friend's weak prompt («اشرح المطر.») **and its long, hard reply**. Improves the prompt, sees the new reply and both checklists side by side, then ticks exactly what the revision added. Ends with a reminder from T11: check the reply even when the prompt is good. | `prompt_revision` | 2 / 2 |
 
 The issue asks for two measurable skills. `prompt_specificity` means identifying or adding useful constraints. `prompt_revision` means justifying how a revision addresses the task, which lesson 5 scores: the student must name **exactly** the criteria their revision added, no more and no fewer.
 
-## No AI model, by design
+## Why a simulated assistant (version 1.1)
 
-- The coach is a **rule-based rubric** (`prompt-rubric.js`). It scores what the child wrote, never a model's output. The page tells the student this.
-- Lesson 1's example answers are **pre-authored by the team** and labelled as such.
-- If an approved LLM integration is added later, its output must be labelled, must never be used for grading, and provider failures must leave the lesson usable. That case is listed in the issue's testing requirements.
+Version 1.0's coach only showed ✓ marks. Children improve prompts because they **see what went wrong in the reply**, so lessons 4–5 now show a reply that changes with the prompt:
 
-## The rubric
+| What the prompt is missing | What the reply does |
+|---|---|
+| a request (no «اكتب» / «اشرح» …) | the assistant asks what to do |
+| the topic | the reply is about something else (a car, party games, the Sun) |
+| who it is for, or the wrong audience | hard, encyclopaedic words |
+| the length, or an unreasonable length | the whole long text, ending with «… وتستمر صفحات وصفحات» |
+| nothing | a short, simple reply with exactly the number of lines asked for |
 
-Four criteria for the lesson 4–5 task (a turtle story for Grade 4 classmates):
+**Nothing is generated.** Every line is pre-written in `content.v1.js` (`tasks.*.replies`), and `simulateReply()` only chooses which lines to show. Each reply is labelled as a pre-written teaching example. The coach still grades the child's prompt, never the reply.
 
-| Criterion | Recognised when the prompt… | Examples |
+## The rubric: fit to the goal
+
+Four criteria, each **met**, **missing** or **mismatch** (present but wrong for this goal):
+
+| Criterion | Met when the prompt… | Mismatch when… |
 |---|---|---|
-| الطلب (`action`) | contains a request verb or a polite request word | اكتب، اشرح، اقترح، ألّف، أريد، ممكن |
-| الموضوع (`topic`) | mentions the topic | سلحفاة، السلاحف |
-| لمن (`audience`) | says who it is for | لزملائي، لطلاب الصف الرابع، للصف، لأخي، لأطفال عمرهم 9 سنوات |
-| الطول (`length`) | gives a number followed by a unit, or a dual | في 5 جمل، ثلاث نقاط، ٦ أسطر، بجملتين |
+| الطلب (`action`) | contains a request verb or polite request word (اكتب، اشرح، اقترح، ألّف، أريد، ممكن…) | — |
+| الموضوع (`topic`) | mentions the task's topic (سلحفاة / علوم، تجارب / المطر) | — |
+| لمن (`audience`) | names someone who fits the goal (لأختي الصغيرة / لطلاب الصف الرابع / لأخي في الصف الأول) | it names the wrong audience (لطلاب الجامعة، للكبار، للعلماء) |
+| الطول (`length`) | asks for a number of lines, sentences or ideas within the task's range (in 5 جمل، ثلاث نقاط، بجملتين، 3 أفكار) | the number is out of range (100 جملة) |
 
-Matching ignores tashkeel, tatweel, hamza forms, ى/ي and ة/ه, using the same normaliser as T09, so the same prompt always gets the same score. The rules are deliberately generous and simple. Known limits: synonyms outside the lists are missed, and the rubric checks that a constraint is present, not whether it is sensible. Teachers should review edge cases. Tests cover the false positives found so far: «صفي» is not a verb, a bare number is not a length, and «حمار وحشي» is not an insult.
+Keywords live in each task, because what "fits" depends on the goal: «لطلاب الصف الرابع» fits the science task but not the rain explanation for a first-grader. Tips are task-specific, and a mismatch gets its own tip («هل هذا مناسب لأختك الصغيرة؟»).
+
+Matching ignores tashkeel, tatweel, hamza forms, ى/ي and ة/ه, using the same normaliser as T09, so the same prompt always gets the same result. Known limits: synonyms outside the lists are missed, and a prompt can tick every box while reading awkwardly. The reply still looks right in that case, as a real assistant would understand it. Teachers should review edge cases. Tests cover the false positives found so far: «صفي» is not a verb, a bare number or a year is not a length, and «حمار وحشي» is not an insult.
+
+If an approved LLM integration is added later, its output must be labelled, must never be used for grading, and provider failures must leave the lesson usable (the simulated replies are a ready fallback).
 
 ## Safety and minimal storage
 
@@ -42,9 +54,9 @@ Matching ignores tashkeel, tatweel, hamza forms, ى/ي and ة/ه, using the same
 
 | File | What it is |
 |---|---|
-| `prompt-rubric.js` | Arabic normalisation, safety check, rubric scoring and revision justification. No DOM. |
+| `prompt-rubric.js` | Arabic normalisation, safety check, rubric scoring (met / missing / mismatch), requested length, revision justification and the simulated reply. No DOM. |
 | `prompt-lab.js` | Items per lesson, grading, resume and activity results. No DOM. |
-| `content.v1.js` | Versioned lessons, the rubric (criteria, keywords and tips) and safety messages. The Arabic needs teacher review. |
+| `content.v1.js` | Versioned lessons, the rubric, three writing tasks (keywords, tips and pre-written replies) and safety messages. The Arabic needs teacher review. |
 | `prompt-lab-ui.js` | Prototype browser UI: `mountPromptLab(root, { content, onResult, storage })`. One step on screen at a time. |
 | `prompt-lab.css` | Styles scoped under `.prompt-lab`. |
 | `index.html` | Standalone demo page. |

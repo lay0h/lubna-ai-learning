@@ -2,7 +2,8 @@
 // Usage: mountPromptLab(root, { content, onResult, storage })
 // Results go to onResult and a window "lubna:activity-result" event (one per lesson).
 // storage: { get(): string|null, set(string) }. Defaults to localStorage; T03 can pass its own.
-// No AI model is called. Lesson 1 shows pre-authored, labelled example answers only.
+// No AI model is called. Lesson 1 shows pre-authored example answers; lessons 4–5 show a
+// "simulated assistant" that picks pre-written replies depending on what the prompt contains.
 
 import {
   buildActivityResult,
@@ -14,7 +15,7 @@ import {
   resumeIndex,
   serializeProgress,
 } from './prompt-lab.js';
-import { MAX_LENGTH, evaluatePrompt, improvedCriteria } from './prompt-rubric.js';
+import { MAX_LENGTH, evaluatePrompt, improvedCriteria, simulateReply } from './prompt-rubric.js';
 
 const STORAGE_KEY = 'lubna.prompt-lab.progress';
 
@@ -77,17 +78,32 @@ export function mountPromptLab(root, { content, onResult, storage = localStore()
     }));
   }
 
-  /** Checklist of rubric criteria: ✓ met, ○ not yet. */
+  /** Checklist of rubric criteria: ✓ met, ✗ present but wrong for the goal, ○ missing. */
   function checklist(evaluation, caption) {
+    const words = { met: '', mismatch: ' (غير مناسب)', missing: ' (ينقص)' };
+    const marks = { met: '✓', mismatch: '✗', missing: '○' };
     return el('div', { class: 'checklist' }, [
       caption ? el('p', { class: 'checklist-cap', text: caption }) : null,
       el('ul', {}, rubric.criteria.map((c, i) => {
-        const met = evaluation?.criteria[i]?.met;
-        return el('li', { class: met ? 'met' : 'not-met' }, [
-          el('span', { class: 'mark', 'aria-hidden': 'true', text: met ? '✓' : '○' }),
-          `${c.label}${met ? '' : ' (ينقص)'}`,
-        ]);
+        const state = evaluation?.criteria[i]?.state ?? 'missing';
+        return el('li', { class: state }, [el('span', { class: 'mark', 'aria-hidden': 'true', text: marks[state] }), c.label + words[state]]);
       })),
+    ]);
+  }
+
+  /** The simulated assistant's reply, clearly labelled as pre-written. */
+  function replyBubble(task, evaluation, who = 'المساعد الذكي') {
+    const r = simulateReply(task, evaluation);
+    if (!r) return null;
+    const notes = [];
+    if (r.kind === 'answer' && !r.onTopic) notes.push('الموضوع غير الذي أردته!');
+    if (r.kind === 'answer' && !r.simple) notes.push('الكلمات صعبة.');
+    if (r.overflow) notes.push('الرد طويل جدًا.');
+    return el('div', { class: `reply${r.overflow ? ' long' : ''}` }, [
+      el('p', { class: 'reply-who', text: `${who}:` }),
+      el('div', { class: 'reply-body' }, r.lines.map((l) => el('p', { text: l }))),
+      notes.length ? el('p', { class: 'reply-notes', text: `لاحظ: ${notes.join(' ')}` }) : null,
+      el('p', { class: 'example-label', text: content.replyLabel }),
     ]);
   }
 
@@ -272,53 +288,58 @@ export function mountPromptLab(root, { content, onResult, storage = localStore()
     return { area, node: el('div', { class: 'input-wrap' }, [el('label', { for: id, class: 'ask', text: label }), area]) };
   }
 
-  // 4. Prompt coach: write, get rubric feedback, revise
-  function renderWrite(index) {
+  // 4. Prompt coach: write, see the (simulated) reply, revise until the reply fits the goal
+  function renderWrite(index, step) {
     const lesson = content.lessons[index];
-    const itemId = lesson.items[0].id;
-    const s = progress.items[itemId];
-    const box = promptBox('coach-input', progress.drafts[itemId], 'اكتب أمرك للمساعد الذكي:');
+    const k = step ?? Math.max(0, lesson.items.findIndex((i) => !progress.items[i.id]?.correct));
+    const item = lesson.items[k];
+    const task = content.tasks[item.task];
+    const s = progress.items[item.id];
+    const draft = progress.drafts[item.id];
+    const evaluation = draft ? evaluatePrompt(draft, task, rubric) : null;
+    const box = promptBox('coach-input', draft, 'اكتب أمرك للمساعد الذكي:');
     const fb = feedback();
-    const last = progress.drafts[itemId] ? evaluatePrompt(progress.drafts[itemId], rubric) : null;
-    const ask = el('button', {
-      type: 'button', class: 'primary', text: 'اسأل المدرب',
+    const send = el('button', {
+      type: 'button', class: 'primary', text: 'أرسل للمساعد',
       onclick: () => {
         const text = box.area.value;
-        const res = record(lesson, itemId, text);
+        const res = record(lesson, item.id, text);
         if (res.blocked) { fb.show('try', content.safetyMessages[res.blocked]); box.area.focus(); return; }
-        progress.drafts[itemId] = text.trim();
+        progress.drafts[item.id] = text.trim();
         save();
-        renderWrite(index);
-        root.querySelector('.feedback').show(res.correct ? 'ok' : 'try', res.correct ? 'ممتاز! أمرك واضح وكامل.' : res.evaluation.tip);
-        root.querySelector('#coach-input')?.focus();
+        renderWrite(index, k);
+        root.querySelector('.feedback').show(res.correct ? 'ok' : 'try', res.correct ? 'ممتاز! الرد مناسب تمامًا لهدفك.' : `المدرب: ${res.evaluation.tip}`);
+        root.querySelector(res.correct ? '.next, .finish .primary' : '#coach-input')?.focus();
       },
     });
-    const history = s?.history?.length ? el('p', { class: 'history', text: `محاولاتك: ${s.history.map((n) => `${n}/${rubric.criteria.length}`).join(' ← ')}` }) : null;
+    const history = s?.history?.length > 1 ? el('p', { class: 'history', text: `محاولاتك: ${s.history.map((n) => `${n}/${rubric.criteria.length}`).join(' ← ')}` }) : null;
     const body = el('section', { class: 'panel' }, [
-      el('p', { class: 'goal', text: rubric.task }),
+      el('p', { class: 'goal', text: task.goal }),
       box.node,
-      ask,
+      send,
       fb,
-      last ? checklist(last, 'المدرب يبحث عن:') : checklist(null, 'المدرب يبحث عن:'),
+      evaluation ? replyBubble(task, evaluation) : null,
+      evaluation ? checklist(evaluation, 'المدرب:') : null,
       history,
-      el('p', { class: 'note', text: 'المدرب يفحص أمرك بقواعد واضحة. لا يوجد ذكاء اصطناعي هنا، ولا نرسل ما تكتبه إلى أي مكان.' }),
+      s?.correct && k + 1 < lesson.items.length ? el('button', { type: 'button', class: 'primary next', text: 'المهمة التالية', onclick: () => renderWrite(index, k + 1) }) : null,
     ]);
-    frame(index, body);
+    frame(index, body, { step: k + 1, total: lesson.items.length });
   }
 
-  // 5. Refine and compare: improve a friend's prompt, then say what improved
+  // 5. Refine and compare: see a friend's prompt and its reply, improve it, then say what improved
   function renderRevise(index) {
     const lesson = content.lessons[index];
+    const task = content.tasks[lesson.task];
     const base = lesson.items[0].id;
-    const before = evaluatePrompt(lesson.before, rubric);
+    const before = evaluatePrompt(lesson.before, task, rubric);
     const draft = progress.drafts[`${base}:improve`];
-    const after = draft ? evaluatePrompt(draft, rubric) : null;
+    const after = draft ? evaluatePrompt(draft, task, rubric) : null;
     const improved = after ? improvedCriteria(before, after) : [];
     const whyState = progress.items[`${base}:why`];
     const box = promptBox('revise-input', draft ?? lesson.before, 'حسّن أمرها:');
     const fb = feedback();
-    const compare = el('button', {
-      type: 'button', class: 'primary', text: 'قارن',
+    const send = el('button', {
+      type: 'button', class: 'primary', text: 'أرسل للمساعد',
       onclick: () => {
         const text = box.area.value;
         const res = record(lesson, `${base}:improve`, text);
@@ -326,7 +347,7 @@ export function mountPromptLab(root, { content, onResult, storage = localStore()
         progress.drafts[`${base}:improve`] = text.trim();
         save();
         renderRevise(index);
-        root.querySelector('.feedback').show(res.correct ? 'ok' : 'try', res.correct ? 'تحسّن الأمر! والآن: ماذا حسّنت؟' : `لم يتحسّن بعد. ${res.evaluation.tip ?? ''}`);
+        root.querySelector('.feedback').show(res.correct ? 'ok' : 'try', res.correct ? 'الرد تحسّن! والآن: ماذا أضفت؟' : `لم يتحسّن بعد. ${res.evaluation.tip ?? ''}`);
         root.querySelector(res.correct ? '.justify input' : '#revise-input')?.focus();
       },
     });
@@ -337,7 +358,7 @@ export function mountPromptLab(root, { content, onResult, storage = localStore()
         el('input', { type: 'checkbox', value: c.id, checked: picked.has(c.id) }), c.label,
       ]));
       justify = el('fieldset', { class: 'justify' }, [
-        el('legend', { class: 'ask', text: 'ماذا أضفت في تعديلك؟ (اختر كل ما ينطبق)' }),
+        el('legend', { class: 'ask', text: 'ماذا أضفت إلى أمرها؟ (اختر كل ما ينطبق)' }),
         el('div', { class: 'checks' }, boxes),
         el('button', {
           type: 'button', class: 'secondary', text: 'تحقّق',
@@ -351,17 +372,24 @@ export function mountPromptLab(root, { content, onResult, storage = localStore()
         }),
       ]);
     }
+    const done = progress.items[`${base}:why`]?.correct;
     const body = el('section', { class: 'panel' }, [
-      el('p', { class: 'goal', text: rubric.task }),
-      el('p', {}, [`كتبت ${lesson.friend}: `, el('q', { class: 'prompt', text: lesson.before })]),
-      box.node,
-      compare,
-      fb,
-      el('div', { class: 'pair' }, [
-        checklist(before, `أمر ${lesson.friend}: ${before.score}/${before.max}`),
-        after ? checklist(after, `أمرك: ${after.score}/${after.max}`) : null,
+      el('p', { class: 'goal', text: task.goal }),
+      el('p', { class: 'friend' }, [`كتبت ${lesson.friend}: `, el('q', { class: 'prompt', text: lesson.before })]),
+      el('details', { class: 'before-reply', open: !after }, [
+        el('summary', { text: `ردّ المساعد على ${lesson.friend}` }),
+        replyBubble(task, before),
       ]),
+      box.node,
+      send,
+      fb,
+      after ? replyBubble(task, after, 'ردّ المساعد على أمرك') : null,
+      after ? el('div', { class: 'pair' }, [
+        checklist(before, `أمر ${lesson.friend}: ${before.score}/${before.max}`),
+        checklist(after, `أمرك: ${after.score}/${after.max}`),
+      ]) : null,
       justify,
+      done ? el('p', { class: 'closing', text: lesson.closing }) : null,
     ]);
     frame(index, body);
   }
