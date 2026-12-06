@@ -2,10 +2,126 @@
   "dataset_id": "lubna-interest-collections",
   "version": "1.0.0-candidate",
   "status": "candidate",
-  "description": "Candidate classroom image collections. Sample asset records are intentionally not published until the verified metadata package is attached.",
+  "classroom_release_ready": false,
+  "description": "Verified technical candidate package. Every asset remains REVIEW_REQUIRED and is not approved for classroom use.",
+  "totals": {
+    "images": 3469,
+    "train": 2462,
+    "validation": 487,
+    "test": 520
+  },
   "categories": [
-    {"id":"fruits","label":"Fruits","image_count":1500,"samples":[]},
-    {"id":"animals","label":"Animals","image_count":1500,"samples":[]},
-    {"id":"sports-balls","label":"Sports balls","image_count":469,"samples":[]}
+    {
+      "id": "fruits",
+      "label": "Fruits",
+      "image_count": 1500,
+      "samples": [
+        {
+          "asset_id": "044fe39202e1ca34",
+          "label": "apple",
+          "split": "train",
+          "image_path": "data/splits/train/apple/fruit_training_apple_r1_165_100.jpg",
+          "source_dataset": "Fruits-360 3-body problem",
+          "sha256": "64fe1ae27a78a536cb9b836a9184d00e937f0679a05880d9f49d809694bf65d7",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        },
+        {
+          "asset_id": "6877f94082039370",
+          "label": "cherry",
+          "split": "train",
+          "image_path": "data/splits/train/cherry/fruit_training_cherry_r_12_100.jpg",
+          "source_dataset": "Fruits-360 3-body problem",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        },
+        {
+          "asset_id": "7bef87b46e709284",
+          "label": "tomato",
+          "split": "train",
+          "image_path": "data/splits/train/tomato/fruit_training_tomato_r1_149_100.jpg",
+          "source_dataset": "Fruits-360 3-body problem",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "label": "Animals",
+      "image_count": 1500,
+      "samples": [
+        {
+          "asset_id": "3ee04f31167a6716",
+          "label": "cat",
+          "split": "train",
+          "image_path": "data/splits/train/cat/animals10_row_0001885.jpg",
+          "source_dataset": "Rapidata/Animals-10",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        },
+        {
+          "asset_id": "4a3789c8d2a746d7",
+          "label": "dog",
+          "split": "train",
+          "image_path": "data/splits/train/dog/animals10_row_0007874.jpg",
+          "source_dataset": "Rapidata/Animals-10",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        },
+        {
+          "asset_id": "23f9712b48e798e4",
+          "label": "horse",
+          "split": "train",
+          "image_path": "data/splits/train/horse/animals10_row_0013722.jpg",
+          "source_dataset": "Rapidata/Animals-10",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        }
+      ]
+    },
+    {
+      "id": "sports-balls",
+      "label": "Sports balls",
+      "image_count": 469,
+      "samples": [
+        {
+          "asset_id": "9c4911d51f7a9b00",
+          "label": "basketball",
+          "split": "train",
+          "image_path": "data/splits/train/basketball/sportsballs_row_0000211.jpg",
+          "source_dataset": "AIOmarRehan/Sports-Balls",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        },
+        {
+          "asset_id": "9fa38341bb4985aa",
+          "label": "football",
+          "split": "train",
+          "image_path": "data/splits/train/football/sportsballs_row_0000828.jpg",
+          "source_dataset": "AIOmarRehan/Sports-Balls",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        },
+        {
+          "asset_id": "1217bc0edacc752a",
+          "label": "tennis_ball",
+          "split": "train",
+          "image_path": "data/splits/train/tennis_ball/sportsballs_row_0001621.jpg",
+          "source_dataset": "AIOmarRehan/Sports-Balls",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        },
+        {
+          "asset_id": "dfdd918d201b3368",
+          "label": "volleyball",
+          "split": "train",
+          "image_path": "data/splits/train/volleyball/sportsballs_row_0001787.jpg",
+          "source_dataset": "AIOmarRehan/Sports-Balls",
+          "usage_rights_status": "REVIEW_REQUIRED",
+          "approved_for_classroom_use": false
+        }
+      ]
+    }
   ]
 }
