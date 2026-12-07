@@ -51,12 +51,13 @@ try {
       assert.equal(payload.dataset_version, '2.0.0-candidate');
       assert.equal(payload.manifest_sha256, manifest);
       assert.equal(payload.category_id, 'animals');
-      assert.equal(payload.selection_mode, 'balanced');
-      assert.equal(payload.selected_asset_ids.length, 30);
-      assert.equal(new Set(payload.selected_asset_ids).size, 30);
-      for (const group of assets) {
+      assert.equal(payload.selection_mode, runCount === 1 ? 'balanced' : 'class_balance_experiment');
+      assert.equal(payload.selected_asset_ids.length, runCount === 1 ? 30 : 29);
+      assert.equal(new Set(payload.selected_asset_ids).size, payload.selected_asset_ids.length);
+      for (const [index, group] of assets.entries()) {
+        const expected = runCount === 1 ? 10 : (index === 1 ? 9 : 10);
         assert.equal(payload.selected_asset_ids.filter(id =>
-          group.assets.some(asset => asset.asset_id === id)).length, 10);
+          group.assets.some(asset => asset.asset_id === id)).length, expected);
       }
       selectedByRun.set(runIds[runCount - 1], payload.selected_asset_ids);
       return {
@@ -87,8 +88,10 @@ try {
         dataset_version: '2.0.0-candidate',
         manifest_sha256: manifest,
         category_id: 'animals',
-        selection_mode: 'balanced',
-        training_class_counts: { cat: 10, dog: 10, horse: 10 },
+        selection_mode: runCount === 1 ? 'balanced' : 'class_balance_experiment',
+        training_class_counts: runCount === 1
+          ? { cat: 10, dog: 10, horse: 10 }
+          : { cat: 10, dog: 9, horse: 10 },
         selected_asset_ids: selectedByRun.get(message.runId),
         split_hashes: { validation: 'cd'.repeat(32), test: testSplit },
         model_config: { backbone: 'MobileNetV2' },
@@ -106,7 +109,7 @@ try {
     if (message.action === 'cv-compare') {
       assert.equal(message.payload.v1_run_id, runIds[0]);
       assert.equal(message.payload.v2_run_id, runIds[1]);
-      assert.equal(message.payload.change_type, 'data_quality_improvement');
+      assert.equal(message.payload.change_type, 'class_balance');
       assert.ok(message.payload.rationale.length >= 8);
       return {
         comparable: true,
@@ -115,7 +118,7 @@ try {
           accuracy: { v1: 0.91, v2: 0.93, delta: 0.02, status: 'higher' },
           macro_f1: { v1: 0.9, v2: 0.91, delta: 0.01, status: 'higher' },
         },
-        training_data_change: { added_asset_ids: ['new'], removed_asset_ids: ['old'], v1_class_counts: { cat: 10, dog: 10, horse: 10 }, v2_class_counts: { cat: 10, dog: 10, horse: 10 }, change_type: 'data_quality_improvement' },
+        training_data_change: { added_asset_ids: ['new'], removed_asset_ids: ['old'], v1_class_counts: { cat: 10, dog: 10, horse: 10 }, v2_class_counts: { cat: 10, dog: 9, horse: 10 }, change_type: 'class_balance' },
       };
     }
     throw new Error('Unexpected T07/T08 bridge command: ' + message.action);
@@ -175,9 +178,11 @@ try {
   await predictionSkill.click();
   assert.equal(await predictionSkill.getAttribute('aria-pressed'), 'true');
   await shell.getByRole('button', { name: 'تجربة تدريب جديدة' }).click();
+  await shell.getByLabel('وضع اختيار البيانات').selectOption('class_balance_experiment');
   for (let index = 0; index < 3; index += 1) {
     const group = shell.locator('.cv-class').nth(index);
-    for (let sample = 10; sample < 20; sample += 1) {
+    const sampleCount = index === 1 ? 9 : 10;
+    for (let sample = 0; sample < sampleCount; sample += 1) {
       await group.locator('input[type="checkbox"]').nth(sample).check();
     }
   }
@@ -191,7 +196,7 @@ try {
     'cv-catalog', 'cv-start', 'cv-poll', 'cv-poll', 'cv-result',
     'cv-start', 'cv-poll', 'cv-poll', 'cv-result', 'cv-compare',
   ]);
-  console.log('PASS T07 training, T15 assessment controls, T08 retraining comparison, rationale and metric rendering.');
+  console.log('PASS T07 balanced training, T08 imbalanced retraining, fixed-split comparison, rationale and metric rendering.');
 } finally {
   await browser.close();
 }
