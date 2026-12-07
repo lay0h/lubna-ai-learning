@@ -37,6 +37,10 @@ class CVTrainingRun(Base):
             name="status",
         ),
         CheckConstraint("progress >= 0 AND progress <= 100", name="progress_range"),
+        CheckConstraint(
+            "selection_mode IN ('balanced', 'class_balance_experiment')",
+            name="selection_mode",
+        ),
         Index(
             "ix_cv_training_runs_member_created",
             "school_id",
