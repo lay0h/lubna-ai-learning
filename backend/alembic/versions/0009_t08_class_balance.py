@@ -21,7 +21,7 @@ def upgrade():
         schema="lubna",
     )
     op.create_check_constraint(
-        "ck_cv_training_runs_selection_mode",
+        "selection_mode",
         "cv_training_runs",
         "selection_mode IN ('balanced', 'class_balance_experiment')",
         schema="lubna",
@@ -30,7 +30,7 @@ def upgrade():
 
 def downgrade():
     op.drop_constraint(
-        "ck_cv_training_runs_selection_mode",
+        "selection_mode",
         "cv_training_runs",
         schema="lubna",
         type_="check",
