@@ -72,7 +72,7 @@ GitHub Actions completed successfully for the current class-balance implementati
 - Hybrid preview, micro-challenge, and T07/T08 bridge tests: PASS
 - Flutter analysis and tests: PASS
 
-The successful run is recorded on PR #32 (T07 CV validation workflow run `47903164775`). The new class-balance implementation and migration `0009_t08_class_balance` are included in that tested commit.
+The successful run is recorded on PR #32 (T07 CV validation workflow run `47903164775`). The new class-balance implementation and migration `0009_t08_class_balance` are included in that tested commit. The latest review head `18d3b7fc97912e1d635b1edfabe34523fc3f6528` was also verified by GitHub Actions: T07 CV validation run `47905620593` passed all backend, hybrid, and Flutter jobs, and Scaffold CI run `47905620586` passed.
 
 The automated tests use synthetic fixtures for the T07/T08 run and comparison flow. They verify selection validation, comparison provenance, API authorization/persistence, migration rendering, and UI/bridge behavior. They do not replace a real V1/V2 retraining comparison through the integrated API using the privately mounted T05 workspace.
 
