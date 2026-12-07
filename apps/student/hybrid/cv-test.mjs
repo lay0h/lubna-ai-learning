@@ -62,7 +62,7 @@ try {
       selectedByRun.set(runIds[runCount - 1], payload.selected_asset_ids);
       return {
         run_id: runIds[runCount - 1],
-        status: 'queued', stage: 'queued', progress: 0, selected_count: 30,
+        status: 'queued', stage: 'queued', progress: 0, selected_count: payload.selected_asset_ids.length,
         selection_mode: 'balanced',
       };
     }
@@ -72,13 +72,13 @@ try {
         return {
           run_id: message.runId,
           status: 'running', stage: 'extracting_training_features', progress: 35,
-          selected_count: 30,
+          selected_count: selectedByRun.get(message.runId).length,
         };
       }
       return {
         run_id: message.runId,
         status: 'completed', stage: 'completed', progress: 100,
-        selected_count: 30, selection_mode: 'balanced', model_id: 't07-animals-test-model',
+        selected_count: selectedByRun.get(message.runId).length, selection_mode: runCount === 1 ? 'balanced' : 'class_balance_experiment', model_id: 't07-animals-test-model',
       };
     }
     if (message.action === 'cv-result') {
