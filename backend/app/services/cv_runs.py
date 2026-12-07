@@ -137,6 +137,7 @@ class CVTrainingManager:
                         "manifest_sha256": row.manifest_sha256,
                         "category_id": row.category_id,
                         "selected_asset_ids": list(row.selected_asset_ids),
+                        "selection_mode": row.selection_mode,
                     }
 
             if self._settings.cv_dataset_root is None or self._settings.cv_model_dir is None:
