@@ -15,7 +15,8 @@ class CreateCVRun(BaseModel):
     dataset_version: Literal["2.0.0-candidate"]
     manifest_sha256: ManifestSha
     category_id: Literal["animals", "fruits", "sports-balls"]
-    selected_asset_ids: Annotated[list[AssetId], Field(min_length=20, max_length=40)]
+    selected_asset_ids: Annotated[list[AssetId], Field(min_length=2, max_length=40)]
+    selection_mode: Literal["balanced", "class_balance_experiment"] = "balanced"
 
 
 class CVRunView(BaseModel):
@@ -26,6 +27,7 @@ class CVRunView(BaseModel):
     dataset_id: str
     dataset_version: str
     category_id: str
+    selection_mode: Literal["balanced", "class_balance_experiment"] = "balanced"
     selected_count: int
     split_hashes: dict[str, str]
     model_id: str | None = None
