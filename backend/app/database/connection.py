@@ -20,5 +20,9 @@ def create_session_factory(engine: Engine) -> sessionmaker[Session]:
                 text("SELECT set_config('lubna.school_slug', :school, true)"),
                 {"school": school},
             )
+        connection.execute(
+            text("SELECT set_config('lubna.preview_mode', :enabled, true)"),
+            {"enabled": "true" if session.info.get("preview_mode") else "false"},
+        )
 
     return factory

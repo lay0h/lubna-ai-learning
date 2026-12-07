@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "items": [
+    {
+      "itemId": "da03-f-01",
+      "correctOptionId": "opt-784df06343c1",
+      "explanationAr": "رمز الدخول خاص، وما نشاركه في المحادثات.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-02",
+      "correctOptionId": "opt-91e5480966a4",
+      "explanationAr": "المهمة تحتاج اهتمامًا عامًا فقط.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-03",
+      "correctOptionId": "opt-f8b690e067aa",
+      "explanationAr": "صوّر المطلوب بدون معلومات زائدة.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-04",
+      "correctOptionId": "opt-97f163e7ca93",
+      "explanationAr": "تقدر تختار وتغير الاقتراح.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-05",
+      "correctOptionId": "opt-374ff0ae096a",
+      "explanationAr": "الممارسة جزء من التعلم.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-06",
+      "correctOptionId": "opt-b78a1d450672",
+      "explanationAr": "راجع الاقتراح حسب الظروف الجديدة.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-07",
+      "correctOptionId": "opt-0b7b12de229c",
+      "explanationAr": "وضح أنها خيال مصنوع بالأداة.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-08",
+      "correctOptionId": "opt-7239bba422a5",
+      "explanationAr": "الإذن واحترام الآخرين مهمان.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-09",
+      "correctOptionId": "opt-531d068df140",
+      "explanationAr": "اللعب العادل يحترم القواعد.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-10",
+      "correctOptionId": "opt-c9f5ea78a8c3",
+      "explanationAr": "تقدر توقف وتطلب المساعدة.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-11",
+      "correctOptionId": "opt-eb1fd5721b9c",
+      "explanationAr": "طلب الدعم حقك.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-f-12",
+      "correctOptionId": "opt-a9a08417913e",
+      "explanationAr": "اطلب الإشراف قبل استخدام أدوات غير مألوفة.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    }
+  ]
+}

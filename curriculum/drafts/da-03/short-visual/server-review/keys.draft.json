@@ -1,0 +1,43 @@
+{
+  "version": "1.1.0-draft.da03.visual.1",
+  "visibility": "server_only",
+  "practice": {
+    "da03-v-practice-gift": {
+      "correctOptionId": "da03-v-practice-gift-o2",
+      "rationaleAr": "كلمة مرورك خاصة، حتى لو كانت الهدية حلوة!",
+      "conceptId": "privacy"
+    },
+    "da03-v-practice-puzzle": {
+      "correctOptionId": "da03-v-practice-puzzle-o1",
+      "rationaleAr": "التلميح يساعدك تكتشف الحل بنفسك!",
+      "conceptId": "agency"
+    },
+    "da03-v-practice-voice": {
+      "correctOptionId": "da03-v-practice-voice-o2",
+      "rationaleAr": "نقدر نستمتع بالتقنية بدون ما نخدع أحد.",
+      "conceptId": "ethics"
+    }
+  },
+  "assessment": {
+    "da03-v-assess-address": {
+      "correctOptionId": "da03-v-assess-address-o1",
+      "rationaleAr": "عنوان البيت معلومة خاصة، ولا يحتاجها هذا النشاط.",
+      "conceptId": "privacy"
+    },
+    "da03-v-assess-landscape": {
+      "correctOptionId": "da03-v-assess-landscape-o2",
+      "rationaleAr": "المحاولة والتدريب يساعدانك تتعلم.",
+      "conceptId": "agency"
+    },
+    "da03-v-assess-contest": {
+      "correctOptionId": "da03-v-assess-contest-o1",
+      "rationaleAr": "الصدق والالتزام بقواعد المسابقة مهمان.",
+      "conceptId": "ethics"
+    },
+    "da03-v-assess-unsafe": {
+      "correctOptionId": "da03-v-assess-unsafe-o2",
+      "rationaleAr": "إذا ضايقك شيء، أوقف الاستخدام واطلب مساعدة شخص بالغ موثوق.",
+      "conceptId": "help"
+    }
+  }
+}

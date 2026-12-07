@@ -1,0 +1,112 @@
+{
+  "version": "t11-v2-proposal.1",
+  "worldId": "ai_detective",
+  "reviewStatus": "draft_pending_educator_review",
+  "sourceRuntimeMapping": "mapping.v2.json",
+  "policy": "Candidate relationships only; preserve proposal IDs and do not infer mastery or rewrite historical evidence.",
+  "objectives": [
+    {
+      "proposalObjectiveId": "AD-V2-SCI",
+      "titleAr": "التحقق من الحقائق العلمية",
+      "scenarioIds": [
+        "SC01",
+        "SC02",
+        "SC04",
+        "SC05"
+      ],
+      "scoredProposal": true,
+      "candidateRuntimeObjectiveIds": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "status": "candidate_crosswalk_requires_owner_approval",
+      "masteryPolicyApproved": false
+    },
+    {
+      "proposalObjectiveId": "AD-V2-EVID",
+      "titleAr": "الاستدلال من الأدلة",
+      "scenarioIds": [
+        "SC03"
+      ],
+      "scoredProposal": true,
+      "candidateRuntimeObjectiveIds": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "status": "candidate_crosswalk_requires_owner_approval",
+      "masteryPolicyApproved": false
+    },
+    {
+      "proposalObjectiveId": "AD-V2-UNC",
+      "titleAr": "عدم كفاية الدليل",
+      "scenarioIds": [
+        "SC06"
+      ],
+      "scoredProposal": true,
+      "candidateRuntimeObjectiveIds": [
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "status": "candidate_crosswalk_requires_owner_approval",
+      "masteryPolicyApproved": false
+    },
+    {
+      "proposalObjectiveId": "AD-V2-VIS",
+      "titleAr": "التحقق من الوصف المرئي",
+      "scenarioIds": [
+        "VI01",
+        "VI02",
+        "VI03",
+        "VI06"
+      ],
+      "scoredProposal": true,
+      "candidateRuntimeObjectiveIds": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "status": "candidate_crosswalk_requires_owner_approval",
+      "masteryPolicyApproved": false
+    },
+    {
+      "proposalObjectiveId": "AD-V2-OBS",
+      "titleAr": "فحص التفاصيل وحدود الصورة",
+      "scenarioIds": [
+        "VI04",
+        "VI05"
+      ],
+      "scoredProposal": true,
+      "candidateRuntimeObjectiveIds": [
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "status": "candidate_crosswalk_requires_owner_approval",
+      "masteryPolicyApproved": false
+    },
+    {
+      "proposalObjectiveId": "AD-V2-NUM",
+      "titleAr": "التحقق العددي",
+      "scenarioIds": [
+        "NU01",
+        "NU02",
+        "NU03",
+        "NU04",
+        "NU05",
+        "NU06"
+      ],
+      "scoredProposal": true,
+      "candidateRuntimeObjectiveIds": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-NUMERIC-VERIFICATION"
+      ],
+      "status": "candidate_crosswalk_requires_owner_approval",
+      "masteryPolicyApproved": false
+    },
+    {
+      "proposalObjectiveId": "AD-V2-AGENCY",
+      "titleAr": "الاستقلال في التفكير",
+      "scenarioIds": [],
+      "scoredProposal": false,
+      "candidateRuntimeObjectiveIds": [],
+      "status": "unscored_reflection_no_runtime_equivalent",
+      "masteryPolicyApproved": false
+    }
+  ]
+}

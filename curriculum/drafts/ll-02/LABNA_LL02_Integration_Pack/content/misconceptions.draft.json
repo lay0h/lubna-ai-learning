@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ll02-m01",
+    "objective": "frequency",
+    "signal_ar": "الكلمة الأكبر أهم دائما",
+    "hint_ar": "حجم الكلمة هنا يقول لنا كم مرة ظهرت، مو أهميتها.",
+    "support_ar": "اختر كلمة كثيرة التكرار واقرأ جملها.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll02-m02",
+    "objective": "frequency",
+    "signal_ar": "نعد الكلمات المتشابهة كأنها نفس الكلمة",
+    "hint_ar": "نعد شكل الكلمة المكتوب هنا؛ كتاب وكتابنا قد يظهران منفصلين.",
+    "support_ar": "قارن عد شكلين مختلفين.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll02-m03",
+    "objective": "relationship",
+    "signal_ar": "العلاقة تعني أن الكلمتين لازم تكونان جنب بعض",
+    "hint_ar": "يكفي تظهر الكلمتان في نفس الجملة في تجربتنا.",
+    "support_ar": "افتح جملة فيها كلمات بينهما.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll02-m04",
+    "objective": "relationship",
+    "signal_ar": "الظهور معا يثبت حقيقة أو سببا",
+    "hint_ar": "العد يكشف نمطا في النص، ما يثبت حقيقة أو سببا.",
+    "support_ar": "اطلب من الطفل قراءة الدليل المحدود.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll02-m05",
+    "objective": "data_change",
+    "signal_ar": "العلاقات ثابتة مهما تغير النص",
+    "hint_ar": "إذا تغيرت النصوص، ممكن تتغير العلاقات.",
+    "support_ar": "قارن نجم في كتابين.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll02-m06",
+    "objective": "limits",
+    "signal_ar": "اختيار كتاب يعيد تدريب لَبِنة",
+    "hint_ar": "نحن نبدل النصوص التي نكتشفها فقط.",
+    "support_ar": "وضح الفرق بين تجربة العد والتدريب.",
+    "requires_corroboration": true
+  }
+]

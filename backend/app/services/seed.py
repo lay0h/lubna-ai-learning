@@ -104,7 +104,7 @@ def main() -> None:
     if (
         url.host not in {"127.0.0.1", "::1"}
         or url.query
-        or not (url.database or "").startswith(("lubna_dev_", "lubna_test_"))
+        or not (url.database or "").startswith(("lubna_dev_", "lubna_test_", "lubna_preview_"))
     ):
         raise SystemExit(
             "Seed only a disposable loopback database named lubna_dev_… or lubna_test_…."

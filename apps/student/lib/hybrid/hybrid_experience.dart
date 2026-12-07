@@ -33,6 +33,17 @@ class _HybridExperienceState extends State<HybridExperience> {
   Map<String, dynamic>? progress;
   Map<String, dynamic>? pending;
   bool busy = false;
+  bool discoveryPreview = false;
+  static const fullJourneyPreview =
+      bool.fromEnvironment('LABNA_FULL_JOURNEY_PREVIEW');
+  static const enableDiscovery =
+      fullJourneyPreview || bool.fromEnvironment('LABNA_DISCOVERY_PREVIEW');
+  final discoveryState = <String, Map<String, dynamic>>{};
+  final discoveryRetry = <String, Map<String, dynamic>>{};
+  final detectiveState = <String, Map<String, dynamic>>{};
+  final detectiveRetry = <String, Map<String, dynamic>>{};
+  final promptLabState = <String, Map<String, dynamic>>{};
+  final promptLabRetry = <String, Map<String, dynamic>>{};
   static const protocolVersion = 1;
   static const asset = 'assets/worlds/hybrid_experience.html';
 
@@ -50,6 +61,18 @@ class _HybridExperienceState extends State<HybridExperience> {
         rootBundle.loadString('assets/avatar.html'),
       ]);
       final data = await widget.request('GET', 'worlds');
+      if (enableDiscovery) {
+        try {
+          discoveryPreview =
+              (await widget.request(
+                'GET',
+                'discovery-preview/v1/status',
+              ))['enabled'] ==
+              true;
+        } catch (_) {
+          discoveryPreview = false;
+        }
+      }
       if (mounted) {
         setState(() {
           document = assets[0];
@@ -77,6 +100,24 @@ class _HybridExperienceState extends State<HybridExperience> {
       if (exception.code == 'PROGRESS_CHANGED') {
         return 'تغيّر تقدّمك. أعد فتح التحدي ثم حاول مجددًا.';
       }
+      if (exception.code == 'DISCOVERY_INSUFFICIENT') {
+        return 'ما بقي موقف جديد يناسب الشروط. اختر مرحلة أخرى أو راجع المشرف.';
+      }
+      if (exception.code == 'PROGRESS_CHANGED') {
+        return 'تغيّر تقدمك. ارجع للمحطة وافتح التحدي من جديد.';
+      }
+      if (exception.code == 'INVALID_TRANSITION') {
+        return 'كمّل الخطوة الحالية قبل ما تنتقل للي بعدها.';
+      }
+      if (exception.code == 'INVALID_ACTIVITY_RESPONSE') {
+        return 'اختيارك ما يطابق التحدي. راجع الخيارات وحاول مرة ثانية.';
+      }
+      if (exception.code == 'NO_MORE_HINTS') {
+        return 'خلصت التلميحات هنا. جرّب بنفسك أو انتقل للمحاولة التالية.';
+      }
+      if (const {'CONTENT_VERSION_MISMATCH', 'CONTENT_UNAVAILABLE', 'RELEASE_UNAVAILABLE'}.contains(exception.code)) {
+        return 'تعذّر فتح إصدار هذه المحطة. ارجع للخريطة وحاول مرة ثانية.';
+      }
     }
     return 'تعذّر تحميل رحلة لَبِنة. حاول مرة أخرى.';
   }
@@ -95,6 +136,8 @@ class _HybridExperienceState extends State<HybridExperience> {
       'evidenceKind',
       'itemState',
       'activeItem',
+      'vision',
+      'skillCandidate',
     })
       key: value[key],
   };
@@ -108,7 +151,30 @@ class _HybridExperienceState extends State<HybridExperience> {
   Future<Object?> execute(Map<String, dynamic> message) async {
     final action = message['action'];
     switch (action) {
+      case 'language-student':
+        return executeDiscovery(message, preview: false, language: true);
+      case 'discovery':
+        return executeDiscovery(message);
+      case 'discovery-student':
+        return executeDiscovery(message, preview: false);
+      case 'detective-v2':
+        return executeDetective(message);
+      case 'prompt-lab-v2':
+        return executePromptLab(message);
       case 'worlds':
+        return worlds =
+            (await widget.request('GET', 'worlds'))['worlds'] as List;
+      case 'preview-reset':
+        if (!fullJourneyPreview) throw const FormatException();
+        await widget.request('POST', 'learning/preview/reset');
+        discoveryState.clear();
+        discoveryRetry.clear();
+        detectiveState.clear();
+        detectiveRetry.clear();
+        promptLabState.clear();
+        promptLabRetry.clear();
+        progress = null;
+        pending = null;
         return worlds =
             (await widget.request('GET', 'worlds'))['worlds'] as List;
       case 'close':
@@ -161,6 +227,13 @@ class _HybridExperienceState extends State<HybridExperience> {
         final lesson = state['lesson'] as Map;
         final item = message['item'];
         final choice = message['choice'];
+        final resolution = message['resolution'];
+        if (resolution != null &&
+            (state['release'] != '1.1.0' ||
+                item != 'resolution-guess' ||
+                !const {4, 8, 16, 32, 64}.contains(resolution))) {
+          throw const FormatException();
+        }
         final activeScene = (lesson['scenes'] as List).firstWhere(
           (scene) => scene['id'] == state['scene'],
         ) as Map;
@@ -184,6 +257,8 @@ class _HybridExperienceState extends State<HybridExperience> {
         final fields = <String, dynamic>{
           'item': item,
           if (action == 'answer') 'answer': choice,
+          if (action == 'answer' && resolution != null)
+            'resolution': resolution,
         };
         final operation = jsonEncode([action, fields]);
         final retry = pending;
@@ -215,6 +290,246 @@ class _HybridExperienceState extends State<HybridExperience> {
       default:
         throw const FormatException();
     }
+  }
+
+  Future<Object?> executeDiscovery(
+    Map<String, dynamic> message, {
+    bool preview = true,
+    bool language = false,
+  }) async {
+    final stage = message['stage'];
+    final command = message['command'];
+    final value = message['value'];
+    final interests = message['interests'];
+    if ((preview && !discoveryPreview) ||
+        stage is! String ||
+        !(language
+                ? const {'ll-01', 'patterns', 'context', 'prediction', 'll-transfer', 'journey'}
+                : const {
+                    'ai-around-me',
+                    'human-vs-ai',
+                    'responsible-ai',
+                    'explorer-challenge',
+                  })
+            .contains(stage) ||
+        !(language
+                ? const {
+                    'start',
+                    'resume',
+                    'next',
+                    'back',
+                    'choose',
+                    'split',
+                    'tokenize',
+                    'order',
+                    'word',
+                    'neighbor',
+                    'predict',
+                    'compare',
+                    'guided',
+                    'compare-word',
+                    'inspect',
+                    'card',
+                    'example',
+                    'clue',
+                    'hint',
+                    'switch',
+                    'clarify',
+                    'guess',
+                    'round-next',
+                    'switch-book',
+                    'reply-next',
+                    'reply-reset',
+                    'select-starter',
+                    'answer',
+                    'restart',
+                  }
+                : preview
+                ? const {
+                    'start',
+                    'resume',
+                    'next',
+                    'answer',
+                    'reset',
+                    'scene',
+                    'reassess',
+                  }
+                : const {
+                    'start',
+                    'resume',
+                    'next',
+                    'answer',
+                    'restart',
+                    'explain',
+                  })
+            .contains(command) ||
+        (!preview && (!(language && stage == 'journey') && !playable(stage) || interests != null)) ||
+        (value != null && (value is! String || value.length > 64)) ||
+        (interests != null &&
+            (interests is! List ||
+                interests.length > 8 ||
+                interests.any((item) => item is! String)))) {
+      throw const FormatException();
+    }
+    final request = <String, dynamic>{
+      'command': command,
+      'value': ?value,
+      'interests': ?interests,
+    };
+    final cacheKey = language
+        ? 'language:$stage'
+        : (preview ? 'preview:$stage' : 'student:$stage');
+    if (!const {'start', 'reset', 'resume'}.contains(command)) {
+      final signature = jsonEncode(request);
+      final retry = discoveryRetry[cacheKey];
+      if (retry != null && retry['signature'] == signature) {
+        request.addAll((retry['body'] as Map).cast<String, dynamic>());
+      } else {
+        request.addAll({
+          'event': newEvent(),
+          'revision': discoveryState[cacheKey]?['revision'],
+        });
+        discoveryRetry[cacheKey] = {
+          'signature': signature,
+          'body': Map.of(request),
+        };
+      }
+    }
+    final response = await widget.request(
+      'POST',
+      language
+          ? 'language/v1/$stage'
+          : (preview ? 'discovery-preview/v1/$stage' : 'discovery/v1/$stage'),
+      body: request,
+    );
+    discoveryRetry.remove(cacheKey);
+    discoveryState[cacheKey] = response;
+    return response;
+  }
+
+  Future<Map<String, dynamic>> executeDetective(
+    Map<String, dynamic> message,
+  ) async {
+    final stage = message['stage'];
+    final command = message['command'];
+    final value = message['value'];
+    const stations = {'science', 'visual', 'numbers'};
+    const stationCommands = {'start', 'resume', 'reveal', 'answer', 'next'};
+    if (stage is! String || command is! String ||
+        !(stations.contains(stage) || stage == 'secret') ||
+        (stage == 'secret' ? !const {'resume', 'open'}.contains(command) : !stationCommands.contains(command)) ||
+        (command == 'answer' ? value is! String || !const {'supported', 'incorrect', 'unsupported'}.contains(value) : value != null) ||
+        (stage != 'science' && value == 'unsupported') ||
+        !playable('t11v2-$stage')) {
+      throw const FormatException();
+    }
+    final body = <String, dynamic>{'command': command, 'value': ?value};
+    final cacheKey = 'detective:$stage';
+    if (stage != 'secret' && !const {'start', 'resume'}.contains(command)) {
+      final signature = jsonEncode(body);
+      final retry = detectiveRetry[cacheKey];
+      if (retry != null && retry['signature'] == signature) {
+        body.addAll((retry['body'] as Map).cast<String, dynamic>());
+      } else {
+        body.addAll({
+          'event': newEvent(),
+          'revision': detectiveState[stage]?['revision'],
+        });
+        detectiveRetry[cacheKey] = {'signature': signature, 'body': Map.of(body)};
+      }
+    }
+    final response = await widget.request(
+      'POST',
+      stage == 'secret' ? 'detective/v2/secret' : 'detective/v2/stations/$stage',
+      body: body,
+    );
+    detectiveRetry.remove(cacheKey);
+    detectiveState[stage] = response;
+    return response;
+  }
+
+  Future<Map<String, dynamic>> executePromptLab(
+    Map<String, dynamic> message,
+  ) async {
+    final stage = message['stage'];
+    final command = message['command'];
+    const stages = {
+      'different-prompts', 'add-context', 'create-prompt',
+      'prompt-coach', 'refine-compare',
+    };
+    const commands = {
+      'different-prompts': {'start', 'resume', 'reveal', 'answer', 'next'},
+      'add-context': {'start', 'resume', 'reveal', 'answer', 'resend', 'next'},
+      'create-prompt': {'start', 'resume', 'send', 'next'},
+      'prompt-coach': {'start', 'resume', 'hint', 'practice-step', 'next'},
+      'refine-compare': {'start', 'resume', 'lock-independent', 'justification', 'complete'},
+    };
+    const allowedKeys = {
+      'channel', 'id', 'version', 'action', 'stage', 'command',
+      'item', 'value', 'selections', 'criteria',
+    };
+    final item = message['item'];
+    final value = message['value'];
+    final rawSelections = message['selections'];
+    final rawCriteria = message['criteria'];
+    if (message.keys.any((key) => !allowedKeys.contains(key)) ||
+        stage is! String || !stages.contains(stage) || command is! String ||
+        !commands[stage]!.contains(command) ||
+        (command == 'answer'
+            ? value is! String || !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(value)
+            : command == 'reveal' && stage == 'different-prompts'
+                ? value is! String || !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(value)
+                : value != null) ||
+        (command == 'send'
+            ? rawSelections is! Map || rawSelections.length != 4
+            : rawSelections != null) ||
+        (rawSelections is Map && rawSelections.entries.any((entry) =>
+            entry.key is! String ||
+            !const {'action', 'count', 'audience', 'format'}.contains(entry.key) ||
+            entry.value is! String ||
+            !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(entry.value as String))) ||
+        (command == 'justification'
+            ? rawCriteria is! List || rawCriteria.isEmpty || rawCriteria.length > 5 ||
+                rawCriteria.any((value) => value is! String || !RegExp(r'^[a-z_-]{1,16}$').hasMatch(value))
+            : rawCriteria != null) ||
+        (command == 'send' && (item is! String ||
+            !const {'PL03-party', 'PL03-story', 'PL03-space'}.contains(item)) ) ||
+        (!const {'start', 'resume'}.contains(command) &&
+            (item is! String || !RegExp(r'^PL0[1-5]-[a-z-]{1,40}$').hasMatch(item))) ||
+        (stage == 'different-prompts' && command == 'reveal' && !const {'a', 'b'}.contains(value)) ||
+        (stage == 'different-prompts' && command == 'answer' && !const {'a', 'b'}.contains(value)) ||
+        (stage == 'add-context' && command == 'answer' && !const {'0', '1', '2'}.contains(value)) ||
+        (stage == 'refine-compare' && command == 'justification' &&
+            (rawCriteria as List).any((entry) => !const {'action', 'topic', 'audience', 'length', 'style'}.contains(entry)))) {
+      throw const FormatException();
+    }
+    final body = <String, dynamic>{'command': command};
+    if (item != null) body['item'] = item;
+    if (value != null) body['value'] = value;
+    if (rawSelections is Map) body['selections'] = rawSelections;
+    if (rawCriteria is List) body['criteria'] = rawCriteria;
+    final cacheKey = 'prompt-lab:$stage';
+    if (!const {'start', 'resume'}.contains(command)) {
+      final signature = jsonEncode(body);
+      final retry = promptLabRetry[cacheKey];
+      if (retry != null && retry['signature'] == signature) {
+        body.addAll((retry['body'] as Map).cast<String, dynamic>());
+      } else {
+        body.addAll({
+          'event': newEvent(),
+          'revision': promptLabState[stage]?['revision'],
+        });
+        promptLabRetry[cacheKey] = {'signature': signature, 'body': Map.of(body)};
+      }
+    }
+    final response = await widget.request(
+      'POST',
+      'prompt-lab/v2/stations/$stage',
+      body: body,
+    );
+    promptLabRetry.remove(cacheKey);
+    promptLabState[stage] = response;
+    return response;
   }
 
   Future<String?> receive(String raw) async {
@@ -285,6 +600,8 @@ class _HybridExperienceState extends State<HybridExperience> {
                   'avatar': avatar,
                   'config': widget.avatar,
                   'reduced': MediaQuery.disableAnimationsOf(context),
+                  'discoveryPreview': enableDiscovery && discoveryPreview,
+                  'fullJourneyPreview': fullJourneyPreview,
                 },
               }),
               receive: receive,

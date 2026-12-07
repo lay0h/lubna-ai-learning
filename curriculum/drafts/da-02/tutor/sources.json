@@ -1,0 +1,54 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "accessedOn": "2026-12-05",
+  "note": "Original Arabic educational synthesis; no claim of endorsement or direct curriculum equivalence.",
+  "sources": [
+    {
+      "id": "day-ai",
+      "title": "Day of AI — Curriculum",
+      "url": "https://dayofai.org/curriculum-resources",
+      "use": "مبادئ التعليم التأسيسي والأمثلة الصفية؛ الأنشطة هنا مؤلفة للمشروع."
+    },
+    {
+      "id": "day-ai-tool",
+      "title": "Day of AI — AI Literacy in 15 Minutes or Less",
+      "url": "https://dayofai.org/units/ai-literacy-in-15-minutes-or-less",
+      "use": "الذكاء الاصطناعي أداة والبشر أصحاب القرار."
+    },
+    {
+      "id": "unesco",
+      "title": "UNESCO — AI competency framework for students (2024)",
+      "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+      "use": "الفاعلية البشرية والمسؤولية والتفكير النقدي."
+    },
+    {
+      "id": "oecd",
+      "title": "OECD — What is AI? Can you make a clear distinction between AI and non-AI systems?",
+      "url": "https://oecd.ai/en/wonk/definition",
+      "use": "تعريف النظام، المدخلات، الاستدلال، الإشراف البشري."
+    },
+    {
+      "id": "google-ml",
+      "title": "Google for Developers — What is machine learning?",
+      "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "use": "التدريب على البيانات وإنتاج المخرجات."
+    },
+    {
+      "id": "unicef",
+      "title": "UNICEF — Guidance on AI and children, v3 (2025)",
+      "url": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+      "use": "شفافية الأنظمة، الخصوصية، مخاطر الرفقاء الاصطناعيين."
+    },
+    {
+      "id": "unicef-companion",
+      "title": "UNICEF — The risky new world of tech’s friendliest bots",
+      "url": "https://www.unicef.org/innocenti/stories/risky-new-world-techs-friendliest-bots",
+      "use": "عدم الخلط بين المحاكاة والعلاقة الإنسانية وعدم الاعتماد العاطفي."
+    }
+  ]
+}

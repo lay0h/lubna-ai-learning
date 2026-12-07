@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0-draft.vi01.integration.1",
+  "status": "review_required_before_indexing",
+  "scope": "VI-01 tutoring outside independent assessment",
+  "source_basis": [
+    "Visual_Intelligence_Grade4_Technical_Guide.md §5 and screenshot reference",
+    "draft explanations authored for LABNA; educator review pending"
+  ],
+  "chunks": [
+    {
+      "id": "vi01-k-01",
+      "objective_id": "digital_image",
+      "title_ar": "الصورة الرقمية",
+      "text_ar": "الصورة الرقمية شبكة من عناصر صغيرة تسمى بكسلات. الحاسوب يخزن قيمًا رقمية تمثل ألوانها.",
+      "example_ar": "تخيّل لوحة فسيفساء من مربعات ملونة.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-02",
+      "objective_id": "digital_image",
+      "title_ar": "البكسل",
+      "text_ar": "البكسل عنصر من عناصر الصورة الرقمية. في تجربة لَبِنة نعرضه كمربع ملون عند التكبير.",
+      "example_ar": "اختر مربعًا مكبرًا وشاهد قيمه.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-03",
+      "objective_id": "digital_image",
+      "title_ar": "كيف يرى النموذج؟",
+      "text_ar": "نموذج الرؤية يعالج القيم الرقمية للصورة، وقد يتعلم أنماطًا تساعده على التعرف على الأشياء. هذا لا يعني أنه يرى أو يشعر مثل الإنسان.",
+      "example_ar": "يقرأ قيم الصورة وقد يتعرف على شكل صاروخ.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-04",
+      "objective_id": "digital_image",
+      "title_ar": "إحداثيات البكسل",
+      "text_ar": "يمكن تحديد موضع بكسل بصف وعمود. عند تكبير العرض تبقى قيم البكسل الأصلي كما هي.",
+      "example_ar": "كبر جزءًا من الصورة ثم اختر البكسل نفسه.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-05",
+      "objective_id": "rgb",
+      "title_ar": "قنوات اللون",
+      "text_ar": "في صور RGB المعتادة يمثل اللون بثلاث قيم: الأحمر والأخضر والأزرق. في صورنا ذات ٨ بت لكل قناة تمتد القيم من صفر إلى ٢٥٥.",
+      "example_ar": "قيمة أعلى تعني شدة رقمية أكبر للقناة.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-06",
+      "objective_id": "rgb",
+      "title_ar": "خلط الضوء",
+      "text_ar": "RGB يمثل مزج الضوء، وليس خلط أصباغ الرسم. اجتماع ضوء أحمر وأخضر بشدة عالية يعطي أصفر في العرض المعتاد.",
+      "example_ar": "جرّب تغيير الأحمر والأخضر في المختبر.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-07",
+      "objective_id": "rgb",
+      "title_ar": "الأسود والأبيض",
+      "text_ar": "في تمثيل RGB المعتاد الأسود هو انعدام القنوات الثلاث والأبيض هو أقصى قيمة للقنوات الثلاث.",
+      "example_ar": "خفض القنوات جميعًا ثم ارفعها جميعًا.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-08",
+      "objective_id": "rgb",
+      "title_ar": "لون البكسل",
+      "text_ar": "لون البكسل النهائي ينتج من القنوات الثلاث معًا، وليس شرطًا أن يكون أحمر أو أخضر أو أزرق فقط.",
+      "example_ar": "البنفسجي يمكن تمثيله بمزيج الأحمر والأزرق.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-09",
+      "objective_id": "resolution",
+      "title_ar": "أبعاد الصورة",
+      "text_ar": "عدد بكسلات صورة مستطيلة يساوي العرض بالبكسلات مضروبًا في الارتفاع بالبكسلات.",
+      "example_ar": "صورة ٤ في ٣ تحتوي على ١٢ بكسلًا.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-10",
+      "objective_id": "resolution",
+      "title_ar": "الدقة والتفاصيل",
+      "text_ar": "من المصدر نفسه يمكن أن تحتفظ نسخة ذات بكسلات أكثر بتفاصيل مكانية أكثر، لكن عدد البكسلات وحده لا يضمن وضوح كل صورة.",
+      "example_ar": "قارن نسختين من المصدر نفسه.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-11",
+      "objective_id": "resolution",
+      "title_ar": "التكبير ليس دقة جديدة",
+      "text_ar": "تكبير عرض صورة لا يضيف تلقائيًا معلومات أصلية جديدة. قد تبدو مربعات البكسلات أكبر.",
+      "example_ar": "كبّر نسخة صغيرة من دون الرجوع للأصل.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    },
+    {
+      "id": "vi01-k-12",
+      "objective_id": "resolution",
+      "title_ar": "خفض الدقة",
+      "text_ar": "يمكن إنشاء صورة أصغر من الأصل بدمج معلومات من مجموعة بكسلات. بعض التفاصيل قد تضيع.",
+      "example_ar": "نسخة صغيرة جدًا قد تجعل شكل الشيء غير واضح.",
+      "allowed_context": [
+        "teaching",
+        "practice",
+        "post_assessment_support"
+      ]
+    }
+  ]
+}

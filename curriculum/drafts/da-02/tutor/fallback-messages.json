@@ -1,0 +1,79 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "draft_approved_only_at_runtime",
+  "messages": [
+    {
+      "id": "da02-fb01",
+      "conceptId": "capability",
+      "textAr": "أنا ممكن أكون أسرع في شغلة، بس هذا ما يعني إني أفضل منك في كل شيء.",
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; not an alternative explanation library",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-fb02",
+      "conceptId": "emotion",
+      "textAr": "أقدر أظهر ابتسامة وأقول كلامًا لطيفًا، لكني برنامج وما أعيش مشاعر الإنسان.",
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; not an alternative explanation library",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-fb03",
+      "conceptId": "learn",
+      "textAr": "أنت تتعلم من التجربة والشرح. كثير من برامج AI تتعلم من أمثلة وقت التدريب.",
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; not an alternative explanation library",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-fb04",
+      "conceptId": "error",
+      "textAr": "حتى أنا ممكن أعطيك جواب غلط. نقدر نتأكد من كتاب أو معلم أو دليل واضح.",
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; not an alternative explanation library",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-fb05",
+      "conceptId": "agency",
+      "textAr": "أعطيك أفكارًا، وأنت تختار اللي يناسبك. وفي القرارات المهمة يساعدك الشخص الكبير المسؤول.",
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; not an alternative explanation library",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-fb06",
+      "conceptId": "context",
+      "textAr": "إذا اخترت اهتمامًا، ممكن أستخدمه في الدرس. ما أقرأ أفكارك، وإذا ما أعرف أقول ما أعرف.",
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; not an alternative explanation library",
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

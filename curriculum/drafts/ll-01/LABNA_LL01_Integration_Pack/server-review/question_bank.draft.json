@@ -1,0 +1,510 @@
+{
+  "practice": [
+    {
+      "id": "ll01-p-01",
+      "objective_id": "text_parts",
+      "prompt_ar": "كم كلمة في «أرسم زهرة جميلة»؟",
+      "options": [
+        {
+          "id": "ll01-p-01-o1",
+          "text_ar": "4"
+        },
+        {
+          "id": "ll01-p-01-o2",
+          "text_ar": "2"
+        },
+        {
+          "id": "ll01-p-01-o3",
+          "text_ar": "3"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-02",
+      "objective_id": "text_parts",
+      "prompt_ar": "أي ترتيب يعرض كلمات «أرى كوكبا بعيدا» منفصلة؟",
+      "options": [
+        {
+          "id": "ll01-p-02-o1",
+          "text_ar": "أرى | كوكبا | بعيدا"
+        },
+        {
+          "id": "ll01-p-02-o2",
+          "text_ar": "أرى كو | كبا بعيدا"
+        },
+        {
+          "id": "ll01-p-02-o3",
+          "text_ar": "أرى كوكبا بعيدا"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-03",
+      "objective_id": "text_parts",
+      "prompt_ar": "في تجربة فصل الكلمات، ما الذي نستخدمه بين الكلمات؟",
+      "options": [
+        {
+          "id": "ll01-p-03-o1",
+          "text_ar": "المسافة"
+        },
+        {
+          "id": "ll01-p-03-o2",
+          "text_ar": "لون الكلمة"
+        },
+        {
+          "id": "ll01-p-03-o3",
+          "text_ar": "حجم الشاشة"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-04",
+      "objective_id": "subwords",
+      "prompt_ar": "هل يمكن أن يقسم المجزئ كلمة واحدة إلى أكثر من وحدة؟",
+      "options": [
+        {
+          "id": "ll01-p-04-o1",
+          "text_ar": "فقط إذا كانت كلمة أجنبية"
+        },
+        {
+          "id": "ll01-p-04-o2",
+          "text_ar": "لا، أبدا"
+        },
+        {
+          "id": "ll01-p-04-o3",
+          "text_ar": "نعم، حسب الأداة"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-05",
+      "objective_id": "subwords",
+      "prompt_ar": "لو ظهرت علامة ترقيم كوحدة، هل هذا ممكن؟",
+      "options": [
+        {
+          "id": "ll01-p-05-o1",
+          "text_ar": "نعم"
+        },
+        {
+          "id": "ll01-p-05-o2",
+          "text_ar": "فقط في الصور"
+        },
+        {
+          "id": "ll01-p-05-o3",
+          "text_ar": "لا"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-06",
+      "objective_id": "subwords",
+      "prompt_ar": "أداتان قسمتا الكلمة بشكل مختلف. وش التفسير؟",
+      "options": [
+        {
+          "id": "ll01-p-06-o1",
+          "text_ar": "إحداهما خاطئة دائما"
+        },
+        {
+          "id": "ll01-p-06-o2",
+          "text_ar": "قد تختلف طريقة التقسيم"
+        },
+        {
+          "id": "ll01-p-06-o3",
+          "text_ar": "الكلمة تغيرت معناها حتما"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-07",
+      "objective_id": "order",
+      "prompt_ar": "«الكتاب فوق الدفتر» وين الكتاب؟",
+      "options": [
+        {
+          "id": "ll01-p-07-o1",
+          "text_ar": "داخل الدفتر"
+        },
+        {
+          "id": "ll01-p-07-o2",
+          "text_ar": "تحت الدفتر"
+        },
+        {
+          "id": "ll01-p-07-o3",
+          "text_ar": "فوق الدفتر"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-08",
+      "objective_id": "order",
+      "prompt_ar": "بدلنا «الكرة أمام الصندوق» إلى «الصندوق أمام الكرة». وش صار؟",
+      "options": [
+        {
+          "id": "ll01-p-08-o1",
+          "text_ar": "تغير موقع الشيئين بالنسبة لبعض"
+        },
+        {
+          "id": "ll01-p-08-o2",
+          "text_ar": "ما تغير شيء"
+        },
+        {
+          "id": "ll01-p-08-o3",
+          "text_ar": "اختفت كلمة"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-09",
+      "objective_id": "order",
+      "prompt_ar": "هل كل تغيير في ترتيب الكلمات يجعل الجملة غير مفهومة؟",
+      "options": [
+        {
+          "id": "ll01-p-09-o1",
+          "text_ar": "يعتمد على لون الحروف"
+        },
+        {
+          "id": "ll01-p-09-o2",
+          "text_ar": "لا، قد تبقى جملة مفهومة"
+        },
+        {
+          "id": "ll01-p-09-o3",
+          "text_ar": "نعم، دائما"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-10",
+      "objective_id": "representation",
+      "prompt_ar": "رقم الوحدة 15. وش يعني؟",
+      "options": [
+        {
+          "id": "ll01-p-10-o1",
+          "text_ar": "معرف للوحدة في هذه الأداة"
+        },
+        {
+          "id": "ll01-p-10-o2",
+          "text_ar": "درجة صحة الكلمة"
+        },
+        {
+          "id": "ll01-p-10-o3",
+          "text_ar": "عدد حروفها دائما"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-11",
+      "objective_id": "representation",
+      "prompt_ar": "هل فصل الكلمات وحده يكفي لفهم قصة؟",
+      "options": [
+        {
+          "id": "ll01-p-11-o1",
+          "text_ar": "لا، هذه خطوة تجهيز"
+        },
+        {
+          "id": "ll01-p-11-o2",
+          "text_ar": "نعم، دائما"
+        },
+        {
+          "id": "ll01-p-11-o3",
+          "text_ar": "نعم إذا كانت الكلمات طويلة"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-p-12",
+      "objective_id": "representation",
+      "prompt_ar": "وش وظيفة المجزئ في المختبر؟",
+      "options": [
+        {
+          "id": "ll01-p-12-o1",
+          "text_ar": "رسم صورة من النص"
+        },
+        {
+          "id": "ll01-p-12-o2",
+          "text_ar": "الجواب عن كل سؤال"
+        },
+        {
+          "id": "ll01-p-12-o3",
+          "text_ar": "تقسيم النص وتمثيل وحداته"
+        }
+      ],
+      "mode": "practice",
+      "version": "1.0.0-draft.ll01.1"
+    }
+  ],
+  "assessment": [
+    {
+      "id": "ll01-a-01",
+      "objective_id": "text_parts",
+      "prompt_ar": "كم كلمة في تجربة الفصل عند المسافات لجملة «فتح سامي نافذة الغرفة»؟",
+      "options": [
+        {
+          "id": "ll01-a-01-o1",
+          "text_ar": "4"
+        },
+        {
+          "id": "ll01-a-01-o2",
+          "text_ar": "3"
+        },
+        {
+          "id": "ll01-a-01-o3",
+          "text_ar": "5"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-02",
+      "objective_id": "text_parts",
+      "prompt_ar": "أي خيار يقسم «نزرع بذرة اليوم» عند المسافات؟",
+      "options": [
+        {
+          "id": "ll01-a-02-o1",
+          "text_ar": "نزرع بذرة | اليوم"
+        },
+        {
+          "id": "ll01-a-02-o2",
+          "text_ar": "نزرع | بذرة | اليوم"
+        },
+        {
+          "id": "ll01-a-02-o3",
+          "text_ar": "نزر | ع بذرة | اليوم"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-03",
+      "objective_id": "text_parts",
+      "prompt_ar": "جملة «ذهبنا إلى المكتبة بعد المدرسة». كم كلمة فيها عند الفصل بالمسافات؟",
+      "options": [
+        {
+          "id": "ll01-a-03-o1",
+          "text_ar": "5"
+        },
+        {
+          "id": "ll01-a-03-o2",
+          "text_ar": "4"
+        },
+        {
+          "id": "ll01-a-03-o3",
+          "text_ar": "6"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-04",
+      "objective_id": "text_parts",
+      "prompt_ar": "أي جملة فيها كلمتان عند الفصل بالمسافات؟",
+      "options": [
+        {
+          "id": "ll01-a-04-o1",
+          "text_ar": "وصل القطار مبكرا"
+        },
+        {
+          "id": "ll01-a-04-o2",
+          "text_ar": "اليوم وصل القطار مبكرا"
+        },
+        {
+          "id": "ll01-a-04-o3",
+          "text_ar": "وصل القطار"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-05",
+      "objective_id": "subwords",
+      "prompt_ar": "قسم مجزئ كلمة واحدة إلى ثلاث قطع. ماذا نستنتج؟",
+      "options": [
+        {
+          "id": "ll01-a-05-o1",
+          "text_ar": "كل مجزئ يعطي نفس القطع"
+        },
+        {
+          "id": "ll01-a-05-o2",
+          "text_ar": "الكلمة ثلاث جمل"
+        },
+        {
+          "id": "ll01-a-05-o3",
+          "text_ar": "الوحدة قد تكون أصغر من كلمة"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-06",
+      "objective_id": "subwords",
+      "prompt_ar": "ظهرت الفاصلة ضمن وحدات النص. ماذا يمكن أن تكون الوحدة؟",
+      "options": [
+        {
+          "id": "ll01-a-06-o1",
+          "text_ar": "صورة فقط"
+        },
+        {
+          "id": "ll01-a-06-o2",
+          "text_ar": "علامة أو جزء كلمة أو كلمة"
+        },
+        {
+          "id": "ll01-a-06-o3",
+          "text_ar": "كلمة كاملة فقط"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-07",
+      "objective_id": "subwords",
+      "prompt_ar": "استخدم طفل مجزئا آخر لنفس الجملة فحصل على عدد وحدات مختلف. هل هذا ممكن؟",
+      "options": [
+        {
+          "id": "ll01-a-07-o1",
+          "text_ar": "نعم، تختلف مفردات الأدوات وقواعدها"
+        },
+        {
+          "id": "ll01-a-07-o2",
+          "text_ar": "نعم، لأن طول الشاشة تغير"
+        },
+        {
+          "id": "ll01-a-07-o3",
+          "text_ar": "لا، العدد ثابت دائما"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-08",
+      "objective_id": "subwords",
+      "prompt_ar": "كلمة لم تتجزأ في أداة معينة. هل يعني أنها لن تتجزأ في أي أداة أخرى؟",
+      "options": [
+        {
+          "id": "ll01-a-08-o1",
+          "text_ar": "لا، قد تتجزأ في أداة أخرى"
+        },
+        {
+          "id": "ll01-a-08-o2",
+          "text_ar": "نعم، كل الكلمات وحدة واحدة"
+        },
+        {
+          "id": "ll01-a-08-o3",
+          "text_ar": "نعم، لا تتغير الوحدات أبدا"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-09",
+      "objective_id": "order",
+      "prompt_ar": "«الدراجة خلف السيارة» صارت «السيارة خلف الدراجة». وش صار؟",
+      "options": [
+        {
+          "id": "ll01-a-09-o1",
+          "text_ar": "تغير لون السيارة"
+        },
+        {
+          "id": "ll01-a-09-o2",
+          "text_ar": "تغير الشيء الموجود خلف الآخر"
+        },
+        {
+          "id": "ll01-a-09-o3",
+          "text_ar": "زادت كلمة جديدة"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-10",
+      "objective_id": "order",
+      "prompt_ar": "«الحقيبة أمام الكرسي» و«الكرسي أمام الحقيبة». وش الفرق؟",
+      "options": [
+        {
+          "id": "ll01-a-10-o1",
+          "text_ar": "عدد الكلمات تغير"
+        },
+        {
+          "id": "ll01-a-10-o2",
+          "text_ar": "الشيء الموجود أمام الآخر تغير"
+        },
+        {
+          "id": "ll01-a-10-o3",
+          "text_ar": "الجملتان لهما المعنى نفسه دائما"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-11",
+      "objective_id": "order",
+      "prompt_ar": "«المصباح فوق الطاولة» ثم بدّلنا مكان المصباح والطاولة في الجملة. وين صار المصباح؟",
+      "options": [
+        {
+          "id": "ll01-a-11-o1",
+          "text_ar": "داخل الطاولة"
+        },
+        {
+          "id": "ll01-a-11-o2",
+          "text_ar": "تحت الطاولة"
+        },
+        {
+          "id": "ll01-a-11-o3",
+          "text_ar": "فوق الطاولة"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    },
+    {
+      "id": "ll01-a-12",
+      "objective_id": "order",
+      "prompt_ar": "أي جملة تصف أن الصندوق خلف الباب؟",
+      "options": [
+        {
+          "id": "ll01-a-12-o1",
+          "text_ar": "الصندوق أمام الباب"
+        },
+        {
+          "id": "ll01-a-12-o2",
+          "text_ar": "الباب خلف الصندوق"
+        },
+        {
+          "id": "ll01-a-12-o3",
+          "text_ar": "الصندوق خلف الباب"
+        }
+      ],
+      "mode": "assessment",
+      "version": "1.0.0-draft.ll01.1"
+    }
+  ]
+}

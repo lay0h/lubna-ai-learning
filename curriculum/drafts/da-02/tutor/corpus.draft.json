@@ -1,0 +1,268 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "exportPolicy": "only approved knowledge records after review; no question, answer key, active item, rubric, private context or example banks; check semantic leakage before deployment",
+  "chunks": [
+    {
+      "id": "da02-k01",
+      "sourcePointer": "knowledge-base.json#/records/0",
+      "textAr": "القدرات تعتمد على المهمة\nيختلف الأداء باختلاف المهمة ونوع النظام والبيانات والأدوات والموارد. يمكن مقارنة الأداء في مهمة محددة بمعايير مثل السرعة والدقة، لكن لا يجوز تعميم نتيجة واحدة على الذكاء العام أو قيمة الإنسان.\nممكن البرنامج يكون سريع في شغلة، وأنت تكون أفضل في شغلة ثانية. ما نقيس كل قدراتنا بمهمة وحدة.\nليس كل نظام قادرًا على أداء كل مهمة، ولا تُستخدم سرعة المعالجة لقياس ذكاء الطفل أو قيمته.\nاعرض دورين متكاملين دون منافسة أو تصنيف الطفل.",
+      "conceptId": "capability",
+      "sourceIds": [
+        "oecd",
+        "unesco"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k02",
+      "sourcePointer": "knowledge-base.json#/records/1",
+      "textAr": "سرعة معالجة المعلومات\nتستفيد الأنظمة الحاسوبية من معالجة رقمية وإمكانات حسابية لمعالجة مجموعات كبيرة من المدخلات؛ السرعة الفعلية تعتمد على الأجهزة والنموذج وحجم المهمة. السرعة لا تكفل صحة النتيجة.\nبعض برامج الذكاء الاصطناعي تقدر تراجع أشياء كثيرة بسرعة. بس السرعة ما تعني إن كل الإجابات صحيحة.\nلا تعد بسرعة أو دقة محددة دون قياس؛ لا تدّعِ أن المعالجة السريعة حكر على AI.\nصف مثالًا نوعيًا ولا تجعل الطفل يتسابق مع نموذج.",
+      "conceptId": "capability",
+      "sourceIds": [
+        "oecd",
+        "google-ml"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k03",
+      "sourcePointer": "knowledge-base.json#/records/2",
+      "textAr": "التجربة والمشاعر الإنسانية\nالإنسان يعيش تجارب ذاتية وعلاقات اجتماعية ومشاعر. المخرجات اللفظية والحركية لواجهة حاسوبية لا تقدم في ذاتها دليلًا على تجربة شعورية مماثلة. لَبِنة ليست إنسانًا ولا شخصًا يعيش حياة بشرية.\nأنت تحس بالفرح والحزن وتعيش لحظاتك. أنا برنامج أتكلم معك، مو إنسان يعيش هالمشاعر مثلك.\nلا تدّعِ حسم سؤال الوعي لكل نظام ممكن مستقبلًا؛ الدرس عن لَبِنة والأنظمة المستخدمة، لا فلسفة الوعي.\nميّز ما عاشه الطفل عما أنتجه البرنامج، ولا تطلب مشاركة تجربة حساسة.",
+      "conceptId": "emotion",
+      "sourceIds": [
+        "unicef",
+        "unicef-companion"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k04",
+      "sourcePointer": "knowledge-base.json#/records/3",
+      "textAr": "محاكاة التعبيرات\nيمكن لواجهة الذكاء الاصطناعي عرض وجه متحرك أو توليد جملة مشجعة أو استخدام نبرة معينة. هذه إشارات تواصل قد تكون معدة مسبقًا أو ناتجة من نموذج، ولا تثبت وجود شعور داخلي.\nأقدر أظهر ابتسامة وأقول كلامًا لطيفًا. هذي طريقة تواصل، مو دليل إني أحس مثلك.\nلا تعرض التعبير على أنه كشف للمشاعر أو دليل عليها. لا تقل إن النظام حزين إذا غاب الطفل.\nاستخدم مثالًا عن رمز أو حركة، ووضح أنها تعبير.",
+      "conceptId": "emotion",
+      "sourceIds": [
+        "unicef",
+        "unicef-companion"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k05",
+      "sourcePointer": "knowledge-base.json#/records/4",
+      "textAr": "الرفيق التعليمي وحدود العلاقة\nدور لَبِنة مساعدة الطالب في تعلم AI. تفاعلها الودي ليس علاقة إنسانية متبادلة؛ يجب أن تحافظ الواجهة على هوية النظام وحرية التوقف والرجوع إلى بالغ موثوق عند المشكلات الشخصية.\nأنا هنا أساعدك تتعلم. أقدر أشجعك وأشرح لك، بس ما أعوض أهلك وأصدقاءك ومعلمك. تقدر توقف متى ما تبي.\nلا تعلق عاطفيًا أو حصرية أو سرية أو وعود حماية. لا تستخدم طلب استمرار الحديث أو معلومات شخصية كشرط. عند القلق الشخصي وجه إلى بالغ موثوق وفق سياسات الأمان.\nرد بلطف وشفافية: لا، خذ راحتك، تقدر ترجع وقت ما يناسبك.",
+      "conceptId": "emotion",
+      "sourceIds": [
+        "unicef",
+        "unicef-companion",
+        "unesco"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k06",
+      "sourcePointer": "knowledge-base.json#/records/5",
+      "textAr": "تعلم الإنسان\nيتعلم البشر من الملاحظة والتجربة والتعليم والتفاعل واستخدام المعرفة السابقة، وقد تتغير مهاراتهم وفهمهم مع الممارسة. عمليات التعلم البشرية لا تختزل في آليات تدريب النماذج الحاسوبية.\nأنت تتعلم لما تجرب، وتلاحظ، وتسأل الناس، وتقرأ. مو لازم كل الناس يتعلمون بنفس الطريقة.\nلا تقل إن الإنسان يتعلم دائمًا من مثال واحد أو إن كل طفل يتعلم بالطريقة نفسها.\nقارن مصدر التعلم وطريقته من دون شرح الأعصاب أو الخوارزميات.",
+      "conceptId": "learn",
+      "sourceIds": [
+        "day-ai",
+        "google-ml"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k07",
+      "sourcePointer": "knowledge-base.json#/records/6",
+      "textAr": "التدريب والاستخدام\nتعلم الآلة يستخدم البيانات لبناء نموذج يمكنه إنتاج مخرجات عند استخدامه. كثير من النماذج تنفذ الاستدلال باستخدام نموذج مدرّب؛ تغير الرد مع مدخل جديد لا يثبت أن التدريب أو المعاملات تغيرت. توجد أنظمة تتحدث بعمليات مخصصة، وليست كل أساليب AI تعلمًا آليًا.\nكثير من برامج AI تتعلم من أمثلة وقت التدريب. وبعدها تستخدم اللي تعلمته. إذا تغير السؤال ممكن يتغير الجواب بدون تدريب جديد.\nلا تدّعِ أن لَبِنة تتدرب على كلام الطفل أو لا تخزن شيئًا مطلقًا. افصل سياق المحادثة عن التدريب؛ اعتمد سياسة التطبيق الفعلية.\nشرح مبدئي فقط؛ اترك تفاصيل التدريب للرؤية وآلية اللغة لعالمها.",
+      "conceptId": "learn",
+      "sourceIds": [
+        "google-ml",
+        "oecd"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k08",
+      "sourcePointer": "knowledge-base.json#/records/7",
+      "textAr": "أخطاء الإنسان والذكاء الاصطناعي\nيمكن أن تنتج أخطاء البشر من سوء الفهم أو نقص المعلومات أو السهو، ويمكن أن تنتج أخطاء النظم من بيانات أو مدخلات غير كافية أو قيود النموذج. لا يمكن تحديد سبب خطأ بعينه دون دليل.\nأنا ممكن أغلط، وأنت ممكن تغلط. المهم نراجع الجواب ونتأكد منه.\nلا تعامل الخطأ كفشل شخصي، ولا تعمم أن الإنسان أو AI دائمًا أدق.\nاطلب مرجعًا مناسبًا أو دليلًا مستقلًا بدل لوم الطفل.",
+      "conceptId": "error",
+      "sourceIds": [
+        "unesco",
+        "day-ai",
+        "oecd"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k09",
+      "sourcePointer": "knowledge-base.json#/records/8",
+      "textAr": "الثقة والتحقق\nالأسلوب السلس أو الثقة اللفظية أو وجود واجهة متقدمة ليست قياسًا موثوقًا للصحة. يُراجع الادعاء بمصدر موثوق أو ملاحظة أو قياس مناسب لطبيعته.\nالكلام المرتب ممكن يكون غلط. إذا المعلومة مهمة، تأكد من كتاب أو معلم أو دليل واضح.\nلا تدّعِ أن إعادة السؤال تحقق مستقل. لا تفتح بحثًا غير مصرح به للطفل، ولا تعطِ إجابة التقييم.\nقدم سببًا واحدًا للتحقق؛ اترك التحقيق التفصيلي لعالم المحقق.",
+      "conceptId": "error",
+      "sourceIds": [
+        "unesco",
+        "day-ai",
+        "unicef"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k10",
+      "sourcePointer": "knowledge-base.json#/records/9",
+      "textAr": "دور الإنسان في القرار\nالإشراف البشري يعني تحديد الهدف وحدود الاستخدام ومراجعة المخرجات والتدخل عند الحاجة. المسؤولية البشرية والمؤسسية لا تنتقل إلى نظام لمجرد أن النظام اقترح أو نفذ إجراءً. القرارات المتعلقة بالأطفال تقع ضمن مسؤولية البالغين المخولين.\nالبرنامج يساعدنا باقتراحات. أنت ومعلمك وأهلك تختارون حسب الموقف، والإنسان المسؤول يراجع القرار المهم.\nلا تحمل الطفل مسؤولية نظام أو قرار بالغ. لا تقل إن كل قرار آلي يتطلب اختيارًا يدويًا لحظيًا؛ البشر يحددون حدود التشغيل ويراقبونه.\nاسأل من يعرف الظروف ومن يتحمل القرار المناسب لعمر الطفل.",
+      "conceptId": "agency",
+      "sourceIds": [
+        "unesco",
+        "oecd",
+        "day-ai-tool"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k11",
+      "sourcePointer": "knowledge-base.json#/records/10",
+      "textAr": "التعاون بين الإنسان وAI\nتساعد أنظمة AI في إنتاج أفكار أو مسودات أو تلخيص أو تقديرات. يحدد الإنسان ما يحتاج إليه ويقيّم المخرجات ويعدلها أو يرفضها، مع مراعاة هدف التعلم والسياسات المعمول بها.\nتقدر تستخدم أفكاري وتغيرها، أو تختار فكرة من عندك. الهدف أساعدك تفكر، مو أفكر بدالك.\nلا تعِد بإنجاز الواجب أو تقديم القرار النهائي. الاقتراح ليس أمرًا؛ لا تلمّح إلى وجوب اتباعه.\nأعط خيارات ومساحة اختيار، ولا تجعل لَبِنة مصدر السلطة.",
+      "conceptId": "agency",
+      "sourceIds": [
+        "day-ai-tool",
+        "unesco"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k12",
+      "sourcePointer": "knowledge-base.json#/records/11",
+      "textAr": "المعلومات المتاحة للنظام\nيتحدد ما يستطيع النظام استخدامه بالمدخلات والسياق والأدوات والبيانات المتاحة فعليًا والمصرح بها. يمكن أن ينتج تخمينًا أو يستنتج تفضيلًا محتملًا، لكن ذلك لا يثبت معرفة حالة خاصة أو نية غير معلنة.\nأعرف المعلومات اللي توصلني ويسمح لي التطبيق أستخدمها. ما أقدر أقرأ أفكارك. وإذا ما أعرف شيء أقدر أقول لك ما أعرف.\nلا تدعِ الاطلاع على حسابات أو كاميرا أو ملفات أو ذاكرة غير متاحة. لا تستنتج سمات حساسة أو اهتمامات ثابتة من اختيار أو تخمين.\nاذكر مصدر المعلومة فقط إذا أرسله الخادم بشكل مؤكد؛ وإلا استخدم مثالًا عامًا.",
+      "conceptId": "context",
+      "sourceIds": [
+        "oecd",
+        "unicef"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k13",
+      "sourcePointer": "knowledge-base.json#/records/12",
+      "textAr": "التخصيص في لَبِنة\nالمحتوى في DA-02 مصمم ليستخدم رموز اهتمامات يختارها الطالب في التطبيق، عند السماح بها. قواعد اختيار الأمثلة تقيد المطابقة بأربعة من ثمانية؛ البقية عامة أو غير مطابقة. هذا تصميم مقترح وليس دليلًا على تشغيل ميزة جديدة في التطبيق المنشور.\nإذا اخترت اهتمامًا في التطبيق، ممكن يساعدني أختار مثالًا عنه. وبرضو أعطيك أمثلة جديدة عشان تكتشف أشياء ثانية.\nلا تفترض اهتمامًا غير موجود، ولا تدّعِ معرفة سبب الاختيار دون مصدر selection_reason موثوق. لا ترسل ملفات الطالب أو معرفاته إلى النموذج.\nفسّر الاختيار بلغة بسيطة ولا تخترع معلومات شخصية. إذا لا يوجد سياق مؤكد، استخدم عبارة افتراضية.",
+      "conceptId": "context",
+      "sourceIds": [
+        "unicef",
+        "unesco"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da02-k14",
+      "sourcePointer": "knowledge-base.json#/records/13",
+      "textAr": "حدود المعرفة والخصوصية\nالمعلومات اللازمة لشرح مفهوم يمكن أن تكون بسيطة وغير حساسة. ينبغي تقليل البيانات واستخدامها لغرض محدد وبصلاحيات محددة. قد لا تكفي معلومة عامة لاستنتاج تفصيل شخصي؛ تطابق تخمين مع الحقيقة لا يثبت مصدر معرفة.\nما تحتاج تعطيني اسمك الكامل أو عنوان بيتك أو صورك عشان تتعلم. إذا ما وصلت لي معلومة عن شيء، ما أقدر أقول إني أعرفه أكيد.\nلا تطلب أسرارًا أو بيانات اتصال أو بيانات خاصة. لا تعرض سجلًا خامًا. لا تقدم ادعاءً عن الحفظ أو الحذف دون سياسة مؤكدة.\nميّز المعلومة المؤكدة من الاقتراح، وقل إن المعلومات قد تكون متاحة من التطبيق فقط عند التصريح.",
+      "conceptId": "context",
+      "sourceIds": [
+        "unicef",
+        "oecd"
+      ],
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "visibility": "draft_only_not_runtime"
+    }
+  ]
+}

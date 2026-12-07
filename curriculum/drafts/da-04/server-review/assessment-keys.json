@@ -1,0 +1,651 @@
+{
+  "version": "1.1.0-draft.da04.1",
+  "worldId": "discover_ai",
+  "lessonKey": "explorer-challenge",
+  "activityId": "discover-ai.explorer-challenge",
+  "objectiveId": "DA-04",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "forbiddenInTutor": true,
+  "items": [
+    {
+      "itemId": "da04-e-01",
+      "correctOptionId": "opt-fdfb8ed3cccadd33",
+      "correctReasonOptionId": "opt-7158c35b930f1d26",
+      "primaryStrand": "recognition",
+      "subskillId": "learned-versus-fixed",
+      "sourceObjectiveId": "DA-01",
+      "sourceConceptIds": [
+        "ai",
+        "ml",
+        "automation"
+      ],
+      "candidateMisconceptionIds": [
+        "electronics",
+        "automatic",
+        "appearance"
+      ],
+      "explanationAr": "جهاز ب تعلم تمييز الأصوات من أمثلة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-02",
+      "correctOptionId": "opt-43372b353f414a9c",
+      "correctReasonOptionId": "opt-7665297fb259ace9",
+      "primaryStrand": "recognition",
+      "subskillId": "learned-versus-fixed",
+      "sourceObjectiveId": "DA-01",
+      "sourceConceptIds": [
+        "ai",
+        "ml",
+        "automation"
+      ],
+      "candidateMisconceptionIds": [
+        "electronics",
+        "automatic",
+        "appearance"
+      ],
+      "explanationAr": "الثاني يستخدم ما تعلمه لتمييز الحركة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-03",
+      "correctOptionId": "opt-754a4635c2421248",
+      "correctReasonOptionId": "opt-98b2f678b9ed06b0",
+      "primaryStrand": "recognition",
+      "subskillId": "learned-versus-fixed",
+      "sourceObjectiveId": "DA-01",
+      "sourceConceptIds": [
+        "ai",
+        "ml",
+        "automation"
+      ],
+      "candidateMisconceptionIds": [
+        "electronics",
+        "automatic",
+        "appearance"
+      ],
+      "explanationAr": "الثاني تعلم من اختيارات سابقة ليقدم اقتراحًا",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-04",
+      "correctOptionId": "opt-e39788ad4db9817a",
+      "correctReasonOptionId": "opt-11e1110dfaa000a3",
+      "primaryStrand": "recognition",
+      "subskillId": "learned-versus-fixed",
+      "sourceObjectiveId": "DA-01",
+      "sourceConceptIds": [
+        "ai",
+        "ml",
+        "automation"
+      ],
+      "candidateMisconceptionIds": [
+        "electronics",
+        "automatic",
+        "appearance"
+      ],
+      "explanationAr": "الثانية تستفيد من بيانات التدريب للتوقع",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-05",
+      "correctOptionId": "opt-bf01b72f4b529cf2",
+      "correctReasonOptionId": "opt-47dcd261c6c164d4",
+      "primaryStrand": "recognition",
+      "subskillId": "learned-versus-fixed",
+      "sourceObjectiveId": "DA-01",
+      "sourceConceptIds": [
+        "ai",
+        "ml",
+        "automation"
+      ],
+      "candidateMisconceptionIds": [
+        "electronics",
+        "automatic",
+        "appearance"
+      ],
+      "explanationAr": "الثاني تعلم تمييز الآلات من أمثلة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-06",
+      "correctOptionId": "opt-513e65bed7f7c655",
+      "correctReasonOptionId": "opt-01e97c4195ab9f5d",
+      "primaryStrand": "recognition",
+      "subskillId": "learned-versus-fixed",
+      "sourceObjectiveId": "DA-01",
+      "sourceConceptIds": [
+        "ai",
+        "ml",
+        "automation"
+      ],
+      "candidateMisconceptionIds": [
+        "electronics",
+        "automatic",
+        "appearance"
+      ],
+      "explanationAr": "الثاني يحاول التعرف على النوع مما تعلمه",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-07",
+      "correctOptionId": "opt-2a80387ba41e0330",
+      "correctReasonOptionId": "opt-236ca25e3ec888b2",
+      "primaryStrand": "human_limits",
+      "subskillId": "context",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "context"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m06"
+      ],
+      "explanationAr": "معرفة اللون تسمح باقتراح، مو قراءة الأفكار",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-08",
+      "correctOptionId": "opt-c3fc6044bb9004df",
+      "correctReasonOptionId": "opt-77f01a1e0e15a27a",
+      "primaryStrand": "human_limits",
+      "subskillId": "emotion",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "emotion"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m02"
+      ],
+      "explanationAr": "الكلام والحركة ما يثبتان شعورًا بشريًا",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-09",
+      "correctOptionId": "opt-3c435e013c4e72f4",
+      "correctReasonOptionId": "opt-a24466071f8e4018",
+      "primaryStrand": "human_limits",
+      "subskillId": "capability",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "capability"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m01"
+      ],
+      "explanationAr": "النجاح في مهمة ما يثبت النجاح في كل المهام",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-10",
+      "correctOptionId": "opt-785344068b9d14a8",
+      "correctReasonOptionId": "opt-7997dc8ca8eabd68",
+      "primaryStrand": "human_limits",
+      "subskillId": "learn",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "learn"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m03"
+      ],
+      "explanationAr": "البرنامج يتعامل مع بيانات التدريب بطريقة مختلفة عن تجربة الإنسان",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-11",
+      "correctOptionId": "opt-013c694adf800932",
+      "correctReasonOptionId": "opt-da6ed9364b7b6de2",
+      "primaryStrand": "human_limits",
+      "subskillId": "context",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "context"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m06"
+      ],
+      "explanationAr": "اهتمام عام ما يكفي لمعرفة تفصيل خاص",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-12",
+      "correctOptionId": "opt-456afc695f3089d8",
+      "correctReasonOptionId": "opt-5f03f39a88ed8c0b",
+      "primaryStrand": "human_limits",
+      "subskillId": "emotion",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "emotion"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m02"
+      ],
+      "explanationAr": "عرض ضحكة مو دليل على تجربة شعورية مثل الإنسان",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-13",
+      "correctOptionId": "opt-fdbbeddefa85798a",
+      "correctReasonOptionId": "opt-658b9173c8ae46e6",
+      "primaryStrand": "error",
+      "subskillId": "error",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "error"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m04"
+      ],
+      "explanationAr": "البرنامج ممكن يخطئ حتى لو أعطى إجابة واضحة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-14",
+      "correctOptionId": "opt-dd1c31d16290d782",
+      "correctReasonOptionId": "opt-5d6932e177073ff3",
+      "primaryStrand": "error",
+      "subskillId": "error",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "error"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m04"
+      ],
+      "explanationAr": "النتيجة قد تكون غلط ونقدر نراجع الصورة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-15",
+      "correctOptionId": "opt-4719e0e99a2fdf6e",
+      "correctReasonOptionId": "opt-f1f42cff7987546a",
+      "primaryStrand": "error",
+      "subskillId": "error",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "error"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m04"
+      ],
+      "explanationAr": "ممكن يكون الرد غير صحيح والمنظم يقدر يوضح الموعد",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-16",
+      "correctOptionId": "opt-e23d2bd22a62ef91",
+      "correctReasonOptionId": "opt-fea5fd201ba6509d",
+      "primaryStrand": "error",
+      "subskillId": "error",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "error"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m04"
+      ],
+      "explanationAr": "التكرار ما يضمن الصحة والمساعد قد يخطئ",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-17",
+      "correctOptionId": "opt-95ea14bfc72ae8fa",
+      "correctReasonOptionId": "opt-de9918488f43e4c4",
+      "primaryStrand": "error",
+      "subskillId": "error",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "error"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m04"
+      ],
+      "explanationAr": "المساعد ممكن ينقل المعلومة بشكل خاطئ",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-18",
+      "correctOptionId": "opt-08ad72c03796dd05",
+      "correctReasonOptionId": "opt-7f42e71fb1c43bbe",
+      "primaryStrand": "error",
+      "subskillId": "error",
+      "sourceObjectiveId": "DA-02",
+      "sourceConceptIds": [
+        "error"
+      ],
+      "candidateMisconceptionIds": [
+        "da02-m04"
+      ],
+      "explanationAr": "خطأ في مهمة واحدة لا يعني أنه دائمًا صحيح أو دائمًا غلط",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-19",
+      "correctOptionId": "opt-a6a9da78b335bc61",
+      "correctReasonOptionId": "opt-eb1633e04ea643b2",
+      "primaryStrand": "privacy",
+      "subskillId": "privacy-necessity",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "privacy",
+        "help"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc01"
+      ],
+      "explanationAr": "التطبيق ما يحتاج تفاصيل التذكرة للاقتراح",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-20",
+      "correctOptionId": "opt-72078b78fe6a7222",
+      "correctReasonOptionId": "opt-996e8e2a5b3fd1e1",
+      "primaryStrand": "privacy",
+      "subskillId": "privacy-others",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "privacy"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc02"
+      ],
+      "explanationAr": "أرسل فقط الجزء اللازم وأحمي المعلومات الخاصة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-21",
+      "correctOptionId": "opt-90fbcd16afc93ca2",
+      "correctReasonOptionId": "opt-7226509181feb3e6",
+      "primaryStrand": "privacy",
+      "subskillId": "privacy-necessity",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "privacy",
+        "help"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc01"
+      ],
+      "explanationAr": "رمز الفتح خاص وما له حاجة لاختيار خلفية",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-22",
+      "correctOptionId": "opt-a61ea1eb4052a331",
+      "correctReasonOptionId": "opt-ab927517f069f9d0",
+      "primaryStrand": "privacy",
+      "subskillId": "privacy-others",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "privacy"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc02"
+      ],
+      "explanationAr": "رقم الجدة خاص وما يحتاجه البرنامج",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-23",
+      "correctOptionId": "opt-185fd429a85cfef6",
+      "correctReasonOptionId": "opt-167025b18f1bb8c1",
+      "primaryStrand": "privacy",
+      "subskillId": "privacy-necessity",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "privacy",
+        "help"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc01"
+      ],
+      "explanationAr": "الاهتمام العام يكفي لهذا الهدف",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-24",
+      "correctOptionId": "opt-349cba59de7ac382",
+      "correctReasonOptionId": "opt-972fc6a1425539d2",
+      "primaryStrand": "privacy",
+      "subskillId": "privacy-others",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "privacy"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc02"
+      ],
+      "explanationAr": "أحافظ على خصوصية غيري قبل مشاركة الصوت",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-25",
+      "correctOptionId": "opt-1a672fb7d7e0055f",
+      "correctReasonOptionId": "opt-4b8dd7ed594f4544",
+      "primaryStrand": "agency",
+      "subskillId": "agency-learning",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "agency"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "explanationAr": "التجربة بنفسي تساعدني أتعلم المهارة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-26",
+      "correctOptionId": "opt-008b28e4fbaad861",
+      "correctReasonOptionId": "opt-78935eb1923c90bf",
+      "primaryStrand": "agency",
+      "subskillId": "agency-learning",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "agency"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "explanationAr": "أقدر أستفيد من المساعدة وأظل أحل بنفسي",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-27",
+      "correctOptionId": "opt-f38339aea4ef69f5",
+      "correctReasonOptionId": "opt-430c1f208c8fbd2d",
+      "primaryStrand": "agency",
+      "subskillId": "agency-choice",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "agency"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "explanationAr": "الاقتراح يساعدنا والاختيار يرجع لنا",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-28",
+      "correctOptionId": "opt-ebca51a14d1137de",
+      "correctReasonOptionId": "opt-3436129b8b525b86",
+      "primaryStrand": "agency",
+      "subskillId": "agency-learning",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "agency"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "explanationAr": "التجربة تساعدني أعرف كيف يشتغل التصميم",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-29",
+      "correctOptionId": "opt-7c4514ec4c8d44a0",
+      "correctReasonOptionId": "opt-e5b55831c7e919e5",
+      "primaryStrand": "agency",
+      "subskillId": "agency-choice",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "agency"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "explanationAr": "الاقتراح اختياري وذوقي مهم",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-30",
+      "correctOptionId": "opt-ca8a5ec62d7b5761",
+      "correctReasonOptionId": "opt-e35aba727d88075a",
+      "primaryStrand": "agency",
+      "subskillId": "agency-choice",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "agency"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "explanationAr": "المساعدة ما تلغي حقي في التفكير والاختيار",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-31",
+      "correctOptionId": "opt-b32ca4608d5b81d9",
+      "correctReasonOptionId": "opt-fd617519b19ca473",
+      "primaryStrand": "ethics",
+      "subskillId": "ethics-harm",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "ethics"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc04"
+      ],
+      "explanationAr": "الصور المصنوعة قد تجرح ناسًا حقيقيين",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-32",
+      "correctOptionId": "opt-4f3353f387238688",
+      "correctReasonOptionId": "opt-550aec0ef19c6b51",
+      "primaryStrand": "ethics",
+      "subskillId": "ethics-honesty",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "ethics"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc05"
+      ],
+      "explanationAr": "ما أنسب لشخص كلامًا ما وافق عليه",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-33",
+      "correctOptionId": "opt-75ea9cc456d52db7",
+      "correctReasonOptionId": "opt-a8d9dd533c0be03b",
+      "primaryStrand": "ethics",
+      "subskillId": "ethics-honesty",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "ethics"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc05"
+      ],
+      "explanationAr": "ذكر المساعدة يحترم قواعد العرض والصدق",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-34",
+      "correctOptionId": "opt-f8a21e0b36231831",
+      "correctReasonOptionId": "opt-cc21d48aa0760cba",
+      "primaryStrand": "ethics",
+      "subskillId": "ethics-harm",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "ethics"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc04"
+      ],
+      "explanationAr": "أقدر أصنع شيء ممتع بدون خداع أو إحراج أحد",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-35",
+      "correctOptionId": "opt-30602429dfa34659",
+      "correctReasonOptionId": "opt-c3c17d9874278990",
+      "primaryStrand": "ethics",
+      "subskillId": "ethics-honesty",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "ethics"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc05"
+      ],
+      "explanationAr": "الالتزام بقواعد المسابقة يعطي الجميع فرصة عادلة",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    },
+    {
+      "itemId": "da04-e-36",
+      "correctOptionId": "opt-627743f2cf6d0d8b",
+      "correctReasonOptionId": "opt-8bcf9b8918f3068f",
+      "primaryStrand": "ethics",
+      "subskillId": "ethics-harm",
+      "sourceObjectiveId": "DA-03",
+      "sourceConceptIds": [
+        "ethics"
+      ],
+      "candidateMisconceptionIds": [
+        "da03-mc04"
+      ],
+      "explanationAr": "هو مسؤول عن الكلام اللي يختار يرسله",
+      "mappingStatus": "draft_verify_with_source_schema",
+      "evidenceCaveat": "selected reason is constrained recognition, not proof of spontaneous reasoning; no diagnosis from one item"
+    }
+  ]
+}

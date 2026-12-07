@@ -25,3 +25,8 @@ flutter:
     - assets/labna-wordmark.png
     - assets/learning_preview.json
     - assets/worlds/
+  fonts:
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic.ttf
+          weight: 400

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "5ef8da2860e1048b64697c09b07e7dc6aa96ce0449992cb056cae74f4a3999fa",
+  "source_version": "t11-v2-proposal.1",
+  "scenario_count": 18,
+  "knowledge_chunks": 24,
+  "misconceptions": 18,
+  "objectives": 7,
+  "checks": [
+    "scenario coverage exact",
+    "unique chunk and mapping IDs",
+    "objective and knowledge references valid",
+    "no claim/verdict fields in knowledge chunks"
+  ],
+  "limitations": [
+    "no external source verification",
+    "no educator review",
+    "no integration or runtime tests"
+  ]
+}

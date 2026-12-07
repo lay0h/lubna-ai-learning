@@ -1,0 +1,290 @@
+{
+  "version": "ll03.context.draft.1",
+  "cards": [
+    {
+      "id": "ll03-star",
+      "word": "نجم",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "جرم في السماء"
+        },
+        {
+          "id": "b",
+          "text_ar": "لاعب مميز"
+        }
+      ],
+      "examples": [
+        {
+          "id": "star-a",
+          "sentence_ar": "في الفضاء يلمع نجم بعيد.",
+          "clues_ar": [
+            "الفضاء"
+          ],
+          "meaning_id": "a",
+          "source_sentence_id": "ll02-space-s01",
+          "book_id": "space"
+        },
+        {
+          "id": "star-b",
+          "sentence_ar": "سجل نجم الفريق هدفا.",
+          "clues_ar": [
+            "الفريق"
+          ],
+          "meaning_id": "b",
+          "source_sentence_id": "ll02-sports-s02",
+          "book_id": "sports"
+        }
+      ],
+      "ambiguous_ar": "ظهر نجم اليوم.",
+      "clarifying_question_ar": "وش تقصد بكلمة «نجم»؟",
+      "status": "educator_review"
+    },
+    {
+      "id": "ll03-eye",
+      "word": "عين",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "عضو نرى به"
+        },
+        {
+          "id": "b",
+          "text_ar": "نبع ماء"
+        }
+      ],
+      "examples": [
+        {
+          "id": "eye-a",
+          "sentence_ar": "في وجه الطفل عين تساعده على الرؤية.",
+          "clues_ar": [
+            "الرؤية"
+          ],
+          "meaning_id": "a"
+        },
+        {
+          "id": "eye-b",
+          "sentence_ar": "تدفق الماء من عين في الجبل.",
+          "clues_ar": [
+            "تدفق الماء"
+          ],
+          "meaning_id": "b"
+        }
+      ],
+      "ambiguous_ar": "سمعت عن عين.",
+      "clarifying_question_ar": "وش تقصد بكلمة «عين»؟",
+      "status": "educator_review"
+    },
+    {
+      "id": "ll03-chapter",
+      "word": "فصل",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "غرفة الدراسة"
+        },
+        {
+          "id": "b",
+          "text_ar": "موسم من السنة"
+        }
+      ],
+      "examples": [
+        {
+          "id": "chapter-a",
+          "sentence_ar": "دخل الطلاب إلى فصل جديد.",
+          "clues_ar": [
+            "الطلاب"
+          ],
+          "meaning_id": "a"
+        },
+        {
+          "id": "chapter-b",
+          "sentence_ar": "يأتي فصل الشتاء بعد الخريف.",
+          "clues_ar": [
+            "الشتاء"
+          ],
+          "meaning_id": "b"
+        }
+      ],
+      "ambiguous_ar": "تحدثنا عن فصل جديد.",
+      "clarifying_question_ar": "وش تقصد بكلمة «فصل»؟",
+      "status": "educator_review"
+    },
+    {
+      "id": "ll03-spring",
+      "word": "ربيع",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "موسم من السنة"
+        },
+        {
+          "id": "b",
+          "text_ar": "اسم شخص"
+        }
+      ],
+      "examples": [
+        {
+          "id": "spring-a",
+          "sentence_ar": "تتفتح الأزهار في ربيع دافئ.",
+          "clues_ar": [
+            "الأزهار"
+          ],
+          "meaning_id": "a"
+        },
+        {
+          "id": "spring-b",
+          "sentence_ar": "قدم ربيع هدية لصديقه.",
+          "clues_ar": [
+            "هدية لصديقه"
+          ],
+          "meaning_id": "b"
+        }
+      ],
+      "ambiguous_ar": "سمعنا عن ربيع.",
+      "clarifying_question_ar": "وش تقصد بكلمة «ربيع»؟",
+      "status": "educator_review"
+    },
+    {
+      "id": "ll03-key",
+      "word": "مفتاح",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "أداة لفتح القفل"
+        },
+        {
+          "id": "b",
+          "text_ar": "زر في لوحة المفاتيح"
+        }
+      ],
+      "examples": [
+        {
+          "id": "key-a",
+          "sentence_ar": "فتح الحارس الباب باستعمال مفتاح.",
+          "clues_ar": [
+            "فتح الحارس الباب"
+          ],
+          "meaning_id": "a"
+        },
+        {
+          "id": "key-b",
+          "sentence_ar": "ضغطت سارة على مفتاح الحذف.",
+          "clues_ar": [
+            "الحذف"
+          ],
+          "meaning_id": "b"
+        }
+      ],
+      "ambiguous_ar": "احتجت إلى مفتاح.",
+      "clarifying_question_ar": "وش تقصد بكلمة «مفتاح»؟",
+      "status": "educator_review"
+    },
+    {
+      "id": "ll03-net",
+      "word": "شبكة",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "أداة لصيد السمك"
+        },
+        {
+          "id": "b",
+          "text_ar": "اتصال بين أجهزة"
+        }
+      ],
+      "examples": [
+        {
+          "id": "net-a",
+          "sentence_ar": "سحب الصياد شبكة مليئة بالسمك.",
+          "clues_ar": [
+            "الصياد"
+          ],
+          "meaning_id": "a"
+        },
+        {
+          "id": "net-b",
+          "sentence_ar": "اتصل الحاسوب عبر شبكة لاسلكية.",
+          "clues_ar": [
+            "الحاسوب"
+          ],
+          "meaning_id": "b"
+        }
+      ],
+      "ambiguous_ar": "احتجنا إلى شبكة.",
+      "clarifying_question_ar": "وش تقصد بكلمة «شبكة»؟",
+      "status": "educator_review"
+    },
+    {
+      "id": "ll03-leaf",
+      "word": "ورقة",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "جزء من نبات"
+        },
+        {
+          "id": "b",
+          "text_ar": "قطعة من الورق"
+        }
+      ],
+      "examples": [
+        {
+          "id": "leaf-a",
+          "sentence_ar": "سقطت ورقة من الشجرة.",
+          "clues_ar": [
+            "الشجرة"
+          ],
+          "meaning_id": "a"
+        },
+        {
+          "id": "leaf-b",
+          "sentence_ar": "كتب الطفل اسمه على ورقة.",
+          "clues_ar": [
+            "كتب"
+          ],
+          "meaning_id": "b"
+        }
+      ],
+      "ambiguous_ar": "وجدت ورقة.",
+      "clarifying_question_ar": "وش تقصد بكلمة «ورقة»؟",
+      "status": "educator_review"
+    },
+    {
+      "id": "ll03-mouse",
+      "word": "فأرة",
+      "meanings": [
+        {
+          "id": "a",
+          "text_ar": "حيوان صغير"
+        },
+        {
+          "id": "b",
+          "text_ar": "أداة للتحكم بالحاسوب"
+        }
+      ],
+      "examples": [
+        {
+          "id": "mouse-a",
+          "sentence_ar": "اختبأت فأرة في الجحر.",
+          "clues_ar": [
+            "الجحر"
+          ],
+          "meaning_id": "a"
+        },
+        {
+          "id": "mouse-b",
+          "sentence_ar": "حركت نور فأرة الحاسوب.",
+          "clues_ar": [
+            "الحاسوب"
+          ],
+          "meaning_id": "b"
+        }
+      ],
+      "ambiguous_ar": "رأيت فأرة صغيرة.",
+      "clarifying_question_ar": "وش تقصد بكلمة «فأرة»؟",
+      "status": "educator_review"
+    }
+  ],
+  "note": "Authored meaning and clue mappings, not live NLP inference. Book references point to LL-02 exact sentences; other cards are new original examples."
+}

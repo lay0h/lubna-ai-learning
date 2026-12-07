@@ -1,0 +1,112 @@
+{
+  "version": "t11-v2-proposal.1",
+  "reviewStatus": "draft_pending_educator_review",
+  "checkedOn": "2026-12-06",
+  "sources": [
+    {
+      "id": "noaa_marine_mammals",
+      "originalUrl": "https://www.noaa.gov/resource-collections/marine-mammals",
+      "candidateUrl": "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals",
+      "usedBy": [
+        "AD-K01"
+      ],
+      "status": "candidate_path_verified_educator_approval_pending",
+      "reviewNote": "The supplied URL is stale; the candidate NOAA education page describes whales among marine mammals and their mammalian traits."
+    },
+    {
+      "id": "nasa_moon",
+      "originalUrl": "https://spaceplace.nasa.gov/all-about-the-moon/",
+      "candidateUrl": "https://spaceplace.nasa.gov/all-about-the-moon/",
+      "usedBy": [
+        "AD-K02",
+        "AD-K06"
+      ],
+      "status": "claim_match_for_AD-K02_mismatch_for_AD-K06_educator_approval_pending",
+      "reviewNote": "NASA directly supports reflected sunlight for AD-K02. It does not substantiate future prediction or evidence sufficiency in AD-K06; omit it from that chunk's retrieval source IDs unless educators supply a relevant source."
+    },
+    {
+      "id": "smithsonian_ostrich",
+      "originalUrl": "https://nationalzoo.si.edu/animals/news/how-fast-ostrich-and-more-fun-facts",
+      "candidateUrl": "https://nationalzoo.si.edu/animals/news/how-fast-ostrich-and-more-fun-facts",
+      "usedBy": [
+        "AD-K03"
+      ],
+      "status": "claim_match_educator_approval_pending",
+      "reviewNote": "The Smithsonian National Zoo article identifies ostriches as flightless birds and supports the counterexample topic."
+    },
+    {
+      "id": "nasa_sun",
+      "originalUrl": "https://spaceplace.nasa.gov/all-about-the-sun/",
+      "candidateUrl": "https://spaceplace.nasa.gov/all-about-the-sun/",
+      "usedBy": [
+        "AD-K04"
+      ],
+      "status": "claim_match_educator_approval_pending",
+      "reviewNote": "NASA Space Place describes the Sun as a star."
+    },
+    {
+      "id": "usgs_water_facts",
+      "originalUrl": "https://www.usgs.gov/special-topics/water-science-school/science/facts-about-water",
+      "candidateUrl": null,
+      "usedBy": [
+        "AD-K05"
+      ],
+      "status": "reference_does_not_directly_support_freezing_point",
+      "reviewNote": "The current USGS page describes water properties but the reviewed page does not directly state the claimed freezing point. Keep out of the draft retrieval source IDs pending an educator-approved replacement."
+    },
+    {
+      "id": "noaa_freshwater_freezing_candidate",
+      "originalUrl": null,
+      "candidateUrl": "https://oceanservice.noaa.gov/facts/oceanfreeze.html",
+      "usedBy": [
+        "AD-K05"
+      ],
+      "status": "candidate_claim_match_educator_approval_pending",
+      "reviewNote": "NOAA states fresh water freezes at 0 C and contrasts it with seawater; this is a candidate replacement reference, not approved content."
+    }
+  ],
+  "chunkReviews": [
+    {
+      "chunkId": "AD-K01",
+      "sourceIdsForDraft": [
+        "noaa_marine_mammals"
+      ],
+      "status": "candidate_source_replacement"
+    },
+    {
+      "chunkId": "AD-K02",
+      "sourceIdsForDraft": [
+        "nasa_moon"
+      ],
+      "status": "claim_supported"
+    },
+    {
+      "chunkId": "AD-K03",
+      "sourceIdsForDraft": [
+        "smithsonian_ostrich"
+      ],
+      "status": "claim_supported"
+    },
+    {
+      "chunkId": "AD-K04",
+      "sourceIdsForDraft": [
+        "nasa_sun"
+      ],
+      "status": "claim_supported"
+    },
+    {
+      "chunkId": "AD-K05",
+      "sourceIdsForDraft": [],
+      "candidateSourceIds": [
+        "noaa_freshwater_freezing_candidate"
+      ],
+      "status": "original_reference_mismatch"
+    },
+    {
+      "chunkId": "AD-K06",
+      "sourceIdsForDraft": [],
+      "status": "original_reference_mismatch_no_candidate"
+    }
+  ],
+  "educatorApproval": "pending_for_all_sources"
+}

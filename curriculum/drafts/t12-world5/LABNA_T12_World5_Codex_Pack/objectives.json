@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "content_version": "t12-v2-proposal.1",
+  "world": "prompt_lab",
+  "language": "ar",
+  "grade": 4,
+  "age_range": [
+    9,
+    12
+  ],
+  "review_status": "draft",
+  "objectives": [
+    {
+      "id": "PL-V2-COMPARE",
+      "upstream_objective_id": "PL-01",
+      "description_ar": "يقارن استجابتين بحسب هدف المهمة، لا بحسب طول الطلب.",
+      "review_status": "draft",
+      "scored": true
+    },
+    {
+      "id": "PL-V2-CONTEXT",
+      "upstream_objective_id": "PL-01",
+      "description_ar": "يحدد التفاصيل الناقصة التي تؤثر في ملاءمة الرد.",
+      "review_status": "draft",
+      "scored": true
+    },
+    {
+      "id": "PL-V2-BUILD",
+      "upstream_objective_id": "PL-01",
+      "description_ar": "يركّب طلبًا يوضح المهمة والموضوع والجمهور والكمية أو الشكل.",
+      "review_status": "draft",
+      "scored": true
+    },
+    {
+      "id": "PL-V2-WRITE",
+      "upstream_objective_id": "PL-01",
+      "description_ar": "يكتب طلبًا مناسبًا ويعدله استنادًا إلى النتيجة.",
+      "review_status": "draft",
+      "scored": true
+    },
+    {
+      "id": "PL-V2-REVISE",
+      "upstream_objective_id": "PL-02",
+      "description_ar": "يحسّن طلبًا مستقلًا ويبرر التحسين بدليل من المقارنة.",
+      "review_status": "draft",
+      "scored": true
+    },
+    {
+      "id": "PL-V2-VERIFY",
+      "upstream_objective_id": "PL-02",
+      "description_ar": "يتذكر أن الطلب الواضح لا يضمن صحة الإجابة.",
+      "review_status": "draft",
+      "scored": false
+    },
+    {
+      "id": "PL-V2-AGENCY",
+      "upstream_objective_id": null,
+      "description_ar": "يصف دور الإنسان في السؤال والتحقق واتخاذ القرار.",
+      "review_status": "draft",
+      "scored": false
+    }
+  ]
+}

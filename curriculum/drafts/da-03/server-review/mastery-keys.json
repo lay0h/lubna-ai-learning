@@ -1,0 +1,131 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "items": [
+    {
+      "itemId": "da03-m-01",
+      "correctOptionId": "opt-2c9b5882a7ac",
+      "explanationAr": "الوثيقة الخاصة ما لها حاجة لاختيار نغمة.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-m-02",
+      "correctOptionId": "opt-f5a7aebebe46",
+      "explanationAr": "حافظ على معلومات الآخرين ولا ترسل تفاصيل غير لازمة.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-m-03",
+      "correctOptionId": "opt-db15f7ee0d16",
+      "explanationAr": "التدريب والشرح بنفسك دليل تعلم أفضل.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-m-04",
+      "correctOptionId": "opt-59582b115ab5",
+      "explanationAr": "الاقتراح لا يستبدل قرار الأسرة.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-m-05",
+      "correctOptionId": "opt-83849bc29865",
+      "explanationAr": "لا تنسب للناس كلامًا لم يقولوه.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-m-06",
+      "correctOptionId": "opt-91c6e80ef496",
+      "explanationAr": "الصدق واحترام القواعد يحفظان الحقوق.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-m-07",
+      "correctOptionId": "opt-abf00a6c25d1",
+      "explanationAr": "لا تتبع طلبًا مشبوهًا واطلب الدعم.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da03-m-08",
+      "correctOptionId": "opt-9e0b0d9b0463",
+      "explanationAr": "الدعم المبكر يساعد في حماية المعلومات.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    }
+  ]
+}

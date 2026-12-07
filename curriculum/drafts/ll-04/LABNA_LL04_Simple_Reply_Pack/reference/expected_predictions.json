@@ -1,0 +1,272 @@
+{
+  "space": {
+    "total": 5,
+    "candidates": [
+      {
+        "word": "في",
+        "count": 2,
+        "probability": 0.4
+      },
+      {
+        "word": "إلى",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "بعيد",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "لامع",
+        "count": 1,
+        "probability": 0.2
+      }
+    ]
+  },
+  "animals": {
+    "total": 5,
+    "candidates": [
+      {
+        "word": "بين",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "جزرة",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "صغير",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "في",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "ورقة",
+        "count": 1,
+        "probability": 0.2
+      }
+    ]
+  },
+  "ocean": {
+    "total": 5,
+    "candidates": [
+      {
+        "word": "صغيرة",
+        "count": 2,
+        "probability": 0.4
+      },
+      {
+        "word": "بين",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "قرب",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "ملونة",
+        "count": 1,
+        "probability": 0.2
+      }
+    ]
+  },
+  "robots": {
+    "total": 6,
+    "candidates": [
+      {
+        "word": "أمام",
+        "count": 1,
+        "probability": 0.16666666666666666
+      },
+      {
+        "word": "إشارة",
+        "count": 1,
+        "probability": 0.16666666666666666
+      },
+      {
+        "word": "تعليمات",
+        "count": 1,
+        "probability": 0.16666666666666666
+      },
+      {
+        "word": "صندوقا",
+        "count": 1,
+        "probability": 0.16666666666666666
+      },
+      {
+        "word": "على",
+        "count": 1,
+        "probability": 0.16666666666666666
+      },
+      {
+        "word": "يستخدم",
+        "count": 1,
+        "probability": 0.16666666666666666
+      }
+    ]
+  },
+  "sports": {
+    "total": 6,
+    "candidates": [
+      {
+        "word": "الفريق",
+        "count": 3,
+        "probability": 0.5
+      },
+      {
+        "word": "المباراة",
+        "count": 2,
+        "probability": 0.3333333333333333
+      },
+      {
+        "word": "صغير",
+        "count": 1,
+        "probability": 0.16666666666666666
+      }
+    ]
+  },
+  "friends": {
+    "total": 5,
+    "candidates": [
+      {
+        "word": "زميله",
+        "count": 3,
+        "probability": 0.6
+      },
+      {
+        "word": "أدوات",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "إلى",
+        "count": 1,
+        "probability": 0.2
+      }
+    ]
+  },
+  "adventure": {
+    "total": 5,
+    "candidates": [
+      {
+        "word": "قبل",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "للحديقة",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "للطريق",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "مكان",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "واضحة",
+        "count": 1,
+        "probability": 0.2
+      }
+    ]
+  },
+  "nature": {
+    "total": 5,
+    "candidates": [
+      {
+        "word": "إلى",
+        "count": 2,
+        "probability": 0.4
+      },
+      {
+        "word": "صغيرة",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "في",
+        "count": 1,
+        "probability": 0.2
+      },
+      {
+        "word": "قرب",
+        "count": 1,
+        "probability": 0.2
+      }
+    ]
+  },
+  "food": {
+    "total": 3,
+    "candidates": [
+      {
+        "word": "أحمر",
+        "count": 2,
+        "probability": 0.6666666666666666
+      },
+      {
+        "word": "وموز",
+        "count": 1,
+        "probability": 0.3333333333333333
+      }
+    ]
+  },
+  "inventions": {
+    "total": 8,
+    "candidates": [
+      {
+        "word": "التعديل",
+        "count": 1,
+        "probability": 0.125
+      },
+      {
+        "word": "العربة",
+        "count": 1,
+        "probability": 0.125
+      },
+      {
+        "word": "بين",
+        "count": 1,
+        "probability": 0.125
+      },
+      {
+        "word": "عربة",
+        "count": 1,
+        "probability": 0.125
+      },
+      {
+        "word": "على",
+        "count": 1,
+        "probability": 0.125
+      },
+      {
+        "word": "فكرة",
+        "count": 1,
+        "probability": 0.125
+      },
+      {
+        "word": "مصباحا",
+        "count": 1,
+        "probability": 0.125
+      },
+      {
+        "word": "نتائج",
+        "count": 1,
+        "probability": 0.125
+      }
+    ]
+  }
+}

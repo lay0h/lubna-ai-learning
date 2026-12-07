@@ -54,6 +54,7 @@ class LubnaApp extends StatelessWidget {
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     theme: ThemeData(
       useMaterial3: true,
+      fontFamily: 'NotoSansArabic',
       colorScheme: ColorScheme.fromSeed(
         seedColor: purple,
       ).copyWith(primary: purple, secondaryContainer: const Color(0xffe9e2ff)),
@@ -104,9 +105,14 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
       (kDebugMode && const bool.fromEnvironment('T01_USE_MOCK')
           ? MockAuth()
           : ApiAuth());
-  static const unifiedJourney = bool.fromEnvironment('T03_HYBRID');
+  static const fullJourneyPreview = bool.fromEnvironment(
+    'LABNA_FULL_JOURNEY_PREVIEW',
+  );
+  static bool get unifiedJourney =>
+      fullJourneyPreview || const bool.fromEnvironment('T03_HYBRID');
   static bool get localDemoPassword =>
-      const bool.fromEnvironment('LABNA_LOCAL_DEMO_PASSWORDS') &&
+      (fullJourneyPreview ||
+          const bool.fromEnvironment('LABNA_LOCAL_DEMO_PASSWORDS')) &&
       const String.fromEnvironment('T01_SCHOOL_SLUG') == 'synthetic' &&
       kIsWeb &&
       const {'127.0.0.1', '::1', 'localhost'}.contains(Uri.base.host);
@@ -156,6 +162,16 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    if (fullJourneyPreview &&
+        (!kDebugMode ||
+            !kIsWeb ||
+            const String.fromEnvironment('T01_SCHOOL_SLUG') !=
+                'synthetic-preview' ||
+            !const {'127.0.0.1', '::1', 'localhost'}.contains(Uri.base.host))) {
+      throw UnsupportedError(
+        'Full Journey Preview is restricted to a debug build, the synthetic-preview school, and loopback host.',
+      );
+    }
     lifecycle = AppLifecycleListener(
       onResume: () {
         if (gateway.session != null) verifySession();

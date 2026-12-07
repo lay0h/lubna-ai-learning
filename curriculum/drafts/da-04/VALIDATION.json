@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "offline structure, reference plan/score and simplified stage transition only; no runtime or educational validity claim",
+  "bank": 36,
+  "strands": {
+    "recognition": 6,
+    "human_limits": 6,
+    "error": 6,
+    "privacy": 6,
+    "agency": 6,
+    "ethics": 6
+  },
+  "synthetic_seeds": 512,
+  "full_plans_checked": 3072,
+  "six_full_nonrepeating_forms_per_seed": true,
+  "full_exhaustion_checks": 512,
+  "targeted_plans_checked": 3072,
+  "exact_subskill_exhaustion_checks": 12,
+  "answer_pair_cases_checked": 324,
+  "stage_transition_cases_checked": 18432,
+  "unique_option_ids": 216,
+  "runtime_tests": "not run",
+  "educator_review": "pending",
+  "semantic_independence": "requires review",
+  "timing": "unmeasured",
+  "prior_da02_da03_exact_prompt_comparison": {
+    "count": 232,
+    "exact_matches": 0,
+    "note": "Does not establish semantic independence; DA01 review and all teaching scenarios need educator review."
+  }
+}

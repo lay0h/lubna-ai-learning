@@ -17,6 +17,7 @@ from app.schemas.access import (
     SignIn,
     SwitchClassroom,
 )
+from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.services import access, profiles
 from app.services.access_errors import AccessError
 
@@ -45,6 +46,11 @@ IfMatch = Annotated[str | None, Header(alias="If-Match")]
 
 
 def database_session(request: Request, school_slug: SchoolSlug):
+    preview_mode = bool(request.app.state.settings.full_journey_preview)
+    if (preview_mode and school_slug != PREVIEW_SCHOOL_SLUG) or (
+        not preview_mode and school_slug == PREVIEW_SCHOOL_SLUG
+    ):
+        raise AccessError(404, "PREVIEW_UNAVAILABLE", "This preview is unavailable.")
     factory = getattr(request.app.state, "t01_sessions", None)
     if factory is None:
         raise AccessError(
@@ -52,6 +58,10 @@ def database_session(request: Request, school_slug: SchoolSlug):
         )
     with factory() as db:
         db.info["school_slug"] = school_slug
+        db.info["full_journey_preview"] = bool(
+            request.app.state.settings.full_journey_preview
+        )
+        db.info["preview_mode"] = preview_mode
         yield db
 
 

@@ -1,0 +1,2 @@
+PASS: 48 sentences / 8 interests; 5 scenes; 3 order activities; 12 RAG chunks; 6 misconception drafts; 24 questions; 72 option IDs; 64 assessment plans; model SHA-256; 5 tokenizer vectors and 48 sentence round trips.
+Scope: package structural validation and local tokenizer computation only. No application integration, RAG retrieval, pedagogical pilot, or mastery approval tested.

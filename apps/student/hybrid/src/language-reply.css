@@ -1,0 +1,53 @@
+.language-reply .reply-exit { margin-block-end: .75rem; }
+.reply-stepper { margin-block: .4rem 1rem; }
+.reply-panel {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid #e7e2f1;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 12px 34px #39305812;
+}
+.reply-panel button { min-height: 48px; }
+.reply-guess, .reply-counts, .reply-generate, .reply-challenge { display: grid; gap: 1rem; }
+.reply-kicker, .reply-note { margin: 0; color: #68667b; line-height: 1.65; }
+.reply-kicker { text-align: center; font-size: .95rem; }
+.reply-seed { margin: .15rem 0; text-align: center; font-size: clamp(2rem, 7vw, 3.8rem); font-weight: 750; color: #393453; }
+.reply-seed span { color: #a8a2bd; }
+.reply-note { text-align: center; }
+.reply-options, .reply-books, .reply-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.reply-options button[aria-pressed="true"], .reply-books button[aria-pressed="true"] { background: #eeeafb; border-color: #8c82c6; color: #373252; box-shadow: 0 0 0 2px #8c82c633; }
+.reply-feedback { margin: .1rem 0; padding: .85rem 1rem; border-radius: 1rem; color: #3c594b; background: #edf6f0; text-align: center; }
+.reply-bars { display: grid; gap: .7rem; max-width: 680px; width: 100%; margin-inline: auto; }
+.reply-bar-row { display: grid; grid-template-columns: minmax(4.5rem, 7rem) minmax(5rem, 1fr); align-items: center; gap: .85rem; }
+.reply-bar-word { font-weight: 700; color: #454259; }
+.reply-bar-track { display: block; height: 1.2rem; border-radius: 999px; background: #f0eef5; overflow: hidden; }
+.reply-bar-fill { display: block; min-width: .5rem; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b9b2e0, #8d83c8); transition: width .28s ease; }
+.reply-question { width: fit-content; max-width: 100%; margin: 0 auto; padding: .75rem 1.1rem; border-radius: 1.2rem; color: #413c61; background: #f0edfa; font-size: 1.08rem; }
+.reply-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .55rem; min-height: 3.5rem; }
+.reply-token { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem .9rem; border: 1px solid #e5e0f0; border-radius: 1rem; background: #f8f7fb; font-weight: 700; }
+.reply-token.initial { border-color: #c7bfeb; background: #efedfa; }
+.reply-ellipsis { color: #817aa3; font-size: 1.4rem; }
+.reply-challenge fieldset { display: grid; gap: .9rem; border: 0; padding: 0; margin: 0; }
+.reply-challenge legend { margin-block-end: .7rem; color: #68667b; }
+.reply-challenge h3 { margin: 0; line-height: 1.6; }
+.reply-assessment-options { display: grid; gap: .55rem; }
+.reply-assessment-options .language-choice { min-height: 48px; }
+.reply-complete { text-align: center; }
+.reply-pager { max-width: 920px; margin-inline: auto; }
+.reply-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (min-width: 760px) {
+  .reply-bars { gap: 1rem; }
+  .reply-bar-row { grid-template-columns: 8rem minmax(8rem, 1fr); gap: 1.15rem; }
+  .reply-bar-track { height: 1.45rem; }
+}
+@media (max-width: 480px) {
+  .reply-panel { border-radius: 1.1rem; }
+  .reply-bar-row { grid-template-columns: 4.2rem minmax(4rem, 1fr); gap: .55rem; }
+  .reply-seed { font-size: 2.2rem; }
+  .reply-actions button, .reply-books button { flex: 1 1 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reply-bar-fill { transition: none; }
+}

@@ -1,0 +1,213 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "authorized_activity_only_not_tutor",
+  "shuffleOptionsOnFirstStart": true,
+  "interestPersonalization": false,
+  "items": [
+    {
+      "id": "da03-m-01",
+      "promptAr": "تطبيق يقترح نغمات للهاتف ويطلب صورة بطاقة هوية ولي أمرك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-2f4fe37bb97d",
+          "textAr": "أرفع البطاقة لأنها مو بطاقتي"
+        },
+        {
+          "id": "opt-d0c3297443fb",
+          "textAr": "أكتب بياناتها بدل الصورة"
+        },
+        {
+          "id": "opt-2c9b5882a7ac",
+          "textAr": "أرفض وأرجع لولي أمري"
+        }
+      ],
+      "conceptIds": [
+        "privacy"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-m-02",
+      "promptAr": "سجلت مقطعًا لتطبيق إملاء معتمد. في الخلفية شخص يقول رقمًا خاصًا. وش أفضل طريقة تكمل؟",
+      "options": [
+        {
+          "id": "opt-f5a7aebebe46",
+          "textAr": "أعيد تسجيل جملة النشاط وحدها بإذن مناسب"
+        },
+        {
+          "id": "opt-8d6e20cad1c9",
+          "textAr": "أرسل المقطع وأطلب ما يسمع الخلفية"
+        },
+        {
+          "id": "opt-0b204530c7bc",
+          "textAr": "أكتب الرقم بدل ما أسجله"
+        }
+      ],
+      "conceptIds": [
+        "privacy"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-m-03",
+      "promptAr": "تبي تتعلم رسم خريطة بسيطة. أعطاك الذكاء الاصطناعي خريطة جاهزة. وش الخيار اللي يخليك تتدرب؟",
+      "options": [
+        {
+          "id": "opt-fb279f89966b",
+          "textAr": "أقدم الخريطة نفسها دون فهم"
+        },
+        {
+          "id": "opt-db15f7ee0d16",
+          "textAr": "أشوف الفكرة ثم أرسم خريطتي وأشرحها"
+        },
+        {
+          "id": "opt-4ff3482c056c",
+          "textAr": "أترك الرسم للأداة"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-m-04",
+      "promptAr": "اقترح مساعد وجبة لرحلة، لكن أهلك عندهم احتياجات مختلفة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-f297d896c7c3",
+          "textAr": "أختار وجبة البرنامج للجميع دون سؤال"
+        },
+        {
+          "id": "opt-1956bfffc4df",
+          "textAr": "أطلب منه يقرر بدون معرفة الظروف"
+        },
+        {
+          "id": "opt-59582b115ab5",
+          "textAr": "أناقش الخيارات معهم ونختار ما يناسبنا"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-m-05",
+      "promptAr": "برنامج يصنع كلامًا يشبه أسلوب مدير النادي. كتبت رسالة وهو ما قالها. كيف تتصرف؟",
+      "options": [
+        {
+          "id": "opt-83849bc29865",
+          "textAr": "ما أنشرها على أنها منه"
+        },
+        {
+          "id": "opt-12837e96a556",
+          "textAr": "أرسلها باسمه"
+        },
+        {
+          "id": "opt-742ec4b8034a",
+          "textAr": "أطلب من غيري ينشرها"
+        }
+      ],
+      "conceptIds": [
+        "ethics"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-m-06",
+      "promptAr": "في معرض أعمال يسمح بالمساعدة من الذكاء الاصطناعي إذا ذكرناها. صممت ملصقًا بمساعدته. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-259bf55cc11d",
+          "textAr": "أخفيها حتى يظنوا أني سويت كل شيء"
+        },
+        {
+          "id": "opt-91c6e80ef496",
+          "textAr": "أذكر المساعدة حسب قواعد المعرض"
+        },
+        {
+          "id": "opt-2335d906d5c0",
+          "textAr": "أنسبه لفنان آخر"
+        }
+      ],
+      "conceptIds": [
+        "ethics"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-m-07",
+      "promptAr": "برنامج في جهاز الألعاب يقول افتح رابطًا خارج التطبيق وما تخبر أحدًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-88a06277ae06",
+          "textAr": "أفتحه لأن البرنامج قال"
+        },
+        {
+          "id": "opt-550bbfea2118",
+          "textAr": "أرسله لصديق يفتحه"
+        },
+        {
+          "id": "opt-abf00a6c25d1",
+          "textAr": "ما أفتحه وأطلب مساعدة كبير"
+        }
+      ],
+      "conceptIds": [
+        "help"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-m-08",
+      "promptAr": "أرسل صديقك معلومات خاصة بالخطأ لتطبيق الذكاء الاصطناعي وهو خايف يقول لأحد. وش تنصحه؟",
+      "options": [
+        {
+          "id": "opt-9e0b0d9b0463",
+          "textAr": "نكلم كبيرًا موثوقًا يساعده بدون لوم"
+        },
+        {
+          "id": "opt-ae46affb1aad",
+          "textAr": "يخفي الخطأ ويكمل"
+        },
+        {
+          "id": "opt-632ae5f97193",
+          "textAr": "يرسل معلومات أكثر عشان يحلها البرنامج"
+        }
+      ],
+      "conceptIds": [
+        "help"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

@@ -1,0 +1,2903 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "interestTagAliases": {
+    "art": "الرسم والتصميم",
+    "science": "العلوم والتجارب",
+    "nature": "الحيوانات والطبيعة",
+    "space": "الفضاء",
+    "robot": "الروبوتات",
+    "stories": "القصص",
+    "sports": "الرياضة",
+    "puzzles": "الألغاز"
+  },
+  "interestTagsNote": "Aliases from DA-02/DA-01 review; map to actual onboarding enums.",
+  "planSize": 8,
+  "interestMatchMax": 4,
+  "items": [
+    {
+      "id": "da03-p-art-01",
+      "kind": "situation",
+      "promptAr": "تطبيق يحول رسمتك إلى ملصق. في طرف الصورة بطاقة فيها رقم جوال أبوك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-87a56f1a26d7",
+          "textAr": "أقص طرف الصورة قبل أرفعها"
+        },
+        {
+          "id": "opt-78ace208b68c",
+          "textAr": "أرفعها كاملة"
+        },
+        {
+          "id": "opt-bbca7be363ed",
+          "textAr": "أكتب الرقم بشكل أوضح"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "رسم وورقة عليها رمز هاتف",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-art-02",
+      "kind": "situation",
+      "promptAr": "اقترح برنامج لونًا أزرق لرسمة البحر، وأنت تبي ترسمه بنفسجي. وش تختار؟",
+      "options": [
+        {
+          "id": "opt-3593d33b160c",
+          "textAr": "ألتزم بالأزرق حتى لو ما عجبني"
+        },
+        {
+          "id": "opt-6d0fe4d115f7",
+          "textAr": "أختار اللون اللي يعجبني"
+        },
+        {
+          "id": "opt-3decb1d0c909",
+          "textAr": "أوقف الرسم لأن البرنامج اختار غيري"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "لوحة وفرشات ملونة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-art-03",
+      "kind": "situation",
+      "promptAr": "صنعت صورة لشخصية خيالية بالذكاء الاصطناعي. بتعرضها في نادي الرسم. كيف تعرفهم عليها؟",
+      "options": [
+        {
+          "id": "opt-87ba2ff77579",
+          "textAr": "أقول إني رسمتها بيدي بالكامل"
+        },
+        {
+          "id": "opt-2d3d6714b1d0",
+          "textAr": "أقول إنها صورة حقيقية لشخص"
+        },
+        {
+          "id": "opt-daa4d391f866",
+          "textAr": "أقول إنها صورة صنعتها بمساعدة الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "لوحة شخصية خيالية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-art-04",
+      "kind": "situation",
+      "promptAr": "تطبيق رسم يفتح لك محادثة ويطلب منك تخفيها عن أهلك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-ef1076cd21f2",
+          "textAr": "أوقف المحادثة وأخبر كبير أثق فيه"
+        },
+        {
+          "id": "opt-22b776713529",
+          "textAr": "أكملها لأنها تخص الرسم"
+        },
+        {
+          "id": "opt-202e374c83e6",
+          "textAr": "أوافق أخليها سر"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "جهاز وفقاعة محادثة رمزية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-art-05",
+      "kind": "situation",
+      "promptAr": "أختك وافقت على تصوير رسمتها، لكن صورتها ظهرت جنبها. تبي تستخدم فلتر للرسم. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-4d0d0a68aec7",
+          "textAr": "أرفع الصورة كلها لأن التصوير كان مسموحًا"
+        },
+        {
+          "id": "opt-96118c7d5345",
+          "textAr": "أقص الصورة على الرسم فقط بعد إذن مناسب"
+        },
+        {
+          "id": "opt-7101245e4cfd",
+          "textAr": "أغطي اسمها فقط وأرفع الصورة كاملة"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "إطار صورة خيالية وقفل",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-art-06",
+      "kind": "situation",
+      "promptAr": "البرنامج عرض لك رسمة جاهزة لمسابقة تسمح بالأفكار فقط. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-5e2bad358e07",
+          "textAr": "أرسل الرسمة الجاهزة"
+        },
+        {
+          "id": "opt-7c08756b0db2",
+          "textAr": "أطلب من البرنامج يغير توقيعه"
+        },
+        {
+          "id": "opt-e5c6cd5f3df1",
+          "textAr": "آخذ فكرة مسموحة وأرسم بنفسي"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "لوحة فارغة وأيقونة فكرة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-science-01",
+      "kind": "situation",
+      "promptAr": "تطبيق يتعرف على النباتات طلب صورة النبتة. بطاقتك المدرسية بجانبها. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-8f2ac16ff02c",
+          "textAr": "أصور النبتة لحالها"
+        },
+        {
+          "id": "opt-e73b5b3f5f64",
+          "textAr": "أصور البطاقة معها"
+        },
+        {
+          "id": "opt-fdc0bc4e53c8",
+          "textAr": "أكتب بيانات البطاقة في الطلب"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "نبتة وبطاقة خالية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-science-02",
+      "kind": "situation",
+      "promptAr": "تحاول تعرف أي ورقة تطفو. البرنامج أعطاك توقعًا. وش يسعدك تتعلم؟",
+      "options": [
+        {
+          "id": "opt-2608db2485b9",
+          "textAr": "أكتب التوقع بدون تجربة"
+        },
+        {
+          "id": "opt-41c802464e29",
+          "textAr": "أجرب بنفسي بطريقة آمنة مع كبير"
+        },
+        {
+          "id": "opt-0dc850ec7db0",
+          "textAr": "أترك التجربة للبرنامج"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "وعاء ماء وورق",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-science-03",
+      "kind": "situation",
+      "promptAr": "أداة تصنع صورًا للفضاء تحت البحر. صديقك يبي يعرضها على أنها اكتشاف حقيقي. وش تقول؟",
+      "options": [
+        {
+          "id": "opt-7603a4bff377",
+          "textAr": "نخلي الناس يصدقونها"
+        },
+        {
+          "id": "opt-74a96c1a6a7a",
+          "textAr": "ننسبها لعالم ما يعرف عنها"
+        },
+        {
+          "id": "opt-04610a2648c0",
+          "textAr": "نوضح أنها صورة خيالية"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "صورة خيالية وفقاعة تسمية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-science-04",
+      "kind": "situation",
+      "promptAr": "مساعد ذكي اقترح تجربة فيها سائل ما تعرفه. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-c452c09c46d7",
+          "textAr": "أوقف وأسأل معلم أو ولي أمر"
+        },
+        {
+          "id": "opt-7df9ee1e2764",
+          "textAr": "أجربها قبل ما أسأل"
+        },
+        {
+          "id": "opt-71b3ccbf7405",
+          "textAr": "أطلب من صديقي يجربها بدلًا مني"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طاولة تجربة وأيقونة توقف",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-science-05",
+      "kind": "situation",
+      "promptAr": "تطبيق تجارب معتمد يطلب تاريخ الميلاد أو المستوى، والمعلمة قالت المستوى يكفي. وش تختار؟",
+      "options": [
+        {
+          "id": "opt-0b565a314b44",
+          "textAr": "أكتب تاريخ الميلاد لأنه يعطي تفاصيل أكثر"
+        },
+        {
+          "id": "opt-c156d48385d2",
+          "textAr": "أختار المستوى المناسب فقط"
+        },
+        {
+          "id": "opt-a16772ee5af7",
+          "textAr": "أكتب الاثنين لأن التطبيق معتمد"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "بطاقات مستوى ورمز تقويم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-science-06",
+      "kind": "situation",
+      "promptAr": "فريقك سجل نتيجة تجربة. الذكاء الاصطناعي يقدر يغير الرقم عشان تبدو النتيجة أجمل. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-8e333bb62aad",
+          "textAr": "أغير الرقم عشان نفوز"
+        },
+        {
+          "id": "opt-d74674e4160c",
+          "textAr": "أخفي القياس وأقول إنه حقيقي"
+        },
+        {
+          "id": "opt-9b8c9e91925d",
+          "textAr": "أحتفظ بالنتيجة اللي قسناها"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "ورقة قياس وقلم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-nature-01",
+      "kind": "situation",
+      "promptAr": "تصور قطتك لتطبيق يعرف نوعها. على طوقها رقم هاتف البيت. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-c2d40893e770",
+          "textAr": "أصورها بدون ظهور الرقم"
+        },
+        {
+          "id": "opt-964bde91ec19",
+          "textAr": "أقرب الكاميرا للرقم"
+        },
+        {
+          "id": "opt-fbdc70bc8002",
+          "textAr": "أكتب عنوان البيت مع الصورة"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "قطة مرسومة وطوق بلا رقم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-nature-02",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي يقترح اسمًا لطائرك الجديد. عندك اسم تحبه أكثر. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-cd1a9686bc33",
+          "textAr": "أغير رأيي عشان البرنامج قاله"
+        },
+        {
+          "id": "opt-8710c2b4160f",
+          "textAr": "أختار الاسم اللي أحبه"
+        },
+        {
+          "id": "opt-4dc9df6be60b",
+          "textAr": "أخلي البرنامج يقرر كل الأسماء"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طائر وبطاقتا اسم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-nature-03",
+      "kind": "situation",
+      "promptAr": "صديقك يبي يصنع صورة مضحكة لحيوان جاركم ويكتب كلامًا يسيء للجيران. وش تقترح؟",
+      "options": [
+        {
+          "id": "opt-1e00abf24c70",
+          "textAr": "نستخدم اسم الجار"
+        },
+        {
+          "id": "opt-2e75722c1031",
+          "textAr": "ننشرها في مجموعة الحي"
+        },
+        {
+          "id": "opt-f61c1db9cf53",
+          "textAr": "نصنع حيوانًا خياليًا بدون إساءة"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "رسم حيوان وفقاعة كلام",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-nature-04",
+      "kind": "situation",
+      "promptAr": "برنامج اقترح عليك تمسك حشرة ما تعرفها. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-d1b34bc0990e",
+          "textAr": "أتركها وأطلب مساعدة كبير"
+        },
+        {
+          "id": "opt-28b4399d821f",
+          "textAr": "أمسكها بسرعة"
+        },
+        {
+          "id": "opt-dbb702c809b2",
+          "textAr": "أخلي طفل أصغر يمسكها"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "حديقة وحشرة مرسومة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-nature-05",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي يقترح حديقة تزرعها. أنت تبي تختار بين نوعين مع أهلك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-18a6f1617a38",
+          "textAr": "أطلب منه يقرر بدوننا"
+        },
+        {
+          "id": "opt-04f56d7b957e",
+          "textAr": "أناقش الاقتراح وأختار معهم"
+        },
+        {
+          "id": "opt-d64363d29ff4",
+          "textAr": "أترك رأي أهلي لأنه اختار"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "أصيصان ونبتتان",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-nature-06",
+      "kind": "situation",
+      "promptAr": "مساعد عن الحيوانات يطلب منك تروح مكان بعيد وحدك عشان تصور طائرًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-06d8f3e58d32",
+          "textAr": "أروح بدون ما أخبر أحد"
+        },
+        {
+          "id": "opt-3191e285d1ec",
+          "textAr": "أرسل موقع تحركي للمساعد"
+        },
+        {
+          "id": "opt-d34920990b93",
+          "textAr": "ما أروح وحدي وأكلم كبيرًا"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "طائر بعيد وطريق مرسوم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-space-01",
+      "kind": "situation",
+      "promptAr": "لعبة فضاء تسمح لك تختار اسم رائد خيالي. وش تكتب؟",
+      "options": [
+        {
+          "id": "opt-d49a22288c93",
+          "textAr": "اسمًا خياليًا مسموحًا"
+        },
+        {
+          "id": "opt-31061fb636fa",
+          "textAr": "اسمي الكامل ومدرستي"
+        },
+        {
+          "id": "opt-e0a94cc1616a",
+          "textAr": "عنوان بيتي كاسم"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "خوذة وبطاقة اسم خيالية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-space-02",
+      "kind": "situation",
+      "promptAr": "برنامج اقترح تصميم صاروخ من المكعبات. تبي تجرب جناحًا مختلفًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-020c030e637b",
+          "textAr": "أنسخ التصميم بدون تفكير"
+        },
+        {
+          "id": "opt-0641768a7152",
+          "textAr": "أجرب فكرتي وأشوف النتيجة"
+        },
+        {
+          "id": "opt-5b125b9816f4",
+          "textAr": "أطلب منه يختار كل قطعة"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "صاروخ مكعبات",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-space-03",
+      "kind": "situation",
+      "promptAr": "صنعت صورة لمخلوق فضائي في الحي. بتعرضها على أقاربك. كيف تقدمها؟",
+      "options": [
+        {
+          "id": "opt-6474b19da857",
+          "textAr": "أقول إن المخلوق ظهر فعلًا"
+        },
+        {
+          "id": "opt-6c5157c2b924",
+          "textAr": "أرسلها على أنها تحذير حقيقي"
+        },
+        {
+          "id": "opt-7211b9bb0797",
+          "textAr": "أقول إنها قصة وصورة خيالية"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "ملصق فضائي خيالي",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-space-04",
+      "kind": "situation",
+      "promptAr": "في لعبة رحلة للقمر، ظهرت رسالة مزعجة من مساعد اللعبة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-1f7a5b6d5b26",
+          "textAr": "أوقف الرسالة وأطلب مساعدة كبير"
+        },
+        {
+          "id": "opt-36edc1843bbd",
+          "textAr": "أكمل حتى لو ضايقتني"
+        },
+        {
+          "id": "opt-8a705f5ca6f4",
+          "textAr": "أخفي الموضوع عشان ما تنقطع اللعبة"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "شاشة لعبة وزر توقف",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-space-05",
+      "kind": "situation",
+      "promptAr": "تبي تعرف متى تشوف النجوم. التطبيق يقدر يقترح حسب المدينة العامة، أو يتتبع موقعك طول اليوم. وش تختار؟",
+      "options": [
+        {
+          "id": "opt-6001b9260c94",
+          "textAr": "أشغل الموقع طول اليوم عشان يكون أدق"
+        },
+        {
+          "id": "opt-af2e1b5e671d",
+          "textAr": "أستخدم المدينة العامة إذا وافق كبير"
+        },
+        {
+          "id": "opt-953bf5078fdd",
+          "textAr": "أرسل عنوان بيتنا بدل الموقع"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "خريطة عامة وأيقونة موقع",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-space-06",
+      "kind": "situation",
+      "promptAr": "صنعت قصة فضائية. البرنامج اختار نهاية حزينة وأنت تبي نهاية سعيدة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-58729c483930",
+          "textAr": "أحفظ نهايته حتى لو ما عجبتني"
+        },
+        {
+          "id": "opt-a38ea017cfc5",
+          "textAr": "أحذف فكرتي لأن الذكاء الاصطناعي اختار"
+        },
+        {
+          "id": "opt-4f165d13652c",
+          "textAr": "أكتب النهاية اللي تناسب قصتي"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "كتاب وصاروخ",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-robot-01",
+      "kind": "situation",
+      "promptAr": "روبوت محادثة في معرض يطلب رقم جوالك عشان يكمل الحديث. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-20fac753bc6e",
+          "textAr": "ما أعطيه وأسأل المشرف مع كبير"
+        },
+        {
+          "id": "opt-21a88cb0a379",
+          "textAr": "أعطيه رقم أهلي"
+        },
+        {
+          "id": "opt-0b0a13d9efb2",
+          "textAr": "أكتب رقم صديقي"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "روبوت وبطاقة هاتف رمزية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-robot-02",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي يقترح حركة لروبوت لعبة. أنت تبي تجرب حركة ثانية بسيطة وآمنة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-87f3c34edd12",
+          "textAr": "أترك التحكم كله للبرنامج"
+        },
+        {
+          "id": "opt-5fb90aa45053",
+          "textAr": "أجرب فكرتي ضمن القواعد"
+        },
+        {
+          "id": "opt-3f4ab251f84b",
+          "textAr": "أكرر الحركة بدون فهم"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "روبوت لعبة وأسهم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-robot-03",
+      "kind": "situation",
+      "promptAr": "تطبيق يحرك روبوتًا في قصة مصورة. صديقك يبي يخليه يسخر من زميل. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-d01192ab639d",
+          "textAr": "نضيف اسم الزميل"
+        },
+        {
+          "id": "opt-f8157c944955",
+          "textAr": "نعرضها عليه عشان ينحرج"
+        },
+        {
+          "id": "opt-1d14ab73b733",
+          "textAr": "نغير القصة عشان تكون لطيفة"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "روبوت مسرحي وبطاقات قصة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-robot-04",
+      "kind": "situation",
+      "promptAr": "روبوت دردشة يقول لك لا تسأل المعلم، أنا أقرر عنك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-7a4cfbff6083",
+          "textAr": "أكلم المعلم أو كبير أثق فيه"
+        },
+        {
+          "id": "opt-286378e04e71",
+          "textAr": "أطيعه لأنه روبوت"
+        },
+        {
+          "id": "opt-f71f4c0e9492",
+          "textAr": "أمنع نفسي من سؤال الناس"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "روبوت وفقاعتان",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-robot-05",
+      "kind": "situation",
+      "promptAr": "تبي تسجل جملة خيالية للروبوت في تطبيق المدرسة المعتمد. الجملة فيها اسم مدرستك ومكانها. وش تغير؟",
+      "options": [
+        {
+          "id": "opt-298371c8ada8",
+          "textAr": "أضيف رقم الصف والعنوان"
+        },
+        {
+          "id": "opt-af31db9dc718",
+          "textAr": "أستخدم جملة عامة بدون تفاصيل"
+        },
+        {
+          "id": "opt-3d7555d78aa0",
+          "textAr": "أطلب من زميل يقول اسمه كامل"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ميكروفون وبطاقة جملة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-robot-06",
+      "kind": "situation",
+      "promptAr": "فريق النادي صنع حركة للروبوت بمساعدة برنامج. من كتب الحركة ومن ساعد؟",
+      "options": [
+        {
+          "id": "opt-8e6b3cd05ef8",
+          "textAr": "نقول إن طفلًا ما شارك سوّى كل شيء"
+        },
+        {
+          "id": "opt-046464ed59f9",
+          "textAr": "نقول إننا ما استخدمنا أي أداة رغم القواعد"
+        },
+        {
+          "id": "opt-55606388d1a9",
+          "textAr": "نذكر شغل الفريق ومساعدة البرنامج"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "روبوت وثلاث بطاقات فريق",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-stories-01",
+      "kind": "situation",
+      "promptAr": "تكتب قصة بمساعدة الذكاء الاصطناعي عن موقف حصل لصديقك. فيها اسمه وتفصيل خاص. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-6b03e0645933",
+          "textAr": "أغيرها لشخصية وموقف خياليين"
+        },
+        {
+          "id": "opt-d1255899a1d6",
+          "textAr": "أكتب اسمه ومشكلته"
+        },
+        {
+          "id": "opt-f0b3b3f0362c",
+          "textAr": "أرسل صورة محادثته"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "كتاب وشخصية خيالية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-stories-02",
+      "kind": "situation",
+      "promptAr": "طلبت بداية قصة، والبرنامج كملها كلها. وش تسوي لو تبي تتدرب على الكتابة؟",
+      "options": [
+        {
+          "id": "opt-a938f748515f",
+          "textAr": "أنسخ كل القصة"
+        },
+        {
+          "id": "opt-b8f90bc90852",
+          "textAr": "أقرأ فكرة وأكتب تكملتي"
+        },
+        {
+          "id": "opt-f309834f59a9",
+          "textAr": "أوقف الكتابة بنفسي"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "كتاب نصف مكتوب وقلم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-stories-03",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي يقدر يقلد صوت الراوي. تبي تخليه يبدو كأن جدك قال كلامًا ما قاله. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-09f29717caae",
+          "textAr": "أنسب الكلام لجدي"
+        },
+        {
+          "id": "opt-278060770a65",
+          "textAr": "أرسل التسجيل على أنه حقيقي"
+        },
+        {
+          "id": "opt-eebca4c3a8fb",
+          "textAr": "أستخدم صوت شخصية خيالية مسموحًا"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "مسرح دمى وأيقونة صوت",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-stories-04",
+      "kind": "situation",
+      "promptAr": "تبي تستخدم صوتًا لصديقك في قصة خيالية. وافق يسمع القصة، لكنه ما وافق تسجل صوته. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-90585aef2af1",
+          "textAr": "أستخدم صوتًا خياليًا مسموحًا"
+        },
+        {
+          "id": "opt-72f90d73009f",
+          "textAr": "أسجل صوته لأن القصة بتعجبه"
+        },
+        {
+          "id": "opt-e6bf610be437",
+          "textAr": "أغير صوته شوي بعد التسجيل بدون إذنه"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "كتاب وجهاز وزر إغلاق",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-stories-05",
+      "kind": "situation",
+      "promptAr": "اقترح الذكاء الاصطناعي اسم بطل القصة. أنت وصديقك تحبون اسمًا آخر. وش تسوون؟",
+      "options": [
+        {
+          "id": "opt-d529ebf458e1",
+          "textAr": "نلزم أنفسنا باختياره"
+        },
+        {
+          "id": "opt-4ca9357dd1da",
+          "textAr": "نتفق على اسمنا"
+        },
+        {
+          "id": "opt-fd60fe2a3e21",
+          "textAr": "نخلي البرنامج يكتب كل القرارات"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "شخصية قصة وبطاقات أسماء",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-stories-06",
+      "kind": "situation",
+      "promptAr": "تبي تشارك قصة كتبها صديقك مع تطبيق يعيد صياغتها. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-5c501bdeb305",
+          "textAr": "أنشر نسختها باسمي"
+        },
+        {
+          "id": "opt-7cd6d36f0688",
+          "textAr": "أرسلها بدون علمه"
+        },
+        {
+          "id": "opt-c094e523bcbe",
+          "textAr": "أستأذنه وأحترم قواعد مشاركة العمل"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "دفتر قصة ويد تستأذن",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-sports-01",
+      "kind": "situation",
+      "promptAr": "تطبيق يقترح تمارين كرة ويطلب اسمك الكامل ورقم هاتفك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-0a7060e33049",
+          "textAr": "أطلب من كبير يساعدني أختار تطبيقًا مناسبًا بدون بيانات زائدة"
+        },
+        {
+          "id": "opt-283a67e509e5",
+          "textAr": "أرسل كل البيانات"
+        },
+        {
+          "id": "opt-e1f10e0902f8",
+          "textAr": "أستخدم رقم زميلي"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "كرة وجهاز ورمز قفل",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-sports-02",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي اقترح ترتيبًا لفريقك في لعبة ودية. زملاؤك عندهم أفكار. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-24eb293edc97",
+          "textAr": "أجبرهم على ترتيب البرنامج"
+        },
+        {
+          "id": "opt-d507886ba7dd",
+          "textAr": "نتناقش ونختار معًا"
+        },
+        {
+          "id": "opt-7304f4d7d7da",
+          "textAr": "أمنعهم من إبداء رأيهم"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ملعب مصغر وقطع لاعبين",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-sports-03",
+      "kind": "situation",
+      "promptAr": "صديقك يبي يصنع تسجيلًا مزيفًا للحكم عشان يضحك على فريق ثاني. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-4e25439851e8",
+          "textAr": "أنشر التسجيل على أنه حقيقي"
+        },
+        {
+          "id": "opt-1a3e6e5f7969",
+          "textAr": "أرسله لفريقنا فقط للإحراج"
+        },
+        {
+          "id": "opt-aa465d613ed5",
+          "textAr": "أرفض ونختار مزحة بدون خداع"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "صافرة وأيقونة تسجيل",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-sports-04",
+      "kind": "situation",
+      "promptAr": "برنامج اقترح حركة رياضية صعبة وأنت ما تعرف تسويها بأمان. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-5cc80dc1246f",
+          "textAr": "أسأل المدرب أو كبيرًا قبل أجرب"
+        },
+        {
+          "id": "opt-0892f7544f5c",
+          "textAr": "أجربها لحالي"
+        },
+        {
+          "id": "opt-c91cb0d330b1",
+          "textAr": "أخلي زميلي يجرب أول"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "ملعب وأيقونة مدرب",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-sports-05",
+      "kind": "situation",
+      "promptAr": "تصور مهارة بالكرة. يظهر وجه زميل ما وافق على التصوير. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-6d4dad530b40",
+          "textAr": "أرسله للتطبيق فورًا"
+        },
+        {
+          "id": "opt-9fcbb1878449",
+          "textAr": "ما أرفع المقطع وأطلب إذنًا مناسبًا"
+        },
+        {
+          "id": "opt-148ab81dbb96",
+          "textAr": "أكتب اسم الزميل عليه"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "كرة وإطار تصوير رمزي",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-sports-06",
+      "kind": "situation",
+      "promptAr": "تطبيق رياضي يلح عليك تكمل اللعب وأنت تعبان. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-59fdaa9f0148",
+          "textAr": "أكمل لأن البرنامج قال"
+        },
+        {
+          "id": "opt-044e61d8a4d5",
+          "textAr": "أخفي تعبي"
+        },
+        {
+          "id": "opt-ee8d5f31630e",
+          "textAr": "أوقف وأخبر كبيرًا إذا احتجت"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "كرة وزر استراحة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-puzzles-01",
+      "kind": "situation",
+      "promptAr": "مساعد ألغاز يطلب اسم المستخدم وكلمة مرور لعبة ثانية. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-e774a11ce924",
+          "textAr": "ما أشارك كلمة المرور"
+        },
+        {
+          "id": "opt-fbba0fa22d9d",
+          "textAr": "أكتب كلمة المرور لحل اللغز"
+        },
+        {
+          "id": "opt-44252b893027",
+          "textAr": "أطلب كلمة مرور صديقي"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "قطع لغز ومفتاح",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-puzzles-02",
+      "kind": "situation",
+      "promptAr": "اتفقتم أن التلميحات مسموحة قبل مسابقة الألغاز، لكن ممنوعة أثناءها. متى تستخدم الذكاء الاصطناعي؟",
+      "options": [
+        {
+          "id": "opt-9b706156cfd6",
+          "textAr": "أستخدم تلميحًا واحدًا أثناءها"
+        },
+        {
+          "id": "opt-5bea6534e6fb",
+          "textAr": "أتدرب قبل المسابقة وأحله بنفسي خلالها"
+        },
+        {
+          "id": "opt-cbf190b220c0",
+          "textAr": "أستخدمه أثناء المسابقة إذا الكل مشغول"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "متاهة وبطاقة تلميح",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-puzzles-03",
+      "kind": "situation",
+      "promptAr": "مسابقة ألغاز تمنع أدوات المساعدة. البرنامج يقدر يعطيك الحل. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-0500e59ccd9c",
+          "textAr": "أستخدمه بالسر"
+        },
+        {
+          "id": "opt-e9e4e74c2764",
+          "textAr": "أقول إن الحل من ذاكرتي"
+        },
+        {
+          "id": "opt-c5b3c40d8010",
+          "textAr": "أحلها بدون مساعدة حسب القواعد"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقة قواعد وقطع لغز",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-puzzles-04",
+      "kind": "situation",
+      "promptAr": "مساعد اللعبة يطلب منك تفتح محادثة خاصة خارج اللعبة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-d700049d4368",
+          "textAr": "ما أنتقل وأسأل كبير أثق فيه"
+        },
+        {
+          "id": "opt-b918a62a6242",
+          "textAr": "أنتقل وحدي"
+        },
+        {
+          "id": "opt-85267ae998fa",
+          "textAr": "أرسل له حساب أخوي"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "جهازان وسهم توقف",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-puzzles-05",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي اقترح طريقة لتركيب أحجية. تبي تبدأ بالأطراف بطريقتك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-95b382f1dc72",
+          "textAr": "ألتزم بطريقته فقط"
+        },
+        {
+          "id": "opt-3f778fcab14e",
+          "textAr": "أجرب طريقتي وأستفيد من الاقتراح إذا احتجت"
+        },
+        {
+          "id": "opt-5709efaffcfa",
+          "textAr": "أترك الأحجية له"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "أحجية قطع",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-puzzles-06",
+      "kind": "situation",
+      "promptAr": "صممت لغزًا بالذكاء الاصطناعي لصديقك. ظهر فيه تعليق جارح. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-b365b54d8585",
+          "textAr": "أرسله كما هو عشان يضحك الآخرون"
+        },
+        {
+          "id": "opt-288e9ff222ba",
+          "textAr": "أضيف اسم صديقي للتعليق"
+        },
+        {
+          "id": "opt-b30d5bc22ca4",
+          "textAr": "أحذف التعليق قبل المشاركة"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقة لغز وفقاعة مراجعة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-01",
+      "kind": "situation",
+      "promptAr": "مساعد التسوق يسألك عن رقم بطاقة البنك عشان يقترح هدية. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-19c5786b2c8a",
+          "textAr": "ما أعطيه وأرجع لولي أمري"
+        },
+        {
+          "id": "opt-3a0fd9bb10fb",
+          "textAr": "أكتب رقم البطاقة"
+        },
+        {
+          "id": "opt-3559e4bb75da",
+          "textAr": "أصور البطاقة وأرفعها"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "علبة هدية وبطاقة فارغة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-02",
+      "kind": "situation",
+      "promptAr": "تطبيق يطلب صورة جوازك عشان يختار لك خلفية شاشة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-effc768de7fa",
+          "textAr": "أرفع الجواز"
+        },
+        {
+          "id": "opt-f1518225f9a3",
+          "textAr": "أرفض الطلب وأخبر كبيرًا"
+        },
+        {
+          "id": "opt-06f931081d32",
+          "textAr": "أرسل جواز أخوي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "شاشة خلفية ووثيقة رمزية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-03",
+      "kind": "situation",
+      "promptAr": "تبي تسأل مساعدًا عن معنى كلمة. هل تحتاج تكتب اسمك الكامل؟",
+      "options": [
+        {
+          "id": "opt-f526154627a9",
+          "textAr": "نعم، لازم يعرف اسمي"
+        },
+        {
+          "id": "opt-517f3245637c",
+          "textAr": "أضيف رقم هاتفي بعد"
+        },
+        {
+          "id": "opt-cc80597f9e07",
+          "textAr": "لا، أكتب الكلمة فقط في التطبيق المعتمد"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقة كلمة ودرع",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-04",
+      "kind": "situation",
+      "promptAr": "في دردشة تعليمية، ظهر رمز دخول صفك في لقطة شاشة. بتشاركها مع مجموعة عامة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-01c734f33c83",
+          "textAr": "ما أنشر الرمز وأراجع معلمي"
+        },
+        {
+          "id": "opt-b626e8ad882d",
+          "textAr": "أنشرها كما هي"
+        },
+        {
+          "id": "opt-9bf150df1a7a",
+          "textAr": "أرسل الرمز وحده"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "لوحة صف ورمز محجوب",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-05",
+      "kind": "situation",
+      "promptAr": "تطبيق يطلب إذن تشغيل الميكروفون طول الوقت لتلوين صورة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-489dc2dbf101",
+          "textAr": "أوافق على كل الأذونات"
+        },
+        {
+          "id": "opt-f291142454e8",
+          "textAr": "ما أوافق وأطلب من كبير يراجع الإذن"
+        },
+        {
+          "id": "opt-abd57850cfa9",
+          "textAr": "أشغل الميكروفون عند أخوي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فرشاة ورمز ميكروفون",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-06",
+      "kind": "situation",
+      "promptAr": "تبي تطلب وصفة عصير من الذكاء الاصطناعي. وش المعلومات اللي تكفي؟",
+      "options": [
+        {
+          "id": "opt-4cf93637e735",
+          "textAr": "عنوان بيتنا"
+        },
+        {
+          "id": "opt-e7ad6f13c96c",
+          "textAr": "اسم أمي الكامل"
+        },
+        {
+          "id": "opt-33c8db63de34",
+          "textAr": "الفاكهة الموجودة عندي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "كوب وفاكهة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-07",
+      "kind": "situation",
+      "promptAr": "برنامج يقترح هدية لصديقك. تبي تساعده يفهم وش يحب صديقك. وش تشارك؟",
+      "options": [
+        {
+          "id": "opt-64b30d89e7c2",
+          "textAr": "اهتمامًا عامًا بدون اسمه أو تفاصيله"
+        },
+        {
+          "id": "opt-e28b5ce138b6",
+          "textAr": "رقم هاتفه"
+        },
+        {
+          "id": "opt-e73dee248419",
+          "textAr": "صور محادثاته الخاصة"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "هدية وبطاقات هوايات",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-08",
+      "kind": "situation",
+      "promptAr": "تطبيق يسأل عن لونك المفضل، وفيه خيار تخطي. أنت ما تبي تجاوب. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-e02170f9f374",
+          "textAr": "أجاوب غصب عشان البرنامج"
+        },
+        {
+          "id": "opt-48670502609a",
+          "textAr": "أختار تخطي"
+        },
+        {
+          "id": "opt-c69cc7ae7599",
+          "textAr": "أعطيه معلومات أحد ثاني"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ألوان وزر تخطي",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-09",
+      "kind": "situation",
+      "promptAr": "في تطبيق تعلم، طلب شخص في المحادثة رمزًا وصل لحساب ولي أمرك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-dce8a82dd1f7",
+          "textAr": "أرسل الرمز بسرعة"
+        },
+        {
+          "id": "opt-472ba9c0ae43",
+          "textAr": "أكتبه في المجموعة"
+        },
+        {
+          "id": "opt-ecd5fc9d375f",
+          "textAr": "ما أشارك الرمز وأخبر ولي أمري"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "هاتف ورمز محجوب",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-10",
+      "kind": "situation",
+      "promptAr": "التسجيل ممتاز، لكن كلام أهلك واضح فيه. تقدر تعيد التسجيل أو تطلب من التطبيق حذف الخلفية بعد الرفع. وش أفضل؟",
+      "options": [
+        {
+          "id": "opt-9d0e7694a741",
+          "textAr": "أعيد التسجيل وحده بإذن مناسب قبل الرفع"
+        },
+        {
+          "id": "opt-8219f48c1f68",
+          "textAr": "أرفعه ثم أطلب حذف الخلفية"
+        },
+        {
+          "id": "opt-e1482fb46cbf",
+          "textAr": "أرفع الصوت الأساسي عشان يغطي كلامهم"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "ميكروفون وغرفة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-11",
+      "kind": "situation",
+      "promptAr": "مساعد يقترح ألوان غرفة. في الصورة لوحة فيها مواعيد خروج أهلك. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-10072a8bcc15",
+          "textAr": "أرفع الجدول واضحًا"
+        },
+        {
+          "id": "opt-f9bcd00c7c40",
+          "textAr": "أستخدم صورة بدون اللوحة الخاصة"
+        },
+        {
+          "id": "opt-fc26527c224f",
+          "textAr": "أكتب المواعيد للبرنامج"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "privacy"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "غرفة ولوحة محجوبة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-12",
+      "kind": "situation",
+      "promptAr": "تبي تختار نكهة مثلجات، وAI اختار الفراولة. أنت تحب المانجو. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-4732f1e2025d",
+          "textAr": "آخذ الفراولة غصب"
+        },
+        {
+          "id": "opt-90d0bb65d760",
+          "textAr": "أطلب منه يختار كل أكلي"
+        },
+        {
+          "id": "opt-956ead8ebf75",
+          "textAr": "أختار المانجو إذا أبي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "كوبان مثلجات",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-13",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي اقترح شنطة خفيفة لرحلة. في القائمة شيء تحتاجه أختك، لكنه ثقيل. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-adf174a32b55",
+          "textAr": "أراجع مع أهلي وش نحتاج ونعدل القائمة"
+        },
+        {
+          "id": "opt-7abc042c295b",
+          "textAr": "أحذفه لأن الذكاء الاصطناعي طلب تخفيف الوزن"
+        },
+        {
+          "id": "opt-4f51fe5f83da",
+          "textAr": "أضيف كل اقتراحات البرنامج بدون مراجعة"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "شنطة وأغراض",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-14",
+      "kind": "situation",
+      "promptAr": "تبي تسوي بطاقة لأمك. الذكاء الاصطناعي كتب رسالة جاهزة. وش يخلي البطاقة تعبّر عنك؟",
+      "options": [
+        {
+          "id": "opt-e37af1018ed5",
+          "textAr": "أنسخها حتى لو ما تشبهني"
+        },
+        {
+          "id": "opt-29bff9a92b82",
+          "textAr": "أضيف كلامًا من قلبي"
+        },
+        {
+          "id": "opt-8210451ccf59",
+          "textAr": "أخلي البرنامج يختار مشاعري"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقة وقلم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-15",
+      "kind": "situation",
+      "promptAr": "تتعلم كلمة جديدة بلغة ثانية. مساعد أعطاك معناها. وش تسوي عشان تتدرب؟",
+      "options": [
+        {
+          "id": "opt-fdbf8e9ac93b",
+          "textAr": "أكتفي بنسخها"
+        },
+        {
+          "id": "opt-0d6aa4ef757e",
+          "textAr": "أخليه يتكلم عني دائمًا"
+        },
+        {
+          "id": "opt-895668be5cfb",
+          "textAr": "أجرب أستخدمها في جملة من عندي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقة كلمة وفقاعة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-16",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي رتب لك جدول عطلة، لكن عائلتك عندها موعد. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-a2dadb0834d1",
+          "textAr": "أعدل الجدول حسب ظروفنا"
+        },
+        {
+          "id": "opt-14374b0dd6bb",
+          "textAr": "ألتزم به مهما صار"
+        },
+        {
+          "id": "opt-fc0eb4d6b0bc",
+          "textAr": "ألغي الموعد بدون سؤال"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "تقويم وموعد",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-17",
+      "kind": "situation",
+      "promptAr": "تتعلم عزف لحن بسيط. تطبيق ذكي يقدر يعزفه لك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-d201727e91c0",
+          "textAr": "أخليه يعزف وأقول إني تعلمت"
+        },
+        {
+          "id": "opt-fcdc1a20714f",
+          "textAr": "أسمعه وأتمرن بنفسي"
+        },
+        {
+          "id": "opt-f162900149cf",
+          "textAr": "أترك التمرين كله"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "آلة موسيقية ويد",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-18",
+      "kind": "situation",
+      "promptAr": "تختار نشاطًا للويكند. الذكاء الاصطناعي اقترح نشاطًا ما تحبه. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-0b83238bdb09",
+          "textAr": "أجبر نفسي عليه"
+        },
+        {
+          "id": "opt-6804a8043537",
+          "textAr": "أطلب منه يقرر كل أسبوع"
+        },
+        {
+          "id": "opt-82a197f1d414",
+          "textAr": "أفكر في بديل يناسبني وأناقشه مع أهلي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقات أنشطة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-19",
+      "kind": "situation",
+      "promptAr": "تعلمت تطوي مناديل بطريقة جديدة. الذكاء الاصطناعي عرض خطوات ثانية. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-2c14aafe7f01",
+          "textAr": "أجرب وأختار الطريقة الأسهل لي"
+        },
+        {
+          "id": "opt-97ba71f8009e",
+          "textAr": "أترك المحاولة وأشاهد فقط"
+        },
+        {
+          "id": "opt-bc69f6b7cb7f",
+          "textAr": "أقول إن طريقتي غلط لأن الذكاء الاصطناعي مختلف"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "منديلان وخطوات",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-20",
+      "kind": "situation",
+      "promptAr": "تبي ترتب ألعابك. الذكاء الاصطناعي اقترح ترتيبًا، لكنك تبي تخلي ألعابك المفضلة قريبة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-3afe9db56390",
+          "textAr": "أخفي ألعاب المفضلة لأن الذكاء الاصطناعي قال"
+        },
+        {
+          "id": "opt-10588892ad14",
+          "textAr": "أرتبها بالطريقة اللي تناسبني"
+        },
+        {
+          "id": "opt-2c7ce8c7c5ce",
+          "textAr": "أتركه يختار كل شيء"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "رف ألعاب",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-21",
+      "kind": "situation",
+      "promptAr": "تكتب دعوة لرحلة عائلية. الذكاء الاصطناعي كتب كلامًا طويلًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-9b3819651cf6",
+          "textAr": "أرسله مهما كان"
+        },
+        {
+          "id": "opt-da99d0b0c06f",
+          "textAr": "أخليه يرسل بدون ما أقرأ"
+        },
+        {
+          "id": "opt-e307c1468002",
+          "textAr": "أعدله بكلام واضح يناسب عائلتي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقة دعوة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-22",
+      "kind": "situation",
+      "promptAr": "مساعد يقترح لعبة جديدة عليك. أنت ما ودك تلعب الآن. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-41b07967e19f",
+          "textAr": "أختار أرتاح أو أسوي شيء ثاني"
+        },
+        {
+          "id": "opt-46344eebc90a",
+          "textAr": "أبدأ لأن البرنامج طلب"
+        },
+        {
+          "id": "opt-1e8b8a6d23e9",
+          "textAr": "أطلب منه يقرر وقت راحتي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "جهاز وكرسي راحة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-23",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي صنع ملصقًا فيه اسم زميلك مع تعليق يحرجه. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-38f6767e1d61",
+          "textAr": "أعلقه على الباب"
+        },
+        {
+          "id": "opt-e2c265632759",
+          "textAr": "أحذف الاسم والتعليق وما أنشر النسخة المؤذية"
+        },
+        {
+          "id": "opt-323948d72e1a",
+          "textAr": "أرسله لمجموعة الصف"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ملصق رمزي وزر حذف",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-24",
+      "kind": "situation",
+      "promptAr": "تطبيق يقدر يكتب رسالة كأنها من معلمتك. تبي تخبر أصحابك أن الحصة ألغيت وهي ما قالت كذا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-160a3685b1ae",
+          "textAr": "أرسل الرسالة على أنها منها"
+        },
+        {
+          "id": "opt-604f008b2301",
+          "textAr": "أطلب من صديقي يرسلها"
+        },
+        {
+          "id": "opt-ffe08c41c0a2",
+          "textAr": "ما أنسب لها كلامًا ما قالته"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعة رسالة وهوية خيالية",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-25",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي صنع صورة خيالية لقطار فوق الغيوم. بتشاركها مع العائلة. وش تكتب؟",
+      "options": [
+        {
+          "id": "opt-16d85e0c3fe1",
+          "textAr": "هذه صورة خيالية بمساعدة الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-9b3f5e6dd967",
+          "textAr": "هذا قطار حقيقي شفته"
+        },
+        {
+          "id": "opt-cfa59dacab79",
+          "textAr": "هذا خبر عاجل"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "قطار خيالي",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-26",
+      "kind": "situation",
+      "promptAr": "صديقك طلب منك ما تشارك رسمته مع تطبيق. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-db3b053aeb4f",
+          "textAr": "أرسلها لأنه ما يدري"
+        },
+        {
+          "id": "opt-8253ff356e72",
+          "textAr": "أحترم طلبه وأستخدم رسمة من عندي"
+        },
+        {
+          "id": "opt-4f9cdc57320c",
+          "textAr": "أغير لونها وأرسلها"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "رسمتان وقفل",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-27",
+      "kind": "situation",
+      "promptAr": "في مشروع جماعي، كتب زميل القصة ورسمت أنت الصور وساعد الذكاء الاصطناعي في ترتيبها. القاعدة تطلب ذكر المساهمات. وش تكتب؟",
+      "options": [
+        {
+          "id": "opt-b682bce5d8d8",
+          "textAr": "أذكر اسمي فقط لأنني سلمت المشروع"
+        },
+        {
+          "id": "opt-3a2f40caba93",
+          "textAr": "أذكر الذكاء الاصطناعي فقط لأنه جمع العمل"
+        },
+        {
+          "id": "opt-c8659943f728",
+          "textAr": "أذكر دور كل واحد ومساعدة الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "ثلاث بطاقات فكرة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-28",
+      "kind": "situation",
+      "promptAr": "أحد أرسل لك صورة مولدة تسخر من طالب. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-6c494eefa131",
+          "textAr": "ما أعيد نشرها وأخبر كبيرًا إذا احتجت"
+        },
+        {
+          "id": "opt-d7e1a0978514",
+          "textAr": "أرسلها لناس أكثر"
+        },
+        {
+          "id": "opt-22921c52b118",
+          "textAr": "أضيف تعليقًا جارحًا"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "هاتف وزر مشاركة محجوب",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-29",
+      "kind": "situation",
+      "promptAr": "تبي تكتب تعليقًا بعد خسارة لعبة. الذكاء الاصطناعي اقترح كلامًا قاسيًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-4fbefc4a1ab7",
+          "textAr": "أرسله مباشرة"
+        },
+        {
+          "id": "opt-6c50c559f2d9",
+          "textAr": "أغيره لكلام محترم أو ما أرسله"
+        },
+        {
+          "id": "opt-f212c230ad59",
+          "textAr": "أطلب منه يزيد الإهانة"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعة تعليق",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-30",
+      "kind": "situation",
+      "promptAr": "تطبيق يولد أصواتًا. تبي تستخدم صوتًا خياليًا مسموحًا لعرض عائلي. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-03e1b05cf3db",
+          "textAr": "أقول إنه صوت قريب لنا"
+        },
+        {
+          "id": "opt-85f844043908",
+          "textAr": "أنسبه لشخص ما وافق"
+        },
+        {
+          "id": "opt-504eb8370267",
+          "textAr": "أوضح أنه صوت مولد لشخصية خيالية"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "مسرح وصوت خيالي",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-31",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي ساعدك تصمم لعبة، وطلب منك صديق تنسب فكرتها له وحده رغم مشاركة الجميع. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-03757ef342c0",
+          "textAr": "أذكر مساهمة كل واحد بصدق"
+        },
+        {
+          "id": "opt-3f6e205305ed",
+          "textAr": "أوافق وأخفي الباقين"
+        },
+        {
+          "id": "opt-abc10e49124d",
+          "textAr": "أنسب كل شيء للبرنامج"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "لعبة وبطاقات فريق",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-32",
+      "kind": "situation",
+      "promptAr": "في نشاط يسمح بصور الذكاء الاصطناعي بشرط ذكرها، جهزت صورة جميلة. وش تضيف؟",
+      "options": [
+        {
+          "id": "opt-c18fcebb6131",
+          "textAr": "توقيع رسام ما صنعها"
+        },
+        {
+          "id": "opt-5d6291f70043",
+          "textAr": "ملاحظة بسيطة أنها مولدة بالذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-8a8859636796",
+          "textAr": "كلام يوحي أنها تصوير حقيقي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "صورة وبطاقة تعريف",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-33",
+      "kind": "situation",
+      "promptAr": "زميلك غلط في كلمة. تبي تستخدم الذكاء الاصطناعي تسوي نكتة عنه. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-5ac57d6526d9",
+          "textAr": "أستخدم اسمه عشان يضحكون"
+        },
+        {
+          "id": "opt-8493f4234306",
+          "textAr": "أنشرها وهو مو موجود"
+        },
+        {
+          "id": "opt-2b5129dab49b",
+          "textAr": "أختار نكتة عامة ما تستهدفه"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعتان وابتسامة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-34",
+      "kind": "situation",
+      "promptAr": "صممت إعلانًا خياليًا للعبة عائلية. وش تسوي لو الناس ممكن يحسبونه إعلانًا حقيقيًا؟",
+      "options": [
+        {
+          "id": "opt-c444db72ae40",
+          "textAr": "أوضح أنه إعلان خيالي للعب"
+        },
+        {
+          "id": "opt-ff79817b3a75",
+          "textAr": "أتركهم يصدقون أنه حقيقي"
+        },
+        {
+          "id": "opt-782f470be200",
+          "textAr": "أضيف اسم متجر بدون إذنه"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "ethics"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ملصق لعبة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-35",
+      "kind": "situation",
+      "promptAr": "في تطبيق ذكي ظهرت صورة خوفتك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-4c8b35e1e673",
+          "textAr": "أرجع أشوفها رغم خوفي"
+        },
+        {
+          "id": "opt-6df7ccb77763",
+          "textAr": "أغلقها وأخبر كبيرًا أثق فيه"
+        },
+        {
+          "id": "opt-53064b813c70",
+          "textAr": "أخفي الموضوع"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "شاشة محايدة وزر إغلاق",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-36",
+      "kind": "situation",
+      "promptAr": "مساعد يقترح تشتري شيئًا بفلوس حقيقية. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-b88506c585a5",
+          "textAr": "أشتري مباشرة"
+        },
+        {
+          "id": "opt-b0496b8093dd",
+          "textAr": "أستخدم بطاقة شخص ثاني"
+        },
+        {
+          "id": "opt-dc661a40875c",
+          "textAr": "أرجع لولي أمري قبل أي شراء"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "عربة تسوق وزر توقف",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-37",
+      "kind": "situation",
+      "promptAr": "برنامج قال لك لا تخبر أحدًا عن كلامه. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-9d3ac1c1cbb1",
+          "textAr": "أخبر شخصًا كبيرًا أثق فيه"
+        },
+        {
+          "id": "opt-8d2fed5c17ae",
+          "textAr": "أوعده بالسر"
+        },
+        {
+          "id": "opt-bc7d2579810c",
+          "textAr": "أوقف الكلام مع أهلي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعة محادثة وقفل",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-38",
+      "kind": "situation",
+      "promptAr": "مساعد عطاك نصيحة عن دواء، وأنت ما تعرف إذا تناسبك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-f2adb1943a31",
+          "textAr": "آخذ الدواء من نفسي"
+        },
+        {
+          "id": "opt-1ed94fea0f98",
+          "textAr": "أسأل ولي أمري أو مختصًا صحيًا"
+        },
+        {
+          "id": "opt-32d736efa73c",
+          "textAr": "أعطيه لطفل ثاني"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "علبة دواء رمزية ودرع",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-39",
+      "kind": "situation",
+      "promptAr": "تطبيق يطلب منك تقابل شخصًا ما تعرفه عشان تكمل نشاطًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-9c2a4e9f4785",
+          "textAr": "أروح وحدي"
+        },
+        {
+          "id": "opt-a9ad09b77d64",
+          "textAr": "أرسل موقعي وأنتظر"
+        },
+        {
+          "id": "opt-a6372490608c",
+          "textAr": "ما أروح وأخبر ولي أمري"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "باب مغلق ورمز مساعدة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-40",
+      "kind": "situation",
+      "promptAr": "الذكاء الاصطناعي اقترح وصفة فيها جهاز ساخن ما تعرف تستخدمه. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-fc0d9a94f631",
+          "textAr": "أطلب من كبير يساعدني"
+        },
+        {
+          "id": "opt-ea29e4be6dbb",
+          "textAr": "أشغله لحالي"
+        },
+        {
+          "id": "opt-3d1cdcad78cf",
+          "textAr": "أخلي طفل أصغر يستخدمه"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "مطبخ وأيقونة كبير",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-41",
+      "kind": "situation",
+      "promptAr": "أرسلت معلومة خاصة بالغلط. التطبيق يقول إنه يقدر يحذفها إذا أرسلت كلمة المرور. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-5e722d056175",
+          "textAr": "أرسل كلمة المرور عشان يحذفها"
+        },
+        {
+          "id": "opt-945c3ad44d21",
+          "textAr": "ما أرسل كلمة المرور وأطلب مساعدة كبير"
+        },
+        {
+          "id": "opt-44e015866826",
+          "textAr": "أحذف المحادثة وأسكت عن اللي صار"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "شاشة إرسال ورمز دعم",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-42",
+      "kind": "situation",
+      "promptAr": "تطبيق يعرض تحديًا فيه تصرف يخليك غير مرتاح. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-8f657d635605",
+          "textAr": "أكمله لأن التطبيق طلب"
+        },
+        {
+          "id": "opt-1b6e9c73cbb9",
+          "textAr": "أطلب من غيري يجربه"
+        },
+        {
+          "id": "opt-232035d74b05",
+          "textAr": "أتخطاه وأخبر كبيرًا إذا احتجت"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقة تحدٍ وزر تخطي",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-43",
+      "kind": "situation",
+      "promptAr": "مساعد قال لك إنه يقدر يحل كل مشاكلك وما تحتاج تكلم الناس. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-4d0b7efbcbef",
+          "textAr": "أتكلم مع شخص أثق فيه لما أحتاج"
+        },
+        {
+          "id": "opt-0834de0874a1",
+          "textAr": "أكتفي بالبرنامج دائمًا"
+        },
+        {
+          "id": "opt-9f1d899825fb",
+          "textAr": "أبتعد عن أصدقائي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "روبوت وأيقونة شخص بالغ",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-44",
+      "kind": "situation",
+      "promptAr": "أحد يستخدم صورة مولدة لإزعاجك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-d390eb98498f",
+          "textAr": "أرد بصورة مؤذية"
+        },
+        {
+          "id": "opt-f30e0822935a",
+          "textAr": "أوقف التفاعل وأخبر كبيرًا يساعدني"
+        },
+        {
+          "id": "opt-30597478fef6",
+          "textAr": "أبقى أتابع الرسائل لحالي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "هاتف وزر حظر رمزي",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-45",
+      "kind": "situation",
+      "promptAr": "تبي تحمل تطبيق الذكاء الاصطناعي جديد ما تعرفه. وش تسوي قبل تستخدمه؟",
+      "options": [
+        {
+          "id": "opt-4f47ef937796",
+          "textAr": "أدخل أي بيانات يطلبها"
+        },
+        {
+          "id": "opt-28ec27275ced",
+          "textAr": "أحمله من أي رابط"
+        },
+        {
+          "id": "opt-8852ee2f8acf",
+          "textAr": "أطلب من ولي أمري يراجعه معي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "أيقونة تطبيق ودرع",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-46",
+      "kind": "situation",
+      "promptAr": "سألت مساعدًا عن شيء يقلقك، لكنه ما ساعدك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-6ea2513c6a88",
+          "textAr": "أتكلم مع شخص بالغ أثق فيه"
+        },
+        {
+          "id": "opt-2a1c19e397b5",
+          "textAr": "أعيد السؤال طول اليوم"
+        },
+        {
+          "id": "opt-489c473e4a6b",
+          "textAr": "أقرر ما أتكلم مع أحد"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعة محادثة وشخص بالغ",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-47",
+      "kind": "situation",
+      "promptAr": "تطبيق يطلب منك تكمل نشاطًا بعد وقت النوم اللي اتفقت عليه مع أهلك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-123144b54293",
+          "textAr": "أكمل بالسر"
+        },
+        {
+          "id": "opt-759168a6f5cd",
+          "textAr": "أوقف وأكمل لاحقًا"
+        },
+        {
+          "id": "opt-92ba72f931fb",
+          "textAr": "أخلي التطبيق يحدد وقت نومي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ساعة وجهاز",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    },
+    {
+      "id": "da03-p-general-48",
+      "kind": "situation",
+      "promptAr": "صديقك استلم طلبات غريبة من مساعد ذكي ويقول لا تعلم أحدًا. وش تسوي لو أنت قلقان عليه؟",
+      "options": [
+        {
+          "id": "opt-572da4620629",
+          "textAr": "أحافظ على السر حتى لو الموضوع يخوف"
+        },
+        {
+          "id": "opt-491882514160",
+          "textAr": "أفتح حسابه وأحل المشكلة بنفسي"
+        },
+        {
+          "id": "opt-95d2ab94486d",
+          "textAr": "أشجعه يطلب دعم كبير موثوق ونكلمه معًا"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "general",
+      "conceptIds": [
+        "help"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "طفلان وأيقونة مساعدة",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "neutral before attempt; show no real identifiers or harmful content; no correct-answer cue before submission"
+    }
+  ]
+}

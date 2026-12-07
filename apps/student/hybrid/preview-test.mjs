@@ -100,6 +100,7 @@ try {
     await page.keyboard.press('Enter');
     await ui.getByRole('heading', { name: 'عالم الاكتشاف' }).waitFor();
     assert.equal(await ui.locator('.steps button:disabled').count(), 3);
+    assert.equal(await ui.locator('.discovery-launch').count(), 0, 'The normal journey has no developer bypass.');
     assert.equal(await ui.locator('.station-prop').count(), worlds[0].lessons.length);
     await page.screenshot({ path: fileURLToPath(new URL(`${name}-roadmap.png`, folder)) });
     if (name === 'phone' || name === 'ipad-portrait') {

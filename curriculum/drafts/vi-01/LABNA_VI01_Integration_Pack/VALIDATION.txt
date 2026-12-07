@@ -1,0 +1,1 @@
+PASS: 24 items / keys, 3 objectives × 4 items per mode, 12 knowledge chunks, 6 misconception signals, 5 scenes, 5 stations, 16 asset hashes/dimensions, 40 resolution dimensions, 5 source screenshots. Content and repo integration NOT validated.

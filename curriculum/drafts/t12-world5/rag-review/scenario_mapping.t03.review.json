@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "content_version": "t12-v2-proposal.1",
+  "world": "prompt_lab",
+  "language": "ar",
+  "grade": 4,
+  "age_range": [
+    9,
+    12
+  ],
+  "review_status": "draft_pending_educator_review",
+  "mappings": [
+    {
+      "item_id": "PL01-gift",
+      "station_id": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "knowledge_chunk_ids": [
+        "PL-K01"
+      ],
+      "misconception_ids": [
+        "PL-M01"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "different-prompts",
+      "activity_id": "prompt-lab.different-prompts"
+    },
+    {
+      "item_id": "PL01-volcano",
+      "station_id": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "knowledge_chunk_ids": [
+        "PL-K02"
+      ],
+      "misconception_ids": [
+        "PL-M02"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "different-prompts",
+      "activity_id": "prompt-lab.different-prompts"
+    },
+    {
+      "item_id": "PL01-team-name",
+      "station_id": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "knowledge_chunk_ids": [
+        "PL-K03"
+      ],
+      "misconception_ids": [
+        "PL-M03"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "different-prompts",
+      "activity_id": "prompt-lab.different-prompts"
+    },
+    {
+      "item_id": "PL02-rabbit",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "knowledge_chunk_ids": [
+        "PL-K04"
+      ],
+      "misconception_ids": [
+        "PL-M04"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "add-context",
+      "activity_id": "prompt-lab.add-context"
+    },
+    {
+      "item_id": "PL02-games-count",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "knowledge_chunk_ids": [
+        "PL-K05"
+      ],
+      "misconception_ids": [
+        "PL-M05"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "add-context",
+      "activity_id": "prompt-lab.add-context"
+    },
+    {
+      "item_id": "PL02-animal-topic",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "knowledge_chunk_ids": [
+        "PL-K06"
+      ],
+      "misconception_ids": [
+        "PL-M06"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "add-context",
+      "activity_id": "prompt-lab.add-context"
+    },
+    {
+      "item_id": "PL02-study-format",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "knowledge_chunk_ids": [
+        "PL-K07"
+      ],
+      "misconception_ids": [
+        "PL-M07"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "add-context",
+      "activity_id": "prompt-lab.add-context"
+    },
+    {
+      "item_id": "PL03-party",
+      "station_id": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "knowledge_chunk_ids": [
+        "PL-K08"
+      ],
+      "misconception_ids": [
+        "PL-M08"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "create-prompt",
+      "activity_id": "prompt-lab.create-prompt"
+    },
+    {
+      "item_id": "PL03-story",
+      "station_id": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "knowledge_chunk_ids": [
+        "PL-K09"
+      ],
+      "misconception_ids": [
+        "PL-M09"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "create-prompt",
+      "activity_id": "prompt-lab.create-prompt"
+    },
+    {
+      "item_id": "PL03-space",
+      "station_id": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "knowledge_chunk_ids": [
+        "PL-K10"
+      ],
+      "misconception_ids": [
+        "PL-M10"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "create-prompt",
+      "activity_id": "prompt-lab.create-prompt"
+    },
+    {
+      "item_id": "PL04-bedtime-write",
+      "station_id": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "knowledge_chunk_ids": [
+        "PL-K11"
+      ],
+      "misconception_ids": [
+        "PL-M11"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "prompt-coach",
+      "activity_id": "prompt-lab.prompt-coach"
+    },
+    {
+      "item_id": "PL04-science-write",
+      "station_id": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "knowledge_chunk_ids": [
+        "PL-K12"
+      ],
+      "misconception_ids": [
+        "PL-M12"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "prompt-coach",
+      "activity_id": "prompt-lab.prompt-coach"
+    },
+    {
+      "item_id": "PL04-explain-write",
+      "station_id": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "knowledge_chunk_ids": [
+        "PL-K13"
+      ],
+      "misconception_ids": [
+        "PL-M13"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "prompt-coach",
+      "activity_id": "prompt-lab.prompt-coach"
+    },
+    {
+      "item_id": "PL05-rain-revise",
+      "station_id": "refine-compare",
+      "objective_id": "PL-V2-REVISE",
+      "knowledge_chunk_ids": [
+        "PL-K14"
+      ],
+      "misconception_ids": [
+        "PL-M14"
+      ],
+      "review_status": "draft",
+      "student_index": false,
+      "lesson_id": "refine-compare",
+      "activity_id": "prompt-lab.refine-compare"
+    }
+  ],
+  "releaseVersion": "t12-v2-proposal.1",
+  "runtimeAllowed": false
+}

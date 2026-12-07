@@ -1,0 +1,269 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "chunks": [
+    {
+      "id": "da03-k01",
+      "sourcePointer": "knowledge-base.json#/records/0",
+      "textAr": "الخصوصية\nالخصوصية تشمل قدرة الأشخاص على معرفة ما يُجمع عنهم والتحكم في مشاركته واستخدامه ضمن سياق مناسب. يحتاج الأطفال إلى حماية إضافية وإشراف مناسب.\nفيه أشياء تخصك، وتقدر تختار ما تشاركها.\nلا يُفترض أن كل تطبيق آمن أو أن كل مشاركة ممنوعة. استخدم الأدوات المعتمدة وبإشراف مناسب.\nاشرح حق الطفل في التخطي بدون طلب معلومات حقيقية.",
+      "conceptId": "privacy",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k02",
+      "sourcePointer": "knowledge-base.json#/records/1",
+      "textAr": "المعلومات الخاصة\nالمعلومات التي تكشف هوية الشخص أو تتيح الوصول إلى حسابه أو مكانه تحتاج حماية، ومنها عناوين السكن وأرقام الهواتف ووثائق الهوية وبيانات الدخول.\nاسمك الكامل وعنوان بيتك ورقم جوالك أشياء خاصة. كلمة المرور ما ترسلها لأحد في المحادثة.\nقد يكون اسم أو صورة أو صوت أو عدة تفاصيل عامة معًا كافيًا للتعرف على شخص. لا تطلب من الطفل أمثلة من حياته.\nاستخدم رموز قفل وبطاقات وهمية؛ لا تعرض بيانات حقيقية.",
+      "conceptId": "privacy",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k03",
+      "sourcePointer": "knowledge-base.json#/records/2",
+      "textAr": "أقل قدر من المعلومات\nتقليل البيانات يعني قصر الجمع والمشاركة على المعلومات اللازمة لغرض محدد. الإذن لا يعني أن كل البيانات الإضافية ضرورية.\nإذا سألنا عن لون، يكفي نذكر اللون. ما يحتاج يعرف عنواننا.\nالهواية العامة قد تكون مناسبة في نشاط معتمد لكنها ليست واجبة المشاركة؛ لا تعمم الإذن على تطبيقات أخرى.\nاسأل ما يحتاجه النشاط، وما يمكن الاستغناء عنه.",
+      "conceptId": "privacy",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k04",
+      "sourcePointer": "knowledge-base.json#/records/3",
+      "textAr": "الصور والأصوات وإذن الآخرين\nقد تحتوي الوسائط على هوية أو موقع أو تفاصيل خاصة ظاهرة أو مسموعة في الخلفية. مشاركة وسائط الآخرين تستدعي احترام رغبتهم وإذنًا مناسبًا وإشرافًا بالغًا عند الحاجة.\nقبل ترسل صورة أو صوت، انتبه للي ظاهر أو مسموع. لا تشارك شيء يخص غيرك بدون إذن مناسب.\nالموافقة على التصوير ليست موافقة تلقائية على رفع الصورة لتطبيق أو نشرها. تجنب افتراض أن إخفاء الاسم يزيل كل المخاطر.\nاعرض وسائط وهمية، واقترح بديلًا خياليًا أو اقتصاصًا آمنًا.",
+      "conceptId": "privacy",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k05",
+      "sourcePointer": "knowledge-base.json#/records/4",
+      "textAr": "ما يحدث بعد المشاركة\nقد تعالج التطبيقات البيانات أو تخزنها أو تشاركها وفق تصميمها وسياساتها. لا يمكن افتراض الحذف التام أو سرية الدردشة من دون تحقق.\nإذا أرسلت شيء للتطبيق، ممكن يحتفظ فيه. عشان كذا فكر قبل ترسل.\nلا تزعم أن LABNA أو أي خدمة تسجل أو لا تسجل شيئًا ما لم يؤكد النظام ذلك. إذا حدثت مشاركة خاطئة اطلب الدعم.\nاشرح الاحتمال بلغة بسيطة ولا تقدم ضمانات خصوصية غير مثبتة.",
+      "conceptId": "privacy",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k06",
+      "sourcePointer": "knowledge-base.json#/records/5",
+      "textAr": "اختياري يبقى لي\nالاستقلالية البشرية تعني بقاء الإنسان قادرًا على اتخاذ الاختيارات الملائمة له وفهمها ورفض الاقتراح أو تعديله. ليست دعوة لقرارات خطرة منفردة أو تجاوز قواعد الأسرة والمدرسة.\nاقتراح الذكاء الاصطناعي مو أمر. تقدر تختار وتعدل وتقول لا.\nالاختيار في مسائل السلامة والشراء والخصوصية يتطلب إشرافًا مناسبًا. لا تشجع الطفل على تجاوز معلمه أو ولي أمره.\nوضح أن للطفل حق التخطي والتوقف وطلب الرأي البشري.",
+      "conceptId": "agency",
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k07",
+      "sourcePointer": "knowledge-base.json#/records/6",
+      "textAr": "المساعدة بدل استبدال التعلم\nالتعلم يتطلب مشاركة المتعلم في الفهم والتجريب والتطبيق. يمكن للأداة تقديم شرح أو مثال أو تغذية راجعة، لكن أداء الأداة للمهمة لا يثبت تعلم الطفل.\nخل الذكاء الاصطناعي يساعدك في خطوة، وجرب تكمل بنفسك.\nالمساعدة الكاملة قد تكون مناسبة في بعض المهام أو لأسباب إتاحة؛ اتبع الهدف والقواعد، ولا تساوِ استخدام الدعم بالغش.\nاربط اختيار نوع المساعدة بهدف التعلم، بدون لوم.",
+      "conceptId": "agency",
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k08",
+      "sourcePointer": "knowledge-base.json#/records/7",
+      "textAr": "الإبداع والصوت الشخصي\nيمكن للذكاء الاصطناعي توليد أفكار ومحتوى، مع بقاء مسؤولية اختيار المحتوى وتعديله وتحديد الهدف لدى المستخدم.\nتقدر تبدأ بفكرة من الذكاء الاصطناعي، وتضيف عليها خيالك.\nليس مطلوبًا رفض كل محتوى مولد. اتبع قواعد النشاط وكن صادقًا عن المساعدة.\nاعرض أكثر من نتيجة مقبولة، ولا تجعل الاختيار ذوقيًا اختبارًا له إجابة وحيدة.",
+      "conceptId": "agency",
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k09",
+      "sourcePointer": "knowledge-base.json#/records/8",
+      "textAr": "الأثر على الآخرين\nتقييم الاستخدام المسؤول يتضمن توقع الأثر على الآخرين واحترام كرامتهم وحقوقهم. قد يؤدي المحتوى المولد إلى أذى اجتماعي حتى لو كان غير حقيقي.\nقبل ترسل شيء، فكر: هل ممكن يضايق أو يحرج أحد؟\nلا تعرض مواد مؤذية فعلية أو تتطلب إعادة إنتاجها. استخدم سيناريو رمزيًا وآمنًا.\nوضح أن النية الطيبة لا تضمن أن الأثر طيب، وقدم بديلًا محترمًا.",
+      "conceptId": "ethics",
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k10",
+      "sourcePointer": "knowledge-base.json#/records/9",
+      "textAr": "الصدق وعدم الانتحال\nينبغي عدم نسبة محتوى مولد إلى أشخاص حقيقيين على أنه قولهم أو فعلهم دون أساس. الشفافية المناسبة تقلل الخداع.\nإذا صنعت صورة خيالية أو صوتًا خياليًا، قل إنه خيال. لا تتكلم باسم أحد.\nلا تشرح طرق استنساخ الأصوات أو انتحال الهوية. التحقق التفصيلي من الأخبار مؤجل لعالم المحقق الذكي.\nوجه إلى أصوات وشخصيات خيالية مسموحة، بدون تقليد شخص حقيقي لخداع الآخرين.",
+      "conceptId": "ethics",
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k11",
+      "sourcePointer": "knowledge-base.json#/records/10",
+      "textAr": "احترام العمل والإذن\nأعمال الأشخاص ومساهماتهم تستحق الاعتراف واحترام إذن المشاركة وقواعد النشاط. استخدام الذكاء الاصطناعي لا يلغي مسؤولية المستخدم عن النشر أو النسبة.\nاستأذن قبل تستخدم شغل غيرك. وقل بصدق وش سويت وش ساعدك فيه الذكاء الاصطناعي.\nقواعد استخدام الذكاء الاصطناعي تختلف حسب النشاط. لا تدّع حكمًا قانونيًا عامًا أو أن كل عمل مولد ممنوع.\nحدد القاعدة المعمول بها في السيناريو، ووضح الفرق بين المساعدة والعمل الشخصي.",
+      "conceptId": "ethics",
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k12",
+      "sourcePointer": "knowledge-base.json#/records/11",
+      "textAr": "التوقف وطلب الدعم\nللطفل حق التوقف عن التفاعل إذا كان غير مرتاح أو تعرض لطلب مشبوه. لا ينبغي أن يحل المساعد الرقمي محل شبكة الدعم البشري.\nإذا ضايقك شيء أو طلب منك تخليه سر، وقف وكلم كبير تثق فيه.\nلا تطلب وصفًا حساسًا أو تحققًا من الطفل ولا تعده بالسرية. اتبع مسار الحماية المعتمد إذا ظهر خطر حقيقي.\nاستجب بهدوء وبدون لوم؛ شجع طلب شخص بالغ موثوق آخر إذا لم يجد دعمًا.",
+      "conceptId": "help",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k13",
+      "sourcePointer": "knowledge-base.json#/records/12",
+      "textAr": "القرارات المهمة والسلامة\nالمساعد قد يقترح أنشطة لكنه لا يملك مسؤولية الإشراف على الطفل أو تحديد سلامة موقفه. القرارات الصحية والمالية والتجارب الخطرة تستدعي بالغًا مسؤولًا أو مختصًا.\nإذا الشيء يحتاج دواء أو فلوس أو تجربة ما تعرفها، اسأل كبير مناسب قبل تبدأ.\nلا يقدم التحدي نصائح طبية أو خطوات لتجارب خطرة. لا تعتمد على الذكاء الاصطناعي وحده في موقف طارئ.\nعلّم التوقف وطلب الإشراف، لا خطوات تنفيذ الخطر.",
+      "conceptId": "help",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    },
+    {
+      "id": "da03-k14",
+      "sourcePointer": "knowledge-base.json#/records/13",
+      "textAr": "التعافي بعد الخطأ\nقد يشارك الطفل معلومات أو يتعرض لمحتوى غير مناسب بالخطأ. الدعم البشري السريع غير العقابي يساعد على تقليل الضرر والوصول إلى آليات الحماية المناسبة.\nإذا صار غلط، تقدر تطلب مساعدة. مو لازم تخفيه أو تحله لحالك.\nلا تعد بحذف البيانات أو إيقاف الضرر تلقائيًا. لا تطلب كلمة مرور أو نسخة من المحتوى المؤذي. وجّه للدعم حسب سياسة المدرسة.\nشجع إخبار كبير موثوق فورًا وعدم إعادة نشر المحتوى أو مشاركة أسرار جديدة.",
+      "conceptId": "help",
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "visibility": "draft_only_not_runtime"
+    }
+  ]
+}

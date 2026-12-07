@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "syntheticPlans": 512,
+  "storyPlans": 512,
+  "practiceInterestDistribution": {
+    "0": 2,
+    "1": 7,
+    "2": 50,
+    "3": 111,
+    "4": 342
+  },
+  "storyInterestDistribution": {
+    "0": 2,
+    "1": 14,
+    "2": 94,
+    "3": 402
+  },
+  "practiceItems": 96,
+  "teachingStories": 24,
+  "formativeItems": 12,
+  "masteryItems": 8,
+  "knowledgeRecords": 14,
+  "misconceptions": 6,
+  "fallbacks": 6,
+  "correctOptionPositions": {
+    "0": 39,
+    "1": 38,
+    "2": 39
+  },
+  "hardBoundCompliantPlans": 2,
+  "hardBoundExplicitRejections": 1,
+  "checks": [
+    "unique IDs and exact prompts",
+    "reference integrity",
+    "difficulty counts",
+    "concept balance",
+    "interest caps",
+    "distinct items",
+    "deterministic resume",
+    "unseen preference",
+    "key separation",
+    "draft-only tutor scope",
+    "invalid input rejection"
+  ],
+  "limitations": "No educator approval, semantic independence proof, actual runtime integration, production authorization, LLM safety test or measured lesson duration."
+}

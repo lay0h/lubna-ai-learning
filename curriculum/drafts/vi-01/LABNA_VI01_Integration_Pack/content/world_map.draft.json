@@ -1,0 +1,47 @@
+{
+  "status": "proposed_five_station_map",
+  "stations": [
+    {
+      "alias": "VI-01",
+      "technical_tracks": [
+        "T06"
+      ],
+      "title_ar": "بعيون الذكاء الاصطناعي",
+      "scope": "original five scenes"
+    },
+    {
+      "alias": "VI-02",
+      "technical_tracks": [
+        "T07",
+        "T05"
+      ],
+      "title_ar": "سر الأنماط",
+      "scope": "patterns and labeled dataset selection"
+    },
+    {
+      "alias": "VI-03",
+      "technical_tracks": [
+        "T07"
+      ],
+      "title_ar": "درّب نموذجك",
+      "scope": "real training and held-out testing"
+    },
+    {
+      "alias": "VI-04",
+      "technical_tracks": [
+        "T08"
+      ],
+      "title_ar": "حقق في الخطأ",
+      "scope": "data quality investigation, controlled retraining"
+    },
+    {
+      "alias": "VI-05",
+      "technical_tracks": [
+        "T15"
+      ],
+      "title_ar": "مهمة مستكشف الرؤية",
+      "scope": "transfer challenge, assessment design pending"
+    }
+  ],
+  "note": "UI aliases only. Preserve canonical lesson IDs, published progress, access rules; map to existing contracts after repository inspection. Only VI-01 implementation requested now; future stations remain teacher-gated or clearly marked pending."
+}

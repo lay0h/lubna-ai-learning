@@ -1,0 +1,304 @@
+{
+  "sourcePointer": "LABNA_T11_World4_RAG_Pack/misconceptions.draft.json",
+  "version": "t11-v2-proposal.1",
+  "worldId": "ai_detective",
+  "language": "ar",
+  "grade": 4,
+  "ageRange": [
+    9,
+    12
+  ],
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "interpretationPolicy": "Teaching hypotheses only; never diagnose a student from one answer or retrieve a linked hint during independent assessment.",
+  "records": [
+    {
+      "id": "AD-M01",
+      "world": "ai_detective",
+      "station": "science",
+      "objective_id": "AD-V2-SCI",
+      "possible_misconception_ar": "كل حيوان يعيش في الماء من الأسماك.",
+      "correction_ar": "مكان العيش وحده لا يكفي للتصنيف؛ ابحث عن صفات الكائن.",
+      "general_practice_hint_ar": "وش الصفة اللي تذكرها بطاقة المعلومات؟ وهل لها علاقة بالمجموعة؟",
+      "knowledge_chunk_id": "AD-K01",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M02",
+      "world": "ai_detective",
+      "station": "science",
+      "objective_id": "AD-V2-SCI",
+      "possible_misconception_ar": "كل جسم نراه مضيئًا يصنع ضوءه بنفسه.",
+      "correction_ar": "فرّق بين مصدر الضوء والجسم الذي يعكسه.",
+      "general_practice_hint_ar": "تتبّع اتجاه الأسهم: من وين يبدأ الضوء؟",
+      "knowledge_chunk_id": "AD-K02",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M03",
+      "world": "ai_detective",
+      "station": "science",
+      "objective_id": "AD-V2-EVID",
+      "possible_misconception_ar": "تكفي أمثلة كثيرة لإثبات أن قاعدة تشمل الجميع.",
+      "correction_ar": "ابحث عن استثناء واحد قبل قبول التعميم.",
+      "general_practice_hint_ar": "انتبه لكلمة كل. هل الدليل يصف حالة مختلفة؟",
+      "knowledge_chunk_id": "AD-K03",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M04",
+      "world": "ai_detective",
+      "station": "science",
+      "objective_id": "AD-V2-SCI",
+      "possible_misconception_ar": "أي جسم لامع في السماء يعتبر نجمًا.",
+      "correction_ar": "اللمعان وحده لا يحدد نوع الجسم.",
+      "general_practice_hint_ar": "اقرأ البطاقة وحدد هل تتكلم عن النوع أو المسافة أو الاثنين.",
+      "knowledge_chunk_id": "AD-K04",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M05",
+      "world": "ai_detective",
+      "station": "science",
+      "objective_id": "AD-V2-SCI",
+      "possible_misconception_ar": "درجة الحرارة نفسها تعطي دائمًا النتيجة نفسها مهما تغيرت المادة.",
+      "correction_ar": "اقرأ الظروف ونوع المادة قبل تعميم النتيجة.",
+      "general_practice_hint_ar": "شوف وحدة الحرارة والظروف المكتوبة في الدليل.",
+      "knowledge_chunk_id": "AD-K05",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M06",
+      "world": "ai_detective",
+      "station": "science",
+      "objective_id": "AD-V2-UNC",
+      "possible_misconception_ar": "إذا لم أجد دليلًا فالمعلومة كاذبة حتمًا.",
+      "correction_ar": "عدم كفاية الدليل يعني أن الحكم غير محسوم، وليس أن الكلام خاطئ بالضرورة.",
+      "general_practice_hint_ar": "هل الدليل يتكلم عن الموعد نفسه؟",
+      "knowledge_chunk_id": "AD-K06",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M07",
+      "world": "ai_detective",
+      "station": "visual",
+      "objective_id": "AD-V2-VIS",
+      "possible_misconception_ar": "المساعد يعرف اسم كل رسم بدقة.",
+      "correction_ar": "قارن الوصف بما تراه، ولا تعتمد على ثقة المساعد.",
+      "general_practice_hint_ar": "افتح الدليل ولاحظ حدود الرسم وأجزاءه.",
+      "knowledge_chunk_id": "AD-K07",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M08",
+      "world": "ai_detective",
+      "station": "visual",
+      "objective_id": "AD-V2-VIS",
+      "possible_misconception_ar": "لون الخلفية هو لون الشيء الموجود أمامها.",
+      "correction_ar": "افصل بين لون الشيء ولون محيطه.",
+      "general_practice_hint_ar": "ركز على جسم الشيء المقصود، لا الأشياء حوله.",
+      "knowledge_chunk_id": "AD-K08",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M09",
+      "world": "ai_detective",
+      "station": "visual",
+      "objective_id": "AD-V2-VIS",
+      "possible_misconception_ar": "معرفة أسماء الأشياء تكفي لمعرفة العلاقة بينها.",
+      "correction_ar": "قد يعرف المساعد الشيئين ويخطئ في العلاقة المكانية.",
+      "general_practice_hint_ar": "حدد الشيئين المقصودين ثم قارن موضعهما.",
+      "knowledge_chunk_id": "AD-K09",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M10",
+      "world": "ai_detective",
+      "station": "visual",
+      "objective_id": "AD-V2-OBS",
+      "possible_misconception_ar": "إذا لم ألاحظ الشيء من أول نظرة فهو غير موجود.",
+      "correction_ar": "افحص الصورة بتركيز قبل الحكم.",
+      "general_practice_hint_ar": "مرّر نظرك على أجزاء الدليل كلها.",
+      "knowledge_chunk_id": "AD-K10",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M11",
+      "world": "ai_detective",
+      "station": "visual",
+      "objective_id": "AD-V2-OBS",
+      "possible_misconception_ar": "عدم رؤية شيء في صورة يعني أنه غير موجود في أي مكان.",
+      "correction_ar": "احصر الحكم فيما يظهر في الدليل فقط.",
+      "general_practice_hint_ar": "تأكد هل الدليل يعرض المكان المقصود كاملًا.",
+      "knowledge_chunk_id": "AD-K11",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M12",
+      "world": "ai_detective",
+      "station": "visual",
+      "objective_id": "AD-V2-VIS",
+      "possible_misconception_ar": "كل إجابة في لعبة التحقيق لازم تكون خاطئة.",
+      "correction_ar": "تحقق من كل ادعاء على حدة؛ قد يكون صحيحًا.",
+      "general_practice_hint_ar": "قارن الوصف بتفاصيل الرسمة بدون افتراض أنه خطأ.",
+      "knowledge_chunk_id": "AD-K12",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M13",
+      "world": "ai_detective",
+      "station": "numbers",
+      "objective_id": "AD-V2-NUM",
+      "possible_misconception_ar": "الضرب يعني جمع العددين فقط.",
+      "correction_ar": "الضرب جمع متكرر لمجموعات متساوية.",
+      "general_practice_hint_ar": "عد المجموعات ثم عد العناصر داخل كل مجموعة.",
+      "knowledge_chunk_id": "AD-K13",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M14",
+      "world": "ai_detective",
+      "station": "numbers",
+      "objective_id": "AD-V2-NUM",
+      "possible_misconception_ar": "يجوز أن أعد العنصر نفسه مرتين إذا تغير مكان النظر.",
+      "correction_ar": "استخدم ترتيبًا ثابتًا وعد كل عنصر مرة واحدة.",
+      "general_practice_hint_ar": "ابدأ من صف واحد ثم انتقل للصف التالي.",
+      "knowledge_chunk_id": "AD-K14",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M15",
+      "world": "ai_detective",
+      "station": "numbers",
+      "objective_id": "AD-V2-NUM",
+      "possible_misconception_ar": "الطرح يزيد عدد العناصر المتبقية.",
+      "correction_ar": "إزالة عناصر من مجموعة تقلل عددها.",
+      "general_practice_hint_ar": "أزل العدد المطلوب فقط ثم عد الباقي.",
+      "knowledge_chunk_id": "AD-K15",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M16",
+      "world": "ai_detective",
+      "station": "numbers",
+      "objective_id": "AD-V2-NUM",
+      "possible_misconception_ar": "العدد الأكبر هو الذي يظهر أولًا في الجملة.",
+      "correction_ar": "المقارنة تعتمد على قيمة العدد لا ترتيب كتابته في السؤال.",
+      "general_practice_hint_ar": "حدد موقع العددين على الخط وشوف اتجاه الزيادة.",
+      "knowledge_chunk_id": "AD-K16",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M17",
+      "world": "ai_detective",
+      "station": "numbers",
+      "objective_id": "AD-V2-NUM",
+      "possible_misconception_ar": "العقرب الطويل يخبرني بالساعة.",
+      "correction_ar": "ابدأ بتمييز عقرب الساعات عن عقرب الدقائق.",
+      "general_practice_hint_ar": "حدد العقرب الطويل والقصير ثم اقرأهما.",
+      "knowledge_chunk_id": "AD-K17",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    },
+    {
+      "id": "AD-M18",
+      "world": "ai_detective",
+      "station": "numbers",
+      "objective_id": "AD-V2-NUM",
+      "possible_misconception_ar": "يكفي أن تتساوى بعض المجموعات حتى يكون التوزيع عادلًا.",
+      "correction_ar": "كل المجموعات يجب أن تتساوى، مع حساب العناصر المتبقية إن وجدت.",
+      "general_practice_hint_ar": "وزع بالتناوب، ثم تأكد أن المجموعات متساوية وكل العناصر موزعة.",
+      "knowledge_chunk_id": "AD-K18",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never diagnose from one answer."
+    }
+  ]
+}

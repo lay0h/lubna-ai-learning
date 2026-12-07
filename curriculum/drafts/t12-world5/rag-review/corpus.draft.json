@@ -1,0 +1,430 @@
+{
+  "version": "1.1.0-draft.t12v2.1",
+  "contentVersion": "t12-v2-proposal.1",
+  "worldId": "prompt_lab",
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "visibility": "draft_only_not_runtime",
+  "chunks": [
+    {
+      "id": "pl-k01",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/0",
+      "textAr": "الهدف والقيود\nالطلب الواضح يوضح المطلوب والقيود المهمة.\nمثال آخر: لو تبي وجبة بدون طبخ، قل إنك تبيها بدون طبخ.",
+      "conceptId": "PL-K01",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "different-prompts",
+        "activityId": "prompt-lab.different-prompts",
+        "objectiveId": "PL-V2-COMPARE"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k02",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/1",
+      "textAr": "الجمهور\nنحدد لمن الشرح عشان تناسب الكلمات مستوى القارئ.\nمثال آخر: اشرح المغناطيس لطفل بدل شرح متخصص.",
+      "conceptId": "PL-K02",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "different-prompts",
+        "activityId": "prompt-lab.different-prompts",
+        "objectiveId": "PL-V2-COMPARE"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k03",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/2",
+      "textAr": "تحديد الموضوع\nالموضوع والعدد يوجهان الرد.\nمثال آخر: اطلب اسمين لنادٍ للقراءة.",
+      "conceptId": "PL-K03",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "different-prompts",
+        "activityId": "prompt-lab.different-prompts",
+        "objectiveId": "PL-V2-COMPARE"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k04",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/3",
+      "textAr": "العمر والجمهور\nعمر القارئ يساعد في اختيار كلمات مناسبة.\nمثال آخر: اطلب شرح الفصول لطفل في السادسة.",
+      "conceptId": "PL-K04",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "add-context",
+        "activityId": "prompt-lab.add-context",
+        "objectiveId": "PL-V2-CONTEXT"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k05",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/4",
+      "textAr": "كمية المخرجات\nالعدد يساعد على ضبط حجم الرد.\nمثال آخر: اطلب فكرتين لوجبة خفيفة.",
+      "conceptId": "PL-K05",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "add-context",
+        "activityId": "prompt-lab.add-context",
+        "objectiveId": "PL-V2-CONTEXT"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k06",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/5",
+      "textAr": "موضوع الطلب\nحدد الشيء الذي تريد التعلم عنه.\nمثال آخر: اطلب حقائق عن الأشجار بدل حقائق عامة.",
+      "conceptId": "PL-K06",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "add-context",
+        "activityId": "prompt-lab.add-context",
+        "objectiveId": "PL-V2-CONTEXT"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k07",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/6",
+      "textAr": "شكل الرد\nتحديد الشكل يساعد على استخدام النتيجة.\nمثال آخر: اطلب قائمة مشتريات بدل فقرة طويلة.",
+      "conceptId": "PL-K07",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "add-context",
+        "activityId": "prompt-lab.add-context",
+        "objectiveId": "PL-V2-CONTEXT"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k08",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/7",
+      "textAr": "تركيب الطلب\nاجمع تفاصيل المهمة مع عدد مناسب وجمهور وشكل.\nمثال آخر: اطلب أربع أفكار لفطور في قائمة.",
+      "conceptId": "PL-K08",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "create-prompt",
+        "activityId": "prompt-lab.create-prompt",
+        "objectiveId": "PL-V2-BUILD"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k09",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/8",
+      "textAr": "ترابط أجزاء الطلب\nالفعل والموضوع والشكل لازم يتفقون.\nمثال آخر: اطلب قصة عن دراجة في جملتين لا قائمة قطع غيار.",
+      "conceptId": "PL-K09",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "create-prompt",
+        "activityId": "prompt-lab.create-prompt",
+        "objectiveId": "PL-V2-BUILD"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k10",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/9",
+      "textAr": "الوضوح واللغة\nتحديد مستوى اللغة يجعل الشرح أقرب للقارئ.\nمثال آخر: اطلب شرح الكهرباء بكلمات بسيطة.",
+      "conceptId": "PL-K10",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "create-prompt",
+        "activityId": "prompt-lab.create-prompt",
+        "objectiveId": "PL-V2-BUILD"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k11",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/10",
+      "textAr": "الكتابة المستقلة\nالطلب الجيد يعبر عن الهدف بالكلمات التي تناسبك.\nمثال آخر: اطلب قصة قصيرة عن عصفور لصديق صغير.",
+      "conceptId": "PL-K11",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "prompt-coach",
+        "activityId": "prompt-lab.prompt-coach",
+        "objectiveId": "PL-V2-WRITE"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k12",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/11",
+      "textAr": "قيود المهمة\nالتفاصيل مثل سهولة النشاط والمواد المتاحة تساعد في ملاءمة الرد.\nمثال آخر: اطلب نشاطًا ورقيًا بدون أدوات حادة.",
+      "conceptId": "PL-K12",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "prompt-coach",
+        "activityId": "prompt-lab.prompt-coach",
+        "objectiveId": "PL-V2-WRITE"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k13",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/12",
+      "textAr": "تبسيط الشرح\nاطلب أسلوبًا يناسب مستوى الفهم.\nمثال آخر: اشرح كيف تعمل المروحة بكلمات يومية.",
+      "conceptId": "PL-K13",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "prompt-coach",
+        "activityId": "prompt-lab.prompt-coach",
+        "objectiveId": "PL-V2-WRITE"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k14",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/13",
+      "textAr": "التحسين والمراجعة\nقارن الطلب والرد قبل وبعد التعديل، واسأل هل صار الرد أقرب للهدف.\nمثال آخر: حسّن طلب وصف لعبة لصديق أصغر منك، ثم قارن الشرحين.",
+      "conceptId": "PL-K14",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": "refine-compare",
+        "activityId": "prompt-lab.refine-compare",
+        "objectiveId": "PL-V2-REVISE"
+      },
+      "scopeType": "activity",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k15",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/14",
+      "textAr": "وضوح الطلب وليس طوله\nالطلب الطويل ليس أفضل دائمًا. التفاصيل المفيدة والمناسبة للهدف هي المهمة.\nمثال آخر: اطلب جملتين عن هواية بدل فقرة مليئة بتفاصيل ما تحتاجها.",
+      "conceptId": "PL-K15",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveId": "PL-V2-COMPARE"
+      },
+      "scopeType": "world",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k16",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/15",
+      "textAr": "الطلب ليس ضمانًا للصحة\nقد يعطي المساعد ردًا واضحًا ومناسبًا لكنه يحتوي على خطأ. راجع الحقائق مع مصدر موثوق.\nمثال آخر: تحقق من عدد أيام الشهر حتى لو كانت الإجابة مرتبة.",
+      "conceptId": "PL-K16",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveId": "PL-V2-VERIFY"
+      },
+      "scopeType": "world",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k17",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/16",
+      "textAr": "الإنسان يقود الرحلة\nالذكاء الاصطناعي يساعدك، وأنت تختار وتسأل وتتحقق وتقرر.\nمثال آخر: إذا اقترح المساعد خطة، اختر منها ما يناسبك بعد مراجعتها.",
+      "conceptId": "PL-K17",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveId": "PL-V2-AGENCY"
+      },
+      "scopeType": "world",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k18",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/17",
+      "textAr": "حماية المعلومات الشخصية\nلا تكتب عنوان بيتك أو رقم هاتفك أو كلمة مرورك للمساعد. إذا احتجت مساعدة، اسأل شخصًا بالغًا تثق به.\nمثال آخر: قل مدرستي بدل كتابة بيانات تحدد مكانك.",
+      "conceptId": "PL-K18",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveId": "PL-V2-AGENCY"
+      },
+      "scopeType": "world",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k19",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/18",
+      "textAr": "المحاكاة التعليمية\nالردود في هذا المختبر أمثلة كتبها الفريق لتوضيح أثر التفاصيل. الذكاء الاصطناعي الحقيقي قد يرد بطرق مختلفة.\nمثال آخر: مثل تجربة تدريبية توضح فكرة واحدة ولا تتوقع كل الحالات.",
+      "conceptId": "PL-K19",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveId": "PL-V2-VERIFY"
+      },
+      "scopeType": "world",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "pl-k20",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/19",
+      "textAr": "طلب التوضيح\nلو ما عرفت كيف تبدأ، فكر في الهدف ثم اسأل سؤالًا محددًا. وإذا كانت الإجابة غامضة اطلب شرحًا أو مثالًا.\nمثال آخر: قل وضح لي معنى الكلمة بمثال من الحياة اليومية.",
+      "conceptId": "PL-K20",
+      "sourceIds": [],
+      "scope": {
+        "version": "t12-v2-proposal.1",
+        "worldId": "prompt_lab",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveId": "PL-V2-WRITE"
+      },
+      "scopeType": "world",
+      "visibility": "draft_only_not_runtime",
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

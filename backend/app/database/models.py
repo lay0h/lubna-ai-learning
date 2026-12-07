@@ -23,6 +23,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 SCHEMA = "lubna"
+PREVIEW_SCHOOL_SLUG = "synthetic-preview"
 
 
 class Base(DeclarativeBase):
@@ -46,11 +47,22 @@ class School(Base):
     __tablename__ = "schools"
     __table_args__ = (
         CheckConstraint("slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'", name="slug_format"),
+        CheckConstraint(
+            "preview_only = (slug = 'synthetic-preview')",
+            name="synthetic_preview_slug",
+        ),
+        Index(
+            "uq_schools_single_synthetic_preview",
+            "preview_only",
+            unique=True,
+            postgresql_where=text("preview_only"),
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
     slug: Mapped[str] = mapped_column(String(63), unique=True)
     display_name: Mapped[str] = mapped_column(String(120))
+    preview_only: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     disabled_at: Mapped[datetime | None]
 
@@ -110,6 +122,7 @@ class EnrollmentCode(Base):
     school_id: Mapped[UUID]
     classroom_id: Mapped[UUID]
     code_digest: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
+    preview_only: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     expires_at: Mapped[datetime]
     revoked_at: Mapped[datetime | None]

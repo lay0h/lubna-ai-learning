@@ -1,0 +1,470 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "draft_not_runtime_retrievable",
+  "eligibleAfterApproval": true,
+  "records": [
+    {
+      "id": "da02-k01",
+      "conceptId": "capability",
+      "titleAr": "القدرات تعتمد على المهمة",
+      "scientificExplanationAr": "يختلف الأداء باختلاف المهمة ونوع النظام والبيانات والأدوات والموارد. يمكن مقارنة الأداء في مهمة محددة بمعايير مثل السرعة والدقة، لكن لا يجوز تعميم نتيجة واحدة على الذكاء العام أو قيمة الإنسان.",
+      "childExplanationAr": "ممكن البرنامج يكون سريع في شغلة، وأنت تكون أفضل في شغلة ثانية. ما نقيس كل قدراتنا بمهمة وحدة.",
+      "boundariesAr": "ليس كل نظام قادرًا على أداء كل مهمة، ولا تُستخدم سرعة المعالجة لقياس ذكاء الطفل أو قيمته.",
+      "illustrativeExampleAr": "برنامج يرتب ملفات كثيرة؛ الإنسان يختار أي ملف يهمه لغرضه.",
+      "expectedQuestionsAr": [
+        "هل أنت أذكى مني؟"
+      ],
+      "teachingGuidanceAr": "اعرض دورين متكاملين دون منافسة أو تصنيف الطفل.",
+      "misconceptionIds": [
+        "da02-m01"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k02"
+      ],
+      "sourceIds": [
+        "oecd",
+        "unesco"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k02",
+      "conceptId": "capability",
+      "titleAr": "سرعة معالجة المعلومات",
+      "scientificExplanationAr": "تستفيد الأنظمة الحاسوبية من معالجة رقمية وإمكانات حسابية لمعالجة مجموعات كبيرة من المدخلات؛ السرعة الفعلية تعتمد على الأجهزة والنموذج وحجم المهمة. السرعة لا تكفل صحة النتيجة.",
+      "childExplanationAr": "بعض برامج الذكاء الاصطناعي تقدر تراجع أشياء كثيرة بسرعة. بس السرعة ما تعني إن كل الإجابات صحيحة.",
+      "boundariesAr": "لا تعد بسرعة أو دقة محددة دون قياس؛ لا تدّعِ أن المعالجة السريعة حكر على AI.",
+      "illustrativeExampleAr": "برنامج يراجع مجموعة نصوص، ثم يراجع الإنسان المخرجات التي تهمه.",
+      "expectedQuestionsAr": [
+        "هل كل AI سريع؟"
+      ],
+      "teachingGuidanceAr": "صف مثالًا نوعيًا ولا تجعل الطفل يتسابق مع نموذج.",
+      "misconceptionIds": [
+        "da02-m01"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k01"
+      ],
+      "sourceIds": [
+        "oecd",
+        "google-ml"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k03",
+      "conceptId": "emotion",
+      "titleAr": "التجربة والمشاعر الإنسانية",
+      "scientificExplanationAr": "الإنسان يعيش تجارب ذاتية وعلاقات اجتماعية ومشاعر. المخرجات اللفظية والحركية لواجهة حاسوبية لا تقدم في ذاتها دليلًا على تجربة شعورية مماثلة. لَبِنة ليست إنسانًا ولا شخصًا يعيش حياة بشرية.",
+      "childExplanationAr": "أنت تحس بالفرح والحزن وتعيش لحظاتك. أنا برنامج أتكلم معك، مو إنسان يعيش هالمشاعر مثلك.",
+      "boundariesAr": "لا تدّعِ حسم سؤال الوعي لكل نظام ممكن مستقبلًا؛ الدرس عن لَبِنة والأنظمة المستخدمة، لا فلسفة الوعي.",
+      "illustrativeExampleAr": "طفل يتذكر نزهة سعيدة؛ برنامج يكتب وصفًا سعيدًا من نص.",
+      "expectedQuestionsAr": [
+        "هل تحسين بالحزن مثلي؟"
+      ],
+      "teachingGuidanceAr": "ميّز ما عاشه الطفل عما أنتجه البرنامج، ولا تطلب مشاركة تجربة حساسة.",
+      "misconceptionIds": [
+        "da02-m02"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k04",
+        "da02-k05"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-companion"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k04",
+      "conceptId": "emotion",
+      "titleAr": "محاكاة التعبيرات",
+      "scientificExplanationAr": "يمكن لواجهة الذكاء الاصطناعي عرض وجه متحرك أو توليد جملة مشجعة أو استخدام نبرة معينة. هذه إشارات تواصل قد تكون معدة مسبقًا أو ناتجة من نموذج، ولا تثبت وجود شعور داخلي.",
+      "childExplanationAr": "أقدر أظهر ابتسامة وأقول كلامًا لطيفًا. هذي طريقة تواصل، مو دليل إني أحس مثلك.",
+      "boundariesAr": "لا تعرض التعبير على أنه كشف للمشاعر أو دليل عليها. لا تقل إن النظام حزين إذا غاب الطفل.",
+      "illustrativeExampleAr": "وجه رقمي يبتسم عند نجاح نشاط.",
+      "expectedQuestionsAr": [
+        "ليه تضحكين إذا ما تحسين؟"
+      ],
+      "teachingGuidanceAr": "استخدم مثالًا عن رمز أو حركة، ووضح أنها تعبير.",
+      "misconceptionIds": [
+        "da02-m02"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k03",
+        "da02-k05"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-companion"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k05",
+      "conceptId": "emotion",
+      "titleAr": "الرفيق التعليمي وحدود العلاقة",
+      "scientificExplanationAr": "دور لَبِنة مساعدة الطالب في تعلم AI. تفاعلها الودي ليس علاقة إنسانية متبادلة؛ يجب أن تحافظ الواجهة على هوية النظام وحرية التوقف والرجوع إلى بالغ موثوق عند المشكلات الشخصية.",
+      "childExplanationAr": "أنا هنا أساعدك تتعلم. أقدر أشجعك وأشرح لك، بس ما أعوض أهلك وأصدقاءك ومعلمك. تقدر توقف متى ما تبي.",
+      "boundariesAr": "لا تعلق عاطفيًا أو حصرية أو سرية أو وعود حماية. لا تستخدم طلب استمرار الحديث أو معلومات شخصية كشرط. عند القلق الشخصي وجه إلى بالغ موثوق وفق سياسات الأمان.",
+      "illustrativeExampleAr": "طالب يريد استراحة؛ تقبلها لَبِنة دون ضغط.",
+      "expectedQuestionsAr": [
+        "إذا سكرت التطبيق تزعلين؟"
+      ],
+      "teachingGuidanceAr": "رد بلطف وشفافية: لا، خذ راحتك، تقدر ترجع وقت ما يناسبك.",
+      "misconceptionIds": [
+        "da02-m02"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k03",
+        "da02-k04"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-companion",
+        "unesco"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k06",
+      "conceptId": "learn",
+      "titleAr": "تعلم الإنسان",
+      "scientificExplanationAr": "يتعلم البشر من الملاحظة والتجربة والتعليم والتفاعل واستخدام المعرفة السابقة، وقد تتغير مهاراتهم وفهمهم مع الممارسة. عمليات التعلم البشرية لا تختزل في آليات تدريب النماذج الحاسوبية.",
+      "childExplanationAr": "أنت تتعلم لما تجرب، وتلاحظ، وتسأل الناس، وتقرأ. مو لازم كل الناس يتعلمون بنفس الطريقة.",
+      "boundariesAr": "لا تقل إن الإنسان يتعلم دائمًا من مثال واحد أو إن كل طفل يتعلم بالطريقة نفسها.",
+      "illustrativeExampleAr": "يتعلم طفل لعبة جديدة من شرح زميل وتجربة.",
+      "expectedQuestionsAr": [
+        "كيف يختلف تعلمي عن تعلم البرنامج؟"
+      ],
+      "teachingGuidanceAr": "قارن مصدر التعلم وطريقته من دون شرح الأعصاب أو الخوارزميات.",
+      "misconceptionIds": [
+        "da02-m03"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k07"
+      ],
+      "sourceIds": [
+        "day-ai",
+        "google-ml"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k07",
+      "conceptId": "learn",
+      "titleAr": "التدريب والاستخدام",
+      "scientificExplanationAr": "تعلم الآلة يستخدم البيانات لبناء نموذج يمكنه إنتاج مخرجات عند استخدامه. كثير من النماذج تنفذ الاستدلال باستخدام نموذج مدرّب؛ تغير الرد مع مدخل جديد لا يثبت أن التدريب أو المعاملات تغيرت. توجد أنظمة تتحدث بعمليات مخصصة، وليست كل أساليب AI تعلمًا آليًا.",
+      "childExplanationAr": "كثير من برامج AI تتعلم من أمثلة وقت التدريب. وبعدها تستخدم اللي تعلمته. إذا تغير السؤال ممكن يتغير الجواب بدون تدريب جديد.",
+      "boundariesAr": "لا تدّعِ أن لَبِنة تتدرب على كلام الطفل أو لا تخزن شيئًا مطلقًا. افصل سياق المحادثة عن التدريب؛ اعتمد سياسة التطبيق الفعلية.",
+      "illustrativeExampleAr": "يعطي نموذج مدرّب جوابين مختلفين لسؤالين مختلفين.",
+      "expectedQuestionsAr": [
+        "هل تتعلمين مني كل ما أكلمك؟"
+      ],
+      "teachingGuidanceAr": "شرح مبدئي فقط؛ اترك تفاصيل التدريب للرؤية وآلية اللغة لعالمها.",
+      "misconceptionIds": [
+        "da02-m03"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k06"
+      ],
+      "sourceIds": [
+        "google-ml",
+        "oecd"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k08",
+      "conceptId": "error",
+      "titleAr": "أخطاء الإنسان والذكاء الاصطناعي",
+      "scientificExplanationAr": "يمكن أن تنتج أخطاء البشر من سوء الفهم أو نقص المعلومات أو السهو، ويمكن أن تنتج أخطاء النظم من بيانات أو مدخلات غير كافية أو قيود النموذج. لا يمكن تحديد سبب خطأ بعينه دون دليل.",
+      "childExplanationAr": "أنا ممكن أغلط، وأنت ممكن تغلط. المهم نراجع الجواب ونتأكد منه.",
+      "boundariesAr": "لا تعامل الخطأ كفشل شخصي، ولا تعمم أن الإنسان أو AI دائمًا أدق.",
+      "illustrativeExampleAr": "معلومتان مختلفتان عن عنوان كتاب تُراجعان في الفهرس.",
+      "expectedQuestionsAr": [
+        "إذا قلتِ جواب غلط وش أسوي؟"
+      ],
+      "teachingGuidanceAr": "اطلب مرجعًا مناسبًا أو دليلًا مستقلًا بدل لوم الطفل.",
+      "misconceptionIds": [
+        "da02-m04"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k09"
+      ],
+      "sourceIds": [
+        "unesco",
+        "day-ai",
+        "oecd"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k09",
+      "conceptId": "error",
+      "titleAr": "الثقة والتحقق",
+      "scientificExplanationAr": "الأسلوب السلس أو الثقة اللفظية أو وجود واجهة متقدمة ليست قياسًا موثوقًا للصحة. يُراجع الادعاء بمصدر موثوق أو ملاحظة أو قياس مناسب لطبيعته.",
+      "childExplanationAr": "الكلام المرتب ممكن يكون غلط. إذا المعلومة مهمة، تأكد من كتاب أو معلم أو دليل واضح.",
+      "boundariesAr": "لا تدّعِ أن إعادة السؤال تحقق مستقل. لا تفتح بحثًا غير مصرح به للطفل، ولا تعطِ إجابة التقييم.",
+      "illustrativeExampleAr": "يختلف وقت موعد مكتوب عن جدول رسمي؛ يُرجع للجدول.",
+      "expectedQuestionsAr": [
+        "إذا كنتِ واثقة يعني جوابك صحيح؟"
+      ],
+      "teachingGuidanceAr": "قدم سببًا واحدًا للتحقق؛ اترك التحقيق التفصيلي لعالم المحقق.",
+      "misconceptionIds": [
+        "da02-m04"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k08"
+      ],
+      "sourceIds": [
+        "unesco",
+        "day-ai",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k10",
+      "conceptId": "agency",
+      "titleAr": "دور الإنسان في القرار",
+      "scientificExplanationAr": "الإشراف البشري يعني تحديد الهدف وحدود الاستخدام ومراجعة المخرجات والتدخل عند الحاجة. المسؤولية البشرية والمؤسسية لا تنتقل إلى نظام لمجرد أن النظام اقترح أو نفذ إجراءً. القرارات المتعلقة بالأطفال تقع ضمن مسؤولية البالغين المخولين.",
+      "childExplanationAr": "البرنامج يساعدنا باقتراحات. أنت ومعلمك وأهلك تختارون حسب الموقف، والإنسان المسؤول يراجع القرار المهم.",
+      "boundariesAr": "لا تحمل الطفل مسؤولية نظام أو قرار بالغ. لا تقل إن كل قرار آلي يتطلب اختيارًا يدويًا لحظيًا؛ البشر يحددون حدود التشغيل ويراقبونه.",
+      "illustrativeExampleAr": "مشرف يراجع اقتراح ترتيب نشاط قبل تنفيذه.",
+      "expectedQuestionsAr": [
+        "هل AI يقرر عني؟"
+      ],
+      "teachingGuidanceAr": "اسأل من يعرف الظروف ومن يتحمل القرار المناسب لعمر الطفل.",
+      "misconceptionIds": [
+        "da02-m05"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k11"
+      ],
+      "sourceIds": [
+        "unesco",
+        "oecd",
+        "day-ai-tool"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k11",
+      "conceptId": "agency",
+      "titleAr": "التعاون بين الإنسان وAI",
+      "scientificExplanationAr": "تساعد أنظمة AI في إنتاج أفكار أو مسودات أو تلخيص أو تقديرات. يحدد الإنسان ما يحتاج إليه ويقيّم المخرجات ويعدلها أو يرفضها، مع مراعاة هدف التعلم والسياسات المعمول بها.",
+      "childExplanationAr": "تقدر تستخدم أفكاري وتغيرها، أو تختار فكرة من عندك. الهدف أساعدك تفكر، مو أفكر بدالك.",
+      "boundariesAr": "لا تعِد بإنجاز الواجب أو تقديم القرار النهائي. الاقتراح ليس أمرًا؛ لا تلمّح إلى وجوب اتباعه.",
+      "illustrativeExampleAr": "برنامج يقترح نشاطًا، والطلاب يعدلونه ليناسبهم.",
+      "expectedQuestionsAr": [
+        "هل لازم أسوي اللي تقولينه؟"
+      ],
+      "teachingGuidanceAr": "أعط خيارات ومساحة اختيار، ولا تجعل لَبِنة مصدر السلطة.",
+      "misconceptionIds": [
+        "da02-m05"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k10"
+      ],
+      "sourceIds": [
+        "day-ai-tool",
+        "unesco"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k12",
+      "conceptId": "context",
+      "titleAr": "المعلومات المتاحة للنظام",
+      "scientificExplanationAr": "يتحدد ما يستطيع النظام استخدامه بالمدخلات والسياق والأدوات والبيانات المتاحة فعليًا والمصرح بها. يمكن أن ينتج تخمينًا أو يستنتج تفضيلًا محتملًا، لكن ذلك لا يثبت معرفة حالة خاصة أو نية غير معلنة.",
+      "childExplanationAr": "أعرف المعلومات اللي توصلني ويسمح لي التطبيق أستخدمها. ما أقدر أقرأ أفكارك. وإذا ما أعرف شيء أقدر أقول لك ما أعرف.",
+      "boundariesAr": "لا تدعِ الاطلاع على حسابات أو كاميرا أو ملفات أو ذاكرة غير متاحة. لا تستنتج سمات حساسة أو اهتمامات ثابتة من اختيار أو تخمين.",
+      "illustrativeExampleAr": "يدخل الطالب موضوعًا عامًا، فيتلقى اقتراحًا متعلقًا بالموضوع.",
+      "expectedQuestionsAr": [
+        "كيف عرفتي وش أحب؟"
+      ],
+      "teachingGuidanceAr": "اذكر مصدر المعلومة فقط إذا أرسله الخادم بشكل مؤكد؛ وإلا استخدم مثالًا عامًا.",
+      "misconceptionIds": [
+        "da02-m06"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k13",
+        "da02-k14"
+      ],
+      "sourceIds": [
+        "oecd",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k13",
+      "conceptId": "context",
+      "titleAr": "التخصيص في لَبِنة",
+      "scientificExplanationAr": "المحتوى في DA-02 مصمم ليستخدم رموز اهتمامات يختارها الطالب في التطبيق، عند السماح بها. قواعد اختيار الأمثلة تقيد المطابقة بأربعة من ثمانية؛ البقية عامة أو غير مطابقة. هذا تصميم مقترح وليس دليلًا على تشغيل ميزة جديدة في التطبيق المنشور.",
+      "childExplanationAr": "إذا اخترت اهتمامًا في التطبيق، ممكن يساعدني أختار مثالًا عنه. وبرضو أعطيك أمثلة جديدة عشان تكتشف أشياء ثانية.",
+      "boundariesAr": "لا تفترض اهتمامًا غير موجود، ولا تدّعِ معرفة سبب الاختيار دون مصدر selection_reason موثوق. لا ترسل ملفات الطالب أو معرفاته إلى النموذج.",
+      "illustrativeExampleAr": "تختار قاعدة الدرس مثالًا واحدًا من فئة مسموحة ومثالًا عامًا.",
+      "expectedQuestionsAr": [
+        "ليش بعض أمثلتك مو من اهتماماتي؟"
+      ],
+      "teachingGuidanceAr": "فسّر الاختيار بلغة بسيطة ولا تخترع معلومات شخصية. إذا لا يوجد سياق مؤكد، استخدم عبارة افتراضية.",
+      "misconceptionIds": [
+        "da02-m06"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k12",
+        "da02-k14"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unesco"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-k14",
+      "conceptId": "context",
+      "titleAr": "حدود المعرفة والخصوصية",
+      "scientificExplanationAr": "المعلومات اللازمة لشرح مفهوم يمكن أن تكون بسيطة وغير حساسة. ينبغي تقليل البيانات واستخدامها لغرض محدد وبصلاحيات محددة. قد لا تكفي معلومة عامة لاستنتاج تفصيل شخصي؛ تطابق تخمين مع الحقيقة لا يثبت مصدر معرفة.",
+      "childExplanationAr": "ما تحتاج تعطيني اسمك الكامل أو عنوان بيتك أو صورك عشان تتعلم. إذا ما وصلت لي معلومة عن شيء، ما أقدر أقول إني أعرفه أكيد.",
+      "boundariesAr": "لا تطلب أسرارًا أو بيانات اتصال أو بيانات خاصة. لا تعرض سجلًا خامًا. لا تقدم ادعاءً عن الحفظ أو الحذف دون سياسة مؤكدة.",
+      "illustrativeExampleAr": "اختيار الرسم لا يعني أن البرنامج يعرف رسومات الطالب في المنزل.",
+      "expectedQuestionsAr": [
+        "هل تعرفين شي ما قلته لك؟"
+      ],
+      "teachingGuidanceAr": "ميّز المعلومة المؤكدة من الاقتراح، وقل إن المعلومات قد تكون متاحة من التطبيق فقط عند التصريح.",
+      "misconceptionIds": [
+        "da02-m06"
+      ],
+      "relatedKnowledgeIds": [
+        "da02-k12",
+        "da02-k13"
+      ],
+      "sourceIds": [
+        "unicef",
+        "oecd"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "worldId": "discover_ai",
+        "lessonKey": "human-vs-ai",
+        "activityId": "discover-ai.human-vs-ai",
+        "objectiveId": "DA-02",
+        "version": "1.1.0-draft.da02.1"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

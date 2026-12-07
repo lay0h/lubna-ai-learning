@@ -1,0 +1,41 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "status": "proposal_not_approved",
+  "formative": {
+    "countBank": 12,
+    "initialCountProposed": 2,
+    "masteryCredit": false
+  },
+  "practice": {
+    "countPerPlan": 8,
+    "masteryCredit": false,
+    "recordFirstAttemptAndHintEvents": true
+  },
+  "mastery": {
+    "count": 8,
+    "proposedMinimumCorrect": 6,
+    "requiresAtLeastOneCorrectPerCognitiveSkill": [
+      "recognition",
+      "understanding",
+      "transfer"
+    ],
+    "requiresAtLeastOneCorrectPerConcept": [
+      "privacy",
+      "agency",
+      "ethics",
+      "help"
+    ],
+    "firstAttemptOnlyForEvidence": true,
+    "feedback": "no answers or hints during active mastery; after finalization per school policy",
+    "retry": "only one form; additional independent reviewed form needed before mastery retry",
+    "noMasteryFromSelfReport": true,
+    "noMasteryFromTutorJudgment": true,
+    "teacherApprovalNotBypassed": true
+  }
+}

@@ -1,0 +1,13 @@
+space نجم 5 [('السماء', 2), ('ظهر', 2), ('أقرب', 1)]
+animals أرنب 5 [('آمن', 1), ('أكل', 1), ('اختبأ', 1)]
+ocean سلحفاة 5 [('الأعشاب', 1), ('البحرية', 1), ('السطح', 1)]
+robots روبوت 6 [('أمام', 1), ('إشارة', 1), ('استقبل', 1)]
+sports نجم 6 [('الفريق', 3), ('المباراة', 2), ('المدرب', 2)]
+friends صديق 5 [('زميله', 5), ('أدوات', 1), ('استمع', 1)]
+adventure خريطة 5 [('الفريق', 2), ('الانطلاق', 1), ('الجسر', 1)]
+nature بذرة 5 [('صغيرة', 2), ('نورة', 2), ('التراب', 1)]
+food تفاح 3 [('أحمر', 2), ('السلة', 1), ('الفواكه', 1)]
+inventions مصباح 4 [('أضاء', 1), ('التشغيل', 1), ('الغرفة', 1)]
+PASS: 10 books / 200 sentences / 32 questions / 96 options / 32 key links / 12 knowledge chunks / 6 misconceptions; all pair counts checked against source sentences.
+
+PASS: standalone HTML JavaScript syntax check; Chromium set_content smoke test, desktop ten-book shelves, word frequency, sentence evidence, guided comparison, completion placeholder, mobile 390px overflow check; no page errors. Direct file navigation blocked by sandbox policy; local download not tested on user device. Actual LABNA integration and authenticated assessment remain untested.

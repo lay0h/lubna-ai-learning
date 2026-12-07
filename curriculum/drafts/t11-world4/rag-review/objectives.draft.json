@@ -1,0 +1,96 @@
+{
+  "sourcePointer": "LABNA_T11_World4_RAG_Pack/objectives.json",
+  "version": "t11-v2-proposal.1",
+  "worldId": "ai_detective",
+  "language": "ar",
+  "grade": 4,
+  "ageRange": [
+    9,
+    12
+  ],
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "assessmentPolicy": "Proposed objectives only. Do not infer a mastery threshold or use the unscored closing reflection as a score.",
+  "records": [
+    {
+      "id": "AD-V2-SCI",
+      "title_ar": "التحقق من الحقائق العلمية",
+      "observable_outcome_ar": "يربط الادعاء بصفات أو قياسات ذات صلة.",
+      "review_status": "draft",
+      "scored": true,
+      "scenario_ids": [
+        "SC01",
+        "SC02",
+        "SC04",
+        "SC05"
+      ]
+    },
+    {
+      "id": "AD-V2-EVID",
+      "title_ar": "الاستدلال من الأدلة",
+      "observable_outcome_ar": "يميز الدليل المناسب ويلاحظ الاستثناءات.",
+      "review_status": "draft",
+      "scored": true,
+      "scenario_ids": [
+        "SC03"
+      ]
+    },
+    {
+      "id": "AD-V2-UNC",
+      "title_ar": "عدم كفاية الدليل",
+      "observable_outcome_ar": "يميز بين الخطأ والادعاء غير المحسوم.",
+      "review_status": "draft",
+      "scored": true,
+      "scenario_ids": [
+        "SC06"
+      ]
+    },
+    {
+      "id": "AD-V2-VIS",
+      "title_ar": "التحقق من الوصف المرئي",
+      "observable_outcome_ar": "يقارن وصف الشكل أو اللون أو المكان بالدليل.",
+      "review_status": "draft",
+      "scored": true,
+      "scenario_ids": [
+        "VI01",
+        "VI02",
+        "VI03",
+        "VI06"
+      ]
+    },
+    {
+      "id": "AD-V2-OBS",
+      "title_ar": "فحص التفاصيل وحدود الصورة",
+      "observable_outcome_ar": "يفحص الدليل كاملًا ويحصر الاستنتاج في الظاهر.",
+      "review_status": "draft",
+      "scored": true,
+      "scenario_ids": [
+        "VI04",
+        "VI05"
+      ]
+    },
+    {
+      "id": "AD-V2-NUM",
+      "title_ar": "التحقق العددي",
+      "observable_outcome_ar": "يستخدم العد أو الحساب أو أدوات القياس لمراجعة الادعاء.",
+      "review_status": "draft",
+      "scored": true,
+      "scenario_ids": [
+        "NU01",
+        "NU02",
+        "NU03",
+        "NU04",
+        "NU05",
+        "NU06"
+      ]
+    },
+    {
+      "id": "AD-V2-AGENCY",
+      "title_ar": "الاستقلال في التفكير",
+      "observable_outcome_ar": "يعرف أن المساعد قد يخطئ ويطلب دليلًا أو دعمًا من شخص موثوق.",
+      "review_status": "draft",
+      "scored": false,
+      "scenario_ids": []
+    }
+  ]
+}

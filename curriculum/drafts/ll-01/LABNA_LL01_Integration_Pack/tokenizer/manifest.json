@@ -1,0 +1,11 @@
+{
+  "name": "LABNA educational Arabic BPE demo",
+  "algorithm": "SentencePiece BPE",
+  "library_version": "0.2.1",
+  "vocab_size": 420,
+  "model_sha256": "e54008b1a45c8abaea6aaddcc68dd4f3edf9178e74363e29ed40c0b8b2fcdd70",
+  "trained_on": "authored teaching corpus only",
+  "not_llm": true,
+  "display_ar": "مجزئ تعليمي صغير؛ ليس مجزئ نموذج لَبِنة الفعلي",
+  "license_note": "Original authored teaching text and generated model for team review; SentencePiece runtime dependency subject to its own license."
+}

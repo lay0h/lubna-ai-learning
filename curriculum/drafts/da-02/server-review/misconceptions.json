@@ -1,0 +1,127 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only_mappings; send concept and goal only",
+  "profiles": [
+    {
+      "id": "da02-m01",
+      "conceptIds": [
+        "capability"
+      ],
+      "titleAr": "الأسرع أفضل في كل شيء",
+      "observableEvidenceAr": "الطفل يعمم سرعة أو نجاح مهمة واحدة على قدرات أخرى في سببين مستقلين.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional_until_independent_evidence; one wrong answer or self-report alone never confirms",
+      "remediationGoalAr": "يفصل أداء المهمة المحددة عن قيمة الإنسان وقدراته.",
+      "teachingStrategyAr": "قارن مهمتين مختلفتين ولا تستخدم سباقًا أو درجات ذكاء.",
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "fallbackId": "da02-fb01",
+      "reassessmentAr": "سؤال جديد من نفس المفهوم، دون عرض إجابته مسبقًا. التحقق من السبب، لا من زر فهمت.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m02",
+      "conceptIds": [
+        "emotion"
+      ],
+      "titleAr": "لَبِنة تشعر مثل الإنسان",
+      "observableEvidenceAr": "يختار أن الابتسامة أو كلام التشجيع يثبت وجود مشاعر بشرية في موقفين مستقلين.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional_until_independent_evidence; one wrong answer or self-report alone never confirms",
+      "remediationGoalAr": "يميز التعبير الظاهر عن التجربة الشعورية.",
+      "teachingStrategyAr": "اعرض عبارة أو حركة، ثم اسأل وش نعرف منها فعلًا. لا تدفع الطفل لشرح مشاعره الخاصة.",
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "fallbackId": "da02-fb02",
+      "reassessmentAr": "سؤال جديد من نفس المفهوم، دون عرض إجابته مسبقًا. التحقق من السبب، لا من زر فهمت.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m03",
+      "conceptIds": [
+        "learn"
+      ],
+      "titleAr": "الإنسان والبرنامج يتعلمان بنفس الطريقة",
+      "observableEvidenceAr": "يخلط بين الخبرة الإنسانية والتدريب الرقمي، أو يعتبر تغير الرد دليل تدريب، عبر دليلين مستقلين.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional_until_independent_evidence; one wrong answer or self-report alone never confirms",
+      "remediationGoalAr": "يشرح الفرق العام بين طرق التعلم والسياق أثناء الاستخدام.",
+      "teachingStrategyAr": "استخدم مثالًا على تعلم مهارة من شخص، ومثالًا على بيانات التدريب. لا تشرح تدريب نموذج بالتفصيل.",
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "fallbackId": "da02-fb03",
+      "reassessmentAr": "سؤال جديد من نفس المفهوم، دون عرض إجابته مسبقًا. التحقق من السبب، لا من زر فهمت.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m04",
+      "conceptIds": [
+        "error"
+      ],
+      "titleAr": "الذكاء الاصطناعي لا يخطئ",
+      "observableEvidenceAr": "يرفض التحقق أو يختار الثقة المطلقة في مواقف مستقلة رغم وجود أدلة مخالفة.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional_until_independent_evidence; one wrong answer or self-report alone never confirms",
+      "remediationGoalAr": "يقبل احتمال الخطأ ويحدد دليل تحقق مناسب.",
+      "teachingStrategyAr": "اعرض ادعاءً بسيطًا ودليلًا مستقلًا ثم اطلب إعادة التحقق.",
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "fallbackId": "da02-fb04",
+      "reassessmentAr": "سؤال جديد من نفس المفهوم، دون عرض إجابته مسبقًا. التحقق من السبب، لا من زر فهمت.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m05",
+      "conceptIds": [
+        "agency"
+      ],
+      "titleAr": "الذكاء الاصطناعي صاحب القرار",
+      "observableEvidenceAr": "يتنازل عن المراجعة البشرية أو يعتبر النظام مسؤولًا وحده في موقفين مستقلين.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional_until_independent_evidence; one wrong answer or self-report alone never confirms",
+      "remediationGoalAr": "يفهم أن البرنامج يساعد والإنسان أو البالغ المخول يراجع ويقرر.",
+      "teachingStrategyAr": "اعرض اقتراحًا مع ظرف لا يعرفه النظام، واسأل من يقدر يراجعه.",
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "fallbackId": "da02-fb05",
+      "reassessmentAr": "سؤال جديد من نفس المفهوم، دون عرض إجابته مسبقًا. التحقق من السبب، لا من زر فهمت.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m06",
+      "conceptIds": [
+        "context"
+      ],
+      "titleAr": "لَبِنة تعرف أفكاري وكل معلوماتي",
+      "observableEvidenceAr": "يستدل من الاهتمام أو اقتراح صحيح على معرفة شخصية غير متاحة في مثالين مستقلين.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional_until_independent_evidence; one wrong answer or self-report alone never confirms",
+      "remediationGoalAr": "يربط المعرفة بمصدر مصرح به ويميز التخمين من المعرفة.",
+      "teachingStrategyAr": "أظهر بطاقة معلومة واحدة، واطلب تحديد ما لا يمكن معرفته منها. لا تطلب بيانات الطفل.",
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ],
+      "fallbackId": "da02-fb06",
+      "reassessmentAr": "سؤال جديد من نفس المفهوم، دون عرض إجابته مسبقًا. التحقق من السبب، لا من زر فهمت.",
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

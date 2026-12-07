@@ -1,0 +1,1 @@
+Reused pure helper from origin/feature/t12-prompt-lab at eae5d13af2efe3e0a8fc39d70a3ef252cc4f3fed. Prompt Lab V2 calls only checkSafety; text is checked in the browser and never sent through the Flutter bridge. V1 grading and simulated response functions are not used.

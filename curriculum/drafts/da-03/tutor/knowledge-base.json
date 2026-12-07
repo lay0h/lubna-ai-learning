@@ -1,0 +1,490 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "records": [
+    {
+      "id": "da03-k01",
+      "conceptId": "privacy",
+      "titleAr": "الخصوصية",
+      "scientificExplanationAr": "الخصوصية تشمل قدرة الأشخاص على معرفة ما يُجمع عنهم والتحكم في مشاركته واستخدامه ضمن سياق مناسب. يحتاج الأطفال إلى حماية إضافية وإشراف مناسب.",
+      "childExplanationAr": "فيه أشياء تخصك، وتقدر تختار ما تشاركها.",
+      "boundariesAr": "لا يُفترض أن كل تطبيق آمن أو أن كل مشاركة ممنوعة. استخدم الأدوات المعتمدة وبإشراف مناسب.",
+      "illustrativeExampleAr": "طفل يختار هواية عامة في نشاط معتمد أو يتخطاها.",
+      "expectedQuestionsAr": [
+        "هل لازم أقول لك كل شيء؟"
+      ],
+      "teachingGuidanceAr": "اشرح حق الطفل في التخطي بدون طلب معلومات حقيقية.",
+      "misconceptionIds": [
+        "da03-mc01"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k02",
+      "conceptId": "privacy",
+      "titleAr": "المعلومات الخاصة",
+      "scientificExplanationAr": "المعلومات التي تكشف هوية الشخص أو تتيح الوصول إلى حسابه أو مكانه تحتاج حماية، ومنها عناوين السكن وأرقام الهواتف ووثائق الهوية وبيانات الدخول.",
+      "childExplanationAr": "اسمك الكامل وعنوان بيتك ورقم جوالك أشياء خاصة. كلمة المرور ما ترسلها لأحد في المحادثة.",
+      "boundariesAr": "قد يكون اسم أو صورة أو صوت أو عدة تفاصيل عامة معًا كافيًا للتعرف على شخص. لا تطلب من الطفل أمثلة من حياته.",
+      "illustrativeExampleAr": "بطاقات خيالية تحمل رموزًا بلا أرقام حقيقية.",
+      "expectedQuestionsAr": [
+        "وش الأشياء اللي ما أشاركها؟"
+      ],
+      "teachingGuidanceAr": "استخدم رموز قفل وبطاقات وهمية؛ لا تعرض بيانات حقيقية.",
+      "misconceptionIds": [
+        "da03-mc01"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k01",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k03",
+      "conceptId": "privacy",
+      "titleAr": "أقل قدر من المعلومات",
+      "scientificExplanationAr": "تقليل البيانات يعني قصر الجمع والمشاركة على المعلومات اللازمة لغرض محدد. الإذن لا يعني أن كل البيانات الإضافية ضرورية.",
+      "childExplanationAr": "إذا سألنا عن لون، يكفي نذكر اللون. ما يحتاج يعرف عنواننا.",
+      "boundariesAr": "الهواية العامة قد تكون مناسبة في نشاط معتمد لكنها ليست واجبة المشاركة؛ لا تعمم الإذن على تطبيقات أخرى.",
+      "illustrativeExampleAr": "تطبيق يختار شكل ملصق من لونين فقط.",
+      "expectedQuestionsAr": [
+        "هل يحتاج التطبيق يعرف اسمي؟"
+      ],
+      "teachingGuidanceAr": "اسأل ما يحتاجه النشاط، وما يمكن الاستغناء عنه.",
+      "misconceptionIds": [
+        "da03-mc01"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k04",
+        "da03-k05"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k04",
+      "conceptId": "privacy",
+      "titleAr": "الصور والأصوات وإذن الآخرين",
+      "scientificExplanationAr": "قد تحتوي الوسائط على هوية أو موقع أو تفاصيل خاصة ظاهرة أو مسموعة في الخلفية. مشاركة وسائط الآخرين تستدعي احترام رغبتهم وإذنًا مناسبًا وإشرافًا بالغًا عند الحاجة.",
+      "childExplanationAr": "قبل ترسل صورة أو صوت، انتبه للي ظاهر أو مسموع. لا تشارك شيء يخص غيرك بدون إذن مناسب.",
+      "boundariesAr": "الموافقة على التصوير ليست موافقة تلقائية على رفع الصورة لتطبيق أو نشرها. تجنب افتراض أن إخفاء الاسم يزيل كل المخاطر.",
+      "illustrativeExampleAr": "إطار رسم لا تظهر فيه تفاصيل الغرفة.",
+      "expectedQuestionsAr": [
+        "أقدر أرسل صورة صديقي؟"
+      ],
+      "teachingGuidanceAr": "اعرض وسائط وهمية، واقترح بديلًا خياليًا أو اقتصاصًا آمنًا.",
+      "misconceptionIds": [
+        "da03-mc02"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k05"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k05",
+      "conceptId": "privacy",
+      "titleAr": "ما يحدث بعد المشاركة",
+      "scientificExplanationAr": "قد تعالج التطبيقات البيانات أو تخزنها أو تشاركها وفق تصميمها وسياساتها. لا يمكن افتراض الحذف التام أو سرية الدردشة من دون تحقق.",
+      "childExplanationAr": "إذا أرسلت شيء للتطبيق، ممكن يحتفظ فيه. عشان كذا فكر قبل ترسل.",
+      "boundariesAr": "لا تزعم أن LABNA أو أي خدمة تسجل أو لا تسجل شيئًا ما لم يؤكد النظام ذلك. إذا حدثت مشاركة خاطئة اطلب الدعم.",
+      "illustrativeExampleAr": "رمز إرسال ثم علامة استفهام عن التخزين.",
+      "expectedQuestionsAr": [
+        "إذا حذفت الرسالة تختفي للأبد؟"
+      ],
+      "teachingGuidanceAr": "اشرح الاحتمال بلغة بسيطة ولا تقدم ضمانات خصوصية غير مثبتة.",
+      "misconceptionIds": [
+        "da03-mc02"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k06",
+      "conceptId": "agency",
+      "titleAr": "اختياري يبقى لي",
+      "scientificExplanationAr": "الاستقلالية البشرية تعني بقاء الإنسان قادرًا على اتخاذ الاختيارات الملائمة له وفهمها ورفض الاقتراح أو تعديله. ليست دعوة لقرارات خطرة منفردة أو تجاوز قواعد الأسرة والمدرسة.",
+      "childExplanationAr": "اقتراح الذكاء الاصطناعي مو أمر. تقدر تختار وتعدل وتقول لا.",
+      "boundariesAr": "الاختيار في مسائل السلامة والشراء والخصوصية يتطلب إشرافًا مناسبًا. لا تشجع الطفل على تجاوز معلمه أو ولي أمره.",
+      "illustrativeExampleAr": "بطاقتا نشاط والطفل يختار بينهما مع الأسرة.",
+      "expectedQuestionsAr": [
+        "هل لازم أسوي اللي تقوله لَبِنة؟"
+      ],
+      "teachingGuidanceAr": "وضح أن للطفل حق التخطي والتوقف وطلب الرأي البشري.",
+      "misconceptionIds": [
+        "da03-mc03"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k07",
+        "da03-k08"
+      ],
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k07",
+      "conceptId": "agency",
+      "titleAr": "المساعدة بدل استبدال التعلم",
+      "scientificExplanationAr": "التعلم يتطلب مشاركة المتعلم في الفهم والتجريب والتطبيق. يمكن للأداة تقديم شرح أو مثال أو تغذية راجعة، لكن أداء الأداة للمهمة لا يثبت تعلم الطفل.",
+      "childExplanationAr": "خل الذكاء الاصطناعي يساعدك في خطوة، وجرب تكمل بنفسك.",
+      "boundariesAr": "المساعدة الكاملة قد تكون مناسبة في بعض المهام أو لأسباب إتاحة؛ اتبع الهدف والقواعد، ولا تساوِ استخدام الدعم بالغش.",
+      "illustrativeExampleAr": "طفل يشاهد طريقة طي شكل ثم يجربها.",
+      "expectedQuestionsAr": [
+        "متى أطلب تلميح؟"
+      ],
+      "teachingGuidanceAr": "اربط اختيار نوع المساعدة بهدف التعلم، بدون لوم.",
+      "misconceptionIds": [
+        "da03-mc03"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k06",
+        "da03-k08"
+      ],
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k08",
+      "conceptId": "agency",
+      "titleAr": "الإبداع والصوت الشخصي",
+      "scientificExplanationAr": "يمكن للذكاء الاصطناعي توليد أفكار ومحتوى، مع بقاء مسؤولية اختيار المحتوى وتعديله وتحديد الهدف لدى المستخدم.",
+      "childExplanationAr": "تقدر تبدأ بفكرة من الذكاء الاصطناعي، وتضيف عليها خيالك.",
+      "boundariesAr": "ليس مطلوبًا رفض كل محتوى مولد. اتبع قواعد النشاط وكن صادقًا عن المساعدة.",
+      "illustrativeExampleAr": "طفل يضيف تفاصيل إلى شخصية خيالية.",
+      "expectedQuestionsAr": [
+        "هل أقدر أغير اقتراحه؟"
+      ],
+      "teachingGuidanceAr": "اعرض أكثر من نتيجة مقبولة، ولا تجعل الاختيار ذوقيًا اختبارًا له إجابة وحيدة.",
+      "misconceptionIds": [
+        "da03-mc03"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k06",
+        "da03-k07"
+      ],
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k09",
+      "conceptId": "ethics",
+      "titleAr": "الأثر على الآخرين",
+      "scientificExplanationAr": "تقييم الاستخدام المسؤول يتضمن توقع الأثر على الآخرين واحترام كرامتهم وحقوقهم. قد يؤدي المحتوى المولد إلى أذى اجتماعي حتى لو كان غير حقيقي.",
+      "childExplanationAr": "قبل ترسل شيء، فكر: هل ممكن يضايق أو يحرج أحد؟",
+      "boundariesAr": "لا تعرض مواد مؤذية فعلية أو تتطلب إعادة إنتاجها. استخدم سيناريو رمزيًا وآمنًا.",
+      "illustrativeExampleAr": "استبدال مزحة تستهدف شخصًا بشخصية خيالية.",
+      "expectedQuestionsAr": [
+        "إذا كانت مزحة، عادي؟"
+      ],
+      "teachingGuidanceAr": "وضح أن النية الطيبة لا تضمن أن الأثر طيب، وقدم بديلًا محترمًا.",
+      "misconceptionIds": [
+        "da03-mc04"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k10",
+        "da03-k11"
+      ],
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k10",
+      "conceptId": "ethics",
+      "titleAr": "الصدق وعدم الانتحال",
+      "scientificExplanationAr": "ينبغي عدم نسبة محتوى مولد إلى أشخاص حقيقيين على أنه قولهم أو فعلهم دون أساس. الشفافية المناسبة تقلل الخداع.",
+      "childExplanationAr": "إذا صنعت صورة خيالية أو صوتًا خياليًا، قل إنه خيال. لا تتكلم باسم أحد.",
+      "boundariesAr": "لا تشرح طرق استنساخ الأصوات أو انتحال الهوية. التحقق التفصيلي من الأخبار مؤجل لعالم المحقق الذكي.",
+      "illustrativeExampleAr": "عرض صورة مدينة خيالية مع بطاقة واضحة.",
+      "expectedQuestionsAr": [
+        "أقدر أسوي صوت يشبه أحد؟"
+      ],
+      "teachingGuidanceAr": "وجه إلى أصوات وشخصيات خيالية مسموحة، بدون تقليد شخص حقيقي لخداع الآخرين.",
+      "misconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k09",
+        "da03-k11"
+      ],
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k11",
+      "conceptId": "ethics",
+      "titleAr": "احترام العمل والإذن",
+      "scientificExplanationAr": "أعمال الأشخاص ومساهماتهم تستحق الاعتراف واحترام إذن المشاركة وقواعد النشاط. استخدام الذكاء الاصطناعي لا يلغي مسؤولية المستخدم عن النشر أو النسبة.",
+      "childExplanationAr": "استأذن قبل تستخدم شغل غيرك. وقل بصدق وش سويت وش ساعدك فيه الذكاء الاصطناعي.",
+      "boundariesAr": "قواعد استخدام الذكاء الاصطناعي تختلف حسب النشاط. لا تدّع حكمًا قانونيًا عامًا أو أن كل عمل مولد ممنوع.",
+      "illustrativeExampleAr": "بطاقة فيها أسماء مساهمي مشروع خيالي.",
+      "expectedQuestionsAr": [
+        "هل لازم أقول إني استخدمت الذكاء الاصطناعي؟"
+      ],
+      "teachingGuidanceAr": "حدد القاعدة المعمول بها في السيناريو، ووضح الفرق بين المساعدة والعمل الشخصي.",
+      "misconceptionIds": [
+        "da03-mc05"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k09",
+        "da03-k10"
+      ],
+      "sourceIds": [
+        "day-ai",
+        "unesco",
+        "unicef"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k12",
+      "conceptId": "help",
+      "titleAr": "التوقف وطلب الدعم",
+      "scientificExplanationAr": "للطفل حق التوقف عن التفاعل إذا كان غير مرتاح أو تعرض لطلب مشبوه. لا ينبغي أن يحل المساعد الرقمي محل شبكة الدعم البشري.",
+      "childExplanationAr": "إذا ضايقك شيء أو طلب منك تخليه سر، وقف وكلم كبير تثق فيه.",
+      "boundariesAr": "لا تطلب وصفًا حساسًا أو تحققًا من الطفل ولا تعده بالسرية. اتبع مسار الحماية المعتمد إذا ظهر خطر حقيقي.",
+      "illustrativeExampleAr": "زر إغلاق، ثم يتحدث الطفل لشخص كبير.",
+      "expectedQuestionsAr": [
+        "إذا البرنامج خوفني وش أسوي؟"
+      ],
+      "teachingGuidanceAr": "استجب بهدوء وبدون لوم؛ شجع طلب شخص بالغ موثوق آخر إذا لم يجد دعمًا.",
+      "misconceptionIds": [
+        "da03-mc06"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k13",
+        "da03-k14"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k13",
+      "conceptId": "help",
+      "titleAr": "القرارات المهمة والسلامة",
+      "scientificExplanationAr": "المساعد قد يقترح أنشطة لكنه لا يملك مسؤولية الإشراف على الطفل أو تحديد سلامة موقفه. القرارات الصحية والمالية والتجارب الخطرة تستدعي بالغًا مسؤولًا أو مختصًا.",
+      "childExplanationAr": "إذا الشيء يحتاج دواء أو فلوس أو تجربة ما تعرفها، اسأل كبير مناسب قبل تبدأ.",
+      "boundariesAr": "لا يقدم التحدي نصائح طبية أو خطوات لتجارب خطرة. لا تعتمد على الذكاء الاصطناعي وحده في موقف طارئ.",
+      "illustrativeExampleAr": "اختيار إيقاف نشاط غير مألوف قبل التجربة.",
+      "expectedQuestionsAr": [
+        "أقدر أجرب أي شيء يقترحه البرنامج؟"
+      ],
+      "teachingGuidanceAr": "علّم التوقف وطلب الإشراف، لا خطوات تنفيذ الخطر.",
+      "misconceptionIds": [
+        "da03-mc06"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k12",
+        "da03-k14"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-k14",
+      "conceptId": "help",
+      "titleAr": "التعافي بعد الخطأ",
+      "scientificExplanationAr": "قد يشارك الطفل معلومات أو يتعرض لمحتوى غير مناسب بالخطأ. الدعم البشري السريع غير العقابي يساعد على تقليل الضرر والوصول إلى آليات الحماية المناسبة.",
+      "childExplanationAr": "إذا صار غلط، تقدر تطلب مساعدة. مو لازم تخفيه أو تحله لحالك.",
+      "boundariesAr": "لا تعد بحذف البيانات أو إيقاف الضرر تلقائيًا. لا تطلب كلمة مرور أو نسخة من المحتوى المؤذي. وجّه للدعم حسب سياسة المدرسة.",
+      "illustrativeExampleAr": "طفل يخبر معلمًا أنه أرسل شيئًا بالخطأ دون تكرار التفاصيل.",
+      "expectedQuestionsAr": [
+        "إذا أرسلت شيء خاص بالغلط؟"
+      ],
+      "teachingGuidanceAr": "شجع إخبار كبير موثوق فورًا وعدم إعادة نشر المحتوى أو مشاركة أسرار جديدة.",
+      "misconceptionIds": [
+        "da03-mc06"
+      ],
+      "relatedKnowledgeIds": [
+        "da03-k12",
+        "da03-k13"
+      ],
+      "sourceIds": [
+        "unicef",
+        "unicef-parent"
+      ],
+      "tutorVisibility": "eligible_after_educator_approval",
+      "scope": {
+        "version": "1.1.0-draft.da03.1",
+        "worldId": "discover_ai",
+        "lessonKey": "responsible-ai",
+        "activityId": "discover-ai.responsible-ai",
+        "objectiveId": "DA-03"
+      },
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

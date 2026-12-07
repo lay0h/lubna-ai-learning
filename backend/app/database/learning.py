@@ -41,6 +41,7 @@ class LessonProgress(Base):
     scene: Mapped[str] = mapped_column(String(32))
     revision: Mapped[int] = mapped_column(BigInteger)
     completed: Mapped[bool]
+    visual_plan: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -62,7 +63,7 @@ class ActivityAttempt(Base):
     activity: Mapped[str] = mapped_column(String(100))
     item: Mapped[str] = mapped_column(String(64))
     response: Mapped[dict] = mapped_column(JSONB)
-    correct: Mapped[bool] = mapped_column(Boolean)
+    correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

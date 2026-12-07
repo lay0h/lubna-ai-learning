@@ -1,0 +1,47 @@
+{
+  "version": "1.1.0-draft.da04.1",
+  "worldId": "discover_ai",
+  "lessonKey": "explorer-challenge",
+  "activityId": "discover-ai.explorer-challenge",
+  "objectiveId": "DA-04",
+  "reviewStatus": "draft_pending_educator_review",
+  "titleAr": "مهمة المستكشف",
+  "audience": {
+    "minAge": 9,
+    "maxAge": 12,
+    "language": "ar-SA"
+  },
+  "prerequisiteObjectiveIds": [
+    "DA-01",
+    "DA-02",
+    "DA-03"
+  ],
+  "kind": "world_synthesis_assessment",
+  "openingAr": "قبل نروح لعالم الرؤية، عندي لك ستة مواقف. اختر وش تشوفه مناسب، وبعدها قل لي ليه اخترته.",
+  "phaseOrder": [
+    "assessment",
+    "finalize",
+    "targeted_support_if_needed",
+    "independent_reassessment_if_available",
+    "teacher_review"
+  ],
+  "planSize": 6,
+  "bankSize": 36,
+  "estimatedMinutes": {
+    "min": 4,
+    "max": 6,
+    "note": "estimate only; no timer or speed score"
+  },
+  "interestPersonalization": false,
+  "newLearningObjectives": false,
+  "newTutorKnowledge": false,
+  "neutralRecordedAr": "تم تسجيل إجابتك.",
+  "closingPendingAr": "خلصت المهمة! معلمك بيشوف تقدمك، وإذا احتجت نتدرب على شيء، بنرجع له.",
+  "closingApprovedAr": "مبروك يا مستكشف! الحين عرفت كيف تستخدم الذكاء الاصطناعي بمسؤولية. تتوقع كيف أقدر أشوف الصور؟",
+  "badge": {
+    "draftId": "discover-ai.explorer",
+    "titleAr": "مستكشف الذكاء الاصطناعي",
+    "requiresApprovedWorldMasteryAndTeacherApproval": true
+  },
+  "publication": false
+}

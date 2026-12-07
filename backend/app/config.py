@@ -27,6 +27,14 @@ class Settings(BaseSettings):
     flutter_web_dir: Path | None = None
     allow_loopback_http_cookie: bool = False
     local_demo_passwords: bool = False
+    discovery_preview: bool = False
+    discovery_student_flow: bool = False
+    vision_student_flow: bool = False
+    language_student_flow: bool = False
+    detective_v2_student_flow: bool = False
+    prompt_lab_v2_student_flow: bool = False
+    full_journey_preview: bool = False
+    discovery_preview_state: Path | None = None
 
     def access_key(self) -> bytes:
         value = self.t01_secret_key

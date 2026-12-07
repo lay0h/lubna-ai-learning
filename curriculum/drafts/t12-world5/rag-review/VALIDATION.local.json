@@ -1,0 +1,13 @@
+{
+  "version": "1.1.0-draft.t12v2.1",
+  "result": "passed",
+  "scope": "structural mappings only",
+  "curriculumVersion": "t12-v2-proposal.1",
+  "runtimeAllowed": false,
+  "chunks": 20,
+  "misconceptions": 14,
+  "objectives": 7,
+  "scenarioMappings": 14,
+  "protectedAnswerKeyIncluded": false,
+  "educatorApproval": "pending"
+}

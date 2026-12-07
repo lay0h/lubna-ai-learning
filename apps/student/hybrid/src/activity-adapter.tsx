@@ -4,13 +4,15 @@ import { createColourLabScreen } from './upstream/t06/screens/colour-lab.js';
 
 export const protocolVersion = 1;
 export type Answer = string | [number, number, number];
-type Item = { id: string; prompt: string; target?: [number, number, number]; hintCount: number };
+type Item = { id: string; prompt: string; target?: [number, number, number]; hintCount: number; scene?: string; options?: { id: string; text: string }[]; response?: string };
 type Option = { id: string; label: string };
 type Scene = { id: string; activity?: string; dialogue?: string; prompt?: string };
-type ItemState = { attempts: number; lastAnswer?: Answer; lastCorrect?: boolean; hints: string[] };
+type ItemState = { attempts: number; lastAnswer?: Answer; lastCorrect?: boolean; lastResolution?: number; hints: string[] };
 
 export type Progress = {
   release: string;
+  skillCandidate?: string | null;
+  vision?: import("./vision-lesson").VisionContent;
   scene: string;
   lesson: {
     adapter: string;
@@ -35,11 +37,36 @@ export type Progress = {
 };
 export type Feedback = { answer: Answer; correct: boolean; feedback: string; progress: Progress };
 export type Hint = { hint: string; progress: Progress };
+export type PromptLabOption = { id: string; label?: string; prompt?: string };
+export type PromptLabState = {
+  experience: 'prompt-lab-v2'; curriculumVersion: string; reviewStatus: 'draft'; worldId: string;
+  stage: string; lessonId: string; activityId: string; title: string; intro: string; closing: string;
+  entryBubbles: string[]; entryCta?: string | null; closingBubbles: string[]; celebration?: string | null;
+  replyLabel: string; revision: number; index: number; total: number; complete: boolean; mastery: null;
+  evidenceMode: string; rawTextPersisted: false; current: {
+    id: string; goal: string; prompt?: string; task?: string; question?: string; options?: PromptLabOption[];
+    parts?: { id: string; label: string; options: PromptLabOption[] }[]; joinOrder?: string[];
+    revealed?: Record<string, string>; beforeReply?: string | null; afterReply?: string | null;
+    improvedPrompt?: string | null; selectedCorrect?: boolean; selectedOption?: string | null;
+    solved?: boolean; selection?: Record<string, string> | null; reply?: string | null; lastCorrect?: boolean | null;
+    sendLabel?: string; revealCta?: string; retryLabel?: string; sendCta?: string; maxChars?: number;
+    practiceSubmissions?: number; hintCount?: number; textSubmitted?: boolean; justificationSaved?: boolean;
+    justificationOptions?: PromptLabOption[]; comparisonQuestion?: string; gradingStatus?: string;
+  } | null;
+  feedback?: { kind: 'correct' | 'retry'; message: string } | null;
+  shownReply?: { optionId: string; text: string };
+  hint?: string; hintCount: number;
+};
+export type PromptLabCommand = 'start' | 'resume' | 'reveal' | 'answer' | 'resend' | 'send' | 'next' | 'hint' | 'practice-step' | 'lock-independent' | 'justification' | 'complete';
+export type PromptLabData = { item?: string; value?: string; selections?: Record<string, string>; criteria?: string[] };
 export type BridgeCommand =
-  | { action: 'worlds' | 'exit' | 'close' | 'resume' | 'result' }
+  | { action: 'discovery' | 'discovery-student' | 'language-student'; stage: string; command: string; value?: string; interests?: string[] }
+  | { action: 'detective-v2'; stage: string; command: string; value?: string }
+  | ({ action: 'prompt-lab-v2'; stage: string; command: PromptLabCommand } & PromptLabData)
+  | { action: 'worlds' | 'exit' | 'close' | 'resume' | 'result' | 'preview-reset' }
   | { action: 'start'; lesson: string }
   | { action: 'checkpoint'; scene: string }
-  | { action: 'answer'; item: string; choice: Answer }
+  | { action: 'answer'; item: string; choice: Answer; resolution?: number }
   | { action: 'hint'; item: string };
 
 export type AdapterContext = {

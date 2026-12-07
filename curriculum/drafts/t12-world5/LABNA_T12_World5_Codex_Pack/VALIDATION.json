@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "stations": 5,
+  "scenarios": 14,
+  "knowledge_chunks": 20,
+  "misconceptions": 14,
+  "objectives": 7,
+  "mappings": 14,
+  "build_combinations_structurally_checked": 48,
+  "scope": "JSON schema-like structure, ID references, option references and reply pool capacity only; no application execution, semantic grading, privacy audit, educator approval or live integration tested."
+}

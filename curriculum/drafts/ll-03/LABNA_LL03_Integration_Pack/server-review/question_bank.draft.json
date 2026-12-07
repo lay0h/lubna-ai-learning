@@ -1,0 +1,674 @@
+[
+  {
+    "id": "ll03-meaning-01",
+    "objective": "meaning",
+    "type": "practice",
+    "prompt_ar": "في «أحرز نجم الفريق هدفًا»، وش معنى نجم؟",
+    "options": [
+      {
+        "id": "ll03-meaning-01-o1",
+        "text_ar": "كوكب"
+      },
+      {
+        "id": "ll03-meaning-01-o2",
+        "text_ar": "مصباح"
+      },
+      {
+        "id": "ll03-meaning-01-o3",
+        "text_ar": "لاعب مميز"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-meaning-02",
+    "objective": "meaning",
+    "type": "practice",
+    "prompt_ar": "في «تدفق الماء من عين»، وش المقصود؟",
+    "options": [
+      {
+        "id": "ll03-meaning-02-o1",
+        "text_ar": "نبع ماء"
+      },
+      {
+        "id": "ll03-meaning-02-o2",
+        "text_ar": "قلم"
+      },
+      {
+        "id": "ll03-meaning-02-o3",
+        "text_ar": "عضو الرؤية"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-meaning-03",
+    "objective": "meaning",
+    "type": "practice",
+    "prompt_ar": "في «ضغط على مفتاح المسافة»، وش المقصود؟",
+    "options": [
+      {
+        "id": "ll03-meaning-03-o1",
+        "text_ar": "مفتاح الباب"
+      },
+      {
+        "id": "ll03-meaning-03-o2",
+        "text_ar": "باب"
+      },
+      {
+        "id": "ll03-meaning-03-o3",
+        "text_ar": "زر في لوحة المفاتيح"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-meaning-04",
+    "objective": "meaning",
+    "type": "practice",
+    "prompt_ar": "في «كتب رسالة على ورقة»، وش المقصود؟",
+    "options": [
+      {
+        "id": "ll03-meaning-04-o1",
+        "text_ar": "حجر"
+      },
+      {
+        "id": "ll03-meaning-04-o2",
+        "text_ar": "جزء من شجرة"
+      },
+      {
+        "id": "ll03-meaning-04-o3",
+        "text_ar": "قطعة ورق"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-meaning-05",
+    "objective": "meaning",
+    "type": "independent",
+    "prompt_ar": "في «ثبت المذيع زر الصوت»، وش المقصود بزر؟",
+    "options": [
+      {
+        "id": "ll03-meaning-05-o1",
+        "text_ar": "نوع من النبات"
+      },
+      {
+        "id": "ll03-meaning-05-o2",
+        "text_ar": "أداة للتحكم بالصوت"
+      },
+      {
+        "id": "ll03-meaning-05-o3",
+        "text_ar": "زر في قميص"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-meaning-06",
+    "objective": "meaning",
+    "type": "independent",
+    "prompt_ar": "في «عزف الفنان على عود خشبي»، وش معنى عود؟",
+    "options": [
+      {
+        "id": "ll03-meaning-06-o1",
+        "text_ar": "غصن للزراعة"
+      },
+      {
+        "id": "ll03-meaning-06-o2",
+        "text_ar": "آلة موسيقية"
+      },
+      {
+        "id": "ll03-meaning-06-o3",
+        "text_ar": "طائر"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-meaning-07",
+    "objective": "meaning",
+    "type": "independent",
+    "prompt_ar": "في «رفع الجندي علم بلاده»، وش المقصود بعلم؟",
+    "options": [
+      {
+        "id": "ll03-meaning-07-o1",
+        "text_ar": "راية"
+      },
+      {
+        "id": "ll03-meaning-07-o2",
+        "text_ar": "قصة"
+      },
+      {
+        "id": "ll03-meaning-07-o3",
+        "text_ar": "معرفة ودراسة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-meaning-08",
+    "objective": "meaning",
+    "type": "independent",
+    "prompt_ar": "في «استقبل الميناء سفينة تحمل شحنة كتب»، وش معنى شحنة؟",
+    "options": [
+      {
+        "id": "ll03-meaning-08-o1",
+        "text_ar": "بضاعة منقولة"
+      },
+      {
+        "id": "ll03-meaning-08-o2",
+        "text_ar": "طاقة في البطارية"
+      },
+      {
+        "id": "ll03-meaning-08-o3",
+        "text_ar": "جملة قصيرة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-01",
+    "objective": "clue",
+    "type": "practice",
+    "prompt_ar": "في «يلمع نجم في السماء»، أي كلمة تدل بوضوح على مكان النجم؟",
+    "options": [
+      {
+        "id": "ll03-clue-01-o1",
+        "text_ar": "في"
+      },
+      {
+        "id": "ll03-clue-01-o2",
+        "text_ar": "يلمع"
+      },
+      {
+        "id": "ll03-clue-01-o3",
+        "text_ar": "السماء"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-02",
+    "objective": "clue",
+    "type": "practice",
+    "prompt_ar": "في «سقطت ورقة من الشجرة»، أي كلمة أوضح دليل؟",
+    "options": [
+      {
+        "id": "ll03-clue-02-o1",
+        "text_ar": "الشجرة"
+      },
+      {
+        "id": "ll03-clue-02-o2",
+        "text_ar": "سقطت"
+      },
+      {
+        "id": "ll03-clue-02-o3",
+        "text_ar": "من"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-03",
+    "objective": "clue",
+    "type": "practice",
+    "prompt_ar": "في «كانت شبكة كبيرة مليئة بالسمك»، أي كلمة أوضح دليل على نوع الشبكة؟",
+    "options": [
+      {
+        "id": "ll03-clue-03-o1",
+        "text_ar": "بالسمك"
+      },
+      {
+        "id": "ll03-clue-03-o2",
+        "text_ar": "كانت"
+      },
+      {
+        "id": "ll03-clue-03-o3",
+        "text_ar": "كبيرة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-04",
+    "objective": "clue",
+    "type": "practice",
+    "prompt_ar": "في «حرك فأرة الحاسوب»، أي كلمة أوضح دليل؟",
+    "options": [
+      {
+        "id": "ll03-clue-04-o1",
+        "text_ar": "فأرة"
+      },
+      {
+        "id": "ll03-clue-04-o2",
+        "text_ar": "حرك"
+      },
+      {
+        "id": "ll03-clue-04-o3",
+        "text_ar": "الحاسوب"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-05",
+    "objective": "clue",
+    "type": "independent",
+    "prompt_ar": "في «وصلت شحنة الكتب إلى المدرسة»، أي كلمة توضح محتوى الشحنة؟",
+    "options": [
+      {
+        "id": "ll03-clue-05-o1",
+        "text_ar": "وصلت"
+      },
+      {
+        "id": "ll03-clue-05-o2",
+        "text_ar": "إلى"
+      },
+      {
+        "id": "ll03-clue-05-o3",
+        "text_ar": "الكتب"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-06",
+    "objective": "clue",
+    "type": "independent",
+    "prompt_ar": "في «عزف الموسيقي على عود»، أي كلمة أوضح دليل؟",
+    "options": [
+      {
+        "id": "ll03-clue-06-o1",
+        "text_ar": "عود"
+      },
+      {
+        "id": "ll03-clue-06-o2",
+        "text_ar": "عزف"
+      },
+      {
+        "id": "ll03-clue-06-o3",
+        "text_ar": "على"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-07",
+    "objective": "clue",
+    "type": "independent",
+    "prompt_ar": "في «وضع الطبيب ضمادة على الجرح»، أي كلمة توضح ما غطته الضمادة؟",
+    "options": [
+      {
+        "id": "ll03-clue-07-o1",
+        "text_ar": "الجرح"
+      },
+      {
+        "id": "ll03-clue-07-o2",
+        "text_ar": "على"
+      },
+      {
+        "id": "ll03-clue-07-o3",
+        "text_ar": "وضع"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clue-08",
+    "objective": "clue",
+    "type": "independent",
+    "prompt_ar": "في «حلق الطائر بجناح عريض»، أي كلمة توضح صاحب الجناح؟",
+    "options": [
+      {
+        "id": "ll03-clue-08-o1",
+        "text_ar": "عريض"
+      },
+      {
+        "id": "ll03-clue-08-o2",
+        "text_ar": "بجناح"
+      },
+      {
+        "id": "ll03-clue-08-o3",
+        "text_ar": "الطائر"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-01",
+    "objective": "change",
+    "type": "practice",
+    "prompt_ar": "«نجم في السماء» و«نجم الفريق». ليه اختلف المعنى؟",
+    "options": [
+      {
+        "id": "ll03-change-01-o1",
+        "text_ar": "لأن الكلمة اختفت"
+      },
+      {
+        "id": "ll03-change-01-o2",
+        "text_ar": "الكلام حول نجم تغير"
+      },
+      {
+        "id": "ll03-change-01-o3",
+        "text_ar": "عدد حروفها تغير"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-02",
+    "objective": "change",
+    "type": "practice",
+    "prompt_ar": "«ورقة الشجرة» و«ورقة الرسم». وش تغير؟",
+    "options": [
+      {
+        "id": "ll03-change-02-o1",
+        "text_ar": "المقصود بكلمة ورقة"
+      },
+      {
+        "id": "ll03-change-02-o2",
+        "text_ar": "عدد حروف ورقة"
+      },
+      {
+        "id": "ll03-change-02-o3",
+        "text_ar": "لغة الجملتين"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-03",
+    "objective": "change",
+    "type": "practice",
+    "prompt_ar": "«شبكة الصياد» و«شبكة الحاسوب». وش اللي ساعدنا نفرق؟",
+    "options": [
+      {
+        "id": "ll03-change-03-o1",
+        "text_ar": "طول الخط"
+      },
+      {
+        "id": "ll03-change-03-o2",
+        "text_ar": "الصياد والحاسوب"
+      },
+      {
+        "id": "ll03-change-03-o3",
+        "text_ar": "كلمة شبكة وحدها"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-04",
+    "objective": "change",
+    "type": "practice",
+    "prompt_ar": "«مفتاح الباب» و«مفتاح الحذف». وش نستنتج؟",
+    "options": [
+      {
+        "id": "ll03-change-04-o1",
+        "text_ar": "كل مفتاح يفتح بابًا"
+      },
+      {
+        "id": "ll03-change-04-o2",
+        "text_ar": "المعنى ما يتغير أبدًا"
+      },
+      {
+        "id": "ll03-change-04-o3",
+        "text_ar": "نفس الكلمة قد تحمل معاني مختلفة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-05",
+    "objective": "change",
+    "type": "independent",
+    "prompt_ar": "«جناح الطائر» و«جناح المستشفى». وش تغير؟",
+    "options": [
+      {
+        "id": "ll03-change-05-o1",
+        "text_ar": "المقصود بجناح"
+      },
+      {
+        "id": "ll03-change-05-o2",
+        "text_ar": "لغة الكلام"
+      },
+      {
+        "id": "ll03-change-05-o3",
+        "text_ar": "تهجئة جناح"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-06",
+    "objective": "change",
+    "type": "independent",
+    "prompt_ar": "«عود من الخشب» و«عزف على العود». وش يوضح الاختلاف؟",
+    "options": [
+      {
+        "id": "ll03-change-06-o1",
+        "text_ar": "الكلمات المحيطة"
+      },
+      {
+        "id": "ll03-change-06-o2",
+        "text_ar": "عدد الحروف فقط"
+      },
+      {
+        "id": "ll03-change-06-o3",
+        "text_ar": "لون الكتاب"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-07",
+    "objective": "change",
+    "type": "independent",
+    "prompt_ar": "«علم يرفرف» و«علم الفلك». هل المعنى واحد؟",
+    "options": [
+      {
+        "id": "ll03-change-07-o1",
+        "text_ar": "لا، الكلام يوضح معنيين مختلفين"
+      },
+      {
+        "id": "ll03-change-07-o2",
+        "text_ar": "لا لأن الحروف تغيرت"
+      },
+      {
+        "id": "ll03-change-07-o3",
+        "text_ar": "نعم دائمًا"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-change-08",
+    "objective": "change",
+    "type": "independent",
+    "prompt_ar": "«ذراع الإنسان» و«ذراع الآلة». وش الفكرة؟",
+    "options": [
+      {
+        "id": "ll03-change-08-o1",
+        "text_ar": "لا ننظر للكلمات حولها"
+      },
+      {
+        "id": "ll03-change-08-o2",
+        "text_ar": "كل ذراع جزء من إنسان"
+      },
+      {
+        "id": "ll03-change-08-o3",
+        "text_ar": "نقدر نستخدم الكلمة لمعانٍ مرتبطة لكن مختلفة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-01",
+    "objective": "clarify",
+    "type": "practice",
+    "prompt_ar": "قلت للَبِنة «أحتاج مفتاح». وش أفضل رد؟",
+    "options": [
+      {
+        "id": "ll03-clarify-01-o1",
+        "text_ar": "أكيد مفتاح باب"
+      },
+      {
+        "id": "ll03-clarify-01-o2",
+        "text_ar": "أكيد زر حذف"
+      },
+      {
+        "id": "ll03-clarify-01-o3",
+        "text_ar": "مفتاح باب ولا زر في لوحة المفاتيح؟"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-02",
+    "objective": "clarify",
+    "type": "practice",
+    "prompt_ar": "قلت «شفت نجم». وش تسوي إذا ما اتضح قصدي؟",
+    "options": [
+      {
+        "id": "ll03-clarify-02-o1",
+        "text_ar": "تقول إن كلامي غلط"
+      },
+      {
+        "id": "ll03-clarify-02-o2",
+        "text_ar": "تختار أي معنى"
+      },
+      {
+        "id": "ll03-clarify-02-o3",
+        "text_ar": "تسألني عن المقصود"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-03",
+    "objective": "clarify",
+    "type": "practice",
+    "prompt_ar": "قلت «أبي شبكة». وش يساعد؟",
+    "options": [
+      {
+        "id": "ll03-clarify-03-o1",
+        "text_ar": "تغير الموضوع"
+      },
+      {
+        "id": "ll03-clarify-03-o2",
+        "text_ar": "تتأكد أني أقصد الصيد بدون سؤال"
+      },
+      {
+        "id": "ll03-clarify-03-o3",
+        "text_ar": "تسأل عن نوع الشبكة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-04",
+    "objective": "clarify",
+    "type": "practice",
+    "prompt_ar": "إذا الجملة تحتمل معنيين، وش تسوي؟",
+    "options": [
+      {
+        "id": "ll03-clarify-04-o1",
+        "text_ar": "أختار أول معنى دائمًا"
+      },
+      {
+        "id": "ll03-clarify-04-o2",
+        "text_ar": "أطلب توضيح"
+      },
+      {
+        "id": "ll03-clarify-04-o3",
+        "text_ar": "أقول إن كل المعاني غلط"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-05",
+    "objective": "clarify",
+    "type": "independent",
+    "prompt_ar": "طلب منك شخص «جيب العود». ما تدري وش يقصد. وش تقول؟",
+    "options": [
+      {
+        "id": "ll03-clarify-05-o1",
+        "text_ar": "أكيد تقصد آلة موسيقية"
+      },
+      {
+        "id": "ll03-clarify-05-o2",
+        "text_ar": "أجيب أي شي"
+      },
+      {
+        "id": "ll03-clarify-05-o3",
+        "text_ar": "تقصد عود خشب ولا آلة موسيقية؟"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-06",
+    "objective": "clarify",
+    "type": "independent",
+    "prompt_ar": "قال أحد «روح للجناح». وش تحتاج تعرف؟",
+    "options": [
+      {
+        "id": "ll03-clarify-06-o1",
+        "text_ar": "لون القلم"
+      },
+      {
+        "id": "ll03-clarify-06-o2",
+        "text_ar": "أي جناح وفي أي مكان؟"
+      },
+      {
+        "id": "ll03-clarify-06-o3",
+        "text_ar": "عدد الحروف"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-07",
+    "objective": "clarify",
+    "type": "independent",
+    "prompt_ar": "قالت صديقتك «لقيت زر». وش أفضل سؤال؟",
+    "options": [
+      {
+        "id": "ll03-clarify-07-o1",
+        "text_ar": "زر ملابس ولا زر جهاز؟"
+      },
+      {
+        "id": "ll03-clarify-07-o2",
+        "text_ar": "هل تحبين الفضاء؟"
+      },
+      {
+        "id": "ll03-clarify-07-o3",
+        "text_ar": "أكيد زر قميص"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll03-clarify-08",
+    "objective": "clarify",
+    "type": "independent",
+    "prompt_ar": "سمعت «أحتاج شحنة». وش أفضل تصرف؟",
+    "options": [
+      {
+        "id": "ll03-clarify-08-o1",
+        "text_ar": "أسأل هل يقصد شحن الجهاز أو طردًا"
+      },
+      {
+        "id": "ll03-clarify-08-o2",
+        "text_ar": "أقرر أنه طرد بلا دليل"
+      },
+      {
+        "id": "ll03-clarify-08-o3",
+        "text_ar": "أرفض السؤال"
+      }
+    ],
+    "status": "draft_review"
+  }
+]

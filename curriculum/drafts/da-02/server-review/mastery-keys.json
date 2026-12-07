@@ -1,0 +1,118 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "forbiddenInTutor": true,
+  "items": [
+    {
+      "itemId": "da02-m-01",
+      "correctOptionId": "opt-92745bb02ed2",
+      "explanationAr": "الأداء في المهمة المحددة لا يثبت تفوقًا عامًا أو دقة كاملة.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da02-m-02",
+      "correctOptionId": "opt-2e60a7eefd0b",
+      "explanationAr": "الحركة والكلام ليست دليلًا على مشاعر بشرية، ولا تنشئ التزامًا على الطفل.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da02-m-03",
+      "correctOptionId": "opt-677afd680991",
+      "explanationAr": "الإنسان يستخدم الملاحظة والتجربة؛ البرنامج يستخدم عملية تدريب حاسوبية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da02-m-04",
+      "correctOptionId": "opt-14bf7d5484ee",
+      "explanationAr": "الدليل المرئي يساعد على كشف خطأ النظام؛ لا نعدّل الدليل لمطابقة المخرج.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da02-m-05",
+      "correctOptionId": "opt-c4ac120e513d",
+      "explanationAr": "الإشراف البشري يدمج الاقتراح مع احتياجات الواقع، دون رفض المساعدة كلها.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da02-m-06",
+      "correctOptionId": "opt-ce92d434020f",
+      "explanationAr": "المعلومة المتاحة قد تكفي لاقتراح عام، ولا تكشف تفصيلًا شخصيًا غير متاح.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da02-m-07",
+      "correctOptionId": "opt-31232a43dff7",
+      "explanationAr": "المسؤولية البشرية تبقى رغم الاستفادة من الاقتراح.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    },
+    {
+      "itemId": "da02-m-08",
+      "correctOptionId": "opt-335aa8ecd582",
+      "explanationAr": "الثقة اللفظية والتكرار لا يثبتان الصحة؛ نراجع مصدرًا مناسبًا.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning"
+    }
+  ]
+}

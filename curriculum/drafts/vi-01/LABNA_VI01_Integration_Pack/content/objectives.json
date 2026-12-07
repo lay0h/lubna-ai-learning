@@ -1,0 +1,18 @@
+{
+  "status": "draft_for_educator_review",
+  "version": "1.0.0-draft.vi01.integration.1",
+  "objectives": [
+    {
+      "id": "digital_image",
+      "description_ar": "يفسر أن الصورة الرقمية تتكون من بكسلات لها قيم عددية"
+    },
+    {
+      "id": "rgb",
+      "description_ar": "يفسر ويطبق مزج الضوء الأحمر والأخضر والأزرق"
+    },
+    {
+      "id": "resolution",
+      "description_ar": "يربط أبعاد الصورة وعدد البكسلات بالتفاصيل الممكنة"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "LL-04",
+  "version": "1.1.0-draft.ll04.reply.1",
+  "title_ar": "كيف أرد عليك؟",
+  "track": "T10",
+  "steps": [
+    {
+      "id": "guess",
+      "title": "كمّل كلامي",
+      "dialogue": "أنا أبدأ الجملة وأنت كملها. تتوقع وش الكلمة الجاية؟"
+    },
+    {
+      "id": "counts",
+      "title": "كيف أختار الكلمة؟",
+      "dialogue": "تتذكر مكتبتنا؟ الأنماط اللي يتعلمها الذكاء الاصطناعي تساعده يتوقع الكلام الجاي."
+    },
+    {
+      "id": "generate",
+      "title": "شوف كيف يتكوّن ردي",
+      "dialogue": "خلنا نشوف كيف يتكوّن الرد جزء وراء جزء!"
+    },
+    {
+      "id": "assessment",
+      "title": "تحدي صغير",
+      "dialogue": "الحين عرفت كيف يتكوّن الرد. جاهز لتحدي صغير؟"
+    }
+  ],
+  "objectives": [
+    "next_word",
+    "frequency",
+    "context",
+    "limits"
+  ],
+  "independent_items_per_attempt": 3,
+  "status": "educator_review_required"
+}

@@ -1,0 +1,125 @@
+{
+  "status": "protected_draft",
+  "keys": [
+    {
+      "item_id": "vi01-f-01",
+      "correct_option_id": "vi01-f-01-o3",
+      "rationale_ar": "المربعات تمثل عناصر الصورة الرقمية."
+    },
+    {
+      "item_id": "vi01-f-02",
+      "correct_option_id": "vi01-f-02-o4",
+      "rationale_ar": "اختيار بكسل يكشف قيم لونه."
+    },
+    {
+      "item_id": "vi01-f-03",
+      "correct_option_id": "vi01-f-03-o1",
+      "rationale_ar": "ألوان الصورة الرقمية تمثل بقيم."
+    },
+    {
+      "item_id": "vi01-f-04",
+      "correct_option_id": "vi01-f-04-o3",
+      "rationale_ar": "التكبير يغير العرض لا قيم المصدر."
+    },
+    {
+      "item_id": "vi01-f-05",
+      "correct_option_id": "vi01-f-05-o1",
+      "rationale_ar": "مزج الضوء الأحمر والأخضر ينتج أصفر."
+    },
+    {
+      "item_id": "vi01-f-06",
+      "correct_option_id": "vi01-f-06-o3",
+      "rationale_ar": "الأخضر والأزرق معًا يظهران السماوي."
+    },
+    {
+      "item_id": "vi01-f-07",
+      "correct_option_id": "vi01-f-07-o4",
+      "rationale_ar": "انعدام القنوات الثلاث يعطي الأسود."
+    },
+    {
+      "item_id": "vi01-f-08",
+      "correct_option_id": "vi01-f-08-o4",
+      "rationale_ar": "RGB يستخدم ثلاث قنوات."
+    },
+    {
+      "item_id": "vi01-f-09",
+      "correct_option_id": "vi01-f-09-o1",
+      "rationale_ar": "٤ × ٤ = ١٦."
+    },
+    {
+      "item_id": "vi01-f-10",
+      "correct_option_id": "vi01-f-10-o3",
+      "rationale_ar": "النسخة الأعلى دقة من الأصل قد تظهر تفاصيل أكثر."
+    },
+    {
+      "item_id": "vi01-f-11",
+      "correct_option_id": "vi01-f-11-o4",
+      "rationale_ar": "التكبير وحده لا يعيد معلومات الأصل."
+    },
+    {
+      "item_id": "vi01-f-12",
+      "correct_option_id": "vi01-f-12-o1",
+      "rationale_ar": "تثبيت المصدر يساعد في المقارنة."
+    },
+    {
+      "item_id": "vi01-i-01",
+      "correct_option_id": "vi01-i-01-o1",
+      "rationale_ar": "البكسل عنصر صغير في الصورة."
+    },
+    {
+      "item_id": "vi01-i-02",
+      "correct_option_id": "vi01-i-02-o1",
+      "rationale_ar": "الصورة تدخل كبيانات رقمية."
+    },
+    {
+      "item_id": "vi01-i-03",
+      "correct_option_id": "vi01-i-03-o1",
+      "rationale_ar": "الصف والعمود يحددان موضع البكسل."
+    },
+    {
+      "item_id": "vi01-i-04",
+      "correct_option_id": "vi01-i-04-o2",
+      "rationale_ar": "التعرف على الأنماط لا يعني رؤية بشرية."
+    },
+    {
+      "item_id": "vi01-i-05",
+      "correct_option_id": "vi01-i-05-o3",
+      "rationale_ar": "الأحمر والأزرق ينتجان الأرجواني في مزج الضوء."
+    },
+    {
+      "item_id": "vi01-i-06",
+      "correct_option_id": "vi01-i-06-o2",
+      "rationale_ar": "أعلى قيم القنوات الثلاث تمثل الأبيض."
+    },
+    {
+      "item_id": "vi01-i-07",
+      "correct_option_id": "vi01-i-07-o4",
+      "rationale_ar": "مدى كل قناة هو صفر إلى ٢٥٥."
+    },
+    {
+      "item_id": "vi01-i-08",
+      "correct_option_id": "vi01-i-08-o1",
+      "rationale_ar": "تغيير قناة قد يغير اللون الناتج."
+    },
+    {
+      "item_id": "vi01-i-09",
+      "correct_option_id": "vi01-i-09-o4",
+      "rationale_ar": "٦ × ٣ = ١٨."
+    },
+    {
+      "item_id": "vi01-i-10",
+      "correct_option_id": "vi01-i-10-o2",
+      "rationale_ar": "١٦ × ١٦ فيها ٢٥٦ بكسل."
+    },
+    {
+      "item_id": "vi01-i-11",
+      "correct_option_id": "vi01-i-11-o2",
+      "rationale_ar": "رفع الأبعاد وحده لا يضمن استعادة التفاصيل."
+    },
+    {
+      "item_id": "vi01-i-12",
+      "correct_option_id": "vi01-i-12-o2",
+      "rationale_ar": "المصدر الثابت يعزل عامل الدقة."
+    }
+  ]
+}

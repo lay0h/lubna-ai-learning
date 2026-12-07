@@ -1,0 +1,2999 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "interestTagAliases": {
+    "art": "الرسم والتصميم",
+    "science": "العلوم والتجارب",
+    "nature": "الحيوانات والطبيعة",
+    "space": "الفضاء",
+    "robot": "الروبوتات",
+    "stories": "القصص",
+    "sports": "الرياضة",
+    "puzzles": "الألغاز"
+  },
+  "interestTagsNote": "Aliases inferred from DA-01 review slugs; Codex must map to actual onboarding enums.",
+  "planSize": 8,
+  "interestMatchMax": 4,
+  "items": [
+    {
+      "id": "da02-p-art-01",
+      "kind": "who-can",
+      "contextAr": "مرسم المدرسة",
+      "promptAr": "فرحت نورة بلوحتها لأنها رسمتها بعد محاولات كثيرة. أظهر برنامج الرسم نجومًا على الشاشة. مين عاش شعور الفرح؟",
+      "options": [
+        {
+          "id": "opt-dbeba8203105",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-02365802e435",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-0486ff076f75",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طفلة تبتسم ولوحة ونجوم على شاشة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-art-02",
+      "kind": "who-can",
+      "contextAr": "مرسم المدرسة",
+      "promptAr": "سالم رسم بيتًا من خياله. برنامج الرسم تعلّم من صور بيوت كثيرة عشان يميّز البيوت في الرسومات. مين تعلّم من بيانات التدريب؟",
+      "options": [
+        {
+          "id": "opt-820073568ec0",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-ee4120e01ce5",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-cf24b68d33eb",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ورقة رسم بجانب بطاقات أمثلة للبرنامج.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-art-03",
+      "kind": "who-can",
+      "contextAr": "مرسم المدرسة",
+      "promptAr": "تقترح المعلمة لونًا للوحة، ويقترح تطبيق الذكاء الاصطناعي لونًا ثانيًا. مين قدّم فكرة؟",
+      "options": [
+        {
+          "id": "opt-27e247d9ca0e",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-74185011fd5d",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-e9ec5df8f5ab",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعتا لون مختلفتان فوق اللوحة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-art-04",
+      "kind": "situation",
+      "contextAr": "مرسم المدرسة",
+      "promptAr": "قال تطبيق الرسم إن الصورة فيها شمس، لكنك تشوف قمرًا. وش يعني هذا؟",
+      "options": [
+        {
+          "id": "opt-28a143611a96",
+          "textAr": "القمر لازم يكون شمسًا"
+        },
+        {
+          "id": "opt-b89973e0f9c7",
+          "textAr": "كل صور التطبيق صحيحة"
+        },
+        {
+          "id": "opt-7b3119062bcc",
+          "textAr": "ممكن التطبيق يغلط"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "قمر في لوحة وبطاقة وصف غير مطابق.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-art-05",
+      "kind": "situation",
+      "contextAr": "مرسم المدرسة",
+      "promptAr": "اقترح التطبيق عنوانًا للوحة، لكن العنوان ما يناسب قصتك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-c13998a574d5",
+          "textAr": "أقبل العنوان لأنه من AI"
+        },
+        {
+          "id": "opt-4ca263a703d0",
+          "textAr": "أترك اللوحة بدون عنوان"
+        },
+        {
+          "id": "opt-255180e3fa05",
+          "textAr": "أختار عنوانًا يناسب لوحتي"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "ثلاث بطاقات عناوين وقلم بيد الطفل.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-art-06",
+      "kind": "situation",
+      "contextAr": "مرسم المدرسة",
+      "promptAr": "اخترت الرسم في ملف لَبِنة، واقترحت لك مثالًا عن الألوان. بعدها اقترحت مثالًا عن القطط رغم أنك ما اخترتها. وش نستنتج؟",
+      "options": [
+        {
+          "id": "opt-662cccc08513",
+          "textAr": "الاقتراح الثاني يثبت أنها تعرف أني أحب القطط"
+        },
+        {
+          "id": "opt-793c8c2530c6",
+          "textAr": "ممكن تستخدم اهتمام الرسم وتعرض أمثلة جديدة؛ ما نعرف أنها تعلمت اهتمامًا ثانيًا"
+        },
+        {
+          "id": "opt-a246d49f55f0",
+          "textAr": "لا يمكنها عرض شيء غير اللي اخترته"
+        }
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "scenarioGroup": "art",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "بطاقة الرسم، مثال ألوان ثم مثال قطط مع علامة سؤال.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-science-01",
+      "kind": "who-can",
+      "contextAr": "مختبر المدرسة",
+      "promptAr": "جرّب فهد خلط الماء والرمل وشاف النتيجة بنفسه. البرنامج قرأ وصف التجربة فقط. مين عاش التجربة بيده؟",
+      "options": [
+        {
+          "id": "opt-d49c48e85af0",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-6612e9a70c4d",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-62313bd72aad",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "يد طفل وكوب ماء ورمل مقابل وصف مكتوب.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-science-02",
+      "kind": "who-can",
+      "contextAr": "مختبر المدرسة",
+      "promptAr": "المعلمة تتابع تجربة وحدة. وبرنامج AI في هذا المشهد يراجع تسجيلات التجارب كلها مع بعض. مين استخدم الحاسوب عشان يفحص التسجيلات؟",
+      "options": [
+        {
+          "id": "opt-dd797958531f",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-d440bbf055bc",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-382af875d82f",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "شاشة تسجيلات متعددة ومعلمة أمام تجربة واحدة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-science-03",
+      "kind": "who-can",
+      "contextAr": "مختبر المدرسة",
+      "promptAr": "توقع زيد أن الثلج يذوب بعد خمس دقائق، وتوقع برنامج أنه يذوب بعد سبع. طلع التوقعان غلط. مين أخطأ؟",
+      "options": [
+        {
+          "id": "opt-d93cd8483ed7",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-43c61a87b888",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-358c28b2ebf5",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "مؤقت حقيقي وتوقعان مختلفان.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-science-04",
+      "kind": "situation",
+      "contextAr": "مختبر المدرسة",
+      "promptAr": "لَبِنة عرضت وجهًا متفاجئًا بعد تجربة. هل هذا يعني أنها شعرت بالمفاجأة مثلك؟",
+      "options": [
+        {
+          "id": "opt-0b8a49fea603",
+          "textAr": "نعم، كل شاشة لها مشاعر"
+        },
+        {
+          "id": "opt-50aad5978e35",
+          "textAr": "لا، هذا تعبير على الشاشة"
+        },
+        {
+          "id": "opt-17f1518196fa",
+          "textAr": "نعم، لأنها غيرت وجهها"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "وجه لَبِنة يتحول لتعبير مفاجأة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-science-05",
+      "kind": "situation",
+      "contextAr": "مختبر المدرسة",
+      "promptAr": "لم تخبر لَبِنة بدرجة حرارة الماء، ولا يصلها أي قياس. وش تقدر تعرف؟",
+      "options": [
+        {
+          "id": "opt-6cdef42d2893",
+          "textAr": "تعرف الرقم من أفكاري"
+        },
+        {
+          "id": "opt-8eeb8dd7a923",
+          "textAr": "تحتاج معلومة عشان تعرف درجة الحرارة"
+        },
+        {
+          "id": "opt-32a8212a847c",
+          "textAr": "تعرف كل قياسات المختبر دائمًا"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "ميزان حرارة بجانب شاشة لا تحتوي قياسًا.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-science-06",
+      "kind": "situation",
+      "contextAr": "مختبر المدرسة",
+      "promptAr": "اقترح البرنامج تجربتين للصف. وحدة سهلة لكن ما عندنا أدواتها، والثانية تناسب أدواتنا. كيف نستخدم اقتراحه؟",
+      "options": [
+        {
+          "id": "opt-30b3aafc8bec",
+          "textAr": "نختار التجربة الأولى لأنها أبسط في وصف البرنامج"
+        },
+        {
+          "id": "opt-06776154d9ae",
+          "textAr": "نختار الثانية فقط لأنها آخر اقتراح"
+        },
+        {
+          "id": "opt-3d7640403ec7",
+          "textAr": "المعلمة تراجع الأدوات وتختار تجربة آمنة تناسب الصف"
+        }
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "scenarioGroup": "science",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "بطاقتا تجربة وأدوات متوفرة مع معلمة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-nature-01",
+      "kind": "who-can",
+      "contextAr": "حديقة",
+      "promptAr": "كبرت نبتة ريم بعد ما اعتنت فيها. فرحت ريم، وعرض التطبيق كلمة مبروك. مين فرح فعلًا بنبتته؟",
+      "options": [
+        {
+          "id": "opt-92e05981485b",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-ad4671d13535",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-5ae3747d1d39",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طفلة ونبتة جديدة ورسالة تهنئة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-nature-02",
+      "kind": "who-can",
+      "contextAr": "حديقة",
+      "promptAr": "جود عرفت أسماء الطيور من جدتها. وبرنامج الصور تعلّم من صور طيور كثيرة وقت التدريب. مين تعلّم بطريقة تدريب البرنامج؟",
+      "options": [
+        {
+          "id": "opt-3ab6a453ae0e",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-24a4b12b8d52",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-af35c26dd809",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "جدة تشير لطائر وشاشة تعرض صورًا.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-nature-03",
+      "kind": "who-can",
+      "contextAr": "حديقة",
+      "promptAr": "يقترح والدك مكانًا لمراقبة الطيور، ويقترح برنامج مكانًا آخر من معلومات الطقس. مين قدر يقترح مكانًا؟",
+      "options": [
+        {
+          "id": "opt-0656ab6519a9",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-9688f8e54858",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-9e669854c546",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "خريطة حديقة وعلامتان.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-nature-04",
+      "kind": "situation",
+      "contextAr": "حديقة",
+      "promptAr": "قال التطبيق إن العصفور في الصورة حمامة. أنت تشوفه وتبغى تتأكد. وش أفضل خطوة؟",
+      "options": [
+        {
+          "id": "opt-d04b84d00906",
+          "textAr": "أغير اسم العصفور لأن التطبيق قال كذا"
+        },
+        {
+          "id": "opt-f9ab21c20276",
+          "textAr": "أراجع دليل الطيور أو أسأل شخصًا يعرفها"
+        },
+        {
+          "id": "opt-505f4c5cb7a5",
+          "textAr": "أصدق التطبيق بدون ما أشوف الصورة"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "صورة طائر وكتاب طيور.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-nature-05",
+      "kind": "situation",
+      "contextAr": "حديقة",
+      "promptAr": "برنامج يقترح وقت سقي النبتة. لاحظت أنت أن التربة ما زالت مبللة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-3d2e969a365e",
+          "textAr": "أسقيها مهما كانت حالتها"
+        },
+        {
+          "id": "opt-a5aa27613330",
+          "textAr": "أخلي البرنامج يتحمل مسؤولية النبتة"
+        },
+        {
+          "id": "opt-2fe08c0a3645",
+          "textAr": "أراعي حالة التربة وأراجع الاقتراح مع بالغ"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "تربة مبللة وبطاقة اقتراح.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-nature-06",
+      "kind": "situation",
+      "contextAr": "حديقة",
+      "promptAr": "قلت للَبِنة إنك تحب القطط، واقترحت اسم «لولو» لقطة في قصة. كيف تعرف إذا كان هذا اسم قطتك فعلًا؟",
+      "options": [
+        {
+          "id": "opt-dfe8167df102",
+          "textAr": "الاسم صحيح إذا صادف اسم قطتي"
+        },
+        {
+          "id": "opt-a3011f1f90a9",
+          "textAr": "كل اقتراح اسم يعني أنها بحثت عن قطتي"
+        },
+        {
+          "id": "opt-18a42495dcb2",
+          "textAr": "ما تعرف من الاقتراح وحده؛ الاسم يحتاج معلومة حقيقية متاحة"
+        }
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "scenarioGroup": "nature",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "بطاقة اهتمام قطط واسم مقترح وعلامة سؤال.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-space-01",
+      "kind": "who-can",
+      "contextAr": "نادي الفضاء",
+      "promptAr": "ساعد برنامج في اقتراح ترتيب عرض الفضاء. اختار الطلاب ترتيبًا، ووافق المعلم عليه. مين مسؤول عن قرار العرض؟",
+      "options": [
+        {
+          "id": "opt-4a235dcf953c",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-872711aebfc2",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-6ab10e38edd1",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طلاب ومعلم وبطاقات ترتيب.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-space-02",
+      "kind": "who-can",
+      "contextAr": "نادي الفضاء",
+      "promptAr": "طالب يقرأ تقريرًا عن السماء. وفي نفس الوقت برنامج AI يراجع مجموعة صور للسماء في الحاسوب. مين فحص مجموعة الصور في هذا المشهد؟",
+      "options": [
+        {
+          "id": "opt-6613ce97c937",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-f5af1776ea8f",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-ffa8dee89b93",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "شاشة صور سماء وتقرير واحد.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-space-03",
+      "kind": "who-can",
+      "contextAr": "نادي الفضاء",
+      "promptAr": "كتب طالب اسم كوكب غلط، وكتب البرنامج اسم كوكب آخر غلط في بطاقة ثانية. مين ممكن يغلط؟",
+      "options": [
+        {
+          "id": "opt-ab17ac5ea31c",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-c72be4fbbd64",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-151fe6610674",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقتا كوكب وعلامة مراجعة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-space-04",
+      "kind": "situation",
+      "contextAr": "نادي الفضاء",
+      "promptAr": "شاهدت صورة مذهلة للقمر وشعرت بالدهشة. قالت لَبِنة: يا سلام! وش الفرق؟",
+      "options": [
+        {
+          "id": "opt-79cb82bc94b3",
+          "textAr": "أنا شعرت بالدهشة ولَبِنة عبّرت بالكلام"
+        },
+        {
+          "id": "opt-167e93fd9922",
+          "textAr": "العبارة تثبت أنها تحس مثلي"
+        },
+        {
+          "id": "opt-8e48d8c11db2",
+          "textAr": "لَبِنة عاشت رحلتي بنفسها"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طفل أمام صورة قمر وفقاعة لَبِنة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-space-05",
+      "kind": "situation",
+      "contextAr": "نادي الفضاء",
+      "promptAr": "قرأت عن الكواكب وسألت معلمك. كيف تختلف طريقة برنامج تعلم من بيانات كثيرة؟",
+      "options": [
+        {
+          "id": "opt-9eed5a0af8c6",
+          "textAr": "أنا أتعلم بالقراءة والسؤال، والبرنامج يتعلم من بيانات التدريب"
+        },
+        {
+          "id": "opt-01315288aefc",
+          "textAr": "نحن نتعلم بنفس الطريقة تمامًا"
+        },
+        {
+          "id": "opt-05859761bde0",
+          "textAr": "البرنامج يروح للمدرسة مثلي"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "كتاب ومحادثة مع معلم وبطاقات تدريب.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-space-06",
+      "kind": "situation",
+      "contextAr": "نادي الفضاء",
+      "promptAr": "اخترت الفضاء، ثم قالت لَبِنة «يمكن يعجبك زحل». صادف أنه كوكبك المفضل. هل نعرف من هذا أنها كانت تعرف تفضيلك؟",
+      "options": [
+        {
+          "id": "opt-3a47fdf2370f",
+          "textAr": "نعم، لأنها أصابت مرة واحدة"
+        },
+        {
+          "id": "opt-28db6921f229",
+          "textAr": "نعم، اهتمام الفضاء يحدد الكوكب المفضل"
+        },
+        {
+          "id": "opt-44b210055d6b",
+          "textAr": "لا، ممكن يكون اقتراحًا صادف تفضيلي"
+        }
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "scenarioGroup": "space",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "بطاقة فضاء وعدة كواكب مع زحل مقترح.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-robot-01",
+      "kind": "who-can",
+      "contextAr": "ركن الروبوتات",
+      "promptAr": "انكسر جزء من روبوت خالد، فزعل عليه. الروبوت أظهر وجهًا حزينًا عند ظهور خطأ. مين شعر بالحزن؟",
+      "options": [
+        {
+          "id": "opt-6f5946dc2882",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-c3dab18a21bc",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-73247d66a7a8",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طفل وقطعة مفكوكة ورمز حزين.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-robot-02",
+      "kind": "who-can",
+      "contextAr": "ركن الروبوتات",
+      "promptAr": "هند تعلمت تركب المكعبات وهي تلعب مع صديقتها. وبرنامج تعلّم من صور كثيرة للقطع. مين تعلّم من البيانات وقت التدريب؟",
+      "options": [
+        {
+          "id": "opt-642e89b2ca11",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-112e1b4683b5",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-138f0a7d9cad",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "مكعبات وصور قطع على الشاشة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-robot-03",
+      "kind": "who-can",
+      "contextAr": "ركن الروبوتات",
+      "promptAr": "يرسم مهندس فكرة لروبوت جديد، ويقدم برنامج AI رسمًا مقترحًا آخر. مين قدّم تصميمًا؟",
+      "options": [
+        {
+          "id": "opt-b021b39908cb",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-21e6728c554e",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-4d4d4418cacf",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "تصميمان مختلفان لروبوت.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-robot-04",
+      "kind": "situation",
+      "contextAr": "ركن الروبوتات",
+      "promptAr": "روبوت يرمي الكرة في السلة أخطأ في الرمية. هل كونه يستخدم AI يمنع الخطأ؟",
+      "options": [
+        {
+          "id": "opt-13c8a5c88143",
+          "textAr": "نعم، الرمية لازم تكون صحيحة"
+        },
+        {
+          "id": "opt-a15ee8aa9766",
+          "textAr": "لا، ممكن يخطئ حتى في مهمته"
+        },
+        {
+          "id": "opt-883f9f3f0da3",
+          "textAr": "نعم، الخطأ مستحيل مع AI"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "كرة تقع بجانب السلة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-robot-05",
+      "kind": "situation",
+      "contextAr": "ركن الروبوتات",
+      "promptAr": "غيّرت لون لَبِنة في إعداداتك. إذا ظهر اللون الجديد، وش التفسير؟",
+      "options": [
+        {
+          "id": "opt-fe6e89cb7687",
+          "textAr": "لَبِنة تعلمت شخصيتي كاملة"
+        },
+        {
+          "id": "opt-56424cf1877b",
+          "textAr": "لَبِنة قرأت أفكاري"
+        },
+        {
+          "id": "opt-9950da11855f",
+          "textAr": "التطبيق استخدم اللون اللي اخترته"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "لوحة اختيار لون وروبوت يتغير لونه.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-robot-06",
+      "kind": "situation",
+      "contextAr": "ركن الروبوتات",
+      "promptAr": "اقترح النظام مسارًا للروبوت وهو فارغ. بعدها دخل ناس للمكان. هل يكفي أن المسار كان مناسبًا قبل قليل؟",
+      "options": [
+        {
+          "id": "opt-b22746c650c1",
+          "textAr": "نعم، إذا اقترحه النظام بسرعة"
+        },
+        {
+          "id": "opt-80cb04eb06cf",
+          "textAr": "لا، المشرف يراجع الوضع الجديد قبل التشغيل"
+        },
+        {
+          "id": "opt-1f665231b11b",
+          "textAr": "نعم، ما دام المسار نجح أول مرة"
+        }
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "scenarioGroup": "robot",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "مسار قبل وبعد دخول أشخاص ومشرف يوقف العرض.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-stories-01",
+      "kind": "who-can",
+      "contextAr": "مكتبة القصص",
+      "promptAr": "تأثرت مها بنهاية قصة. كتب البرنامج جملة حزينة عنها. مين شعر بالحزن عند قراءة القصة؟",
+      "options": [
+        {
+          "id": "opt-8dcee64e4191",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-32d9d1a8efeb",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-c3b28d9e664d",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "قارئة وكتاب وفقاعة نص.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-stories-02",
+      "kind": "who-can",
+      "contextAr": "مكتبة القصص",
+      "promptAr": "راشد تعلّم كلمة من أبوه. وبرنامج الكلام تدرب على نصوص كثيرة. مين تعلّم من نصوص التدريب؟",
+      "options": [
+        {
+          "id": "opt-b71a676074b5",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-2dc133751355",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-b449e6734e3c",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "أب وطفل وكتب رقمية.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-stories-03",
+      "kind": "who-can",
+      "contextAr": "مكتبة القصص",
+      "promptAr": "كتبت معلمتك بداية لقصة، واقترح برنامج بداية ثانية. مين قدر يكتب بداية؟",
+      "options": [
+        {
+          "id": "opt-e0640da385ab",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-b178a20aebd5",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-2b19d78c6460",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "ورقتان تحملان بداية مختلفة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-stories-04",
+      "kind": "situation",
+      "contextAr": "مكتبة القصص",
+      "promptAr": "قال برنامج إن بطل قصتك اسمه عمر، لكن اسمه في الكتاب ياسر. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-2f8a6f293f3a",
+          "textAr": "أغير الكتاب لأن البرنامج قال عمر"
+        },
+        {
+          "id": "opt-ebb8d3488ce7",
+          "textAr": "أراجع الكتاب وأصحح الاسم"
+        },
+        {
+          "id": "opt-ec60c226d5da",
+          "textAr": "أصدق كل كلام البرنامج"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "صفحة كتاب وبطاقة اسم مختلفة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-stories-05",
+      "kind": "situation",
+      "contextAr": "مكتبة القصص",
+      "promptAr": "لَبِنة اقترحت نهاية لقصة كتبتها. تبي نهاية ثانية. وش تختار؟",
+      "options": [
+        {
+          "id": "opt-6018b6dfce24",
+          "textAr": "أقبل كل ما تقترحه"
+        },
+        {
+          "id": "opt-c5a534700b95",
+          "textAr": "أوقف الكتابة لأن البرنامج كتب نهاية"
+        },
+        {
+          "id": "opt-412127cbf7d8",
+          "textAr": "أستخدم الفكرة إذا ناسبتني أو أكتب نهايتي"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقتا نهاية وقلم.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-stories-06",
+      "kind": "situation",
+      "contextAr": "مكتبة القصص",
+      "promptAr": "قلت للَبِنة إن بطل قصتك طائر. اقترحت طائرًا أزرق. بعد ما قلت لها إنه أخضر، غيرت كلامها. هل لازم تكون تدربت من جديد؟",
+      "options": [
+        {
+          "id": "opt-dbe360199f7b",
+          "textAr": "نعم، تغير اللون يثبت أن التدريب تغير"
+        },
+        {
+          "id": "opt-dad4e0003e38",
+          "textAr": "لا، ممكن استخدمت المعلومة الجديدة في الرد نفسه"
+        },
+        {
+          "id": "opt-fc33b920e851",
+          "textAr": "لا، لأنها كانت تعرف اللون من البداية"
+        }
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "scenarioGroup": "stories",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "فقاعتان بلونين وإشارة إلى المعلومة الجديدة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-sports-01",
+      "kind": "who-can",
+      "contextAr": "ملعب الحي",
+      "promptAr": "فاز فريق علي وفرح علي. عرض تطبيق النتائج احتفالًا متحركًا. مين عاش فرحة الفوز؟",
+      "options": [
+        {
+          "id": "opt-fff064c405d7",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-dd66239ba59b",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-339dc953973d",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طفل يرفع يديه وشاشة احتفال.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-sports-02",
+      "kind": "who-can",
+      "contextAr": "ملعب الحي",
+      "promptAr": "المدرب يتابع لقطة من المباراة. وفي مثالنا برنامج AI يفحص مجموعة لقطات على الحاسوب مرة وحدة. مين فحص اللقطات بهالطريقة؟",
+      "options": [
+        {
+          "id": "opt-117b8f838a1c",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-c5b6c986969a",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-630f58db0512",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "شاشة لقطات ومدرب يتابع واحدة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-sports-03",
+      "kind": "who-can",
+      "contextAr": "ملعب الحي",
+      "promptAr": "تعلمت سارة تمريرة من مدربتها. وتعلم برنامج من تسجيلات تدريبات سابقة. مين اكتسب طريقة جديدة، كل بطريقته؟",
+      "options": [
+        {
+          "id": "opt-7ca1f991c608",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-4ac0ff6868eb",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-1a1d7051f3f8",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "تمرين تمرير وبطاقات تسجيل.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-sports-04",
+      "kind": "situation",
+      "contextAr": "ملعب الحي",
+      "promptAr": "توقع تطبيق أن الفريق بيفوز، لكن المباراة انتهت بالتعادل. وش يدل هذا؟",
+      "options": [
+        {
+          "id": "opt-ed20ac5a2d0e",
+          "textAr": "المباراة لازم تعاد"
+        },
+        {
+          "id": "opt-8349e64db78d",
+          "textAr": "التوقع ممكن يكون غلط"
+        },
+        {
+          "id": "opt-217d629ad087",
+          "textAr": "التطبيق يعرف المستقبل دائمًا"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "لوحة توقع ولوحة نتيجة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-sports-05",
+      "kind": "situation",
+      "contextAr": "ملعب الحي",
+      "promptAr": "اخترت الرياضة في ملف لَبِنة. هل تعرف فريقك المفضل من هالاختيار وحده؟",
+      "options": [
+        {
+          "id": "opt-80895f3a2ebd",
+          "textAr": "لا، حب الرياضة ما يحدد فريقي"
+        },
+        {
+          "id": "opt-5688d03b4361",
+          "textAr": "نعم، كل الناس يحبون نفس الفريق"
+        },
+        {
+          "id": "opt-aca280072dc3",
+          "textAr": "نعم، تعرف فريقي من أفكاري"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقة رياضة وشارات فرق غير محددة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-sports-06",
+      "kind": "situation",
+      "contextAr": "ملعب الحي",
+      "promptAr": "اقترح برنامج تشكيلة بعد مراجعة نتائج قديمة. المدرب يعرف أن لاعبًا تعب اليوم. كيف يجمع بين الدليلين؟",
+      "options": [
+        {
+          "id": "opt-721b34268e79",
+          "textAr": "يتجاهل كل النتائج لأن البرنامج قد يخطئ"
+        },
+        {
+          "id": "opt-e6737281d8c5",
+          "textAr": "يستخدم النتائج ويأخذ حالة اللاعب الحالية في الحسبان"
+        },
+        {
+          "id": "opt-99daf2eed919",
+          "textAr": "يتجاهل تعب اللاعب لأن البيانات كثيرة"
+        }
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "scenarioGroup": "sports",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "بطاقة نتائج قديمة وبطاقة راحة اليوم.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-puzzles-01",
+      "kind": "who-can",
+      "contextAr": "ركن الألعاب",
+      "promptAr": "اقترح البرنامج طريقًا في المتاهة. اختار الطفل يجرب طريقًا ثانيًا بنفسه. مين أخذ قرار التجربة؟",
+      "options": [
+        {
+          "id": "opt-7f2f5b967039",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-8293916493ba",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-98ab586dec37",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "متاهة ومساران ويد تشير لمسار.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-puzzles-02",
+      "kind": "who-can",
+      "contextAr": "ركن الألعاب",
+      "promptAr": "ليان حلت لغز بعد ما شرحت لها صديقتها. وبرنامج تعلّم من أمثلة ألغاز كثيرة وقت التدريب. مين تعلّم بهالطريقة؟",
+      "options": [
+        {
+          "id": "opt-9d37575631b2",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-87591fa5a527",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-5c3353d2cfdd",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقة لغز وصديقة وبيانات تدريب.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-puzzles-03",
+      "kind": "who-can",
+      "contextAr": "ركن الألعاب",
+      "promptAr": "اختار طفل قطعة ما تناسب المكان، واقترح برنامج قطعة ثانية ما تناسبه. مين أخطأ؟",
+      "options": [
+        {
+          "id": "opt-36f5ddd62872",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-dc741ef7cdfd",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-030387c7f757",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "قطعتان بجانب فتحة مختلفة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-puzzles-04",
+      "kind": "situation",
+      "contextAr": "ركن الألعاب",
+      "promptAr": "برنامج اللعبة كتب «أنا متحمس!» عند بداية الجولة. وش نعرف من هالكلام؟",
+      "options": [
+        {
+          "id": "opt-98419c1bdf37",
+          "textAr": "يحس بكل شي أحسه"
+        },
+        {
+          "id": "opt-c09f04718d50",
+          "textAr": "يحس بالحماس مثل اللاعب"
+        },
+        {
+          "id": "opt-626859611c60",
+          "textAr": "يعرض كلامًا حماسيًا، مو دليل على شعوره"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعة نص مع زر بدء.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-puzzles-05",
+      "kind": "situation",
+      "contextAr": "ركن الألعاب",
+      "promptAr": "حل برنامج لغز ترتيب الأرقام بسرعة. هل يعني أنه أفضل منك في كل شيء؟",
+      "options": [
+        {
+          "id": "opt-036005364b22",
+          "textAr": "نعم، ما عاد أحتاج أفكر"
+        },
+        {
+          "id": "opt-0d568f98aa6a",
+          "textAr": "لا، السرعة في لغز واحد ما تقيس كل القدرات"
+        },
+        {
+          "id": "opt-35b794ee150d",
+          "textAr": "نعم، يفوز بكل مهمة"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "لغز أرقام وساعة ثم مهمة مختلفة بلا نتيجة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-puzzles-06",
+      "kind": "situation",
+      "contextAr": "ركن الألعاب",
+      "promptAr": "وصفت للبرنامج متاهة، ونسيت قاعدة الباب الأحمر. أعطاك حلًا صحيحًا في تجربة واحدة. هل يكفي عشان تقول إنه يعرف القاعدة؟",
+      "options": [
+        {
+          "id": "opt-7ca57211f347",
+          "textAr": "نعم، النجاح مرة يثبت أنه يعرف كل القواعد"
+        },
+        {
+          "id": "opt-ea71eab85800",
+          "textAr": "لا، كل حل يقدمه البرنامج لازم يكون غلط"
+        },
+        {
+          "id": "opt-ec883ec14936",
+          "textAr": "لا، لازم نختبر الحل مع القاعدة ونوضحها له"
+        }
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "scenarioGroup": "puzzles",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "متاهتان، قاعدة حمراء ونتيجة واحدة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-school-01",
+      "kind": "who-can",
+      "contextAr": "الفصل",
+      "promptAr": "تذكرت دانة أول يوم في المدرسة وشعرت بالسعادة. برنامج كتب وصفًا ليوم دراسي من كلامها. مين عاش الذكرى؟",
+      "options": [
+        {
+          "id": "opt-465cf99fda27",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-23e1956c0a12",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-2b8041b5df33",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-school",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "صورة ذكرى مدرسية وشاشة وصف.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-school-02",
+      "kind": "who-can",
+      "contextAr": "الفصل",
+      "promptAr": "المعلم يستمع لتسجيل واحد. وفي المشهد برنامج AI يحلل تسجيلات كثيرة مع بعض. مين استخدم الحاسوب عشان يحللها؟",
+      "options": [
+        {
+          "id": "opt-815f568aa8f8",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-5913daa3aa30",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-600645b13859",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-school",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "موجات صوتية وشخص يستمع.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-school-03",
+      "kind": "who-can",
+      "contextAr": "الفصل",
+      "promptAr": "أعطى طالب جوابًا غلط في سؤال، وأعطى برنامج جوابًا غلط في سؤال آخر. مين قد يخطئ؟",
+      "options": [
+        {
+          "id": "opt-3433cda5e5a2",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-58a1331ab806",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-ad7be5ec39f0",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-school",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "لوحتا إجابة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-school-04",
+      "kind": "situation",
+      "contextAr": "الفصل",
+      "promptAr": "تعلمت كلمة جديدة من شرح المعلم وكتبتها أكثر من مرة. هل يتعلم برنامج AI بالطريقة الإنسانية نفسها؟",
+      "options": [
+        {
+          "id": "opt-9f6ecf9e6ebf",
+          "textAr": "نعم، كل طريقة تعلم متطابقة"
+        },
+        {
+          "id": "opt-ffad1271a335",
+          "textAr": "نعم، يجلس في الصف مثلي"
+        },
+        {
+          "id": "opt-61fc5e1391b7",
+          "textAr": "لا، له طريقة حاسوبية مختلفة"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-school",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "دفتر وتمرين وبيانات على شاشة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-school-05",
+      "kind": "situation",
+      "contextAr": "الفصل",
+      "promptAr": "سألت لَبِنة عن واجبك، وما وصفت لها السؤال. وش المفروض تسوي؟",
+      "options": [
+        {
+          "id": "opt-eaffea7913ec",
+          "textAr": "تخمن واجبي من أفكاري"
+        },
+        {
+          "id": "opt-f045217482c0",
+          "textAr": "تطلب مني السؤال أو توضح أنها ما تعرفه"
+        },
+        {
+          "id": "opt-60a7e117a0cb",
+          "textAr": "تقول إنها تعرف كل واجباتي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-school",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "دفتر مغلق وفقاعة سؤال.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-school-06",
+      "kind": "situation",
+      "contextAr": "الفصل",
+      "promptAr": "اقترحت لَبِنة خطة بناءً على موعد اختبار قديم. أخبرها المعلم بموعد جديد. كيف نستخدم الاقتراح؟",
+      "options": [
+        {
+          "id": "opt-0933fa65472d",
+          "textAr": "نراجع الموعد الجديد ونعدل الخطة اللي نقدر ننفذها"
+        },
+        {
+          "id": "opt-7b9542620d4d",
+          "textAr": "نرفض كل الخطط لأن الموعد تغير"
+        },
+        {
+          "id": "opt-ff64e3ebe6e5",
+          "textAr": "نلتزم بالخطة القديمة لأنها مفصلة"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-school",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "تقويم بموعدين وخطة قابلة للتعديل.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-home-01",
+      "kind": "who-can",
+      "contextAr": "البيت",
+      "promptAr": "تعلمت طفلة ترتيب سريرها مع أمها وجربت بنفسها. برنامج شاهد وصفًا نصيًا للطريقة. مين اكتسب خبرة فعلية بترتيب السرير؟",
+      "options": [
+        {
+          "id": "opt-f8d5c75090a2",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-10da3d4669af",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-9a88b0cef05c",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-home",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "سرير ويد طفلة وتعليمات مكتوبة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-home-02",
+      "kind": "who-can",
+      "contextAr": "البيت",
+      "promptAr": "برنامج AI يحول تسجيلًا طويلًا إلى كلمات مكتوبة. والأب يقرأ الكلام بعد ما يظهر. مين حوّل الصوت إلى كتابة في المشهد؟",
+      "options": [
+        {
+          "id": "opt-8364331779fb",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-43bb433c1f1e",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-c5cb9c8d3827",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-home",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "موجة صوتية ونص ظاهر.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-home-03",
+      "kind": "who-can",
+      "contextAr": "البيت",
+      "promptAr": "قالت أختك «مبروك»، وظهرت نفس العبارة من لَبِنة. مين قدر يستخدم كلامًا لطيفًا؟",
+      "options": [
+        {
+          "id": "opt-4660c29449f0",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-75a2aa8e7449",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-1e1d37b73ec6",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-home",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "فقاعتا تهنئة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-home-04",
+      "kind": "situation",
+      "contextAr": "البيت",
+      "promptAr": "قال برنامج إن علبة الحليب على الطاولة، لكنك تشوفها في الثلاجة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-746a9eccacde",
+          "textAr": "أصدق الوصف بدون تحقق"
+        },
+        {
+          "id": "opt-184d87d830ac",
+          "textAr": "أنقل الحليب لأن البرنامج قال كذا"
+        },
+        {
+          "id": "opt-e4f4b76bbe3c",
+          "textAr": "أعتمد على المكان اللي تأكدت منه"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-home",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طاولة فارغة وثلاجة فيها علبة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-home-05",
+      "kind": "situation",
+      "contextAr": "البيت",
+      "promptAr": "اقترح برنامج ترتيب ألعابك. أختك تحتاج مكانًا لألعابها أيضًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-cbf10dd48785",
+          "textAr": "أقول لها إن AI قرر وانتهى"
+        },
+        {
+          "id": "opt-9fd39a7326f6",
+          "textAr": "نتفق على ترتيب يناسبنا ونستخدم الاقتراح إذا أفادنا"
+        },
+        {
+          "id": "opt-cdd83dc06574",
+          "textAr": "أطبق الاقتراح بدون ما أسألها"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-home",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "رف ألعاب لطفلين.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-home-06",
+      "kind": "situation",
+      "contextAr": "البيت",
+      "promptAr": "وصفت للَبِنة غرفتك بأنها صغيرة. اقترحت رفًا يناسب غرفتك وقالت «أظن اللون أخضر». كيف تتعامل مع الكلام؟",
+      "options": [
+        {
+          "id": "opt-9ebecde6de57",
+          "textAr": "أستفيد من فكرة الرف إذا ناسبتني، وأتأكد من اللون بنفسي"
+        },
+        {
+          "id": "opt-3e64ab6b8bed",
+          "textAr": "أعتبر كل التفاصيل صحيحة لأن الرف مناسب"
+        },
+        {
+          "id": "opt-c6c71a9d6f2b",
+          "textAr": "أرفض كل الأفكار إذا كان اللون غير صحيح"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-home",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "advanced",
+      "visualDirectionAr": "بطاقة حجم، اقتراح رف، ولون غير مؤكد.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-shopping-01",
+      "kind": "who-can",
+      "contextAr": "السوق",
+      "promptAr": "اختار طفل هدية لأخته وشعر بالفرح وهو يعطيها إياها. تطبيق عرض قلبًا بجانب الهدية. مين عاش الشعور؟",
+      "options": [
+        {
+          "id": "opt-a07e5c10f244",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-e79cb25da3dc",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-aa0d13e83231",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-shopping",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "هدية وقلب على شاشة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-shopping-02",
+      "kind": "who-can",
+      "contextAr": "السوق",
+      "promptAr": "هدى تعلّمت أسماء الفواكه في السوق. وبرنامج تعلّم يميّز الفواكه من صور كثيرة وقت التدريب. مين تعلّم من صور التدريب؟",
+      "options": [
+        {
+          "id": "opt-2bebf7f29995",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-1f75954d7f11",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-9aa13cceffbc",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-shopping",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "سلة فواكه وبطاقات صور.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-shopping-03",
+      "kind": "who-can",
+      "contextAr": "السوق",
+      "promptAr": "يقترح بائع هدية، ويقترح برنامج هدية مختلفة. مين قدّم اقتراحًا؟",
+      "options": [
+        {
+          "id": "opt-04ffef6c8c43",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-f134abda4df2",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-b75fd3419c35",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-shopping",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "هدية من البائع وهدية على شاشة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-shopping-04",
+      "kind": "situation",
+      "contextAr": "السوق",
+      "promptAr": "اقترح التطبيق أن سلعة متوفرة، لكن العامل قال إنها نفدت. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-16a4f0db3941",
+          "textAr": "أعتبر التطبيق ما يغلط"
+        },
+        {
+          "id": "opt-e976f26bda60",
+          "textAr": "أتأكد من توفرها الفعلي"
+        },
+        {
+          "id": "opt-01ab8fbceb42",
+          "textAr": "أطلب من العامل تغيير كلامه"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-shopping",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "رف فارغ وبطاقة توفر.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-shopping-05",
+      "kind": "situation",
+      "contextAr": "السوق",
+      "promptAr": "لَبِنة تعرف أنك اخترت مثال السوق. هل تعرف الأشياء اللي اشتريتها أمس إذا ما شاركتها؟",
+      "options": [
+        {
+          "id": "opt-d4777ad273ed",
+          "textAr": "نعم، تعرفها من صوتي فقط"
+        },
+        {
+          "id": "opt-b2bdafbb1f12",
+          "textAr": "نعم، تعرف كل مشترياتي"
+        },
+        {
+          "id": "opt-0b647f3a84f4",
+          "textAr": "لا، اختيار المثال ما يكشف مشترياتي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-shopping",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقة سوق وكيس مشتريات مغلق.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-shopping-06",
+      "kind": "situation",
+      "contextAr": "السوق",
+      "promptAr": "اقترح تطبيق هدية أغلى من الميزانية اللي حددها أهلك. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-be239c4d68cf",
+          "textAr": "أتجاهل الميزانية"
+        },
+        {
+          "id": "opt-275de5790a1e",
+          "textAr": "أراجع السعر وأختار مع أهلي هدية مناسبة"
+        },
+        {
+          "id": "opt-d92e0387fdf0",
+          "textAr": "أشتريها لأن التطبيق اختارها"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-shopping",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقتا سعر وميزانية رمزية.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-library-01",
+      "kind": "who-can",
+      "contextAr": "مكتبة المدرسة",
+      "promptAr": "اقترح برنامج كتبًا للطلاب، واختار المعلم كتابًا يناسب الدرس. مين اتخذ قرار الكتاب؟",
+      "options": [
+        {
+          "id": "opt-c28745768188",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-0efcb64a3e2a",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-50bb6e05eb9c",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-library",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "معلم وبطاقات كتب.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-library-02",
+      "kind": "who-can",
+      "contextAr": "مكتبة المدرسة",
+      "promptAr": "في المكتبة برنامج AI يكتب ملخصات لكتب كثيرة. والطالب يقرأ ملخصًا واحدًا منها. مين كتب الملخصات بالحاسوب؟",
+      "options": [
+        {
+          "id": "opt-15e143df6d99",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-713fa4cbcea6",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-b5af2f99a46a",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-library",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "كتب رقمية وملخصات.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-library-03",
+      "kind": "who-can",
+      "contextAr": "مكتبة المدرسة",
+      "promptAr": "أخطأت طالبة في اسم مؤلف، وأخطأ تطبيق في اسم مؤلف آخر. مين ممكن يخطئ؟",
+      "options": [
+        {
+          "id": "opt-32d7ed7ec1ae",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-5613b2a13e46",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-c87deda1d29b",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-library",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "غلافا كتاب وبطاقتا اسم.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-library-04",
+      "kind": "situation",
+      "contextAr": "مكتبة المدرسة",
+      "promptAr": "كتب برنامج «أحب هذا الكتاب» في مراجعة. هل العبارة تثبت أنه يحب الكتب مثل البشر؟",
+      "options": [
+        {
+          "id": "opt-2e74bcecc5ee",
+          "textAr": "لا، يقدر يولّد كلامًا عن الحب بدون تجربة بشرية"
+        },
+        {
+          "id": "opt-e492ea60ae70",
+          "textAr": "نعم، كل برنامج يقرأ الكتب يشعر"
+        },
+        {
+          "id": "opt-c567840c65fa",
+          "textAr": "نعم، العبارة تثبت أنه يشعر"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-library",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقة مراجعة ووجه قارئ.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-library-05",
+      "kind": "situation",
+      "contextAr": "مكتبة المدرسة",
+      "promptAr": "تعلّمت معنى كلمة بسؤال أمين المكتبة. هل البرنامج بالضرورة يغيّر طريقة عمله كل ما سألته عن كلمة؟",
+      "options": [
+        {
+          "id": "opt-6d41ab61a8ee",
+          "textAr": "نعم، لأنه يسمع مثل الإنسان"
+        },
+        {
+          "id": "opt-5f07c9c6effe",
+          "textAr": "نعم، كل سؤال يعيد تدريبه فورًا"
+        },
+        {
+          "id": "opt-f27b5b1ce41b",
+          "textAr": "لا، ممكن يرد بالطريقة اللي تدرب عليها من قبل"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-library",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "فقاعة سؤال وسجل إصدار ثابت.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-library-06",
+      "kind": "situation",
+      "contextAr": "مكتبة المدرسة",
+      "promptAr": "قلت للَبِنة عنوان كتاب فقط. طلبت منها معرفة الصفحة اللي توقفت عندها. وش تحتاج؟",
+      "options": [
+        {
+          "id": "opt-835104c24e5c",
+          "textAr": "تعرف مكان إصبعي بدون معلومات"
+        },
+        {
+          "id": "opt-b60daa3f11f1",
+          "textAr": "تحتاج رقم الصفحة أو معلومة متاحة عنها"
+        },
+        {
+          "id": "opt-25dd04390ba7",
+          "textAr": "تعرف الصفحة من العنوان وحده"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-library",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "غلاف كتاب وفاصل بلا رقم.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-travel-01",
+      "kind": "who-can",
+      "contextAr": "رحلة",
+      "promptAr": "اشتاق طفل لأهله في رحلة قصيرة. كتب التطبيق «أشتاق لك» في رسالة جاهزة. مين عاش الاشتياق؟",
+      "options": [
+        {
+          "id": "opt-18113021e8ea",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-e0e2adcf2faa",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-574b21ae80b3",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-travel",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "حقيبة رحلة وفقاعة رسالة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-travel-02",
+      "kind": "who-can",
+      "contextAr": "رحلة",
+      "promptAr": "برنامج AI يقترح عدة طرق من بيانات الخريطة. والوالد يراجع طريقًا منها. مين طلع الاقتراحات من البيانات في هالمشهد؟",
+      "options": [
+        {
+          "id": "opt-b79a84320add",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-e527b279d817",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-26da1f2f0d0d",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-travel",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "خريطة بمسارات ووالد يراجعها.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-travel-03",
+      "kind": "who-can",
+      "contextAr": "رحلة",
+      "promptAr": "تعلمت عائلة طريقة ترتيب الحقائب بعد رحلاتها. وتعلم برنامج من أمثلة حقائب مرتبة. مين اكتسب طريقة من تجارب أو أمثلة؟",
+      "options": [
+        {
+          "id": "opt-057dedf3d62d",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-2f380da03da5",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-a0d43a4e19d2",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-travel",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "حقائب وبطاقات صور.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-travel-04",
+      "kind": "situation",
+      "contextAr": "رحلة",
+      "promptAr": "اقترح برنامج موعدًا لوصول الحافلة، لكن الوقت تأخر. وش نفهم؟",
+      "options": [
+        {
+          "id": "opt-e078420741d9",
+          "textAr": "وقت الوصول كان تقديرًا ممكن يغلط"
+        },
+        {
+          "id": "opt-cfc7cb65771b",
+          "textAr": "الحافلة غلطت لأن التطبيق قال كذا"
+        },
+        {
+          "id": "opt-3d212b0896ba",
+          "textAr": "البرنامج يعرف الوقت بالضبط دائمًا"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-travel",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "ساعتان ومحطة حافلة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-travel-05",
+      "kind": "situation",
+      "contextAr": "رحلة",
+      "promptAr": "قلت للَبِنة إن عندك رحلة، وما ذكرت وجهتها. وش أفضل رد منها إذا سألتها وين بروح؟",
+      "options": [
+        {
+          "id": "opt-98df93a3e344",
+          "textAr": "أعرف وجهتك مهما كانت"
+        },
+        {
+          "id": "opt-047560afa16a",
+          "textAr": "أقدر أقرأ خطتك من رأسك"
+        },
+        {
+          "id": "opt-e6bf1a28c377",
+          "textAr": "ما أعرف الوجهة إلى أن تخبرني"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-travel",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "حقيبة وعلامة استفهام على الخريطة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-travel-06",
+      "kind": "situation",
+      "contextAr": "رحلة",
+      "promptAr": "اقترح تطبيق مكانًا للزيارة، لكن أهلك عرفوا أنه مغلق اليوم. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-01379ba53c8c",
+          "textAr": "نختار مكانًا مفتوحًا بعد التحقق"
+        },
+        {
+          "id": "opt-7523a6cd1990",
+          "textAr": "نروح له لأن AI اختاره"
+        },
+        {
+          "id": "opt-565305cffe9c",
+          "textAr": "نلغي دور الأهل في القرار"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-travel",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "باب مغلق وبطاقة اقتراح.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-food-01",
+      "kind": "who-can",
+      "contextAr": "المطبخ",
+      "promptAr": "تذوق طفل أكلة يحبها وفرح. كتب برنامج وصفًا للأكلة من وصفة. مين عاش تجربة التذوق؟",
+      "options": [
+        {
+          "id": "opt-9dd45afd6589",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-b9938f97eb27",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-b2b62c512af4",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-food",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طبق وطفل وبطاقة وصفة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-food-02",
+      "kind": "who-can",
+      "contextAr": "المطبخ",
+      "promptAr": "طفلة تعلمت تزيّن طبق مع جدتها. وبرنامج الصور تعلّم من صور أطباق كثيرة وقت التدريب. مين تعلّم من الصور بهالطريقة؟",
+      "options": [
+        {
+          "id": "opt-4539bf05ac75",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-dd8451b371ac",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-e957c0247a58",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-food",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "جدة وطفلة وصور أطباق.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-food-03",
+      "kind": "who-can",
+      "contextAr": "المطبخ",
+      "promptAr": "يقترح الأب طبقًا للعشاء، ويقترح برنامج طبقًا آخر. مين قدّم اقتراحًا؟",
+      "options": [
+        {
+          "id": "opt-8501b957bd20",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-d60f9ab3d7c6",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-016779eb2591",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-food",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "طبق مقترح من كل طرف.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-food-04",
+      "kind": "situation",
+      "contextAr": "المطبخ",
+      "promptAr": "قال برنامج إن كوب العصير على الطاولة، لكنك تشوفه على رف المطبخ. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-1a246a4d4f78",
+          "textAr": "أعتمد على المكان اللي تأكدت منه"
+        },
+        {
+          "id": "opt-ee91b6534fb4",
+          "textAr": "أعتبر الكوب على الطاولة لأن البرنامج قال كذا"
+        },
+        {
+          "id": "opt-be10c29b6d68",
+          "textAr": "أصدق الوصف بدون ما أشوف المكان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-food",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "طاولة فارغة ورف فيه كوب.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-food-05",
+      "kind": "situation",
+      "contextAr": "المطبخ",
+      "promptAr": "قلت للَبِنة إنك تبي فكرة فطور، وما قلت وش عندكم بالثلاجة. وش الفرق بين اقتراحها ومعرفة الموجود؟",
+      "options": [
+        {
+          "id": "opt-acd72a3e6735",
+          "textAr": "اقتراحها يثبت أنها شافت الثلاجة"
+        },
+        {
+          "id": "opt-1db613ee8ba3",
+          "textAr": "ممكن تقترح فكرة، لكنها ما تعرف الموجود من السؤال وحده"
+        },
+        {
+          "id": "opt-6551ff57be86",
+          "textAr": "تعرف كل مكونات البيت"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-food",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقة فطور وثلاجة مغلقة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-food-06",
+      "kind": "situation",
+      "contextAr": "المطبخ",
+      "promptAr": "اقترح برنامج فكرة للعشاء، لكن الأسرة ما عندها بعض المكونات. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-bb94e066211d",
+          "textAr": "نترك البرنامج يختار من غير ما نراجع"
+        },
+        {
+          "id": "opt-ac7585158d1f",
+          "textAr": "نتبع الاقتراح حتى لو ما عندنا المكونات"
+        },
+        {
+          "id": "opt-b81f97b456b7",
+          "textAr": "نعدل الفكرة مع الأسرة حسب المكونات اللي عندنا"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-food",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقة وجبة وقائمة مكونات قصيرة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-community-01",
+      "kind": "who-can",
+      "contextAr": "نشاط الحي",
+      "promptAr": "اقترح برنامج أفكارًا لفعالية الحي. اختار المنظمون فكرة بعد سؤال السكان. مين يتحمل مسؤولية القرار؟",
+      "options": [
+        {
+          "id": "opt-c47bd829545b",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-cb5599c45ceb",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-97a6a5442a8a",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-community",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "مجموعة تناقش بطاقات أفكار.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-community-02",
+      "kind": "who-can",
+      "contextAr": "نشاط الحي",
+      "promptAr": "في فعالية الحي متطوع يقرأ رسالة. وبرنامج AI يجمع موضوعات رسائل كثيرة بالحاسوب. مين جمع الموضوعات في المشهد؟",
+      "options": [
+        {
+          "id": "opt-6b7307ef9d6a",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-d4e212df0635",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-162ff7717b1a",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-community",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "صندوق رسائل وشاشة موضوعات.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-community-03",
+      "kind": "who-can",
+      "contextAr": "نشاط الحي",
+      "promptAr": "أخطأ متطوع في موعد، وأخطأ برنامج في موعد مختلف. مين ممكن يعطي وقتًا غلط؟",
+      "options": [
+        {
+          "id": "opt-5e27a28225fa",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-58dfab2854fc",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-95f315ac2e32",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-community",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "بطاقتا موعد وجدول.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-community-04",
+      "kind": "situation",
+      "contextAr": "نشاط الحي",
+      "promptAr": "عرض برنامج عبارة «أنا فخور بك» بعد تسجيل مشاركة. وش نعرف؟",
+      "options": [
+        {
+          "id": "opt-9aff90ef1e4f",
+          "textAr": "هو يحس بالفخر مثل أسرتي"
+        },
+        {
+          "id": "opt-4f7d28ac4552",
+          "textAr": "كل تشجيع يعني وجود شعور"
+        },
+        {
+          "id": "opt-7e41742e9a80",
+          "textAr": "البرنامج يقدم تشجيعًا، مو دليل أنه يشعر بالفخر"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-community",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "فقاعة تشجيع وشهادة مشاركة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-community-05",
+      "kind": "situation",
+      "contextAr": "نشاط الحي",
+      "promptAr": "تعلم متطوع تنظيم الصفوف من زميله. استخدم برنامج بيانات سابقة لاقتراح ترتيب. هل التعلم عندهما متطابق؟",
+      "options": [
+        {
+          "id": "opt-725da4d8fe30",
+          "textAr": "نعم، البرنامج عاش نفس اليوم"
+        },
+        {
+          "id": "opt-3823454450c0",
+          "textAr": "لا، لكل واحد طريقة مختلفة"
+        },
+        {
+          "id": "opt-462a774883e6",
+          "textAr": "نعم، المتطوع نموذج حاسوبي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-community",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "متطوعان وشاشة ترتيب.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-community-06",
+      "kind": "situation",
+      "contextAr": "نشاط الحي",
+      "promptAr": "لَبِنة تعرف أنك اخترت نشاطًا في الدرس. هل تعرف أنك حضرت فعالية الحي فعلًا إذا ما شاركت ذلك؟",
+      "options": [
+        {
+          "id": "opt-ba89f899f6d8",
+          "textAr": "نعم، تعرف كل الأماكن اللي رحت لها"
+        },
+        {
+          "id": "opt-7f6e4ca9de4d",
+          "textAr": "لا، اختيار نشاط في الدرس مو دليل على حضوري"
+        },
+        {
+          "id": "opt-5e4fb74a8dc8",
+          "textAr": "نعم، تقرأ ذكرياتي"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-community",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "بطاقة نشاط وتذكرة غير محددة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-games-01",
+      "kind": "who-can",
+      "contextAr": "وقت اللعب",
+      "promptAr": "فرح طفل بعدما أكمل بناء مدينة في اللعبة. أظهر البرنامج تصفيقًا متحركًا. مين عاش فرحة الإنجاز؟",
+      "options": [
+        {
+          "id": "opt-b9c35063db19",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-324d737563f0",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-764721551656",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-games",
+      "conceptIds": [
+        "emotion"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "مدينة مكعبات وتصفيق شاشة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-games-02",
+      "kind": "who-can",
+      "contextAr": "وقت اللعب",
+      "promptAr": "طفلة تعلّمت قاعدة لعبة من صديقتها. وبرنامج تعلّم من أمثلة جولات كثيرة وقت التدريب. مين تعلّم من أمثلة التدريب؟",
+      "options": [
+        {
+          "id": "opt-f3a228c6cb1b",
+          "textAr": "الاثنين"
+        },
+        {
+          "id": "opt-3d012fd02bb5",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-3b567e693c7a",
+          "textAr": "الإنسان"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-games",
+      "conceptIds": [
+        "learn"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "لوحة لعبة وبطاقات جولات.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-games-03",
+      "kind": "who-can",
+      "contextAr": "وقت اللعب",
+      "promptAr": "اقترح طفل خطة لبناء جسر في اللعبة، واقترح برنامج خطة ثانية. مين أعطى خطة؟",
+      "options": [
+        {
+          "id": "opt-2daf8e8a6f66",
+          "textAr": "الإنسان"
+        },
+        {
+          "id": "opt-63ae8a07ad5c",
+          "textAr": "برنامج الذكاء الاصطناعي"
+        },
+        {
+          "id": "opt-d76ec007c458",
+          "textAr": "الاثنين"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-games",
+      "conceptIds": [
+        "capability"
+      ],
+      "difficulty": "introductory",
+      "visualDirectionAr": "جسران مقترحان.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-games-04",
+      "kind": "situation",
+      "contextAr": "وقت اللعب",
+      "promptAr": "قال برنامج إن جسر اللعبة جاهز، لكن إحدى القطع ناقصة. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-a8ce59b24d1b",
+          "textAr": "أفحص الجسر وأكمل القطعة"
+        },
+        {
+          "id": "opt-c5808ee34507",
+          "textAr": "أعتبره جاهزًا مهما شفت"
+        },
+        {
+          "id": "opt-5712fc98aef8",
+          "textAr": "أحذف القطع لأن البرنامج قال جاهز"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-games",
+      "conceptIds": [
+        "error"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "جسر بفراغ وقطعة جانبية.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-games-05",
+      "kind": "situation",
+      "contextAr": "وقت اللعب",
+      "promptAr": "اقترح برنامج حركة في لعبتك الجماعية، لكنك تبي تتفق مع فريقك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-201451f2b695",
+          "textAr": "أنفذها بدون ما أسمع أحد"
+        },
+        {
+          "id": "opt-f82950fab320",
+          "textAr": "أشارك الاقتراح ونتخذ القرار سوا"
+        },
+        {
+          "id": "opt-90d920a81e3f",
+          "textAr": "أقول إن البرنامج هو القائد دائمًا"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-games",
+      "conceptIds": [
+        "agency"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "فريق أمام خريطة لعبة.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    },
+    {
+      "id": "da02-p-daily-games-06",
+      "kind": "situation",
+      "contextAr": "وقت اللعب",
+      "promptAr": "كتبت للَبِنة «ساعديني في اللعبة»، وما قلت لها اسم اللعبة. وش أفضل رد؟",
+      "options": [
+        {
+          "id": "opt-99ec6a40e161",
+          "textAr": "تسألني أي لعبة أقصد"
+        },
+        {
+          "id": "opt-9ed671adf978",
+          "textAr": "تقول إنها تعرف كل ألعابي"
+        },
+        {
+          "id": "opt-2e61ade7f4b6",
+          "textAr": "تدعي أنها تشوف شاشتي دائمًا"
+        }
+      ],
+      "interestTags": [],
+      "scenarioGroup": "daily-games",
+      "conceptIds": [
+        "context"
+      ],
+      "difficulty": "intermediate",
+      "visualDirectionAr": "ثلاث ألعاب وفقاعة سؤال.",
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review",
+      "visualPhasePolicy": "show_neutral_scenario_before_attempt; reveal_feedback_or_answer_annotations_only_after_authorized_submission"
+    }
+  ]
+}

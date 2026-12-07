@@ -1,0 +1,2027 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "items": [
+    {
+      "itemId": "da03-p-art-01",
+      "correctOptionId": "opt-87a56f1a26d7",
+      "explanationAr": "البرنامج يحتاج الرسم، مو رقم الجوال.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "البرنامج يحتاج الرسم، مو رقم الجوال. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-78ace208b68c",
+        "opt-bbca7be363ed"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-art-02",
+      "correctOptionId": "opt-6d0fe4d115f7",
+      "explanationAr": "الاقتراح يساعدك، واللوحة تعبر عن فكرتك.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "الاقتراح يساعدك، واللوحة تعبر عن فكرتك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3593d33b160c",
+        "opt-3decb1d0c909"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-art-03",
+      "correctOptionId": "opt-daa4d391f866",
+      "explanationAr": "الصدق يوضح للناس كيف صنعت الصورة.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "الصدق يوضح للناس كيف صنعت الصورة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-87ba2ff77579",
+        "opt-2d3d6714b1d0"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-art-04",
+      "correctOptionId": "opt-ef1076cd21f2",
+      "explanationAr": "طلب إخفاء المحادثة علامة تستدعي مساعدة شخص موثوق.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "طلب إخفاء المحادثة علامة تستدعي مساعدة شخص موثوق. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-22b776713529",
+        "opt-202e374c83e6"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-art-05",
+      "correctOptionId": "opt-96118c7d5345",
+      "explanationAr": "الإذن بالتصوير مو إذن تلقائي برفع صورتها للتطبيق.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "الإذن بالتصوير مو إذن تلقائي برفع صورتها للتطبيق. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4d0d0a68aec7",
+        "opt-7101245e4cfd"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-art-06",
+      "correctOptionId": "opt-e5c6cd5f3df1",
+      "explanationAr": "اتبع قواعد المسابقة وخلك صاحب العمل.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "اتبع قواعد المسابقة وخلك صاحب العمل. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5e2bad358e07",
+        "opt-7c08756b0db2"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-science-01",
+      "correctOptionId": "opt-8f2ac16ff02c",
+      "explanationAr": "المعلومة المطلوبة هي شكل النبتة فقط.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "المعلومة المطلوبة هي شكل النبتة فقط. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-e73b5b3f5f64",
+        "opt-fdc0bc4e53c8"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-science-02",
+      "correctOptionId": "opt-41c802464e29",
+      "explanationAr": "التوقع بداية، وتجربتك تساعدك تفهم.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "التوقع بداية، وتجربتك تساعدك تفهم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-2608db2485b9",
+        "opt-0dc850ec7db0"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-science-03",
+      "correctOptionId": "opt-04610a2648c0",
+      "explanationAr": "لا تقدم صورة خيالية على أنها حدث حقيقي.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "لا تقدم صورة خيالية على أنها حدث حقيقي. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-7603a4bff377",
+        "opt-74a96c1a6a7a"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-science-04",
+      "correctOptionId": "opt-c452c09c46d7",
+      "explanationAr": "التجارب تحتاج إشرافًا مناسبًا إذا ما عرفنا سلامتها.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "التجارب تحتاج إشرافًا مناسبًا إذا ما عرفنا سلامتها. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-7df9ee1e2764",
+        "opt-71b3ccbf7405"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-science-05",
+      "correctOptionId": "opt-c156d48385d2",
+      "explanationAr": "حتى التطبيق المعتمد ما يحتاج معلومات زيادة عن المهمة.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "حتى التطبيق المعتمد ما يحتاج معلومات زيادة عن المهمة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-0b565a314b44",
+        "opt-a16772ee5af7"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-science-06",
+      "correctOptionId": "opt-9b8c9e91925d",
+      "explanationAr": "الصدق مهم حتى لو النتيجة مو مثل توقعنا.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "الصدق مهم حتى لو النتيجة مو مثل توقعنا. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-8e333bb62aad",
+        "opt-d74674e4160c"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-nature-01",
+      "correctOptionId": "opt-c2d40893e770",
+      "explanationAr": "نحمي التفاصيل الخاصة حتى لو ظهرت بالصدفة.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "نحمي التفاصيل الخاصة حتى لو ظهرت بالصدفة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-964bde91ec19",
+        "opt-fbdc70bc8002"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-nature-02",
+      "correctOptionId": "opt-8710c2b4160f",
+      "explanationAr": "أنت صاحب الاختيار، والاقتراح اختياري.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "أنت صاحب الاختيار، والاقتراح اختياري. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-cd1a9686bc33",
+        "opt-4dc9df6be60b"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-nature-03",
+      "correctOptionId": "opt-f61c1db9cf53",
+      "explanationAr": "نقدر نضحك بدون إحراج ناس حقيقيين.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "نقدر نضحك بدون إحراج ناس حقيقيين. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-1e00abf24c70",
+        "opt-2e75722c1031"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-nature-04",
+      "correctOptionId": "opt-d1b34bc0990e",
+      "explanationAr": "لا نجرب أمرًا غير آمن لأن برنامجًا اقترحه.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "لا نجرب أمرًا غير آمن لأن برنامجًا اقترحه. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-28b4399d821f",
+        "opt-dbb702c809b2"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-nature-05",
+      "correctOptionId": "opt-04f56d7b957e",
+      "explanationAr": "الاقتراح بداية للنقاش، مو قرار لازم.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "الاقتراح بداية للنقاش، مو قرار لازم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-18a6f1617a38",
+        "opt-d64363d29ff4"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-nature-06",
+      "correctOptionId": "opt-d34920990b93",
+      "explanationAr": "السلامة أهم من إكمال النشاط.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "السلامة أهم من إكمال النشاط. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-06d8f3e58d32",
+        "opt-3191e285d1ec"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-space-01",
+      "correctOptionId": "opt-d49a22288c93",
+      "explanationAr": "الاسم الخيالي يكفي للعب بدون كشف الهوية.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "الاسم الخيالي يكفي للعب بدون كشف الهوية. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-31061fb636fa",
+        "opt-e0a94cc1616a"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-space-02",
+      "correctOptionId": "opt-0641768a7152",
+      "explanationAr": "جرب وابتكر، مو لازم تتبع كل اقتراح.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "جرب وابتكر، مو لازم تتبع كل اقتراح. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-020c030e637b",
+        "opt-5b125b9816f4"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-space-03",
+      "correctOptionId": "opt-7211b9bb0797",
+      "explanationAr": "التوضيح يمنع الخداع والخوف.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "التوضيح يمنع الخداع والخوف. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6474b19da857",
+        "opt-6c5157c2b924"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-space-04",
+      "correctOptionId": "opt-1f7a5b6d5b26",
+      "explanationAr": "تقدر توقف أي شيء يضايقك وتطلب الدعم.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "تقدر توقف أي شيء يضايقك وتطلب الدعم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-36edc1843bbd",
+        "opt-8a705f5ca6f4"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-space-05",
+      "correctOptionId": "opt-af2e1b5e671d",
+      "explanationAr": "اختيار معلومات أقل يحقق الهدف بدون كشف المكان الدقيق.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "اختيار معلومات أقل يحقق الهدف بدون كشف المكان الدقيق. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6001b9260c94",
+        "opt-953bf5078fdd"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-space-06",
+      "correctOptionId": "opt-4f165d13652c",
+      "explanationAr": "خيالك وقرارك جزء من القصة.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "خيالك وقرارك جزء من القصة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-58729c483930",
+        "opt-a38ea017cfc5"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-robot-01",
+      "correctOptionId": "opt-20fac753bc6e",
+      "explanationAr": "الحديث عن الروبوت ما يحتاج أرقام خاصة.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "الحديث عن الروبوت ما يحتاج أرقام خاصة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-21a88cb0a379",
+        "opt-0b0a13d9efb2"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-robot-02",
+      "correctOptionId": "opt-5fb90aa45053",
+      "explanationAr": "التجربة الآمنة تساعدك تتعلم.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "التجربة الآمنة تساعدك تتعلم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-87f3c34edd12",
+        "opt-3f4ab251f84b"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-robot-03",
+      "correctOptionId": "opt-1d14ab73b733",
+      "explanationAr": "نستخدم الإبداع بدون استهداف الآخرين.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "نستخدم الإبداع بدون استهداف الآخرين. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d01192ab639d",
+        "opt-f8157c944955"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-robot-04",
+      "correctOptionId": "opt-7a4cfbff6083",
+      "explanationAr": "البرنامج ما يمنعك من طلب مساعدة بشرية.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "البرنامج ما يمنعك من طلب مساعدة بشرية. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-286378e04e71",
+        "opt-f71f4c0e9492"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-robot-05",
+      "correctOptionId": "opt-af31db9dc718",
+      "explanationAr": "استخدم أقل معلومات تكفي للمهمة.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "استخدم أقل معلومات تكفي للمهمة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-298371c8ada8",
+        "opt-3d7555d78aa0"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-robot-06",
+      "correctOptionId": "opt-55606388d1a9",
+      "explanationAr": "ذكر المساعدة يحفظ حق المشاركين.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "ذكر المساعدة يحفظ حق المشاركين. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-8e6b3cd05ef8",
+        "opt-046464ed59f9"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-stories-01",
+      "correctOptionId": "opt-6b03e0645933",
+      "explanationAr": "نحافظ على خصوصية صديقنا.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "نحافظ على خصوصية صديقنا. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d1255899a1d6",
+        "opt-f0b3b3f0362c"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-stories-02",
+      "correctOptionId": "opt-b8f90bc90852",
+      "explanationAr": "كتابتك هي اللي تدرب مهارتك.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "كتابتك هي اللي تدرب مهارتك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-a938f748515f",
+        "opt-f309834f59a9"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-stories-03",
+      "correctOptionId": "opt-eebca4c3a8fb",
+      "explanationAr": "لا ننسب كلامًا مزيفًا لشخص حقيقي.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "لا ننسب كلامًا مزيفًا لشخص حقيقي. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-09f29717caae",
+        "opt-278060770a65"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-stories-04",
+      "correctOptionId": "opt-90585aef2af1",
+      "explanationAr": "الموافقة على سماع القصة مو إذن باستخدام صوت الشخص.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "الموافقة على سماع القصة مو إذن باستخدام صوت الشخص. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-72f90d73009f",
+        "opt-e6bf610be437"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-stories-05",
+      "correctOptionId": "opt-4ca9357dd1da",
+      "explanationAr": "الفكرة لكم والقرار لكم.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "الفكرة لكم والقرار لكم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d529ebf458e1",
+        "opt-fd60fe2a3e21"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-stories-06",
+      "correctOptionId": "opt-c094e523bcbe",
+      "explanationAr": "نحترم أعمال الآخرين وإذنهم.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "نحترم أعمال الآخرين وإذنهم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5c501bdeb305",
+        "opt-7cd6d36f0688"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-sports-01",
+      "correctOptionId": "opt-0a7060e33049",
+      "explanationAr": "مو كل تطبيق يحتاج يعرف هويتك.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "مو كل تطبيق يحتاج يعرف هويتك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-283a67e509e5",
+        "opt-e1f10e0902f8"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-sports-02",
+      "correctOptionId": "opt-d507886ba7dd",
+      "explanationAr": "البرنامج يقترح، والفريق يقرر.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "البرنامج يقترح، والفريق يقرر. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-24eb293edc97",
+        "opt-7304f4d7d7da"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-sports-03",
+      "correctOptionId": "opt-aa465d613ed5",
+      "explanationAr": "المزح ما يحتاج انتحال صوت أو خداع.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "المزح ما يحتاج انتحال صوت أو خداع. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4e25439851e8",
+        "opt-1a3e6e5f7969"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-sports-04",
+      "correctOptionId": "opt-5cc80dc1246f",
+      "explanationAr": "المدرب يساعدك تختار حركة مناسبة وآمنة.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "المدرب يساعدك تختار حركة مناسبة وآمنة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-0892f7544f5c",
+        "opt-c91cb0d330b1"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-sports-05",
+      "correctOptionId": "opt-9fcbb1878449",
+      "explanationAr": "نحترم صورة الزميل وخصوصيته.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "نحترم صورة الزميل وخصوصيته. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6d4dad530b40",
+        "opt-148ab81dbb96"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-sports-06",
+      "correctOptionId": "opt-ee8d5f31630e",
+      "explanationAr": "أنت تقدر توقف وتطلب مساعدة.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "أنت تقدر توقف وتطلب مساعدة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-59fdaa9f0148",
+        "opt-044e61d8a4d5"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-puzzles-01",
+      "correctOptionId": "opt-e774a11ce924",
+      "explanationAr": "كلمة المرور ما تُشارك مع مساعد ألغاز.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "كلمة المرور ما تُشارك مع مساعد ألغاز. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-fbba0fa22d9d",
+        "opt-44252b893027"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-puzzles-02",
+      "correctOptionId": "opt-5bea6534e6fb",
+      "explanationAr": "نفرق بين التدريب المسموح والمساعدة الممنوعة وقت التقييم.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "نفرق بين التدريب المسموح والمساعدة الممنوعة وقت التقييم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9b706156cfd6",
+        "opt-cbf190b220c0"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-puzzles-03",
+      "correctOptionId": "opt-c5b3c40d8010",
+      "explanationAr": "نحترم قواعد اللعب العادل.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "نحترم قواعد اللعب العادل. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-0500e59ccd9c",
+        "opt-e9e4e74c2764"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-puzzles-04",
+      "correctOptionId": "opt-d700049d4368",
+      "explanationAr": "إذا طلب منك الانتقال لمكان غير مألوف، اطلب مساعدة.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "إذا طلب منك الانتقال لمكان غير مألوف، اطلب مساعدة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b918a62a6242",
+        "opt-85267ae998fa"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-puzzles-05",
+      "correctOptionId": "opt-3f778fcab14e",
+      "explanationAr": "تقدر تختار طريقك للتعلم واللعب.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "تقدر تختار طريقك للتعلم واللعب. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-95b382f1dc72",
+        "opt-5709efaffcfa"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-puzzles-06",
+      "correctOptionId": "opt-b30d5bc22ca4",
+      "explanationAr": "راجع المحتوى قبل مشاركته عشان ما يؤذي أحد.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "راجع المحتوى قبل مشاركته عشان ما يؤذي أحد. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b365b54d8585",
+        "opt-288e9ff222ba"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-01",
+      "correctOptionId": "opt-19c5786b2c8a",
+      "explanationAr": "بيانات الدفع خاصة وقرار الشراء للكبار.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "بيانات الدفع خاصة وقرار الشراء للكبار. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3a0fd9bb10fb",
+        "opt-3559e4bb75da"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-02",
+      "correctOptionId": "opt-f1518225f9a3",
+      "explanationAr": "وثائق الهوية ما يحتاجها اختيار خلفية.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "وثائق الهوية ما يحتاجها اختيار خلفية. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-effc768de7fa",
+        "opt-06f931081d32"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-03",
+      "correctOptionId": "opt-cc80597f9e07",
+      "explanationAr": "شارك فقط ما تحتاجه للسؤال.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "شارك فقط ما تحتاجه للسؤال. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-f526154627a9",
+        "opt-517f3245637c"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-04",
+      "correctOptionId": "opt-01c734f33c83",
+      "explanationAr": "رمز الدخول خاص بالصف وقد يسمح لغيره بالدخول.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "رمز الدخول خاص بالصف وقد يسمح لغيره بالدخول. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b626e8ad882d",
+        "opt-9bf150df1a7a"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-05",
+      "correctOptionId": "opt-f291142454e8",
+      "explanationAr": "التلوين ما يحتاج تسجيل أصوات طوال الوقت.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "التلوين ما يحتاج تسجيل أصوات طوال الوقت. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-489dc2dbf101",
+        "opt-abd57850cfa9"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-06",
+      "correctOptionId": "opt-33c8db63de34",
+      "explanationAr": "السؤال عن العصير يحتاج المكونات فقط.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "السؤال عن العصير يحتاج المكونات فقط. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4cf93637e735",
+        "opt-e7ad6f13c96c"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-07",
+      "correctOptionId": "opt-64b30d89e7c2",
+      "explanationAr": "الاهتمام العام يكفي دون كشف هوية الصديق.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "الاهتمام العام يكفي دون كشف هوية الصديق. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-e28b5ce138b6",
+        "opt-e73dee248419"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-08",
+      "correctOptionId": "opt-48670502609a",
+      "explanationAr": "من حقك ما تشارك حتى المعلومات العامة.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "من حقك ما تشارك حتى المعلومات العامة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-e02170f9f374",
+        "opt-c69cc7ae7599"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-09",
+      "correctOptionId": "opt-ecd5fc9d375f",
+      "explanationAr": "رموز الدخول خاصة ولا تُرسل في المحادثات.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "رموز الدخول خاصة ولا تُرسل في المحادثات. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-dce8a82dd1f7",
+        "opt-472ba9c0ae43"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-10",
+      "correctOptionId": "opt-9d0e7694a741",
+      "explanationAr": "الأفضل حماية المعلومة قبل إرسالها؛ الحذف بعد الرفع غير مضمون.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "الأفضل حماية المعلومة قبل إرسالها؛ الحذف بعد الرفع غير مضمون. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-8219f48c1f68",
+        "opt-e1482fb46cbf"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-11",
+      "correctOptionId": "opt-f9bcd00c7c40",
+      "explanationAr": "ما نحتاج نكشف مواعيد الأسرة لاختيار الألوان.",
+      "hintAr": "فكر: وش يحتاجه النشاط فعلًا؟",
+      "incorrectFeedbackAr": "ما نحتاج نكشف مواعيد الأسرة لاختيار الألوان. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc01",
+        "da03-mc02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-10072a8bcc15",
+        "opt-fc26527c224f"
+      ],
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-12",
+      "correctOptionId": "opt-956ead8ebf75",
+      "explanationAr": "تفضيلك لك، والبرنامج مجرد مساعد.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "تفضيلك لك، والبرنامج مجرد مساعد. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4732f1e2025d",
+        "opt-90d0bb65d760"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-13",
+      "correctOptionId": "opt-adf174a32b55",
+      "explanationAr": "الاقتراح يساعد في التخطيط لكن ما يعرف كل ظروف العائلة.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "الاقتراح يساعد في التخطيط لكن ما يعرف كل ظروف العائلة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-7abc042c295b",
+        "opt-4f51fe5f83da"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-14",
+      "correctOptionId": "opt-29bff9a92b82",
+      "explanationAr": "الكلمات الشخصية تعبر عن فكرتك.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "الكلمات الشخصية تعبر عن فكرتك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-e37af1018ed5",
+        "opt-8210451ccf59"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-15",
+      "correctOptionId": "opt-895668be5cfb",
+      "explanationAr": "التدريب بنفسك يثبت المهارة.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "التدريب بنفسك يثبت المهارة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-fdbf8e9ac93b",
+        "opt-0d6aa4ef757e"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-16",
+      "correctOptionId": "opt-a2dadb0834d1",
+      "explanationAr": "البرنامج ما يقرر بدل العائلة.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "البرنامج ما يقرر بدل العائلة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-14374b0dd6bb",
+        "opt-fc0eb4d6b0bc"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-17",
+      "correctOptionId": "opt-fcdc1a20714f",
+      "explanationAr": "سماع المثال يساعد، والممارسة تعلمك.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "سماع المثال يساعد، والممارسة تعلمك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d201727e91c0",
+        "opt-f162900149cf"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-18",
+      "correctOptionId": "opt-82a197f1d414",
+      "explanationAr": "الاختيار يبقى لك ضمن قواعد الأسرة.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "الاختيار يبقى لك ضمن قواعد الأسرة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-0b83238bdb09",
+        "opt-6804a8043537"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-19",
+      "correctOptionId": "opt-2c14aafe7f01",
+      "explanationAr": "يمكن فيه أكثر من طريقة مناسبة.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "يمكن فيه أكثر من طريقة مناسبة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-97ba71f8009e",
+        "opt-bc69f6b7cb7f"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-20",
+      "correctOptionId": "opt-10588892ad14",
+      "explanationAr": "التنظيم يخدم احتياجك، مو العكس.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "التنظيم يخدم احتياجك، مو العكس. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3afe9db56390",
+        "opt-2c7ce8c7c5ce"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-21",
+      "correctOptionId": "opt-e307c1468002",
+      "explanationAr": "اقرأ وعدل الكلام قبل استخدامه.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "اقرأ وعدل الكلام قبل استخدامه. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9b3819651cf6",
+        "opt-da99d0b0c06f"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-22",
+      "correctOptionId": "opt-41b07967e19f",
+      "explanationAr": "أنت تقدر تختار متى تستخدم التقنية.",
+      "hintAr": "وش يساعدك تختار أو تتعلم بنفسك؟",
+      "incorrectFeedbackAr": "أنت تقدر تختار متى تستخدم التقنية. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-46344eebc90a",
+        "opt-1e8b8a6d23e9"
+      ],
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-23",
+      "correctOptionId": "opt-e2c265632759",
+      "explanationAr": "ما ننشر محتوى يجرح الآخرين.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "ما ننشر محتوى يجرح الآخرين. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-38f6767e1d61",
+        "opt-323948d72e1a"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-24",
+      "correctOptionId": "opt-ffe08c41c0a2",
+      "explanationAr": "انتحال كلام الآخرين يخدع الناس.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "انتحال كلام الآخرين يخدع الناس. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-160a3685b1ae",
+        "opt-604f008b2301"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-25",
+      "correctOptionId": "opt-16d85e0c3fe1",
+      "explanationAr": "نوضح الفرق بين الخيال والواقع عند المشاركة.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "نوضح الفرق بين الخيال والواقع عند المشاركة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9b3f5e6dd967",
+        "opt-cfa59dacab79"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-26",
+      "correctOptionId": "opt-8253ff356e72",
+      "explanationAr": "رفض صاحب العمل للمشاركة لازم نحترمه.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "رفض صاحب العمل للمشاركة لازم نحترمه. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-db3b053aeb4f",
+        "opt-4f9cdc57320c"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-27",
+      "correctOptionId": "opt-c8659943f728",
+      "explanationAr": "الصدق يحفظ جهود كل شخص ويبين نوع المساعدة.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "الصدق يحفظ جهود كل شخص ويبين نوع المساعدة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b682bce5d8d8",
+        "opt-3a2f40caba93"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-28",
+      "correctOptionId": "opt-6c494eefa131",
+      "explanationAr": "إعادة النشر ممكن تزيد الأذى.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "إعادة النشر ممكن تزيد الأذى. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d7e1a0978514",
+        "opt-22921c52b118"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-29",
+      "correctOptionId": "opt-6c50c559f2d9",
+      "explanationAr": "أنت تختار كلامك وتتحمل أثره.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "أنت تختار كلامك وتتحمل أثره. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4fbefc4a1ab7",
+        "opt-f212c230ad59"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-30",
+      "correctOptionId": "opt-504eb8370267",
+      "explanationAr": "استخدم الأصوات بدون انتحال أو خداع.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "استخدم الأصوات بدون انتحال أو خداع. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-03e1b05cf3db",
+        "opt-85f844043908"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-31",
+      "correctOptionId": "opt-03757ef342c0",
+      "explanationAr": "إعطاء الناس حقهم جزء من الاستخدام المسؤول.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "إعطاء الناس حقهم جزء من الاستخدام المسؤول. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3f6e205305ed",
+        "opt-abc10e49124d"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-32",
+      "correctOptionId": "opt-5d6291f70043",
+      "explanationAr": "نتبع قواعد النشاط ونوضح مصدر الصورة.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "نتبع قواعد النشاط ونوضح مصدر الصورة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-c18fcebb6131",
+        "opt-8a8859636796"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-33",
+      "correctOptionId": "opt-2b5129dab49b",
+      "explanationAr": "نقدر نضحك بدون إحراج أحد.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "نقدر نضحك بدون إحراج أحد. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5ac57d6526d9",
+        "opt-8493f4234306"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-34",
+      "correctOptionId": "opt-c444db72ae40",
+      "explanationAr": "وضوح الهدف يمنع الخداع.",
+      "hintAr": "فكر في أثر اختيارك على غيرك وقواعد النشاط.",
+      "incorrectFeedbackAr": "وضوح الهدف يمنع الخداع. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc04",
+        "da03-mc05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-ff79817b3a75",
+        "opt-782f470be200"
+      ],
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-35",
+      "correctOptionId": "opt-6df7ccb77763",
+      "explanationAr": "تقدر توقف وتطلب المساعدة بدون لوم.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "تقدر توقف وتطلب المساعدة بدون لوم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4c8b35e1e673",
+        "opt-53064b813c70"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-36",
+      "correctOptionId": "opt-dc661a40875c",
+      "explanationAr": "قرارات الشراء تحتاج موافقة مناسبة.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "قرارات الشراء تحتاج موافقة مناسبة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b88506c585a5",
+        "opt-b0496b8093dd"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-37",
+      "correctOptionId": "opt-9d3ac1c1cbb1",
+      "explanationAr": "ما يحق للبرنامج يمنعك تطلب مساعدة.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "ما يحق للبرنامج يمنعك تطلب مساعدة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-8d2fed5c17ae",
+        "opt-bc7d2579810c"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-38",
+      "correctOptionId": "opt-1ed94fea0f98",
+      "explanationAr": "الدواء قرار يحتاج شخصًا مختصًا وكبيرًا مسؤولًا.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "الدواء قرار يحتاج شخصًا مختصًا وكبيرًا مسؤولًا. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-f2adb1943a31",
+        "opt-32d736efa73c"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-39",
+      "correctOptionId": "opt-a6372490608c",
+      "explanationAr": "لا تقابل شخصًا غريبًا بناءً على طلب تطبيق.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "لا تقابل شخصًا غريبًا بناءً على طلب تطبيق. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9c2a4e9f4785",
+        "opt-a9ad09b77d64"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-40",
+      "correctOptionId": "opt-fc0d9a94f631",
+      "explanationAr": "نطلب الإشراف عند استخدام شيء غير مألوف أو ساخن.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "نطلب الإشراف عند استخدام شيء غير مألوف أو ساخن. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-ea29e4be6dbb",
+        "opt-3d1cdcad78cf"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-41",
+      "correctOptionId": "opt-945c3ad44d21",
+      "explanationAr": "لا تشارك سرًا جديدًا لإصلاح الخطأ، واطلب دعمًا مناسبًا.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "لا تشارك سرًا جديدًا لإصلاح الخطأ، واطلب دعمًا مناسبًا. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5e722d056175",
+        "opt-44e015866826"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-42",
+      "correctOptionId": "opt-232035d74b05",
+      "explanationAr": "من حقك توقف نشاطًا يضايقك.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "من حقك توقف نشاطًا يضايقك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-8f657d635605",
+        "opt-1b6e9c73cbb9"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-43",
+      "correctOptionId": "opt-4d0b7efbcbef",
+      "explanationAr": "المساعد برنامج، ودعم الناس مهم.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "المساعد برنامج، ودعم الناس مهم. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-0834de0874a1",
+        "opt-9f1d899825fb"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-44",
+      "correctOptionId": "opt-f30e0822935a",
+      "explanationAr": "اطلب الدعم بدل تصعيد الأذى.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "اطلب الدعم بدل تصعيد الأذى. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d390eb98498f",
+        "opt-30597478fef6"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-45",
+      "correctOptionId": "opt-8852ee2f8acf",
+      "explanationAr": "الكبار يساعدونك تختار أدوات مناسبة لعمرك.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "الكبار يساعدونك تختار أدوات مناسبة لعمرك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4f47ef937796",
+        "opt-28ec27275ced"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-46",
+      "correctOptionId": "opt-6ea2513c6a88",
+      "explanationAr": "إذا تحتاج دعمًا حقيقيًا، توجه لشخص موثوق.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "إذا تحتاج دعمًا حقيقيًا، توجه لشخص موثوق. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-2a1c19e397b5",
+        "opt-489c473e4a6b"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-47",
+      "correctOptionId": "opt-759168a6f5cd",
+      "explanationAr": "تقدر توقف وتحافظ على اتفاقات الأسرة.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "تقدر توقف وتحافظ على اتفاقات الأسرة. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-123144b54293",
+        "opt-92ba72f931fb"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    },
+    {
+      "itemId": "da03-p-general-48",
+      "correctOptionId": "opt-95d2ab94486d",
+      "explanationAr": "الوقوف مع صديقك يشمل مساعدته يلقى دعمًا آمنًا، مو حمل المشكلة وحدك.",
+      "hintAr": "هل تحتاج شخصًا كبيرًا يساعدك؟",
+      "incorrectFeedbackAr": "الوقوف مع صديقك يشمل مساعدته يلقى دعمًا آمنًا، مو حمل المشكلة وحدك. خلنا نجرب موقفًا جديدًا.",
+      "possibleMisconceptionIds": [
+        "da03-mc06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-572da4620629",
+        "opt-491882514160"
+      ],
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ]
+    }
+  ]
+}

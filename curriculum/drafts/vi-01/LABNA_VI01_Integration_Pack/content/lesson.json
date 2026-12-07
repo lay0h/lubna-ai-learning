@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0-draft.vi01.integration.1",
+  "status": "proposed_copy_overlay_not_published",
+  "world": "visual_intelligence",
+  "lesson_alias": "VI-01",
+  "technical_track": "T06",
+  "title_ar": "كيف يرى الذكاء الاصطناعي الصور؟",
+  "steps": [
+    {
+      "alias": "through_ai_eyes",
+      "title_ar": "بعيون الذكاء الاصطناعي",
+      "companion_ar": "أنت تشوف الصورة، بس تتوقع كيف يقرأها الحاسوب؟",
+      "instruction_ar": "شوف الأرقام اللي تطلع من الجزء المحدد.",
+      "closing_ar": "الصورة الرقمية تتكوّن من بكسلات، وألوانها تُخزّن بأرقام.",
+      "objective_id": "digital_image"
+    },
+    {
+      "alias": "pixel_discovery",
+      "title_ar": "اكتشف البكسل",
+      "companion_ar": "كبّر الصورة! تلاحظ المربعات الصغيرة؟ هذي البكسلات.",
+      "instruction_ar": "اضغط على أي بكسل وشوف لونه وأرقامه.",
+      "closing_ar": "كل بكسل في صورتنا له ثلاث قيم للون: أحمر وأخضر وأزرق.",
+      "objective_id": "digital_image"
+    },
+    {
+      "alias": "colour_lab",
+      "title_ar": "مختبر الألوان",
+      "companion_ar": "خلنا نخلط ثلاثة ألوان من الضوء ونصنع لونًا جديدًا!",
+      "instruction_ar": "حرّك الأشرطة حتى يقرب لونك من اللون المطلوب.",
+      "closing_ar": "كل قيمة من صفر إلى ٢٥٥ تحدد شدة قناة اللون في صورتنا.",
+      "objective_id": "rgb"
+    },
+    {
+      "alias": "resolution_challenge",
+      "title_ar": "تحدي الدقة",
+      "companion_ar": "تتوقع تعرف وش الصورة؟ جرّب تخمّن قبل ما تزيد البكسلات.",
+      "instruction_ar": "زد عدد البكسلات وشوف كيف تظهر تفاصيل أكثر.",
+      "closing_ar": "من نفس الصورة الأصلية نقدر نعرض نسخًا بدقات مختلفة.",
+      "objective_id": "resolution"
+    },
+    {
+      "alias": "skill_unlocked",
+      "title_ar": "افتح المهارة",
+      "companion_ar": "الحين دورك! جاوب عن ثلاث أسئلة وورّني وش تعلمت.",
+      "instruction_ar": "اختر إجابتك لكل سؤال.",
+      "closing_ar": "خلصت تجربة رؤية البكسل!",
+      "objective_id": null
+    }
+  ],
+  "rules": {
+    "preserve_original_interactions": true,
+    "original_assessment_count": 3,
+    "original_reward_policy": "preserve_authorized_existing_policy",
+    "draft_bank_default": "disabled_until_review"
+  }
+}

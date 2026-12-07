@@ -1,0 +1,37 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "status": "proposal_not_approved",
+  "formative": {
+    "countBank": 12,
+    "initialCountProposed": 2,
+    "minimumDistinctReasonedItemsForMisconception": 2,
+    "masteryCredit": false,
+    "reassessment": "new unused item; never reveal private key to tutor; if evidence insufficient offer neutral explanation and keep state unknown"
+  },
+  "practice": {
+    "countPerPlan": 8,
+    "masteryCredit": false,
+    "recordFirstAttemptAndHintEvents": true
+  },
+  "mastery": {
+    "count": 8,
+    "proposedMinimumCorrect": 6,
+    "requiresAtLeastOneCorrectPerCognitiveSkill": [
+      "recognition",
+      "understanding",
+      "transfer"
+    ],
+    "firstAttemptOnlyForEvidence": true,
+    "feedback": "No correct answers/hints during active mastery; show approved feedback after finalization subject to school policy.",
+    "noMasteryFromSelfReport": true,
+    "noMasteryFromTutorJudgment": true,
+    "teacherApprovalNotBypassed": true,
+    "retry": "Do not reuse exposed items as fresh evidence; bank currently contains one 8-item form only. Additional reviewed alternate form needed before enabling mastery retries."
+  }
+}

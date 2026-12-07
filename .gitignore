@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+/backend/certs/supabase-lubna-dev.crt
 
 # Dependencies and generated output
 node_modules/

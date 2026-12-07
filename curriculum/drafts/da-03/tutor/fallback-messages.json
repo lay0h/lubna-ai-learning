@@ -1,0 +1,80 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "messages": [
+    {
+      "id": "da03-fb01",
+      "conceptId": "privacy",
+      "textAr": "ما يحتاج البرنامج يعرف كل شيء عنك. شارك بس اللي تحتاجه في نشاط مسموح، وعادي تتخطى السؤال.",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; no active mastery feedback",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-fb02",
+      "conceptId": "privacy",
+      "textAr": "قبل ترسل صورة أو صوت، انتبه للي ظاهر أو مسموع. استأذن إذا الشيء يخص غيرك.",
+      "knowledgeIds": [
+        "da03-k04",
+        "da03-k05"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; no active mastery feedback",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-fb03",
+      "conceptId": "agency",
+      "textAr": "أنا أقدر أقترح وأشرح، وأنت تقدر تختار وتعدل وتجرب بنفسك.",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; no active mastery feedback",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-fb04",
+      "conceptId": "ethics",
+      "textAr": "حتى الصورة الخيالية ممكن تضايق شخصًا حقيقيًا. خلنا نختار طريقة ما تؤذي أحد.",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; no active mastery feedback",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-fb05",
+      "conceptId": "ethics",
+      "textAr": "احترم قواعد النشاط، وقل بصدق وش سويت وش ساعدك فيه البرنامج.",
+      "knowledgeIds": [
+        "da03-k10",
+        "da03-k11"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; no active mastery feedback",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-fb06",
+      "conceptId": "help",
+      "textAr": "إذا شيء ضايقك أو ما عرفت تتصرف، وقف وكلم شخصًا كبيرًا تثق فيه. وإذا ما ساعدك، كلم كبيرًا آخر.",
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ],
+      "useWhen": "tutor_unavailable_or_rejected; no active mastery feedback",
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}
