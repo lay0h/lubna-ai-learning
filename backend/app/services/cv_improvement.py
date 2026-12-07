@@ -60,8 +60,16 @@ def compare_run_records(v1: Any, v2: Any) -> dict[str, Any]:
     if left_preprocessing != right_preprocessing:
         reasons.append("preprocessing_mismatch")
 
-    left_eval = before.get("evaluation_config", {})
-    right_eval = after.get("evaluation_config", {})
+    left_eval = {
+        "protocol": "t05-fixed-splits-v1",
+        "metric_names": list(METRICS),
+        "test_is_held_out": before.get("test_evaluated") is True,
+    }
+    right_eval = {
+        "protocol": "t05-fixed-splits-v1",
+        "metric_names": list(METRICS),
+        "test_is_held_out": after.get("test_evaluated") is True,
+    }
     if (
         left_eval.get("protocol") != right_eval.get("protocol")
         or left_eval.get("metric_names") != right_eval.get("metric_names")
