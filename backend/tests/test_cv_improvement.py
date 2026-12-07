@@ -17,7 +17,8 @@ def _run(*, selected, accuracy=0.7, macro_f1=0.68, test_hash="b" * 64):
           "preprocessing": {"image_size": [224, 224]},
           "evaluation_config": {"protocol": "t05-fixed-splits-v1",
             "metric_names": ["accuracy", "macro_f1"], "test_is_held_out": True},
-          "metrics": {"test": {"accuracy": accuracy, "macro_f1": macro_f1}}},
+          "metrics": {"test": {"accuracy": accuracy, "macro_f1": macro_f1}},
+          "test_evaluated": True},
         created_at=datetime.now(UTC),
     )
 
