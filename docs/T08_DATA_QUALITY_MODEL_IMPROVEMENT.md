@@ -13,8 +13,10 @@ and completes a second T07 run (V2). T08 records and compares the two runs.
   membership, school, and classroom.
 - Dataset ID, version, manifest checksum, category, validation/test fingerprints,
   model configuration, preprocessing, and evaluation protocol must match.
-- A changed validation or test fingerprint makes the comparison non-comparable.
+- Both validation and test fingerprints must be valid SHA-256 values and match
+  across runs. A changed or missing fingerprint makes the comparison non-comparable.
   Metric deltas are withheld rather than presented as improvement.
+- Model configuration and preprocessing metadata must both be present and match.
 - Exact added and removed training asset IDs are recorded.
 - Missing or invalid metrics remain missing; they are never coerced to zero.
 - Accuracy and macro F1 are model outcomes, not student mastery.
