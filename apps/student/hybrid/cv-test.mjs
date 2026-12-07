@@ -14,6 +14,7 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   const actions = [];
+  let pollCount = 0;
   const classes = ['cat', 'dog', 'horse'];
   const assets = classes.map((className, classIndex) => ({
     class_name: className,
@@ -57,6 +58,14 @@ try {
       };
     }
     if (message.action === 'cv-poll') {
+      pollCount += 1;
+      if (pollCount === 1) {
+        return {
+          run_id: message.runId,
+          status: 'running', stage: 'extracting_training_features', progress: 35,
+          selected_count: 30,
+        };
+      }
       return {
         run_id: message.runId,
         status: 'completed', stage: 'completed', progress: 100,
@@ -122,6 +131,7 @@ try {
     console.error('T07 panel text:', await shell.locator('body').innerText());
     throw error;
   }
+  await shell.getByText('استخراج خصائص صور التدريب').waitFor();
   await shell.getByText('t07-animals-test-model', { exact: false }).waitFor();
   await shell.getByText(testSplit, { exact: false }).waitFor();
   await shell.getByRole('heading', { name: 'اختبري فهمك بمهمّة جديدة' }).waitFor();
