@@ -19,12 +19,6 @@ def create_comparison(data: CreateCVComparison, school_slug: SchoolSlug, token: 
     """Persist a comparison only when two completed runs share fixed evaluation."""
     if not request.app.state.settings.cv_student_enabled:
         raise AccessError(404, "CV_ACTIVITY_UNAVAILABLE", "This learning activity is not available.")
-    if data.change_type == "class_balance":
-        raise AccessError(
-            409,
-            "CV_CLASS_BALANCE_UNSUPPORTED",
-            "T07 currently requires an equal number of training images per class. Class-balance experiments need an approved T07 contract change.",
-        )
     if len(data.rationale.strip()) < 8:
         raise AccessError(422, "CV_COMPARISON_RATIONALE_REQUIRED", "Explain the data change in at least eight characters.")
     if data.v1_run_id == data.v2_run_id:
@@ -43,7 +37,7 @@ def create_comparison(data: CreateCVComparison, school_slug: SchoolSlug, token: 
         if v1 is None or v2 is None:
             raise AccessError(404, "CV_RUN_NOT_FOUND", "A training run is unavailable.")
         try:
-            comparison = compare_run_records(v1, v2)
+            comparison = compare_run_records(v1, v2, change_type=data.change_type)
         except CVComparisonError as exc:
             raise AccessError(409, "CV_COMPARISON_INVALID", str(exc)) from None
         if not comparison["training_data_change"]["changed"]:
