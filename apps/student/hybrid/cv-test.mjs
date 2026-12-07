@@ -15,6 +15,9 @@ try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   const actions = [];
   let pollCount = 0;
+  let runCount = 0;
+  const runIds = ['00000000-0000-4000-8000-000000000007', '00000000-0000-4000-8000-000000000008'];
+  const selectedByRun = new Map();
   const classes = ['cat', 'dog', 'horse'];
   const assets = classes.map((className, classIndex) => ({
     class_name: className,
@@ -41,6 +44,7 @@ try {
       };
     }
     if (message.action === 'cv-start') {
+      runCount += 1;
       const payload = message.payload;
       assert.equal(payload.dataset_id, 'lubna-interest-collections');
       assert.equal(payload.dataset_version, '2.0.0-candidate');
@@ -52,14 +56,15 @@ try {
         assert.equal(payload.selected_asset_ids.filter(id =>
           group.assets.some(asset => asset.asset_id === id)).length, 10);
       }
+      selectedByRun.set(runIds[runCount - 1], payload.selected_asset_ids);
       return {
-        run_id: '00000000-0000-4000-8000-000000000007',
+        run_id: runIds[runCount - 1],
         status: 'queued', stage: 'queued', progress: 0, selected_count: 30,
       };
     }
     if (message.action === 'cv-poll') {
       pollCount += 1;
-      if (pollCount === 1) {
+      if (pollCount % 2 === 1) {
         return {
           run_id: message.runId,
           status: 'running', stage: 'extracting_training_features', progress: 35,
@@ -74,7 +79,16 @@ try {
     }
     if (message.action === 'cv-result') {
       return {
-        model_id: 't07-animals-test-model',
+        run_id: message.runId,
+        dataset_id: 'lubna-interest-collections',
+        dataset_version: '2.0.0-candidate',
+        manifest_sha256: manifest,
+        category_id: 'animals',
+        selected_asset_ids: selectedByRun.get(message.runId),
+        split_hashes: { validation: 'cd'.repeat(32), test: testSplit },
+        model_config: { backbone: 'MobileNetV2' },
+        preprocessing: { image_size: [224, 224] },
+        model_id: 't07-animals-test-model-' + message.runId.slice(-1),
         test_split_sha256: testSplit,
         test_evaluated: true,
         student_mastery_emitted: false,
@@ -84,7 +98,22 @@ try {
         ],
       };
     }
-    throw new Error('Unexpected T07 bridge command: ' + message.action);
+    if (message.action === 'cv-compare') {
+      assert.equal(message.payload.v1_run_id, runIds[0]);
+      assert.equal(message.payload.v2_run_id, runIds[1]);
+      assert.equal(message.payload.change_type, 'data_quality_improvement');
+      assert.ok(message.payload.rationale.length >= 8);
+      return {
+        comparable: true,
+        comparison_reasons: [],
+        metrics: {
+          accuracy: { v1: 0.91, v2: 0.93, delta: 0.02, status: 'higher' },
+          macro_f1: { v1: 0.9, v2: 0.91, delta: 0.01, status: 'higher' },
+        },
+        training_data_change: { added_asset_ids: ['new'], removed_asset_ids: ['old'] },
+      };
+    }
+    throw new Error('Unexpected T07/T08 bridge command: ' + message.action);
   });
 
   await page.setContent('<iframe title="LUBNA student host" style="width:100%;height:1200px"></iframe>');
@@ -140,8 +169,24 @@ try {
   const predictionSkill = shell.getByRole('button', { name: 'أخطاء التوقع' });
   await predictionSkill.click();
   assert.equal(await predictionSkill.getAttribute('aria-pressed'), 'true');
-  assert.deepEqual(actions, ['cv-catalog', 'cv-start', 'cv-poll', 'cv-poll', 'cv-result']);
-  console.log('PASS T07 CV training flow and independent T15 assessment handoff controls.');
+  await shell.getByRole('button', { name: 'تجربة تدريب جديدة' }).click();
+  for (let index = 0; index < 3; index += 1) {
+    const group = shell.locator('.cv-class').nth(index);
+    for (let sample = 10; sample < 20; sample += 1) {
+      await group.locator('input[type="checkbox"]').nth(sample).check();
+    }
+  }
+  await shell.getByRole('button', { name: 'ابدئي التدريب' }).click();
+  await shell.getByText('نتائج النموذج على صور الاختبار المحجوبة').waitFor({ timeout: 10000 });
+  await shell.getByRole('heading', { name: 'قارني نسختين من النموذج' }).waitFor();
+  await shell.getByLabel('ما التغيير الذي أجريته على بيانات التدريب؟').fill('استبدلت عينات متشابهة بعينات تدريب مختلفة.');
+  await shell.getByRole('button', { name: 'قارن النسختين' }).click();
+  await shell.getByText('المقارنة قابلة للمقارنة').waitFor();
+  assert.deepEqual(actions, [
+    'cv-catalog', 'cv-start', 'cv-poll', 'cv-poll', 'cv-result',
+    'cv-start', 'cv-poll', 'cv-poll', 'cv-result', 'cv-compare',
+  ]);
+  console.log('PASS T07 training, T15 assessment controls, T08 retraining comparison, rationale and metric rendering.');
 } finally {
   await browser.close();
 }
