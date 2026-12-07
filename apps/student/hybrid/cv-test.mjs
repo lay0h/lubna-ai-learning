@@ -124,6 +124,8 @@ try {
     }
   }
   await shell.getByRole('button', { name: 'ابدئي التدريب' }).click();
+  // The intermediate stage is intentionally transient; assert it before waiting for completion.
+  await shell.getByText('استخراج خصائص صور التدريب').waitFor({ timeout: 10000 });
   try {
     await shell.getByText('نتائج النموذج على صور الاختبار المحجوبة').waitFor({ timeout: 10000 });
   } catch (error) {
@@ -131,7 +133,6 @@ try {
     console.error('T07 panel text:', await shell.locator('body').innerText());
     throw error;
   }
-  await shell.getByText('استخراج خصائص صور التدريب').waitFor();
   await shell.getByText('t07-animals-test-model', { exact: false }).waitFor();
   await shell.getByText(testSplit, { exact: false }).waitFor();
   await shell.getByRole('heading', { name: 'اختبري فهمك بمهمّة جديدة' }).waitFor();
