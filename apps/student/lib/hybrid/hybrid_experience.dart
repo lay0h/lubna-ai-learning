@@ -218,11 +218,12 @@ class _HybridExperienceState extends State<HybridExperience> {
         final payload = message['payload'];
         if (widget.cvRequest == null ||
             payload is! Map ||
-            payload.length != 5 ||
+            payload.length != 6 ||
             payload['dataset_id'] != 'lubna-interest-collections' ||
             payload['dataset_version'] != '2.0.0-candidate' ||
             payload['manifest_sha256'] is! String ||
             payload['category_id'] is! String ||
+            !const {'balanced', 'class_balance_experiment'}.contains(payload['selection_mode']) ||
             payload['selected_asset_ids'] is! List) {
           throw const FormatException();
         }
