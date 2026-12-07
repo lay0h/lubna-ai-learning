@@ -198,6 +198,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
     (catalog?.classes ?? []).map(group => [group.class_name, selected[group.class_name]?.length ?? 0]),
   ), [catalog, selected]);
   const validSelection = !!catalog && catalog.classes.length >= 2 &&
+    totalSelected <= 40 &&
     (selectionMode === 'balanced'
       ? catalog.classes.every(group => (selected[group.class_name]?.length ?? 0) === catalog.images_per_class)
       : catalog.classes.every(group => (selected[group.class_name]?.length ?? 0) >= 1 &&
@@ -213,7 +214,8 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
       const limit = selectionMode === 'balanced'
         ? (catalog?.images_per_class ?? 10)
         : (catalog?.max_images_per_class ?? 20);
-      if (ids.length >= limit) return current;
+      const currentTotal = Object.values(current).reduce((sum, values) => sum + values.length, 0);
+      if (ids.length >= limit || currentTotal >= 40) return current;
       return { ...current, [className]: [...ids, assetId] };
     });
   }
