@@ -32,6 +32,10 @@ The response includes comparison identity, dataset provenance, fixed evaluation
 identity, exact training asset additions/removals, metric deltas, comparability
 reasons, and student_mastery_emitted=false.
 
+## Student-side integration status
+
+The existing T07 panel now retains the last eight completed runs for the active panel session. After a second run, the student can select V1/V2, explain the data change, and request the comparison through the existing Flutter authenticated CV bridge. The panel currently records data-quality/diversity changes only. T07 still requires exactly ten images per class, so a true imbalanced-versus-balanced retraining experiment needs an agreed T07 contract extension; the UI does not claim to demonstrate class-count balancing yet.
+
 ## Dependencies and remaining work
 
 - T05 PR #25 remains a draft candidate; its generated workspace must be mounted
