@@ -24,6 +24,15 @@ type Run = {
   error?: { code?: string } | null;
 };
 type Result = {
+  run_id: string;
+  dataset_id: string;
+  dataset_version: string;
+  manifest_sha256: string;
+  category_id: Category;
+  selected_asset_ids: string[];
+  split_hashes: Record<string, string>;
+  model_config: Record<string, unknown>;
+  preprocessing: Record<string, unknown>;
   metrics: {
     test?: {
       accuracy?: number;
@@ -42,6 +51,8 @@ type Result = {
   test_evaluated?: boolean;
   student_mastery_emitted?: boolean;
 };
+type SavedRun = { run_id: string; category: Category; model_id?: string | null; accuracy?: number; macro_f1?: number; test_split_sha256?: string };
+type Comparison = { comparable: boolean; comparison_reasons: string[]; metrics: Record<string, { v1: number | null; v2: number | null; delta: number | null; status: string }>; training_data_change: { added_asset_ids: string[]; removed_asset_ids: string[] } };
 type Send = <T>(command: BridgeCommand) => Promise<T>;
 
 const categoryLabels: Record<Category, string> = {
@@ -103,6 +114,12 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
   const [error, setError] = useState('');
   const [preview, setPreview] = useState<{ assetId: string; label: string; src: string } | null>(null);
   const [previewBusy, setPreviewBusy] = useState(false);
+  const [completedRuns, setCompletedRuns] = useState<SavedRun[]>([]);
+  const [compareV1, setCompareV1] = useState('');
+  const [compareV2, setCompareV2] = useState('');
+  const [changeRationale, setChangeRationale] = useState('');
+  const [comparison, setComparison] = useState<Comparison | null>(null);
+  const [comparing, setComparing] = useState(false);
 
   useEffect(() => {
     if (!opened) return;
@@ -144,6 +161,26 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
       .finally(() => { if (active) setLoadingResult(false); });
     return () => { active = false; };
   }, [run, result, send]);
+
+  useEffect(() => {
+    if (!result || !run || run.status !== 'completed') return;
+    setCompletedRuns(current => current.some(item => item.run_id === result.run_id)
+      ? current
+      : [...current, {
+          run_id: result.run_id,
+          category: result.category_id,
+          model_id: result.model_id,
+          accuracy: result.metrics?.test?.accuracy,
+          macro_f1: result.metrics?.test?.macro_f1,
+          test_split_sha256: result.test_split_sha256,
+        }].slice(-8));
+  }, [result, run]);
+
+  useEffect(() => {
+    if (completedRuns.length < 2) return;
+    setCompareV1(completedRuns[completedRuns.length - 2].run_id);
+    setCompareV2(completedRuns[completedRuns.length - 1].run_id);
+  }, [completedRuns.length]);
 
   const totalSelected = useMemo(
     () => Object.values(selected).reduce((sum, ids) => sum + ids.length, 0),
@@ -208,6 +245,29 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
       setError(errorLabel(value));
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function compare() {
+    if (!compareV1 || !compareV2 || compareV1 === compareV2 || changeRationale.trim().length < 8 || comparing) return;
+    setComparing(true);
+    setError('');
+    setComparison(null);
+    try {
+      const value = await send<Comparison>({
+        action: 'cv-compare',
+        payload: {
+          v1_run_id: compareV1,
+          v2_run_id: compareV2,
+          change_type: 'data_quality_improvement',
+          rationale: changeRationale.trim(),
+        },
+      });
+      setComparison(value);
+    } catch (value) {
+      setError(errorLabel(value));
+    } finally {
+      setComparing(false);
     }
   }
 
@@ -320,6 +380,36 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
             </li>)}</ul>
           </div>}
         </div>
+        {completedRuns.length >= 2 && <section className="cv-assessment" aria-labelledby="cv-comparison-title">
+          <h3 id="cv-comparison-title">قارني نسختين من النموذج</h3>
+          <p className="cv-muted">أنشئي تدريبًا جديدًا بعد تغيير عينات التدريب، ثم قارني النسختين. تُقارن النتائج فقط إذا تطابقت بيانات التحقق والاختبار وإعدادات التقييم.</p>
+          <label>النسخة الأولى
+            <select value={compareV1} onChange={event => { setCompareV1(event.target.value); setComparison(null); }}>
+              {completedRuns.map(item => <option key={item.run_id} value={item.run_id}>{item.run_id.slice(0, 8)} · {item.category}</option>)}
+            </select>
+          </label>
+          <label>النسخة الثانية
+            <select value={compareV2} onChange={event => { setCompareV2(event.target.value); setComparison(null); }}>
+              {completedRuns.map(item => <option key={item.run_id} value={item.run_id}>{item.run_id.slice(0, 8)} · {item.category}</option>)}
+            </select>
+          </label>
+          <label>ما التغيير الذي أجريته على بيانات التدريب؟
+            <textarea value={changeRationale} maxLength={500} rows={3}
+              onChange={event => setChangeRationale(event.target.value)}
+              placeholder="مثال: استبدلت عينات متشابهة بعينات تدريب مختلفة من الفئة نفسها." />
+          </label>
+          <p className="cv-muted">هذه المقارنة تسجل تحسين تنوع أمثلة التدريب. توازن أعداد الفئات ما زال ثابتًا في عقد T07 الحالي.</p>
+          <button type="button" disabled={comparing || !compareV1 || !compareV2 || compareV1 === compareV2 || changeRationale.trim().length < 8}
+            onClick={() => void compare()}>{comparing ? "جارٍ إعداد المقارنة…" : "قارن النسختين"}</button>
+          {comparison && <div role="status">
+            <strong>{comparison.comparable ? "المقارنة قابلة للمقارنة" : "النسختان غير قابلتين للمقارنة"}</strong>
+            {comparison.comparable ? <ul>
+              {Object.entries(comparison.metrics).map(([key, metric]) =>
+                <li key={key}>{key}: {metric.delta === null ? "القياس غير متاح" : (metric.delta * 100).toFixed(1) + " نقطة مئوية (" + metric.status + ")"}</li>)}
+            </ul> : <p className="cv-muted">لم نعرض فرقًا في الأداء لأن إعدادات التقييم أو بصمات مجموعات التحقق والاختبار مختلفة.</p>}
+            <p className="cv-muted">عينات أضيفت: {comparison.training_data_change.added_asset_ids.length} · عينات أزيلت: {comparison.training_data_change.removed_asset_ids.length}</p>
+          </div>}
+        </section>}
         <section className="cv-assessment" aria-labelledby="cv-assessment-title">
           <h3 id="cv-assessment-title">اختبري فهمك بمهمّة جديدة</h3>
           <p className="cv-muted">نتيجة النموذج لا تقيس تعلّمك. اختاري تحديًا مستقلًا؛ إجابتك وحدها هي دليل التعلّم الذي يسجله T15 ويراجعه T13.</p>
