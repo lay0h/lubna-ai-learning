@@ -1,4 +1,6 @@
+import type { MicroCommand } from './micro-activity';
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { mountDiscoverAI } from './upstream/discover-ai-ui.js';
 import { createColourLabScreen } from './upstream/t06/screens/colour-lab.js';
 
@@ -40,7 +42,8 @@ export type BridgeCommand =
   | { action: 'start'; lesson: string }
   | { action: 'checkpoint'; scene: string }
   | { action: 'answer'; item: string; choice: Answer }
-  | { action: 'hint'; item: string };
+  | { action: 'hint'; item: string }
+  | MicroCommand;
 
 export type AdapterContext = {
   initial: Progress;
@@ -128,12 +131,13 @@ export const adapters: Readonly<Record<string, ActivityAdapter>> = Object.freeze
   rgb: colourLab,
 });
 
-export function ActivityHost({ initial, submit, reveal, close, cue }: {
+export function ActivityHost({ initial, submit, reveal, close, cue, supplemental }: {
   initial: Progress;
   submit: AdapterContext['answer'];
   reveal: (item: string) => Promise<Hint>;
   close: AdapterContext['close'];
   cue: AdapterContext['cue'];
+  supplemental?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [completed, setCompleted] = useState(initial.activityCompleted);
@@ -180,5 +184,6 @@ export function ActivityHost({ initial, submit, reveal, close, cue }: {
     <div ref={root} />
     {initial.evidenceKind === 'practice' && completed &&
       <p className="notice" role="status">أحسنت! أكملت تدريب خلط الألوان.</p>}
+    {supplemental}
   </section>;
 }

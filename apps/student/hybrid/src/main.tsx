@@ -12,6 +12,7 @@ import library from '../../assets/worlds/library.webp';
 import detective from '../../assets/worlds/detective.webp';
 import studio from '../../assets/worlds/studio.webp';
 import { StationProp } from './station_prop';
+import { MicroActivity, microSkills } from './micro-activity';
 import './style.css';
 
 type Node = { id: string; title: string; state: string; playable?: boolean };
@@ -117,6 +118,7 @@ function App({ data }: { data: Initial }) {
   const [progress, setProgress] = useState<Progress>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [microChoice, setMicroChoice] = useState('');
   const [cue, setCue] = useState<{ name: CompanionCue }>({ name: 'arrival' });
   const [turns, setTurns] = useState(0);
   const [visible, setVisible] = useState(!document.hidden);
@@ -133,6 +135,8 @@ function App({ data }: { data: Initial }) {
   const scene = progress?.lesson.scenes[sceneIndex];
   const nextScene = progress?.lesson.scenes[sceneIndex + 1];
   const practicing = !!scene?.activity;
+  const skills = active ? microSkills[active.id] : undefined;
+  const microSkill = skills?.find(([id]) => id === microChoice)?.[0] ?? skills?.[0]?.[0];
   const activityCue = React.useCallback((value: 'challenge' | 'encourage' | 'celebrate') => {
     setCue({ name: value });
   }, []);
@@ -191,6 +195,14 @@ function App({ data }: { data: Initial }) {
     catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   }
+  const supplemental = embedded && microSkill ? <>
+    <label className="micro-skill-picker">اختر فكرة للمهمّة
+      <select value={microSkill} onChange={event => setMicroChoice(event.target.value)}>
+        {skills?.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select>
+    </label>
+    <MicroActivity key={microSkill} skill={microSkill} send={request} cue={activityCue} />
+  </> : null;
   const state = (node: Node) => stateLabels[node.state] ?? node.state;
   return <main data-world={world ?? 0} className={data.reduced ? 'reduce' : ''}>
     {!progress && <div className="atmosphere" aria-hidden="true"><i /><i /><i /></div>}
@@ -252,7 +264,8 @@ function App({ data }: { data: Initial }) {
         {nextScene && <button disabled={busy} className="primary" onClick={() => void checkpoint(nextScene.id)}>ابدأ التحدي</button>}
       </section>}
       {progress && practicing && <ActivityHost key={progress.lesson.activity} initial={progress}
-        submit={answer} reveal={hint} close={close} cue={activityCue} />}
+        submit={answer} reveal={hint} close={close} cue={activityCue} supplemental={supplemental} />}
+      {!progress && active && !active.lessons.some(node => node.playable) && supplemental}
       {progress && practicing && nextScene && <button className="secondary" onClick={() => void checkpoint(nextScene.id)}>التالي</button>}
     </div>
     <Companion data={data} cue={cue} />

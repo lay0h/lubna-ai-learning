@@ -32,6 +32,8 @@ class _HybridExperienceState extends State<HybridExperience> {
   List<dynamic>? worlds;
   Map<String, dynamic>? progress;
   Map<String, dynamic>? pending;
+  Map<String, dynamic>? microPending;
+  String? microActive;
   bool busy = false;
   static const protocolVersion = 1;
   static const asset = 'assets/worlds/hybrid_experience.html';
@@ -74,7 +76,10 @@ class _HybridExperienceState extends State<HybridExperience> {
         });
         return 'انتهت الجلسة. سجّل الدخول مجددًا.';
       }
-      if (exception.code == 'PROGRESS_CHANGED') {
+      if (exception.code == 'REFLECTION_ALREADY_SAVED') {
+        return 'وصلت فكرتك للُبنى من قبل.';
+      }
+      if (const {'PROGRESS_CHANGED', 'CHALLENGE_CHANGED'}.contains(exception.code)) {
         return 'تغيّر تقدّمك. أعد فتح التحدي ثم حاول مجددًا.';
       }
     }
@@ -105,15 +110,94 @@ class _HybridExperienceState extends State<HybridExperience> {
     ),
   );
 
+  Future<Object?> micro(Map<String, dynamic> message) async {
+    final action = message['action'];
+    if (action == 'micro-next') {
+      final skill = message['skill'];
+      final after = message['after'];
+      final interest = message['interest'];
+      if (skill is! String ||
+          !RegExp(r'^(DA-01|VI-02|t13-[a-z-]{1,40})$').hasMatch(skill) ||
+          (after != null && after != microActive) ||
+          (interest != null && interest != 'gaming' && interest != 'football')) {
+        throw const FormatException();
+      }
+      final served = await widget.request('POST', 'micro/skills/$skill/next', body: {
+        if (after != null) 'after': after,
+        'practice': message['practice'] == true,
+        if (interest != null) 'interest': interest,
+      });
+      if (served['id'] is String) {
+        microActive = served['id'] as String;
+        microPending = null;
+      }
+      return served;
+    }
+    final id = microActive;
+    if (id == null || message['challenge'] != id) throw const FormatException();
+    final fields = <String, dynamic>{};
+    final String path;
+    switch (action) {
+      case 'micro-attempt':
+        final answers = message['answers'];
+        if (answers is! Map || answers.isEmpty || answers.length > 3) {
+          throw const FormatException();
+        }
+        bool option(Object? value) =>
+            value is String && RegExp(r'^[a-z0-9]{1,8}$').hasMatch(value);
+        for (final value in answers.entries) {
+          if (!option(value.key) ||
+              !(option(value.value) ||
+                  value.value is List &&
+                      (value.value as List).length <= 3 &&
+                      (value.value as List).every(option))) {
+            throw const FormatException();
+          }
+        }
+        fields['answers'] = answers;
+        path = 'attempts';
+      case 'micro-hint':
+        path = 'hints';
+      case 'micro-reflection':
+        final text = message['text'];
+        if (text is! String || text.trim().isEmpty || text.length > 220) {
+          throw const FormatException();
+        }
+        fields['text'] = text;
+        path = 'reflection';
+      default:
+        throw const FormatException();
+    }
+    final operation = jsonEncode([action, id, fields]);
+    final retry = microPending;
+    final event = retry != null && retry['operation'] == operation
+        ? retry['event'] as String
+        : newEvent();
+    microPending = {'operation': operation, 'event': event};
+    final response = await widget.request(
+      'POST', 'micro/assignments/$id/$path',
+      body: {'event': event, ...fields},
+    );
+    microPending = null;
+    return response;
+  }
+
   Future<Object?> execute(Map<String, dynamic> message) async {
     final action = message['action'];
     switch (action) {
+      case 'micro-next':
+      case 'micro-attempt':
+      case 'micro-hint':
+      case 'micro-reflection':
+        return micro(message);
       case 'worlds':
         return worlds =
             (await widget.request('GET', 'worlds'))['worlds'] as List;
       case 'close':
         progress = null;
         pending = null;
+        microActive = null;
+        microPending = null;
         return null;
       case 'exit':
         widget.onExit();

@@ -24,3 +24,20 @@ Proposed contract topics for Sprint 0. Confirm versioning, validation, authoriza
 Coordinate contract changes across T03 and T13–T18. Deduplication and version compatibility need acceptance tests.
 
 The [T03 to T13 handoff](T03_T13_HANDOFF.md) documents the implemented server-side evidence reader, skill mappings, recommendation hook and synthetic fixtures.
+
+## T13 adaptive learning
+
+The student-scoped `GET /v1/schools/{school_slug}/learning/adaptive/skills/{skill_id}` endpoint returns the versioned skill estimate and instructional recommendation from the T03 evidence ledger. See the [T13 guide](T13_ADAPTIVE_LEARNING.md) for the supported skills, evidence rules, and sample response.
+
+On the integration branch T13 reads the private T03 evidence snapshot and
+converts complete graded events with `LearningEvent.t13_v1()`. The existing
+T13 v1 allowlist and reference release still govern which T03 activities
+contribute. The API combines that feed with persisted T15 events exactly once
+per eligible challenge. Recommendations remain advisory and do not grant access
+to curriculum content.
+
+## T15 micro-challenges
+
+T15's student-scoped challenge, attempt, hint, and reflection endpoints are documented in [T15 micro-challenges](T15_MICRO_CHALLENGES.md#api-and-provenance). The adaptive read endpoint consumes trusted T15 evidence in addition to supported T03 evidence. Teacher access and curriculum approval remain separate.
+
+A V2-generated challenge has `template_version: "2"`. A bank fallback retains its original template version and sets the existing `fallback` flag. The assignment ID, rubric contract, answer submission and T13 scope are backward compatible. See the [T15 generation evaluation guide](T15_GENERATION_EVALUATION.md).
