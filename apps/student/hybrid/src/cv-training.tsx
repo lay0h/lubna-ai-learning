@@ -57,11 +57,18 @@ const classLabels: Record<string, string> = {
 };
 const stageLabels: Record<string, string> = {
   queued: 'في قائمة الانتظار',
+  validating_dataset: 'التحقق من بيانات التدريب',
+  loading_backbone: 'تحميل نموذج الرؤية الأساسي',
+  extracting_training_features: 'استخراج خصائص صور التدريب',
+  extracting_validation_features: 'استخراج خصائص صور التحقق',
+  extracting_test_features: 'استخراج خصائص صور الاختبار',
+  fitting_classifier: 'تدريب المصنّف',
+  evaluating_validation: 'تقييم مجموعة التحقق',
+  evaluating_held_out_test: 'تقييم الصور المحجوبة للاختبار',
+  // Retain aliases for older worker versions during a rolling deployment.
   loading_data: 'تحميل بيانات التدريب',
   extracting_features: 'استخراج خصائص الصور',
   fitting: 'تدريب النموذج',
-  evaluating_validation: 'تقييم مجموعة التحقق',
-  evaluating_held_out_test: 'تقييم الصور المحجوبة للاختبار',
   completed: 'اكتمل التدريب',
   cancelled: 'أُلغي التدريب',
   failed: 'تعذّر إكمال التدريب',
