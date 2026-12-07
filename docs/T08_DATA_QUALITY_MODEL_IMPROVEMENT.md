@@ -34,11 +34,20 @@ The response includes comparison identity, dataset provenance, fixed evaluation 
 
 The route scopes both runs to the authenticated membership, school, and classroom. It rejects identical runs, incomplete runs, unchanged training selections, and comparisons with missing or mismatched provenance.
 
-## Current supported data-change type and limitation
+## Supported data-change modes
 
-The current T07 selection contract requires exactly ten training images per class. The student panel therefore supports a controlled data-quality/diversity change by replacing examples within the same class; it does not currently support changing class counts.
+T07's existing balanced behavior remains the default: students select exactly ten training images per class.
 
-Although the request schema includes `class_balance`, the API deliberately rejects it with `CV_CLASS_BALANCE_UNSUPPORTED`. A genuine class-imbalance experiment requires an agreed T07 contract change, corresponding training-selection and UI changes, and regression tests. Do not remove this guard or claim class-balance retraining is supported without that coordinated change.
+T08 adds an explicit opt-in `class_balance_experiment` selection mode:
+- Each class must contribute between one and twenty distinct training images.
+- The total selection is capped at forty images per run.
+- A class-balance experiment must contain unequal class counts; selecting equal counts in this mode is rejected.
+- The selected mode and per-class training counts are persisted with the run, then revalidated by the background worker.
+- Validation and test partitions are never selectable and retain the same T05 asset fingerprints.
+
+The student panel can now choose between balanced training and class-balance experimentation. The comparison API checks that a `class_balance` pair contains one balanced and one imbalanced run with changed class counts. A `data_quality_improvement` pair must keep class counts identical, so the two experiment types cannot be mislabeled.
+
+The change is additive: existing T07 clients omit `selection_mode` and continue to receive the balanced default. Migration `0009_t08_class_balance` adds a backward-compatible database column defaulting existing and new records to `balanced`.
 
 ## Historical Colab experiment evidence
 
