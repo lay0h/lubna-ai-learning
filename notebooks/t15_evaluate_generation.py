@@ -200,7 +200,9 @@ def evaluate(version, provider, size, *, hosted=False, request_cap=10, rates=Non
             "validation_acceptance_rate_per_response": round(accepted / responded, 4)
             if responded
             else None,
-            "validated_question_rate": rate("provider_validation_accepted", size),
+            "accepted_proposals_per_request": rate(
+                "provider_validation_accepted", size
+            ),
             "served_questions": served,
             "genuine_novelty_rate": rate("genuine_novelty", size),
             "fallback_rate": rate("fallback", size),
@@ -271,6 +273,12 @@ def compare(directory):
         )
     if a["mode"] == "hosted" and a["provider"] != b["provider"]:
         raise ValueError("Compare hosted reports using the same model.")
+    for report in (a, b):
+        summary = report["summary"]
+        if "validated_question_rate" in summary:
+            summary.setdefault(
+                "accepted_proposals_per_request", summary.pop("validated_question_rate")
+            )
     rows = [
         {"metric": key, "v1": value, "v2": b["summary"][key]}
         for key, value in a["summary"].items()

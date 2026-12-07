@@ -1,17 +1,17 @@
 import asyncio
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
-from types import SimpleNamespace
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from test_access_api import authorization, client_for, database, path, problem, sign_in  # noqa: F401
 
-from app.api.adaptive import ACTIVE_SKILLS, _adapt_t03
+from app.api.adaptive import ACTIVE_SKILLS
 from app.api.learning import release
 from app.config import Settings
+from app.database.micro_challenges import MicroAssignment
 from app.database.models import Account, ClassroomMembership, School
 from app.services.adaptive_learning import (
     BKT,
@@ -21,6 +21,7 @@ from app.services.adaptive_learning import (
     recommend,
 )
 from app.services.passwords import hash_password
+from app.services.t03_skill_catalog import activity_skills
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 SKILL = "t13-class-balance"
@@ -161,40 +162,21 @@ def test_personalized_recommendations_reassessment_bounds_and_approval():
     )
 
 
-def test_t03_catalog_adapter_uses_only_first_unassisted_designated_items():
+def test_t03_reference_mapping_agrees_with_published_evidence_catalog():
     for skill_id, skill in ACTIVE_SKILLS.items():
-        mapping = skill["t03"]
-        lesson = release()["lessons"][mapping["lesson"]]
+        expected = skill["t03"]
+        lesson = release()["lessons"][expected["lesson"]]
         assert lesson["objectiveId"] == skill_id
-        assert lesson["activity"] == mapping["activity"]
-        base = {
-            "progress_id": uuid4(),
-            "release": "1.0.0",
-            "item": lesson["items"][0]["id"],
-        }
-        rows = [
-            SimpleNamespace(
-                **base, event_id=uuid4(), created_at=START, is_hint=True, correct=None
-            ),
-            SimpleNamespace(
-                **base, event_id=uuid4(), created_at=START, is_hint=False, correct=True
-            ),
-            SimpleNamespace(
-                **base,
-                event_id=uuid4(),
-                created_at=START + timedelta(seconds=1),
-                is_hint=False,
-                correct=True,
-            ),
-        ]
-        attempted = tuple(_adapt_t03(reversed(rows), "member", skill))
-        assert [event.attempt_index for event in attempted] == [1, 2]
-        assert [event.hints_used for event in attempted] == [1, 1]
-        assert estimate("member", skill_id, attempted).independent_count == 0
-        unassisted = _adapt_t03(rows[1:], "member", skill)
-        assert estimate("member", skill_id, unassisted).independent_count == (
-            skill_id == "DA-01"
+        assert lesson["activity"] == expected["activity"]
+        mapping = activity_skills(
+            expected["lesson"], expected["activity"], "1.0.0", "1.0.0"
         )
+        assert mapping.skill_for(lesson["objectiveId"]) == skill_id
+        assert mapping.scoring_version == lesson.get(
+            "rubric", f"t03:1.0.0:{expected['lesson']}"
+        )
+        assert mapping.difficulty == expected["difficulty"]
+        assert mapping.legacy_kind == expected["kind"]
 
 
 def test_settings_validates_classroom_difficulty(monkeypatch):
@@ -234,6 +216,7 @@ def test_adaptive_api_uses_own_persisted_evidence_and_safe_approval_gate(databas
             )
     settings = settings.model_copy(
         update={
+            "t15_provider": "bank",
             "adaptive_classroom_bounds": {
                 alpha.classroom_ids[0]: DifficultyBounds(1, 1)
             },
@@ -291,6 +274,66 @@ def test_adaptive_api_uses_own_persisted_evidence_and_safe_approval_gate(databas
             assert updated["next_item_id"] == items[2]["id"]
             assert updated["recommendation"]["curriculum_unlock_granted"] is False
             assert updated == (await client.get(endpoint, headers=owner)).json()
+
+            # Revisit a T03 item with a new event ID; it remains the same challenge.
+            retried = await client.post(
+                f"{resource}/attempts",
+                headers=owner,
+                json={
+                    **data,
+                    "event": str(uuid4()),
+                    "revision": response.json()["progress"]["revision"],
+                },
+            )
+            assert retried.status_code == 200, retried.text
+            assert (await client.get(endpoint, headers=owner)).json()[
+                "independent_observations"
+            ] == 2
+
+            # A guided T15 assessment on the same skill cannot change mastery.
+            next_url = f"{base}/micro/skills/DA-01/next"
+            offered = await client.post(next_url, headers=owner, json={"practice": True})
+            assert offered.status_code == 200, offered.text
+            guided = offered.json()
+            assert guided["challenge"]["mode"] == "guided"
+            with Session(engine) as db:
+                guide_answers = db.get(MicroAssignment, UUID(guided["id"])).scoring[
+                    "answer"
+                ]
+            practice = await client.post(
+                f"{base}/micro/assignments/{guided['id']}/attempts",
+                headers=owner,
+                json={"event": str(uuid4()), "answers": guide_answers},
+            )
+            assert practice.status_code == 200, practice.text
+            assert practice.json()["evidence_kind"] == "guided"
+            assert practice.json()["independent_observations"] == 2
+            assert practice.json()["mastery_probability"] == updated["mastery_probability"]
+
+            offered = await client.post(
+                next_url, headers=owner, json={"after": guided["id"]}
+            )
+            assert offered.status_code == 200, offered.text
+            fresh = offered.json()
+            with Session(engine) as db:
+                answers = db.get(MicroAssignment, UUID(fresh["id"])).scoring["answer"]
+            attempts_url = f"{base}/micro/assignments/{fresh['id']}/attempts"
+            delivery = {"event": str(uuid4()), "answers": answers}
+            scored = await client.post(attempts_url, headers=owner, json=delivery)
+            assert scored.status_code == 200, scored.text
+            assert scored.json()["independent_observations"] == 3
+            assert scored.json()["mastery_probability"] > updated["mastery_probability"]
+            assert (
+                await client.post(attempts_url, headers=owner, json=delivery)
+            ).json() == scored.json()
+            second = await client.post(
+                attempts_url, headers=owner, json={**delivery, "event": str(uuid4())}
+            )
+            assert second.json()["independent_observations"] == 3
+            combined = (await client.get(endpoint, headers=owner)).json()
+            assert combined["independent_observations"] == 3
+            assert combined["mastery_probability"] == scored.json()["mastery_probability"]
+            assert not combined["recommendation"]["curriculum_unlock_granted"]
 
             for username in ("other-student", "other-class"):
                 signed = await client.post(

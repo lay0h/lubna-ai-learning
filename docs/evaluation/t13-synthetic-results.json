@@ -1,0 +1,663 @@
+{
+  "model": "bkt-provisional-v1",
+  "policy": "t13-policy-v1",
+  "events": 54,
+  "summary": {
+    "Struggling": {
+      "Class balance": {
+        "mastery": 0.172068,
+        "eligible": 2,
+        "recommendation": "alternative_explanation",
+        "recommended_level": 1
+      },
+      "Recognize AI": {
+        "mastery": 0.172068,
+        "eligible": 2,
+        "recommendation": "alternative_explanation",
+        "recommended_level": 1
+      },
+      "Check claims": {
+        "mastery": 0.172068,
+        "eligible": 2,
+        "recommendation": "alternative_explanation",
+        "recommended_level": 1
+      }
+    },
+    "Consistently successful": {
+      "Class balance": {
+        "mastery": 0.999844,
+        "eligible": 6,
+        "recommendation": "independent_check",
+        "recommended_level": 3
+      },
+      "Recognize AI": {
+        "mastery": 0.999844,
+        "eligible": 6,
+        "recommendation": "independent_check",
+        "recommended_level": 3
+      },
+      "Check claims": {
+        "mastery": 0.999844,
+        "eligible": 6,
+        "recommendation": "independent_check",
+        "recommended_level": 3
+      }
+    },
+    "Mixed-skill": {
+      "Class balance": {
+        "mastery": 0.999844,
+        "eligible": 6,
+        "recommendation": "independent_check",
+        "recommended_level": 3
+      },
+      "Recognize AI": {
+        "mastery": 0.172068,
+        "eligible": 2,
+        "recommendation": "alternative_explanation",
+        "recommended_level": 1
+      },
+      "Check claims": {
+        "mastery": 0.680206,
+        "eligible": 4,
+        "recommendation": "independent_check",
+        "recommended_level": 1
+      }
+    }
+  },
+  "event_trace": [
+    {
+      "learner": "Struggling",
+      "skill": "Class balance",
+      "step": 1,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.17575757575757575,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Class balance",
+      "step": 2,
+      "event": "assisted retry",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "guided_practice",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Class balance",
+      "step": 3,
+      "event": "guided",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Class balance",
+      "step": 4,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Class balance",
+      "step": 5,
+      "event": "completion",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Class balance",
+      "step": 6,
+      "event": "duplicate delivery",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Recognize AI",
+      "step": 1,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.17575757575757575,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Recognize AI",
+      "step": 2,
+      "event": "assisted retry",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "guided_practice",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Recognize AI",
+      "step": 3,
+      "event": "guided",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Recognize AI",
+      "step": 4,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Recognize AI",
+      "step": 5,
+      "event": "completion",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Recognize AI",
+      "step": 6,
+      "event": "duplicate delivery",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Check claims",
+      "step": 1,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.17575757575757575,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Check claims",
+      "step": 2,
+      "event": "assisted retry",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "guided_practice",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Check claims",
+      "step": 3,
+      "event": "guided",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Check claims",
+      "step": 4,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Check claims",
+      "step": 5,
+      "event": "completion",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Struggling",
+      "skill": "Check claims",
+      "step": 6,
+      "event": "duplicate delivery",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Class balance",
+      "step": 1,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.5999999999999999,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Class balance",
+      "step": 2,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.8903225806451612,
+      "action": "harder_challenge",
+      "offered_level": 1,
+      "next_level": 2
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Class balance",
+      "step": 3,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9773510971786833,
+      "action": "independent_check",
+      "offered_level": 2,
+      "next_level": 2
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Class balance",
+      "step": 4,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9956451598606593,
+      "action": "harder_challenge",
+      "offered_level": 2,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Class balance",
+      "step": 5,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9991746234536358,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Class balance",
+      "step": 6,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9998439953925969,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Recognize AI",
+      "step": 1,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.5999999999999999,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Recognize AI",
+      "step": 2,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.8903225806451612,
+      "action": "harder_challenge",
+      "offered_level": 1,
+      "next_level": 2
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Recognize AI",
+      "step": 3,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9773510971786833,
+      "action": "independent_check",
+      "offered_level": 2,
+      "next_level": 2
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Recognize AI",
+      "step": 4,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9956451598606593,
+      "action": "harder_challenge",
+      "offered_level": 2,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Recognize AI",
+      "step": 5,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9991746234536358,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Recognize AI",
+      "step": 6,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9998439953925969,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Check claims",
+      "step": 1,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.5999999999999999,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Check claims",
+      "step": 2,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.8903225806451612,
+      "action": "harder_challenge",
+      "offered_level": 1,
+      "next_level": 2
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Check claims",
+      "step": 3,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9773510971786833,
+      "action": "independent_check",
+      "offered_level": 2,
+      "next_level": 2
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Check claims",
+      "step": 4,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9956451598606593,
+      "action": "harder_challenge",
+      "offered_level": 2,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Check claims",
+      "step": 5,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9991746234536358,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Consistently successful",
+      "skill": "Check claims",
+      "step": 6,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9998439953925969,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Class balance",
+      "step": 1,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.5999999999999999,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Class balance",
+      "step": 2,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.8903225806451612,
+      "action": "harder_challenge",
+      "offered_level": 1,
+      "next_level": 2
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Class balance",
+      "step": 3,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9773510971786833,
+      "action": "independent_check",
+      "offered_level": 2,
+      "next_level": 2
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Class balance",
+      "step": 4,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9956451598606593,
+      "action": "harder_challenge",
+      "offered_level": 2,
+      "next_level": 3
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Class balance",
+      "step": 5,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9991746234536358,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Class balance",
+      "step": 6,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.9998439953925969,
+      "action": "independent_check",
+      "offered_level": 3,
+      "next_level": 3
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Recognize AI",
+      "step": 1,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.17575757575757575,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Recognize AI",
+      "step": 2,
+      "event": "assisted retry",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "guided_practice",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Recognize AI",
+      "step": 3,
+      "event": "guided",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Recognize AI",
+      "step": 4,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Recognize AI",
+      "step": 5,
+      "event": "completion",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Recognize AI",
+      "step": 6,
+      "event": "duplicate delivery",
+      "eligible": false,
+      "mastery": 0.1720680393912265,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Check claims",
+      "step": 1,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.17575757575757575,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Check claims",
+      "step": 2,
+      "event": "guided",
+      "eligible": false,
+      "mastery": 0.17575757575757575,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Check claims",
+      "step": 3,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.5662288930581614,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Check claims",
+      "step": 4,
+      "event": "wrong",
+      "eligible": true,
+      "mastery": 0.2692386353072418,
+      "action": "alternative_explanation",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Check claims",
+      "step": 5,
+      "event": "guided",
+      "eligible": false,
+      "mastery": 0.2692386353072418,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    },
+    {
+      "learner": "Mixed-skill",
+      "skill": "Check claims",
+      "step": 6,
+      "event": "correct",
+      "eligible": true,
+      "mastery": 0.6802059951085734,
+      "action": "independent_check",
+      "offered_level": 1,
+      "next_level": 1
+    }
+  ]
+}
