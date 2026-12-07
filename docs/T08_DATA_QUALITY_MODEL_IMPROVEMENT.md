@@ -64,18 +64,17 @@ The separate committed T07 held-out report evaluates Fruits and Sports Balls on 
 
 ## Verification status
 
-The existing T07/T08 implementation had passing GitHub Actions on the pre-class-balance integration head `bcf320361e9e9f4f93fd3ae4727516d027a1c865`:
+GitHub Actions completed successfully for the current class-balance implementation head `d39e7724e12cff8a08ebe5c1da31e1d245778f5a`:
 
 - Scaffold CI: PASS
-- Backend pytest and full Alembic migration-chain SQL render: PASS
+- Backend pytest, including the new T08 selection/comparison API tests, and full Alembic migration-chain SQL render: PASS
 - Hybrid TypeScript type-check and production build: PASS
-- Hybrid preview and micro-challenge bridge tests: PASS
-- T07/T08 two-run comparison Playwright bridge test: PASS
+- Hybrid preview, micro-challenge, and T07/T08 bridge tests: PASS
 - Flutter analysis and tests: PASS
 
-The class-balance update adds new backend tests, migration `0009_t08_class_balance`, and a Playwright scenario. GitHub has not reported new CI runs or status checks for the updated head yet, so the new changes remain unverified by CI.
+The successful run is recorded on PR #32 (T07 CV validation workflow run `47903164775`). The new class-balance implementation and migration `0009_t08_class_balance` are included in that tested commit.
 
-The automated tests use synthetic fixtures for the T07/T08 run and comparison flow. They do not replace a real V1/V2 retraining comparison through the integrated API using the privately mounted T05 workspace.
+The automated tests use synthetic fixtures for the T07/T08 run and comparison flow. They verify selection validation, comparison provenance, API authorization/persistence, migration rendering, and UI/bridge behavior. They do not replace a real V1/V2 retraining comparison through the integrated API using the privately mounted T05 workspace.
 
 ## Dependencies and remaining acceptance work
 
