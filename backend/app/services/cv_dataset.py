@@ -176,6 +176,8 @@ class DatasetRegistry:
             raise DatasetContractError("Unknown or unsupported T05 category.")
         if selection_mode not in {"balanced", "class_balance_experiment"}:
             raise DatasetContractError("Unknown T07 training selection mode.")
+        if len(selected_asset_ids) > 40:
+            raise DatasetContractError("A training run may select at most 40 images.")
         if len(selected_asset_ids) != len(set(selected_asset_ids)):
             raise DatasetContractError("Duplicate selected asset identifiers.")
 remove fixed total        selected: list[dict[str, str]] = []
