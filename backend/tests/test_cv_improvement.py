@@ -63,3 +63,35 @@ def test_different_model_configuration_is_not_comparable():
     result = compare_run_records(before, after)
     assert result["comparable"] is False
     assert "model_config_mismatch" in result["comparison_reasons"]
+
+
+def test_missing_or_invalid_split_fingerprints_are_not_comparable():
+    before = _run(selected=["a", "b"])
+    after = _run(selected=["a", "c"])
+    before.split_hashes = {"validation": None, "test": "b" * 64}
+    result = compare_run_records(before, after)
+    assert result["comparable"] is False
+    assert "v1_validation_fingerprint_missing_or_invalid" in result["comparison_reasons"]
+    assert result["metrics"]["accuracy"]["delta"] is None
+
+
+def test_missing_model_or_preprocessing_configuration_is_not_comparable():
+    before = _run(selected=["a", "b"])
+    after = _run(selected=["a", "c"])
+    before.result["model_config"] = None
+    after.result["preprocessing"] = {}
+    result = compare_run_records(before, after)
+    assert result["comparable"] is False
+    assert "v1_model_config_missing" in result["comparison_reasons"]
+    assert "v2_preprocessing_missing" in result["comparison_reasons"]
+    assert result["metrics"]["macro_f1"]["delta"] is None
+
+
+def test_changed_validation_split_is_not_reported_as_improvement():
+    before = _run(selected=["a", "b"])
+    after = _run(selected=["a", "c"])
+    after.split_hashes = {**after.split_hashes, "validation": "f" * 64}
+    result = compare_run_records(before, after)
+    assert result["comparable"] is False
+    assert "validation_split_mismatch" in result["comparison_reasons"]
+    assert result["metrics"]["accuracy"]["delta"] is None
