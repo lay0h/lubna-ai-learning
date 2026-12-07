@@ -276,6 +276,11 @@ def train_cv_model(
         "duration_seconds": duration,
         "model_config": MODEL_CONFIG,
         "preprocessing": PREPROCESSING_CONFIG,
+        "training_class_counts": {
+            class_name: sum(record["class_name"] == class_name for record in selection.training_records)
+            for class_name in selection.classes
+        },
+        "selection_mode": selection.selection_mode,
         "metrics": {
             "training": train_metrics,
             "validation": validation_metrics,
