@@ -180,7 +180,8 @@ class DatasetRegistry:
             raise DatasetContractError("A training run may select at most 40 images.")
         if len(selected_asset_ids) != len(set(selected_asset_ids)):
             raise DatasetContractError("Duplicate selected asset identifiers.")
-remove fixed total        selected: list[dict[str, str]] = []
+
+        selected: list[dict[str, str]] = []
         counts = {class_name: 0 for class_name in classes}
         for asset_id in selected_asset_ids:
             row = self.by_id.get(asset_id)
@@ -193,7 +194,7 @@ remove fixed total        selected: list[dict[str, str]] = []
             counts[row["class_name"]] += 1
             selected.append(row)
 
-replace fixed class counts        if selection_mode == "balanced":
+        if selection_mode == "balanced":
             if any(count != IMAGES_PER_CLASS for count in counts.values()):
                 raise DatasetContractError(
                     f"Select exactly {IMAGES_PER_CLASS} training images per class."
