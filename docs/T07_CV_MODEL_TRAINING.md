@@ -14,7 +14,9 @@ T07 is a student-scoped training activity, not a separate standalone application
 
 The full generated manifests/dataset_manifest.csv is authoritative. The committed 80-record T05 catalog is a preview and must never be treated as the complete training inventory. T07 accepts only IDs present in the pinned manifest and assigned to train. Validation and test membership remain fixed and are never included in fitting.
 
-The current student run contract uses exactly 10 selected training images per class: 30 for Animals/Fruits and 40 for Sports Balls. The internal category evaluation runner uses a deterministic first-ten-per-class selection. The API validates this same experimental shape, one category per run, unique IDs, and at least two classes. It recalculates the validation and test fingerprints from the category rows and records them in every run.
+The default T07 student run contract uses exactly 10 selected training images per class: 30 for Animals/Fruits and 40 for Sports Balls. The internal category evaluation runner uses a deterministic first-ten-per-class selection. The API validates the balanced default, one category per run, unique IDs, and at least two classes. It recalculates the validation and test fingerprints from the category rows and records them in every run.
+
+T08 adds an explicit, opt-in `class_balance_experiment` mode on the graduation-aligned integration branch. It permits 1–20 distinct train images per class, at most 40 images total, and requires unequal class counts. This does not change the T07 default: clients that omit `selection_mode` continue to use balanced selection. The selected mode and per-class counts are persisted and revalidated by the training worker. Validation and test assets remain unavailable for training in both modes. See [T08 experiment modes](T08_DATA_QUALITY_MODEL_IMPROVEMENT.md).
 
 T05 currently sets classroom_release_ready=false and approved_for_classroom_use=false. Internal technical experiments may read this candidate, but this status must be preserved in every run. T07 does not approve the assets, publish them, or make a classroom-release decision.
 
