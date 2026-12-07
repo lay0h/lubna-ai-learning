@@ -64,7 +64,7 @@ The separate committed T07 held-out report evaluates Fruits and Sports Balls on 
 
 ## Verification status
 
-On the previous T08 branch head `868a8e3ac1af6bb56a6e4293126257f9ed22be8c`, GitHub Actions completed successfully:
+The existing T07/T08 implementation had passing GitHub Actions on the pre-class-balance integration head `bcf320361e9e9f4f93fd3ae4727516d027a1c865`:
 
 - Scaffold CI: PASS
 - Backend pytest and full Alembic migration-chain SQL render: PASS
@@ -73,7 +73,9 @@ On the previous T08 branch head `868a8e3ac1af6bb56a6e4293126257f9ed22be8c`, GitH
 - T07/T08 two-run comparison Playwright bridge test: PASS
 - Flutter analysis and tests: PASS
 
-These automated checks use synthetic fixtures for the T07/T08 run and comparison flow. They verify API, authorization, provenance checks, and UI/bridge behavior; they do not replace a real V1/V2 retraining comparison through the integrated API using the privately mounted T05 workspace.
+The class-balance update adds new backend tests, migration `0009_t08_class_balance`, and a Playwright scenario. GitHub has not reported new CI runs or status checks for the updated head yet, so the new changes remain unverified by CI.
+
+The automated tests use synthetic fixtures for the T07/T08 run and comparison flow. They do not replace a real V1/V2 retraining comparison through the integrated API using the privately mounted T05 workspace.
 
 ## Dependencies and remaining acceptance work
 
