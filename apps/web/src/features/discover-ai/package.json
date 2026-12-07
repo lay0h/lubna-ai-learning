@@ -1,0 +1,9 @@
+{
+  "name": "@lubna/discover-ai",
+  "private": true,
+  "type": "module",
+  "description": "T02 Discover AI: three introductory activities (framework-free prototype)",
+  "scripts": {
+    "test": "node --test"
+  }
+}
