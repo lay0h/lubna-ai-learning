@@ -36,6 +36,20 @@ reasons, and student_mastery_emitted=false.
 
 The existing T07 panel now retains the last eight completed runs for the active panel session. After a second run, the student can select V1/V2, explain the data change, and request the comparison through the existing Flutter authenticated CV bridge. The panel currently records data-quality/diversity changes only. T07 still requires exactly ten images per class, so a true imbalanced-versus-balanced retraining experiment needs an agreed T07 contract extension; the UI does not claim to demonstrate class-count balancing yet.
 
+## Verification on the current branch head
+
+GitHub Actions completed successfully for commit b4cbe0d4b550cad7b48fc29b81b161abb12bf2f0:
+
+- Scaffold CI: PASS
+- Backend pytest and full Alembic migration-chain SQL render: PASS
+- Hybrid TypeScript type-check and production build: PASS
+- Hybrid preview and micro-challenge bridge tests: PASS
+- T07/T08 two-run comparison Playwright bridge test: PASS
+- Flutter analysis and tests: PASS
+
+These checks use synthetic fixtures. They do not replace the required end-to-end
+retraining run against the privately mounted T05 candidate workspace.
+
 ## Dependencies and remaining work
 
 - T05 PR #25 remains a draft candidate; its generated workspace must be mounted
