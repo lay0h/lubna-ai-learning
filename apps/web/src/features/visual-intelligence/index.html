@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كيف يرى الذكاء الاصطناعي الصور؟ | لُبنى</title>
+  <link rel="stylesheet" href="./pixel-lab.css">
+</head>
+<body style="margin:0;background:#fffdf8">
+  <main id="app"></main>
+  <script type="module">
+    import { mountPixelLab } from './pixel-lab-ui.js';
+    import { lesson } from './lesson.v1.js';
+    mountPixelLab(document.getElementById('app'), {
+      lesson,
+      onResult: (result) => console.log('[T06] activity result', result),
+    });
+  </script>
+</body>
+</html>
