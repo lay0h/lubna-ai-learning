@@ -35,7 +35,7 @@ The initial runtime budget is configurable and defaults to 120 seconds for the w
 
 ## Verification status
 
-The Colab handoff records 10/10 selection tests, 7/7 lifecycle tests, selection-impact verification, and Animals test accuracy 90.22% (macro F1 0.9009). Fruits and Sports Balls have validation-only results (48.44% and 79.17% respectively); their held-out test evaluations are still required. The current run reports are experimental evidence, not proof of application integration or classroom readiness.
+The Colab handoff records 10/10 selection tests, 7/7 lifecycle tests, selection-impact verification, and Animals test accuracy 90.22% (macro F1 0.9009). The committed reproducible held-out report now evaluates Fruits and Sports Balls on their fixed test partitions: Fruits accuracy 63.56% (macro F1 0.6264), Sports Balls accuracy 79.17% (macro F1 0.7815). Their validation results are 65.78% (macro F1 0.6535) and 72.92% (macro F1 0.7292), respectively. These are experimental model results, not learner scores or proof of classroom readiness.
 
 
 ## Authenticated catalog API (integration groundwork)
@@ -45,17 +45,17 @@ The backend exposes `GET /v1/schools/{school_slug}/cv/catalog/{category_id}` thr
 - The response is bounded to the first 20 training-record identifiers per class and states the required 10 selections per class.
 - It returns asset IDs and sample numbers only. It does not return image bytes, source paths, manifest rows, validation records, or test records.
 - The route requires an authenticated student membership and returns a generic unavailable response if the private T05 workspace cannot be validated.
-- The catalog is integration groundwork for the future ActivityAdapter; it is not an image-delivery endpoint and does not constitute approval to expose candidate images in a classroom.
-- T05 PR #25 remains a draft and explicitly leaves deployment hosting, classroom authorization, and release approval open. Therefore the student-facing image picker, training trigger, progress view, and prediction review must remain gated until the owning team approves the T05 release and provides the image-delivery contract.
+- The catalog exposes `preview_available` only when `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`; this is an internal development switch, not classroom approval.
+- T05 PR #25 remains a draft and leaves deployment hosting, classroom authorization, and release approval open. Candidate data must retain `classroom_release_ready=false` and `approved_for_classroom_use=false`.
 
 The catalog contract is covered by a PostgreSQL-backed API test that verifies authentication, expected class coverage, unique identifiers, train-only membership, and omission of filesystem/image fields. On the latest T07 validation run, backend tests and the migration-chain check passed; the hybrid type-check/build and preview/bridge checks also passed.
 
 ## Remaining acceptance work
 
-1. Obtain T05's explicit classroom-release approval and the supported image-delivery contract before enabling image selection in the student UI.
-2. Implement the ActivityAdapter flow for sample selection, run progress, cancellation, and held-out prediction interpretation using the approved delivery contract and Flutter host bridge. Do not connect the browser directly to the model service.
-3. Reuse the existing T15 missions for `t13-label-quality` and `t13-prediction-errors`, with T13 owner confirmation of the proposed skill/rubric mapping. T15 remains the sole evidence producer; training metrics remain model metrics, not learner mastery.
-4. Execute the Fruits/Sports Balls evaluation runner on the generated T05 workspace and attach its JSON report. Complete cross-track accessibility and camera-off parity checks.
+1. Complete an internal end-to-end run using the mounted T05 workspace and both T07 development flags; verify the student sees actual training-image previews, can select the required IDs, train, and view held-out results.
+2. Confirm deployment hosting, classroom authorization, and release approval with T05 before any classroom exposure. Do not change candidate release flags for internal testing.
+3. Obtain T13 owner confirmation of the proposed `t13-label-quality` and `t13-prediction-errors` skill/rubric mapping. T15 remains the sole evidence producer; training metrics remain model metrics, not learner mastery.
+4. Complete cross-track accessibility and camera-off parity checks.
 
 
 ## Student-side CV training bridge
@@ -67,26 +67,26 @@ The existing ActivityAdapter MessagePort now carries typed T07 commands for:
 - Submitting exactly the selected training asset IDs to the existing CV run API.
 - Polling a run, requesting cooperative cancellation, and retrieving the completed result.
 
-The React panel is mounted in the existing Visual Intelligence world, but student access is now disabled by default with `LUBNA_CV_STUDENT_ENABLED=false`. Flutter checks the authenticated `/cv/status` route before mounting it, and the catalog/run/progress/cancel/result routes enforce the same server-side gate. Set the flag to true only after T05 classroom release and image-delivery approval. Internal CI enables it explicitly for isolated test fixtures.
+The React panel is mounted in the existing Visual Intelligence world, but student access is disabled by default with `LUBNA_CV_STUDENT_ENABLED=false`. Flutter checks the authenticated `/cv/status` route before mounting it, and the catalog/run/progress/cancel/result routes enforce the same server-side gate. For isolated internal development only, the flag may be enabled against the private candidate workspace; this does not approve classroom use. Production/classroom configuration remains gated by the owning tracks' release decision.
 
-When the panel is enabled, it supports category selection, ten train-only asset IDs per class, training progress/cancellation, held-out metrics, model/split identity, and prediction mistakes. After results, it offers the existing T15 authored independent missions `t13-label-quality` and `t13-prediction-errors`. Only the student's server-graded T15 attempt enters the existing T15→T13 evidence adapter; model metrics, confidence, selection count, and training completion never become learner mastery evidence.
+When the panel is enabled, it supports category selection, ten train-only asset IDs per class, training progress/cancellation, held-out metrics, model/split identity, and prediction mistakes. It also has an authenticated internal preview flow: the panel requests one selected train asset through the existing MessagePort, Flutter's authenticated `cvRequest`, and the backend preview endpoint. The response contains bounded JPEG bytes encoded as base64; the panel verifies the asset ID, media type, size, and base64 format before rendering. The endpoint checks student authentication, school/classroom scope, train-only membership, the prepared image SHA-256, and `Cache-Control: no-store`. It is disabled unless `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`.
 
-**Current UI limitation:** the catalog API returns sample identifiers and sample numbers, not image bytes or image URLs. The panel therefore selects the exact train asset IDs but does not yet display image previews. Do not mistake this identifier selector for a completed visual image-review experience. The next integration step is a team-agreed authenticated image-delivery route that preserves T05's checksum and train-only boundaries; no local demo server or browser-to-filesystem path is used by the student app.
+For internal end-to-end testing, configure `LUBNA_CV_DATASET_ROOT` to the generated T05 workspace, `LUBNA_CV_STUDENT_ENABLED=true`, and `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true` in an isolated development environment. Keep `classroom_release_ready=false` and `approved_for_classroom_use=false`; do not expose this configuration as a classroom deployment. No local demo server or browser-to-filesystem path is used by the student app.
+
+After results, the panel offers the existing T15 authored independent missions `t13-label-quality` and `t13-prediction-errors`. Only the student's server-graded T15 attempt enters the existing T15→T13 evidence adapter; model metrics, confidence, selection count, and training completion never become learner mastery evidence.
 
 
-## T05 image-preview handoff (proposed, not enabled)
+## Internal T05 image-preview endpoint
 
-The current T05 V2 manifest contains prepared image paths and checksums, but its release contract is still candidate-only. The local `datasets/t05/serve_demo.py` is explicitly development-only and must not be exposed by the student app.
+The current T07 branch implements `GET /v1/schools/{school_slug}/cv/assets/{asset_id}/preview` for internal development. This is separate from classroom release approval and remains disabled by default. It:
+- uses the existing authenticated student session and school/classroom membership boundary;
+- requires `LUBNA_CV_STUDENT_ENABLED=true`, `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`, and a configured private `LUBNA_CV_DATASET_ROOT`;
+- accepts only known `train` assets from the pinned T05 manifest;
+- resolves the prepared image under the private dataset root and verifies the exact returned bytes against the manifest SHA-256;
+- rejects oversized, non-JPEG, missing, modified, unknown, validation, and test assets with a generic unavailable response;
+- returns bounded JPEG base64 through the existing authenticated JSON bridge with `Cache-Control: no-store`.
 
-After T05 publishes a classroom-approved dataset version and confirms its hosting decision, T07 proposes an authenticated same-origin route such as `GET /v1/schools/{school_slug}/cv/assets/{asset_id}/preview`. The route must:
-- authenticate the existing student session and enforce the current school/classroom membership;
-- require the T07 student feature flag and a T05 contract with `classroom_release_ready=true`;
-- accept only an asset whose manifest row is in the `train` split and whose usage rights and classroom approval are explicitly approved;
-- resolve the prepared path under the configured private dataset root, reject traversal/symlink escapes, and verify the prepared-image SHA-256 before serving;
-- stream the image bytes with a fixed image content type and `Cache-Control: no-store`; never return a filesystem path, Drive link, or public object URL;
-- reject validation/test IDs and any unapproved or unknown asset with a generic not-found response.
-
-T05 must provide the approved version, manifest checksum, hosting contract, and classroom-release decision first. The current candidate's pinned manifest and release flag are not silently promoted. The T07 status route and server-side feature gate keep the student panel hidden until this handoff is complete.
+The API test covers unauthenticated and cross-school access, successful train-image bytes, validation/test rejection, tampered bytes, and the disabled preview flag. This provides a safe internal preview path for testing the existing student panel. It does not change T05's candidate status, grant image rights, approve classroom use, or authorize public hosting. The separate `datasets/t05/serve_demo.py` remains a local-only T05 library demonstration, not the student application's delivery mechanism.
 
 ## T07 → T08 run-summary contract v1
 
