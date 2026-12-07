@@ -52,15 +52,29 @@ def compare_run_records(v1: Any, v2: Any) -> dict[str, Any]:
     if after.get("test_split_sha256") != right_hashes.get("test"):
         reasons.append("v2_result_test_fingerprint_mismatch")
     for split in ("validation", "test"):
-        if left_hashes.get(split) != right_hashes.get(split):
+        left_hash = left_hashes.get(split)
+        right_hash = right_hashes.get(split)
+        if not isinstance(left_hash, str) or len(left_hash) != 64 or any(ch not in "0123456789abcdef" for ch in left_hash):
+            reasons.append(f"v1_{split}_fingerprint_missing_or_invalid")
+        if not isinstance(right_hash, str) or len(right_hash) != 64 or any(ch not in "0123456789abcdef" for ch in right_hash):
+            reasons.append(f"v2_{split}_fingerprint_missing_or_invalid")
+        if left_hash != right_hash:
             reasons.append(f"{split}_split_mismatch")
 
     left_config = before.get("model_config")
     right_config = after.get("model_config")
     left_preprocessing = before.get("preprocessing")
     right_preprocessing = after.get("preprocessing")
+    if not isinstance(left_config, dict) or not left_config:
+        reasons.append("v1_model_config_missing")
+    if not isinstance(right_config, dict) or not right_config:
+        reasons.append("v2_model_config_missing")
     if left_config != right_config:
         reasons.append("model_config_mismatch")
+    if not isinstance(left_preprocessing, dict) or not left_preprocessing:
+        reasons.append("v1_preprocessing_missing")
+    if not isinstance(right_preprocessing, dict) or not right_preprocessing:
+        reasons.append("v2_preprocessing_missing")
     if left_preprocessing != right_preprocessing:
         reasons.append("preprocessing_mismatch")
 
