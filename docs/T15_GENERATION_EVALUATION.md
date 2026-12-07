@@ -52,7 +52,7 @@ The runner rejects a hosted cap above 10 or a sample size above the explicit cap
 ## Read the results separately
 
 - **Provider response success** measures a handled HTTP response in hosted mode. A response can still contain malformed or rejected content.
-- **Validation acceptance** is accepted proposals per response. **Validated question rate** measures accepted proposals per requested sample. Bank fallback is separate from either metric.
+- **Validation acceptance** is accepted proposals per response. **Accepted proposals per request** measures accepted proposals per requested sample. Bank fallback is separate from either metric.
 - **Genuine novelty** requires a verified V2 composition whose canonical facts are new within the sampled skill. A fresh V1 bank item counts as unique when served but has no generative novelty.
 - **Technical alignment** checks skill/objective identity, role, difficulty and objective parts. **Deterministic answer verification** exercises the scoring key and changed answers. Neither establishes educational validity.
 - **Human educational validity** remains blank until reviewers score the public samples. Review V1 and V2 in mixed order where practical.
