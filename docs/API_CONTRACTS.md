@@ -22,3 +22,5 @@ Proposed contract topics for Sprint 0. Confirm versioning, validation, authoriza
 - Teacher actions use classroom scope and record approval decisions.
 
 Coordinate contract changes across T03 and T13–T18. Deduplication and version compatibility need acceptance tests.
+
+The [T03 to T13 handoff](T03_T13_HANDOFF.md) documents the implemented server-side evidence reader, skill mappings, recommendation hook and synthetic fixtures.
