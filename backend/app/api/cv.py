@@ -148,6 +148,7 @@ def _view(row: CVTrainingRun) -> CVRunView:
         dataset_id=row.dataset_id,
         dataset_version=row.dataset_version,
         category_id=row.category_id,
+        selection_mode=row.selection_mode,
         selected_count=len(row.selected_asset_ids),
         split_hashes=row.split_hashes,
         model_id=row.model_id,
@@ -207,6 +208,7 @@ def create_run(
                 manifest_sha256=data.manifest_sha256,
                 category_id=data.category_id,
                 selected_asset_ids=data.selected_asset_ids,
+                selection_mode=data.selection_mode,
             )
         except DatasetContractError:
             raise AccessError(
@@ -222,6 +224,7 @@ def create_run(
             dataset_version=selection.dataset_version,
             manifest_sha256=selection.manifest_sha256,
             category_id=selection.category_id,
+            selection_mode=selection.selection_mode,
             selected_asset_ids=list(selection.selected_asset_ids),
             split_hashes=selection.split_hashes,
             status="queued",
