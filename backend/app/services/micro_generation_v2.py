@@ -159,99 +159,281 @@ class Rejected(ValueError):
         super().__init__(reason)
 
 
-def case_from_facts(blueprint, facts):
-    skill = blueprint.skill
-    if skill == "DA-01":
-        site = DISCOVER_SITES[facts["site"]]
-        learned = LEARNED_TOOLS[facts["learned_tool"]]
-        fixed = RULE_TOOLS[facts["rule_tool"]]
-        scenario = (
-            f"في {site} جهاز {learned}، وجهاز آخر {fixed}. أيهما يستفيد من نمط تعلّمه؟"
-        )
-        options = [learned, fixed, "المكان نفسه"]
-        clues = [
-            "الجهاز الأول يستفيد من أمثلة سابقة.",
-            "الجهاز الثاني يتبع طريقة ثابتة.",
+def discover_item(facts, level):
+    site = DISCOVER_SITES[facts["site"]]
+    learned = LEARNED_TOOLS[facts["learned_tool"]]
+    fixed = RULE_TOOLS[facts["rule_tool"]]
+    stem = f"في {site} جهاز أ {learned}. جهاز ب {fixed}."
+    clues = [
+        "أ تعلّم من أمثلة سابقة.",
+        "ب يعمل بالقاعدة نفسها ما دامت إعداداته ثابتة.",
+        "كل تشغيل جديد يدرّب الجهاز تلقائيًا.",
+    ]
+    if level == 1:
+        decision = "أي جهاز تعلّم من أمثلة؟"
+        options = [
+            "أ وحده؛ لأنه تدرب على أمثلة.",
+            "ب وحده؛ لأنه يعطي نتيجة عند تشغيله.",
+            "أ وب؛ فكلاهما يعمل تلقائيًا.",
         ]
-        explanation = (
-            "ابحث عن الأمثلة التي تغيّر التوقع، وقارنها بخطوات القاعدة الثابتة."
-        )
+        explanation = "أ تدرب على أمثلة. ب يعمل تلقائيًا، لكن هذا لا يعني أنه تعلّم."
+    elif level == 2:
+        stem += " درّبت لُبنى أ من جديد بأمثلة مختلفة، ولم تغيّر إعدادات ب."
+        decision = "إذا كرّرنا الاختبار بالطريقة نفسها، فأي جهاز قد يعطي نتيجة مختلفة بسبب التدريب؟"
+        options = [
+            "قد تتغيّر نتيجة أ وحده.",
+            "قد تتغيّر نتيجة ب وحده.",
+            "قد تتغيّر نتيجة الجهازين.",
+        ]
+        explanation = "قد يغيّر التدريب نتيجة أ. عند تكرار الاختبار بالطريقة نفسها، يعمل ب بالقاعدة نفسها."
+    else:
+        decision = "أي خطة تختبر إن كان التدريب نفسه قد غيّر نتيجة أ؟"
+        options = [
+            "أجرّب المثال نفسه قبل تدريب أ وبعده.",
+            "أجرّب مثالين مختلفين، واحدًا قبل التدريب وواحدًا بعده.",
+            "أجرّب المثال نفسه مرتين بعد التدريب.",
+        ]
+        explanation = "استخدم المثال نفسه وقارن النتيجة قبل التدريب وبعده؛ عندها تغيّر التدريب وحده."
+    verify = [
+        "استعمال المثال نفسه يجعل المقارنة أعدل.",
+        "تغيير المثال مع التدريب يكشف أيّهما غيّر النتيجة.",
+        "تكرار الاختبار بعد التدريب يكفي لمعرفة النتيجة قبله.",
+    ]
+    return stem, decision, options, clues, verify, explanation
+
+
+def balance_item(facts, level):
+    large, small = facts["large"], facts["small"]
+    first, second = DATASETS[facts["dataset"]]
+    gap = large - small
+    stem = f"لدى لُبنى {large} صورة مختلفة من فئة «{first}» و{small} من فئة «{second}»."
+    if level == 1:
+        decision = "كم صورة جديدة تضيف إلى الفئة الأصغر ليتساوى العدد؟"
+        options = [str(gap), str(gap - 1), str(gap + 1)]
+        explanation = f"الفرق {gap}. بعد الإضافة توجد {large} صورة من كل فئة."
+    elif level == 2:
+        stem += " تريد لُبنى تساوي الفئتين مع الاحتفاظ بكل الصور الحالية."
+        decision = "أي تعديل يحقّق الشرطين؟"
+        options = [
+            f"أضيف {gap} إلى «{second}».",
+            f"أضيف {gap} إلى «{first}».",
+            f"أحذف {gap} من «{first}».",
+        ]
+        explanation = f"الإضافة إلى الفئة الأصغر تجعل العدد {large} في كل فئة. الحذف يوازن العدد لكنه يخالف شرط الاحتفاظ."
+    else:
+        stem += f" تستطيع لُبنى جمع {gap} صور جديدة فقط. تريد تساوي الفئتين وبقاء كل الصور مختلفة."
+        decision = "أي خطة تحقق التوازن من دون تكرار صورة؟"
+        options = [
+            f"أجمع {gap} صور جديدة من «{second}».",
+            f"أنسخ {gap} من صور «{second}» الموجودة.",
+            f"أجمع {gap - 1} من «{second}» وصورة من «{first}».",
+        ]
+        explanation = f"إضافة {gap} صور مختلفة إلى الفئة الأصغر ترفع عددها إلى {large} وتحقق الشرطين."
+    clues = [
+        f"عدد «{second}» أقل من عدد «{first}».",
+        f"في الفئة «{first}» {large} صورة، وفي «{second}» {small}.",
+        "توزيع العدد نفسه من الصور الجديدة على الفئتين يزيل الفرق.",
+    ]
+    verify = [
+        "أعدّ الصور المختلفة في كل فئة على حدة.",
+        "أعدّ الملفات في كل فئة حتى لو تكررت صورة.",
+        "أعدّ الصور المختلفة كلها من دون فصل الفئتين.",
+    ]
+    return stem, decision, options, clues, verify, explanation
+
+
+def language_item(facts, level):
+    word, cue = facts["word"], facts["cue"]
+    entries = LANGUAGE[word]
+    item = next((entry for entry in entries if entry[0] == cue), None)
+    if item is None:
+        raise Rejected("invalid_facts")
+    _, sentence, meaning, alternate = item
+    other_cue, other_sentence, _, _ = next(entry for entry in entries if entry != item)
+    # A third sense of each word makes the distractor plausible before reading the context.
+    third = {
+        "مفتاح": "زر لتشغيل الضوء",
+        "جناح": "موقع لاعب على طرف الملعب",
+        "ورقة": "قطعة نقدية ورقية",
+    }[word]
+    stem = f"أ. «{sentence}»."
+    if level == 1:
+        stem = f"«{sentence}»."
+        decision = f"أي معنى يناسب كلمة «{word}» في الجملة؟"
+        options = [meaning, alternate, third]
+        explanation = f"السياق حول «{cue}» يدل على معنى «{meaning}»."
+    else:
+        stem += f" ب. «{other_sentence}»."
+        if level == 2:
+            decision = f"ماذا يحدث لمعنى «{word}» عند الانتقال من أ إلى ب؟"
+            options = [
+                f"يتغيّر إلى «{alternate}».",
+                f"يبقى «{meaning}» كما في أ.",
+                f"يتغيّر إلى «{third}».",
+            ]
+        else:
+            decision = f"أي تعديل يزيل الالتباس عن كلمة «{word}» مع إبقاء معنى الجملتين؟"
+            options = [
+                f"أستبدلها بمعنى «{meaning}» في أ، وبمعنى «{alternate}» في ب.",
+                f"أستبدلها بمعنى «{meaning}» في الجملتين.",
+                f"أستبدلها بمعنى «{alternate}» في أ، وبمعنى «{meaning}» في ب.",
+            ]
+        explanation = f"السياق حول «{cue}» يشير إلى «{meaning}»، والسياق حول «{other_cue}» يشير إلى «{alternate}»."
+    clues = [
+        f"السياق في أ يدور حول «{cue}».",
+        f"السياق في ب يدور حول «{other_cue}».",
+        f"تكرار كلمة «{word}» يعني أن لها المعنى نفسه في الجملتين.",
+    ]
+    verify = [
+        "أتأكد أن المعنى البديل يلائم ما يحدث في كل جملة.",
+        "أختار المعنى الذي سمعته أولًا وأستعمله في الجملتين.",
+        "أختار المعنى الشائع للكلمة قبل قراءة الجملتين.",
+    ]
+    return stem, decision, options, clues, verify, explanation
+
+
+def detective_item(facts, level):
+    claim, reading, source = facts["claim"], facts["reading"], facts["source"]
+    matches_sample = source == "today"
+    status = ["يدعم الادعاء", "يناقض الادعاء", "لا يكفي للتحقّق"]
+    index = (0 if claim == reading else 1) if matches_sample else 2
+    result = status[index]
+    subject = "عيّنة لُبنى" if matches_sample else "عيّنة ثانية"
+    stem = (
+        f"قال مساعد إن كتلة عيّنة لُبنى اليوم {claim} غرامًا. "
+        f"تقول بطاقة المختبر إن كتلة {subject} اليوم {reading} غرامًا."
+    )
+    clues = [
+        f"الادعاء يذكر {claim} غرامًا.",
+        f"البطاقة تخص {subject}.",
+        "اشتراك قياسين في وحدة الغرام يكفي لمقارنتهما.",
+    ]
+    if level == 1:
+        decision = "ما علاقة البطاقة بالادعاء؟"
+        options = [result, *(label for label in status if label != result)]
+        explanation = f"البطاقة تخص {subject}، فالدليل {result}."
+    elif level == 2:
+        stem += " تخيّل أن بطاقة واضحة تحمل الرقم نفسه، لكنه قياس لعيّنة لُبنى اليوم."
+        decision = "كيف نحكم على الادعاء باستخدام البطاقة الواضحة؟"
+        revised = status[0 if claim == reading else 1]
+        options = [revised, *(label for label in status if label != revised)]
+        clues = [
+            "البطاقة الواضحة تخص عيّنة لُبنى اليوم.",
+            f"نقارن {reading} في البطاقة الواضحة مع {claim} في الادعاء.",
+            "نحكم من اسم العيّنة فقط، دون أن نقارن الرقمين.",
+        ]
+        explanation = f"البطاقة الواضحة تخص العيّنة الصحيحة. نقارن {reading} مع {claim}، فيكون الحكم: {revised}."
+    else:
+        stem += " تريد لُبنى فحص الادعاء بقياس جديد اليوم."
+        decision = "أي خطة تعطي لُبنى دليلًا مباشرًا يمكن أن يدعم الادعاء أو يناقضه؟"
+        options = [
+            "أزن عيّنة لُبنى اليوم وأقارن كتلتها بالرقم المذكور.",
+            "أزن عيّنة ثانية اليوم وأقارن كتلتها بالرقم المذكور.",
+            "أبحث عن وزن عيّنة لُبنى أمس وأقارنه بالرقم المذكور.",
+        ]
+        explanation = "القياس الجديد يجب أن يخص العيّنة واليوم المذكورين في الادعاء."
+    verify = [
+        "أكتب رقم القياس واسم العيّنة وتاريخ اليوم.",
+        "أكتب رقم القياس وتاريخ اليوم دون اسم العيّنة.",
+        "أكتب رقم القياس واسم العيّنة دون التاريخ.",
+    ]
+    return stem, decision, options, clues, verify, explanation
+
+
+def prompt_item(facts, level):
+    goal, audience, shape = (facts["goal"], facts["audience"], facts["format"])
+    topic, reader, form = PROMPT_TASKS[goal], AUDIENCES[audience], FORMATS[shape]
+    alternate = next(label for key, label in FORMATS.items() if key != shape)
+    stem = f"تريد لُبنى شرح «{topic}» لـ«{reader}». الشكل المطلوب: {form}."
+    clues = [
+        f"الشرح موجّه إلى «{reader}».",
+        f"شكل الشرح المطلوب: {form}.",
+        "يمكن تغيير الشكل المطلوب ما دام الموضوع مناسبًا.",
+    ]
+    if level == 1:
+        stem += f" كتبت: «اشرح {topic}. الشكل: {form}»."
+        decision = "أي شرط من شروط المهمة غاب عن طلبها؟"
+        options = ["لمن تكتب الشرح.", "عن أي موضوع تكتب.", "في أي شكل تقدّم الشرح."]
+        explanation = f"الموضوع والشكل موجودان. ينقص الطلب تحديد أن القرّاء هم «{reader}»."
+    elif level == 2:
+        decision = "أي طلب يجمع الشروط التي ذكرتها لُبنى؟"
+        options = [
+            f"اشرح {topic} لـ«{reader}». الشكل: {form}.",
+            f"اشرح {topic} لـ«{reader}». الشكل: {alternate}.",
+            f"اشرح {topic} لأي قارئ. الشكل: {form}.",
+        ]
+        explanation = f"الطلب يجمع الموضوع والقرّاء والشكل «{form}»."
+    else:
+        stem += f" وصل شرح عن الموضوع يفهمه القرّاء المطلوبون، لكن شكله «{alternate}»."
+        decision = "كيف تصلح المشكلة مع إبقاء ما حقّقه الرد؟"
+        options = [
+            f"أبقِ الموضوع والقرّاء. غيّر الشكل إلى «{form}».",
+            f"أبقِ الموضوع والقرّاء. قصّر النص وأبقِ شكله «{alternate}».",
+            f"أبقِ الموضوع وغيّر الشكل إلى «{form}» والجمهور إلى أي قارئ.",
+        ]
+        clues = [
+            "الرد تناول الموضوع المطلوب.",
+            "الرد مفهوم للقرّاء المطلوبين.",
+            "الرد جاء في الشكل المطلوب.",
+        ]
+        explanation = f"الرد حقّق الموضوع والجمهور. التعديل يطلب «{form}» ويُبقي ما نجح."
+    verify = [
+        "أطابق الرد الجديد مع الموضوع والقرّاء والشكل.",
+        "أفحص شكل الرد فقط؛ فالطلب حافظ على الشرطين الآخرين.",
+        "أفحص الموضوع والقرّاء فقط؛ المهم أن يبقى الشرح مفهومًا.",
+    ]
+    return stem, decision, options, clues, verify, explanation
+
+
+ITEM_REVISION = "t15-item-quality-v1"
+ITEM_BUILDERS = {
+    "DA-01": discover_item,
+    "t13-class-balance": balance_item,
+    "t13-word-context": language_item,
+    "t13-claim-status": detective_item,
+    "t13-prompt-improvement": prompt_item,
+}
+
+
+def case_from_facts(blueprint, facts):
+    skill, level = blueprint.skill, blueprint.difficulty
+    if skill == "DA-01":
         canonical = [facts["learned_tool"], facts["rule_tool"]]
     elif skill == "t13-class-balance":
         large, small = facts["large"], facts["small"]
         if large - small < 6:
             raise Rejected("invalid_facts")
-        first, second = DATASETS[facts["dataset"]]
-        count = large - small
-        scenario = f"نموذج لُبنى تدرّب على {large} صورة لفئة {first} و{small} لفئة {second}. كم صورة جديدة تضيف للفئة الأصغر ليصبح العدد متساويًا؟"
-        options = [str(count), str(count + 1), str(count + 2)]
-        clues = [
-            f"الفئة الأولى فيها {large} صورة.",
-            f"الفئة الثانية فيها {small} صورة.",
-        ]
-        explanation = f"الفرق {count} صور. بعد الإضافة يصبح العدد {large} لكل فئة."
-        # The same counts in football, gaming or wildlife measure the same calculation.
+        # The same counts in football, gaming or wildlife share evidence identity.
         canonical = [large, small]
     elif skill == "t13-word-context":
-        word, cue = facts["word"], facts["cue"]
-        item = next((entry for entry in LANGUAGE[word] if entry[0] == cue), None)
-        if item is None:
-            raise Rejected("invalid_facts")
-        _, sentence, correct, distractor = item
-        scenario = f"اقرأ «{sentence}». وش معنى «{word}» هنا؟"
-        options = [correct, distractor, "رقم في نتيجة المباراة"]
-        clues = [f"الجملة فيها كلمة «{cue}».", "نقرأ الجملة كاملة قبل اختيار المعنى."]
-        explanation = f"كلمة «{cue}» في الجملة تدل على أن المقصود هو {correct}."
-        canonical = [word, cue]
+        canonical = [facts["word"], facts["cue"]]
     elif skill == "t13-claim-status":
-        claim, reading, source = facts["claim"], facts["reading"], facts["source"]
-        if source == "today":
-            evidence = f"ميزان المختبر سجّل {reading} غرامًا للعيّنة نفسها اليوم."
-            index = 0 if claim == reading else 1
-            source_clue = "القياس يخص العيّنة نفسها واليوم نفسه."
-            canonical = ["same_sample", *sorted((claim, reading))]
-        else:
-            evidence = f"البطاقة تسجّل {reading} غرامًا لعيّنة ثانية."
-            index = 2
-            source_clue = "البطاقة تقيس عيّنة ثانية."
-            canonical = ["other_sample"]
-        scenario = f"قال مساعد إن كتلة عيّنة اليوم {claim} غرامًا. {evidence} ما علاقة الدليل بالادعاء؟"
-        options = ["يدعم الادعاء", "يناقض الادعاء", "لا يكفي للتحقّق"]
-        options.insert(0, options.pop(index))
-        clues = [source_clue, f"الادعاء يذكر {claim} غرامًا للعيّنة الأولى."]
-        explanation = f"{source_clue} لهذا فالدليل {options[0]}."
+        # Swapping unequal same-sample readings tests the same comparison.
+        canonical = (
+            ["same_sample", *sorted((facts["claim"], facts["reading"]))]
+            if facts["source"] == "today"
+            else ["other_sample"]
+        )
     else:
-        goal, audience, shape = (facts["goal"], facts["audience"], facts["format"])
-        topic, reader, form = PROMPT_TASKS[goal], AUDIENCES[audience], FORMATS[shape]
-        other_shape = next(label for key, label in FORMATS.items() if key != shape)
-        scenario = f"تحتاج لُبنى شرحًا عن {topic} يناسب {reader} ويأتي في {form}. أي طلب يحقق الشروط كلها؟"
-        options = [
-            f"اشرح {topic} بما يناسب {reader} في {form}.",
-            f"اشرح {topic} بما يناسب {reader} في {other_shape}.",
-            f"اشرح {topic} في {form} من دون تحديد القرّاء.",
-        ]
-        clues = [f"الشرح موجّه إلى {reader}.", f"شكل الشرح المطلوب هو {form}."]
-        explanation = f"الطلب المناسب يحدد الموضوع والقرّاء ويطلب {form}."
-        canonical = [goal, audience, shape]
+        canonical = [facts[key] for key in ("goal", "audience", "format")]
 
-    # Wording, learning phase, difficulty and placeholder artwork never affect identity.
+    stem, decision, options, clues, verify, explanation = ITEM_BUILDERS[skill](
+        facts, level
+    )
+    # Presentation, instructional mode and difficulty never affect evidence identity.
     case = {
-        "id": "facts-v2:"
-        + json.dumps(canonical, ensure_ascii=False, separators=(",", ":")),
-        "scenario": scenario,
+        "id": "facts-v2:" + json.dumps(canonical, ensure_ascii=False, separators=(",", ":")),
+        "scenario": stem,
+        "decision_label": decision,
         "options": options,
         "answer": 0,
-        "clues": [*clues, "لون إطار الشاشة يحدد الإجابة."],
-        "verify": [
-            "أقارن قراري بالدليل المذكور في المهمّة.",
-            "أختار أطول إجابة دائمًا.",
-            "أتجاهل الدليل وأكرر اختياري.",
-        ],
-        "hint": clues[0],
+        "clues": clues,
+        "verify": verify,
+        "hint": "اقرأ المطلوب مرة أخرى. أي معلومة في القصة تساعدك؟",
         "explanation": explanation,
     }
-    if skill == "t13-class-balance":
-        case["numeric"] = {"prompt": "اكتب عدد الصور الإضافية.", "answer": options[0]}
+    if skill == "t13-class-balance" and level == 1:
+        case["numeric"] = {"prompt": decision, "answer": options[0]}
     return case
 
 
@@ -425,6 +607,7 @@ def generate(
                         generation_version="v2",
                         requested_model=provider.model,
                         prompt_version=PROMPT,
+                        item_revision=ITEM_REVISION,
                         facts=proposal.facts,
                         genuinely_generated=True,
                         deterministic_key=True,

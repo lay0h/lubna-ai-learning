@@ -301,3 +301,46 @@ def test_v1_rollback_retains_existing_validation_and_fingerprint():
         public["template_version"] == "1"
         and meta["validation"] == "verified-closed-variant"
     )
+
+
+def test_v2_offline_item_quality_packet_covers_each_skill_at_each_level():
+    runner = RUNNER.with_name("t15_evaluate_item_quality.py")
+    evaluate = runpy.run_path(str(runner))["evaluate"]
+    packet = evaluate()
+    assert evaluate() == packet
+    assert packet["item_count"] == 15
+    assert sum(row["before"] is not None for row in packet["items"]) == 5
+    assert all(count == 15 for count in packet["checks_passed"].values())
+    assert all(all(checks.values()) for checks in packet["tier_checks_by_skill"].values())
+    assert all(row["human_review"] == "not_run" for row in packet["items"])
+
+
+@pytest.mark.parametrize("level", [1, 2, 3])
+def test_all_v2_fact_domains_render_unique_assessable_choices(level):
+    from itertools import product
+
+    from app.services.micro_challenges import render
+    from app.services.micro_generation_v2 import Rejected
+
+    for skill, (lab, schema) in SKILLS.items():
+        plan = Blueprint(skill, lab, "independent", level)
+        for values in product(*schema.values()):
+            facts = dict(zip(schema, values, strict=True))
+            try:
+                case = case_from_facts(plan, facts)
+            except Rejected:
+                assert (
+                    skill == CV and facts["large"] - facts["small"] < 6
+                    or skill == "t13-word-context"
+                )
+                continue
+            public, private, _ = render(plan, case, "mystery")
+            assert all(
+                len({choice["label"] for choice in part["options"]}) == len(part["options"])
+                for part in public["parts"]
+            )
+            assert grade(public, private, private["answer"])[1:] == (level, level)
+            if skill == CV:
+                assert case["options"][0].split()[0 if level == 1 else 1] == str(
+                    facts["large"] - facts["small"]
+                )

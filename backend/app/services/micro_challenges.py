@@ -219,7 +219,7 @@ def render(
         {
             "id": "decision",
             "type": "single",
-            "label": "اختر القرار الذي يناسب الدليل.",
+            "label": case.get("decision_label", "اختر القرار الذي يناسب الدليل."),
             "options": [
                 {"id": f"o{index}", "label": choices[original]}
                 for index, original in enumerate(ordering)
