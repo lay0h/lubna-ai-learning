@@ -47,6 +47,10 @@ def compare_run_records(v1: Any, v2: Any) -> dict[str, Any]:
 
     left_hashes = v1.split_hashes or {}
     right_hashes = v2.split_hashes or {}
+    if before.get("test_split_sha256") != left_hashes.get("test"):
+        reasons.append("v1_result_test_fingerprint_mismatch")
+    if after.get("test_split_sha256") != right_hashes.get("test"):
+        reasons.append("v2_result_test_fingerprint_mismatch")
     for split in ("validation", "test"):
         if left_hashes.get(split) != right_hashes.get(split):
             reasons.append(f"{split}_split_mismatch")
