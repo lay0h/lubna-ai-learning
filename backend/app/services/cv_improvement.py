@@ -28,7 +28,9 @@ def _metric(result: dict[str, Any], split: str, name: str) -> float | None:
     return float(value)
 
 
-def compare_run_records(v1: Any, v2: Any) -> dict[str, Any]:
+def compare_run_records(
+    v1: Any, v2: Any, *, change_type: str = "data_quality_improvement"
+) -> dict[str, Any]:
     """Compare completed runs without implying that V2 must improve."""
     if v1.id == v2.id:
         raise CVComparisonError("Choose two different training runs.")
@@ -37,8 +39,30 @@ def compare_run_records(v1: Any, v2: Any) -> dict[str, Any]:
     if not isinstance(v1.result, dict) or not isinstance(v2.result, dict):
         raise CVComparisonError("Both completed runs must have result summaries.")
 
+    if change_type not in {"class_balance", "data_quality_improvement"}:
+        raise CVComparisonError("Unsupported T08 data-change type.")
+
     before, after = v1.result, v2.result
     reasons: list[str] = []
+
+    before_counts = before.get("training_class_counts")
+    after_counts = after.get("training_class_counts")
+    if (
+        not isinstance(before_counts, dict)
+        or not isinstance(after_counts, dict)
+        or set(before_counts) != set(after_counts)
+        or any(type(value) is not int or value < 1 for value in (*before_counts.values(), *after_counts.values()))
+    ):
+        reasons.append("training_class_counts_missing_or_invalid")
+    elif change_type == "class_balance":
+        before_balanced = len(set(before_counts.values())) == 1
+        after_balanced = len(set(after_counts.values())) == 1
+        if before_counts == after_counts or before_balanced == after_balanced:
+            reasons.append("class_balance_distribution_not_changed")
+        if getattr(v1, "selection_mode", "balanced") == getattr(v2, "selection_mode", "balanced"):
+            reasons.append("class_balance_selection_mode_not_changed")
+    elif before_counts != after_counts:
+        reasons.append("class_distribution_changed_for_data_quality_comparison")
     for field in IDENTITY_FIELDS:
         left = getattr(v1, field, None)
         right = getattr(v2, field, None)
@@ -152,6 +176,9 @@ def compare_run_records(v1: Any, v2: Any) -> dict[str, Any]:
             "added_asset_ids": added,
             "removed_asset_ids": removed,
             "changed": bool(added or removed),
+            "change_type": change_type,
+            "v1_class_counts": before_counts,
+            "v2_class_counts": after_counts,
         },
         "metrics": metrics,
         "missing_metrics": missing_metrics,
