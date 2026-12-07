@@ -140,7 +140,7 @@ try {
   const predictionSkill = shell.getByRole('button', { name: 'أخطاء التوقع' });
   await predictionSkill.click();
   assert.equal(await predictionSkill.getAttribute('aria-pressed'), 'true');
-  assert.deepEqual(actions, ['cv-catalog', 'cv-start', 'cv-poll', 'cv-result']);
+  assert.deepEqual(actions, ['cv-catalog', 'cv-start', 'cv-poll', 'cv-poll', 'cv-result']);
   console.log('PASS T07 CV training flow and independent T15 assessment handoff controls.');
 } finally {
   await browser.close();
