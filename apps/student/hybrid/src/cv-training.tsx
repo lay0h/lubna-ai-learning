@@ -10,6 +10,7 @@ type Catalog = {
   manifest_sha256: string;
   category_id: Category;
   images_per_class: number;
+  max_images_per_class: number;
   preview_available?: boolean;
   classes: { class_name: string; available_count: number; assets: Asset[] }[];
 };
@@ -19,6 +20,7 @@ type Run = {
   stage: string;
   progress: number;
   selected_count: number;
+  selection_mode: 'balanced' | 'class_balance_experiment';
   model_id?: string | null;
   metrics?: Record<string, unknown> | null;
   error?: { code?: string } | null;
@@ -29,6 +31,8 @@ type Result = {
   dataset_version: string;
   manifest_sha256: string;
   category_id: Category;
+  selection_mode: 'balanced' | 'class_balance_experiment';
+  training_class_counts: Record<string, number>;
   selected_asset_ids: string[];
   split_hashes: Record<string, string>;
   model_config: Record<string, unknown>;
@@ -52,8 +56,8 @@ type Result = {
   test_evaluated?: boolean;
   student_mastery_emitted?: boolean;
 };
-type SavedRun = { run_id: string; category: Category; model_id?: string | null; accuracy?: number; macro_f1?: number; test_split_sha256?: string };
-type Comparison = { comparable: boolean; comparison_reasons: string[]; metrics: Record<string, { v1: number | null; v2: number | null; delta: number | null; status: string }>; training_data_change: { added_asset_ids: string[]; removed_asset_ids: string[] } };
+type SavedRun = { run_id: string; category: Category; selection_mode: 'balanced' | 'class_balance_experiment'; training_class_counts: Record<string, number>; model_id?: string | null; accuracy?: number; macro_f1?: number; test_split_sha256?: string };
+type Comparison = { comparable: boolean; comparison_reasons: string[]; metrics: Record<string, { v1: number | null; v2: number | null; delta: number | null; status: string }>; training_data_change: { added_asset_ids: string[]; removed_asset_ids: string[]; v1_class_counts: Record<string, number>; v2_class_counts: Record<string, number>; change_type: string } };
 type Send = <T>(command: BridgeCommand) => Promise<T>;
 
 const categoryLabels: Record<Category, string> = {
@@ -104,6 +108,7 @@ function errorLabel(error: unknown) {
 export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'challenge' | 'encourage' | 'celebrate') => void }) {
   const [opened, setOpened] = useState(false);
   const [category, setCategory] = useState<Category>('animals');
+  const [selectionMode, setSelectionMode] = useState<'balanced' | 'class_balance_experiment'>('balanced');
   const [assessmentSkill, setAssessmentSkill] = useState<'t13-label-quality' | 't13-prediction-errors'>('t13-label-quality');
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
@@ -171,6 +176,8 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
           run_id: result.run_id,
           category: result.category_id,
           model_id: result.model_id,
+          selection_mode: result.selection_mode,
+          training_class_counts: result.training_class_counts ?? {},
           accuracy: result.metrics?.test?.accuracy,
           macro_f1: result.metrics?.test?.macro_f1,
           test_split_sha256: result.test_split_sha256,
@@ -187,8 +194,15 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
     () => Object.values(selected).reduce((sum, ids) => sum + ids.length, 0),
     [selected],
   );
+  const classCounts = useMemo(() => Object.fromEntries(
+    (catalog?.classes ?? []).map(group => [group.class_name, selected[group.class_name]?.length ?? 0]),
+  ), [catalog, selected]);
   const validSelection = !!catalog && catalog.classes.length >= 2 &&
-    catalog.classes.every(group => (selected[group.class_name]?.length ?? 0) === catalog.images_per_class);
+    (selectionMode === 'balanced'
+      ? catalog.classes.every(group => (selected[group.class_name]?.length ?? 0) === catalog.images_per_class)
+      : catalog.classes.every(group => (selected[group.class_name]?.length ?? 0) >= 1 &&
+          (selected[group.class_name]?.length ?? 0) <= catalog.max_images_per_class) &&
+        new Set(Object.values(classCounts)).size > 1);
 
   function toggle(className: string, assetId: string) {
     setSelected(current => {
@@ -196,7 +210,10 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
       if (ids.includes(assetId)) {
         return { ...current, [className]: ids.filter(id => id !== assetId) };
       }
-      if (ids.length >= (catalog?.images_per_class ?? 10)) return current;
+      const limit = selectionMode === 'balanced'
+        ? (catalog?.images_per_class ?? 10)
+        : (catalog?.max_images_per_class ?? 20);
+      if (ids.length >= limit) return current;
       return { ...current, [className]: [...ids, assetId] };
     });
   }
@@ -238,6 +255,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
           dataset_version: catalog.dataset_version,
           manifest_sha256: catalog.manifest_sha256,
           category_id: category,
+          selection_mode: selectionMode,
           selected_asset_ids: selectedAssetIds,
         },
       }) as Run;
@@ -255,12 +273,17 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
     setError('');
     setComparison(null);
     try {
+      const first = completedRuns.find(item => item.run_id === compareV1);
+      const second = completedRuns.find(item => item.run_id === compareV2);
+      const changeType = first && second && first.selection_mode !== second.selection_mode
+        ? 'class_balance' as const
+        : 'data_quality_improvement' as const;
       const value = await send<Comparison>({
         action: 'cv-compare',
         payload: {
           v1_run_id: compareV1,
           v2_run_id: compareV2,
-          change_type: 'data_quality_improvement',
+          change_type: changeType,
           rationale: changeRationale.trim(),
         },
       });
@@ -294,7 +317,16 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
       {opened ? 'إغلاق المختبر' : 'فتح مختبر تدريب الصور'}
     </button>
     {opened && <>
-    <p className="cv-muted">اختاري 10 عينات تدريب من كل فئة. يستخدم الخادم صور التدريب فقط، وتبقى مجموعتا التحقق والاختبار منفصلتين.</p>
+    <p className="cv-muted">اختاري عينات التدريب. في الوضع المتوازن اختاري 10 من كل فئة؛ وفي تجربة عدم التوازن اختاري أعدادًا مختلفة. تبقى مجموعتا التحقق والاختبار ثابتتين.</p>
+    <label>
+      وضع اختيار البيانات
+      {' '}
+      <select value={selectionMode} disabled={loading || previewBusy || !!run}
+        onChange={event => { setSelectionMode(event.target.value as typeof selectionMode); setSelected({}); setComparison(null); }}>
+        <option value="balanced">تدريب متوازن (10 من كل فئة)</option>
+        <option value="class_balance_experiment">تجربة عدم توازن الفئات</option>
+      </select>
+    </label>
     <label>
       مجموعة الصور
       {' '}
@@ -307,18 +339,18 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
 
     {loading && !catalog && <p role="status">جارٍ تحميل قائمة العينات…</p>}
     {catalog && !run && <>
-      <p className="cv-muted">تم اختيار {totalSelected} من {catalog.classes.length * catalog.images_per_class} عينة مطلوبة.</p>
+      <p className="cv-muted">إجمالي العينات المختارة: {totalSelected}. {selectionMode === 'balanced' ? 'المطلوب 10 من كل فئة.' : 'اختاري من 1 إلى 20 صورة لكل فئة، مع اختلاف العدد بين فئتين على الأقل.'}</p>
       <div className="cv-classes">
         {catalog.classes.map(group => <section className="cv-class" key={group.class_name}
           aria-label={classLabels[group.class_name] ?? group.class_name}>
           <h3>{classLabels[group.class_name] ?? group.class_name}
-            {' '}({selected[group.class_name]?.length ?? 0}/{catalog.images_per_class})</h3>
+            {' '}({selected[group.class_name]?.length ?? 0}/{selectionMode === 'balanced' ? catalog.images_per_class : catalog.max_images_per_class})</h3>
           <div className="cv-samples">
             {group.assets.map(asset => {
               const checked = (selected[group.class_name] ?? []).includes(asset.asset_id);
               return <div className="cv-sample-card" key={asset.asset_id}><label className="cv-sample">
                 <input type="checkbox" checked={checked}
-                  disabled={!checked && (selected[group.class_name]?.length ?? 0) >= catalog.images_per_class}
+                  disabled={!checked && (selected[group.class_name]?.length ?? 0) >= (selectionMode === 'balanced' ? catalog.images_per_class : catalog.max_images_per_class)}
                   onChange={() => toggle(group.class_name, asset.asset_id)} />
                 <span>عينة {asset.sample_number}</span>
               </label>
@@ -399,7 +431,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
               onChange={event => setChangeRationale(event.target.value)}
               placeholder="مثال: استبدلت عينات متشابهة بعينات تدريب مختلفة من الفئة نفسها." />
           </label>
-          <p className="cv-muted">هذه المقارنة تسجل تحسين تنوع أمثلة التدريب. توازن أعداد الفئات ما زال ثابتًا في عقد T07 الحالي.</p>
+          <p className="cv-muted">تُحدد المقارنة نوع التغيير من إعدادات التدريب المحفوظة: تغيير أعداد الفئات أو استبدال عينات مع بقاء الأعداد ثابتة.</p>
           <button type="button" disabled={comparing || !compareV1 || !compareV2 || compareV1 === compareV2 || changeRationale.trim().length < 8}
             onClick={() => void compare()}>{comparing ? "جارٍ إعداد المقارنة…" : "قارن النسختين"}</button>
           {comparison && <div role="status">
