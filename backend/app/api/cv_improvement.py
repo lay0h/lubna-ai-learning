@@ -2,7 +2,7 @@
 
 from uuid import uuid4
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 
 from app.api.access import Database, SchoolSlug, SessionToken
 from app.api.learning import principal
@@ -15,8 +15,12 @@ from app.services.cv_improvement import CVComparisonError, compare_run_records
 router = APIRouter(prefix="/v1/schools/{school_slug}/cv", tags=["T08 model improvement"])
 
 @router.post("/comparisons", status_code=201)
-def create_comparison(data: CreateCVComparison, school_slug: SchoolSlug, token: SessionToken, db: Database):
+def create_comparison(data: CreateCVComparison, school_slug: SchoolSlug, token: SessionToken, db: Database, request: Request):
     """Persist a comparison only when two completed runs share fixed evaluation."""
+    if not request.app.state.settings.cv_student_enabled:
+        raise AccessError(404, "CV_ACTIVITY_UNAVAILABLE", "This learning activity is not available.")
+    if len(data.rationale.strip()) < 8:
+        raise AccessError(422, "CV_COMPARISON_RATIONALE_REQUIRED", "Explain the data change in at least eight characters.")
     if data.v1_run_id == data.v2_run_id:
         raise AccessError(422, "CV_COMPARISON_RUNS_NOT_DISTINCT", "Choose two different model runs.")
     with db.begin():
