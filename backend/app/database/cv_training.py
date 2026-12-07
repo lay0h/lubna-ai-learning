@@ -53,6 +53,7 @@ class CVTrainingRun(Base):
     dataset_version: Mapped[str] = mapped_column(String(32))
     manifest_sha256: Mapped[str] = mapped_column(String(64))
     category_id: Mapped[str] = mapped_column(String(32))
+    selection_mode: Mapped[str] = mapped_column(String(32), default="balanced", server_default="balanced")
     selected_asset_ids: Mapped[list] = mapped_column(JSONB)
     split_hashes: Mapped[dict] = mapped_column(JSONB)
     model_id: Mapped[str | None] = mapped_column(String(128))
