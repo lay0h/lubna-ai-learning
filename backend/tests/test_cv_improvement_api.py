@@ -37,8 +37,13 @@ def test_comparison_is_authenticated_scoped_and_persisted(database):
             beta_session = await sign_in(client, beta, "student")
             v1, v2 = _persist_runs(engine, alpha, alpha_session["membership_id"], alpha_session["classroom"]["id"])
             body = {"v1_run_id": str(v1), "v2_run_id": str(v2),
-                    "change_type": "class_balance",
+                    "change_type": "data_quality_improvement",
                     "rationale": "Added examples to improve class balance."}
+            balance_body = {**body, "change_type": "class_balance"}
+            unsupported = await client.post(path(alpha, "cv/comparisons"),
+                headers=authorization(alpha_session["session_token"]), json=balance_body)
+            assert unsupported.status_code == 409
+            assert unsupported.json()["code"] == "CV_CLASS_BALANCE_UNSUPPORTED"
             response = await client.post(path(alpha, "cv/comparisons"),
                 headers=authorization(alpha_session["session_token"]), json=body)
             assert response.status_code == 201, response.text
