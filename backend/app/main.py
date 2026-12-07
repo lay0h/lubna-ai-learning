@@ -8,6 +8,7 @@ from sqlalchemy.exc import OperationalError
 
 from app.api.access import router as access_router
 from app.api.adaptive import router as adaptive_router
+from app.api.cv import router as cv_router
 from app.api.health import router as health_router
 from app.api.learning import router as learning_router
 from app.api.micro import router as micro_router
@@ -15,6 +16,7 @@ from app.config import Settings
 from app.database.connection import create_database_engine, create_session_factory
 from app.schemas.access import Problem
 from app.services.access_errors import AccessError
+from app.services.cv_runs import CVTrainingManager
 
 _PUBLIC_FIELDS = {
     "role",
@@ -58,14 +60,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.settings = config
+        app.state.cv_training_manager = None
         engine = None
         if config.database_url is not None:
             config.access_key()
             engine = create_database_engine(config)
             app.state.t01_sessions = create_session_factory(engine)
+            app.state.cv_training_manager = CVTrainingManager(
+                app.state.t01_sessions, config
+            )
+        else:
+            app.state.t01_sessions = None
         try:
             yield
         finally:
+            manager = app.state.cv_training_manager
+            if manager is not None:
+                manager.shutdown()
+                app.state.cv_training_manager = None
             if engine is not None:
                 app.state.t01_sessions = None
                 engine.dispose()
@@ -137,6 +149,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(learning_router)
     app.include_router(adaptive_router)
     app.include_router(micro_router)
+    app.include_router(cv_router)
     if config.flutter_web_dir is not None:
         app.mount(
             "/",

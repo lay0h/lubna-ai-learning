@@ -106,9 +106,9 @@ try {
       await ui.locator('.steps button').first().click();
       await ui.getByText(dialogue).waitFor();
       await ui.getByRole('button', { name: 'ابدأ التحدي' }).click();
-      const questions = ui.locator('.question');
+      const questions = ui.locator('article.question');
       await questions.first().waitFor();
-      assert.equal(await questions.count(), 8);
+      assert.equal(await questions.count(), lesson.items.length);
       const first = lesson.items[0];
       await questions.first().locator(`[data-id="${first.answer === 'ai' ? 'not-ai' : 'ai'}"]`).click();
       await questions.first().getByText(first.hint, { exact: false }).waitFor();
@@ -117,7 +117,7 @@ try {
         await questions.nth(i).getByText(item.success, { exact: false }).waitFor();
       }
       await ui.getByRole('button', { name: 'أنهيت النشاط' }).click();
-      await ui.getByText('أحسنت! أجبت 8 من 8 إجابات صحيحة.').waitFor();
+      await ui.getByText(`أحسنت! أجبت ${lesson.items.length} من ${lesson.items.length} إجابات صحيحة.`).waitFor();
       assert.equal(await page.evaluate(() => window.received.filter(m => m.action === 'answer').length), 9);
       await ui.locator('.crumbs button').click();
       await ui.locator('.steps button').first().click();

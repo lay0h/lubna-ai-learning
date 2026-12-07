@@ -1,0 +1,8 @@
+# Optional runtime for the T07 MobileNetV2 + sklearn experiment.
+# Install separately from the FastAPI backend to avoid forcing TensorFlow
+# onto API-only environments and test jobs.
+tensorflow==2.21.0
+scikit-learn==1.6.1
+numpy==2.4.6
+Pillow==11.3.0
+joblib==1.6.0

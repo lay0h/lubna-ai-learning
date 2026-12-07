@@ -1,0 +1,128 @@
+name: T07 CV validation
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - "ai/computer-vision/**"
+      - "apps/student/hybrid/**"
+      - "apps/student/lib/**"
+      - "docs/T07_CV_MODEL_TRAINING.md"
+      - ".github/workflows/t07-cv-validation.yml"
+  push:
+    branches:
+      - feature/t07-cv-model-training-integration
+    paths:
+      - "backend/**"
+      - "ai/computer-vision/**"
+      - "apps/student/hybrid/**"
+      - "apps/student/lib/**"
+      - "docs/T07_CV_MODEL_TRAINING.md"
+      - ".github/workflows/t07-cv-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  hybrid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/student/hybrid/package-lock.json
+      - name: Install locked hybrid dependencies
+        working-directory: apps/student/hybrid
+        run: npm ci
+      - name: Type-check and build hybrid renderer
+        working-directory: apps/student/hybrid
+        run: npm run build
+      - name: Run hybrid preview tests
+        working-directory: apps/student/hybrid
+        run: npm test
+      - name: Start hybrid app for bridge tests
+        working-directory: apps/student/hybrid
+        run: |
+          nohup npm run dev -- --host 127.0.0.1 --port 4391 --strictPort > /tmp/lubna-hybrid.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4391/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/lubna-hybrid.log
+          exit 1
+      - name: Run micro-challenge bridge tests
+        working-directory: apps/student/hybrid
+        env:
+          CHROMIUM_CHANNEL: msedge
+        run: npm run test:micro
+
+      - name: Run T07 CV training bridge tests
+        working-directory: apps/student/hybrid
+        env:
+          CHROMIUM_CHANNEL: msedge
+        run: npm run test:cv
+
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Resolve Flutter dependencies
+        working-directory: apps/student
+        run: flutter pub get
+      - name: Analyze Flutter host and authenticated bridge
+        working-directory: apps/student
+        run: flutter analyze
+      - name: Run Flutter tests
+        working-directory: apps/student
+        run: flutter test
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      LUBNA_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_t07
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: latest
+      - name: Create disposable test database
+        run: |
+          psql postgresql://postgres:postgres@127.0.0.1:5432/postgres \
+            -v ON_ERROR_STOP=1 \
+            -c "CREATE DATABASE lubna_test_t07"
+      - name: Install locked backend dependencies
+        working-directory: backend
+        run: uv sync --locked --all-groups
+      - name: Run backend and T07 tests
+        working-directory: backend
+        run: uv run --locked pytest -q
+      - name: Render the complete migration chain
+        working-directory: backend
+        run: uv run --locked alembic upgrade head --sql > /tmp/lubna-migrations.sql

@@ -102,7 +102,7 @@ export function MicroActivity({ skill, send, cue }: {
       : typeof answer === 'string' && answer.length > 0;
   });
   const levels = ['اكتشف', 'طبّق', 'تحقّق'];
-  return <section className="micro-mission question" dir="rtl" aria-labelledby="micro-title" aria-busy={busy}>
+  return <section className="micro-mission question" dir="rtl" role="region" aria-labelledby="micro-title" aria-busy={busy}>
     <h2 ref={heading} tabIndex={-1} id="micro-title">مهمّة مع لُبنى</h2>
     {!mission && !exhausted && <>
       <p>ألغاز قصيرة تساعدك تجرّب فكرة وتكتشف الدليل.</p>

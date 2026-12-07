@@ -13,12 +13,14 @@ class HybridExperience extends StatefulWidget {
   const HybridExperience({
     super.key,
     required this.request,
+    this.cvRequest,
     required this.avatar,
     required this.onExit,
     required this.onSessionRejected,
   });
 
   final LearningRequest request;
+  final LearningRequest? cvRequest;
   final Map<String, dynamic> avatar;
   final VoidCallback onExit, onSessionRejected;
 
@@ -35,6 +37,7 @@ class _HybridExperienceState extends State<HybridExperience> {
   Map<String, dynamic>? microPending;
   String? microActive;
   bool busy = false;
+  bool cvAvailable = false;
   static const protocolVersion = 1;
   static const asset = 'assets/worlds/hybrid_experience.html';
 
@@ -52,11 +55,21 @@ class _HybridExperienceState extends State<HybridExperience> {
         rootBundle.loadString('assets/avatar.html'),
       ]);
       final data = await widget.request('GET', 'worlds');
+      var canShowCV = false;
+      if (widget.cvRequest != null) {
+        try {
+          final status = await widget.cvRequest!('GET', 'status');
+          canShowCV = status['available'] == true;
+        } catch (_) {
+          canShowCV = false;
+        }
+      }
       if (mounted) {
         setState(() {
           document = assets[0];
           avatar = assets[1];
           worlds = data['worlds'] as List;
+          cvAvailable = canShowCV;
         });
       }
     } catch (exception) {
@@ -123,9 +136,9 @@ class _HybridExperienceState extends State<HybridExperience> {
         throw const FormatException();
       }
       final served = await widget.request('POST', 'micro/skills/$skill/next', body: {
-        if (after != null) 'after': after,
+        'after': ?after,
         'practice': message['practice'] == true,
-        if (interest != null) 'interest': interest,
+        'interest': ?interest,
       });
       if (served['id'] is String) {
         microActive = served['id'] as String;
@@ -185,6 +198,57 @@ class _HybridExperienceState extends State<HybridExperience> {
   Future<Object?> execute(Map<String, dynamic> message) async {
     final action = message['action'];
     switch (action) {
+      case 'cv-catalog':
+        final category = message['category'];
+        if (widget.cvRequest == null ||
+            category is! String ||
+            !const {'animals', 'fruits', 'sports-balls'}.contains(category)) {
+          throw const FormatException();
+        }
+        return widget.cvRequest!('GET', 'catalog/$category');
+      case 'cv-preview':
+        final assetId = message['assetId'];
+        if (widget.cvRequest == null ||
+            assetId is! String ||
+            !RegExp(r'^[0-9a-f]{24}$').hasMatch(assetId)) {
+          throw const FormatException();
+        }
+        return widget.cvRequest!('GET', 'assets/$assetId/preview');
+      case 'cv-start':
+        final payload = message['payload'];
+        if (widget.cvRequest == null ||
+            payload is! Map ||
+            payload.length != 5 ||
+            payload['dataset_id'] != 'lubna-interest-collections' ||
+            payload['dataset_version'] != '2.0.0-candidate' ||
+            payload['manifest_sha256'] is! String ||
+            payload['category_id'] is! String ||
+            payload['selected_asset_ids'] is! List) {
+          throw const FormatException();
+        }
+        return widget.cvRequest!(
+          'POST',
+          'runs',
+          body: Map<String, dynamic>.from(payload),
+        );
+      case 'cv-poll':
+      case 'cv-cancel':
+      case 'cv-result':
+        final runId = message['runId'];
+        if (widget.cvRequest == null ||
+            runId is! String ||
+            !RegExp(r'^[0-9a-fA-F-]{8}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{4}-[0-9a-fA-F-]{12}$').hasMatch(runId)) {
+          throw const FormatException();
+        }
+        final suffix = switch (action) {
+          'cv-cancel' => '/cancel',
+          'cv-result' => '/result',
+          _ => '',
+        };
+        return widget.cvRequest!(
+          action == 'cv-cancel' ? 'POST' : 'GET',
+          'runs/$runId$suffix',
+        );
       case 'micro-next':
       case 'micro-attempt':
       case 'micro-hint':
@@ -369,6 +433,7 @@ class _HybridExperienceState extends State<HybridExperience> {
                   'avatar': avatar,
                   'config': widget.avatar,
                   'reduced': MediaQuery.disableAnimationsOf(context),
+                  'cvAvailable': cvAvailable,
                 },
               }),
               receive: receive,
