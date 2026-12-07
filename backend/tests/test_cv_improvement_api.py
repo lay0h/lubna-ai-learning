@@ -20,7 +20,7 @@ def _persist_runs(engine, school, membership_id, classroom_id):
             status="completed", stage="completed", progress=100,
             result={"model_config": {"backbone": "MobileNetV2"},
               "preprocessing": {"image_size": [224, 224]},
-              "test_evaluated": True,
+              "test_evaluated": True, "test_split_sha256": "b" * 64,
               "metrics": {"test": {"accuracy": 0.8, "macro_f1": 0.78}}},
         )
         first = CVTrainingRun(id=uuid4(), selected_asset_ids=[f"{i:024x}" for i in range(20)], **common)
