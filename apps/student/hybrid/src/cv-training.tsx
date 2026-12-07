@@ -341,7 +341,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
 
     {loading && !catalog && <p role="status">جارٍ تحميل قائمة العينات…</p>}
     {catalog && !run && <>
-      <p className="cv-muted">إجمالي العينات المختارة: {totalSelected}. {selectionMode === 'balanced' ? 'المطلوب 10 من كل فئة.' : 'اختاري من 1 إلى 20 صورة لكل فئة، مع اختلاف العدد بين فئتين على الأقل.'}</p>
+      <p className="cv-muted">إجمالي العينات المختارة: {totalSelected}. {selectionMode === 'balanced' ? 'المطلوب 10 من كل فئة.' : 'اختاري من 1 إلى 20 صورة لكل فئة، وبحد أقصى 40 صورة إجمالًا، مع اختلاف العدد بين فئتين على الأقل.'}</p>
       <div className="cv-classes">
         {catalog.classes.map(group => <section className="cv-class" key={group.class_name}
           aria-label={classLabels[group.class_name] ?? group.class_name}>
@@ -352,7 +352,7 @@ export function CVTrainingPanel({ send, cue }: { send: Send; cue: (value: 'chall
               const checked = (selected[group.class_name] ?? []).includes(asset.asset_id);
               return <div className="cv-sample-card" key={asset.asset_id}><label className="cv-sample">
                 <input type="checkbox" checked={checked}
-                  disabled={!checked && (selected[group.class_name]?.length ?? 0) >= (selectionMode === 'balanced' ? catalog.images_per_class : catalog.max_images_per_class)}
+                  disabled={!checked && ((selected[group.class_name]?.length ?? 0) >= (selectionMode === 'balanced' ? catalog.images_per_class : catalog.max_images_per_class) || totalSelected >= 40)}
                   onChange={() => toggle(group.class_name, asset.asset_id)} />
                 <span>عينة {asset.sample_number}</span>
               </label>
