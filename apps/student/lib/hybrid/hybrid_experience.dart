@@ -231,6 +231,25 @@ class _HybridExperienceState extends State<HybridExperience> {
           'runs',
           body: Map<String, dynamic>.from(payload),
         );
+      case 'cv-compare':
+        final payload = message['payload'];
+        if (widget.cvRequest == null ||
+            payload is! Map ||
+            payload.length != 4 ||
+            payload['v1_run_id'] is! String ||
+            payload['v2_run_id'] is! String ||
+            payload['v1_run_id'] == payload['v2_run_id'] ||
+            !const {'class_balance', 'data_quality_improvement'}.contains(payload['change_type']) ||
+            payload['rationale'] is! String ||
+            (payload['rationale'] as String).trim().length < 8 ||
+            (payload['rationale'] as String).length > 500) {
+          throw const FormatException();
+        }
+        return widget.cvRequest!(
+          'POST',
+          'comparisons',
+          body: Map<String, dynamic>.from(payload),
+        );
       case 'cv-poll':
       case 'cv-cancel':
       case 'cv-result':
