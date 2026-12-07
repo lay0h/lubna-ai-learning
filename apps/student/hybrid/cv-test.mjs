@@ -63,7 +63,7 @@ try {
       return {
         run_id: runIds[runCount - 1],
         status: 'queued', stage: 'queued', progress: 0, selected_count: payload.selected_asset_ids.length,
-        selection_mode: 'balanced',
+        selection_mode: runCount === 1 ? 'balanced' : 'class_balance_experiment',
       };
     }
     if (message.action === 'cv-poll') {
