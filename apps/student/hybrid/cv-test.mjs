@@ -40,6 +40,7 @@ try {
         manifest_sha256: manifest,
         category_id: 'animals',
         images_per_class: 10,
+        max_images_per_class: 20,
         classes: assets,
       };
     }
@@ -50,6 +51,7 @@ try {
       assert.equal(payload.dataset_version, '2.0.0-candidate');
       assert.equal(payload.manifest_sha256, manifest);
       assert.equal(payload.category_id, 'animals');
+      assert.equal(payload.selection_mode, 'balanced');
       assert.equal(payload.selected_asset_ids.length, 30);
       assert.equal(new Set(payload.selected_asset_ids).size, 30);
       for (const group of assets) {
@@ -60,6 +62,7 @@ try {
       return {
         run_id: runIds[runCount - 1],
         status: 'queued', stage: 'queued', progress: 0, selected_count: 30,
+        selection_mode: 'balanced',
       };
     }
     if (message.action === 'cv-poll') {
@@ -74,7 +77,7 @@ try {
       return {
         run_id: message.runId,
         status: 'completed', stage: 'completed', progress: 100,
-        selected_count: 30, model_id: 't07-animals-test-model',
+        selected_count: 30, selection_mode: 'balanced', model_id: 't07-animals-test-model',
       };
     }
     if (message.action === 'cv-result') {
@@ -84,6 +87,8 @@ try {
         dataset_version: '2.0.0-candidate',
         manifest_sha256: manifest,
         category_id: 'animals',
+        selection_mode: 'balanced',
+        training_class_counts: { cat: 10, dog: 10, horse: 10 },
         selected_asset_ids: selectedByRun.get(message.runId),
         split_hashes: { validation: 'cd'.repeat(32), test: testSplit },
         model_config: { backbone: 'MobileNetV2' },
@@ -110,7 +115,7 @@ try {
           accuracy: { v1: 0.91, v2: 0.93, delta: 0.02, status: 'higher' },
           macro_f1: { v1: 0.9, v2: 0.91, delta: 0.01, status: 'higher' },
         },
-        training_data_change: { added_asset_ids: ['new'], removed_asset_ids: ['old'] },
+        training_data_change: { added_asset_ids: ['new'], removed_asset_ids: ['old'], v1_class_counts: { cat: 10, dog: 10, horse: 10 }, v2_class_counts: { cat: 10, dog: 10, horse: 10 }, change_type: 'data_quality_improvement' },
       };
     }
     throw new Error('Unexpected T07/T08 bridge command: ' + message.action);
@@ -144,7 +149,7 @@ try {
 
   const shell = page.frameLocator('iframe');
   await shell.getByRole('button', { name: 'فتح مختبر تدريب الصور' }).click();
-  await shell.getByText('اختاري 10 عينات تدريب من كل فئة.').waitFor();
+  await shell.getByText('اختاري عينات التدريب. في الوضع المتوازن اختاري 10 من كل فئة؛ وفي تجربة عدم التوازن اختاري أعدادًا مختلفة. تبقى مجموعتا التحقق والاختبار ثابتتين.').waitFor();
   await shell.locator('.cv-class').first().waitFor();
   for (let index = 0; index < 3; index += 1) {
     const group = shell.locator('.cv-class').nth(index);
