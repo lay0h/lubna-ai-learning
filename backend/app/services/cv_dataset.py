@@ -47,6 +47,8 @@ class CVSelection:
     validation_records: tuple[dict[str, str], ...]
     test_records: tuple[dict[str, str], ...]
     split_hashes: dict[str, str]
+    selection_mode: str
+    training_class_counts: dict[str, int]
 
 
 def hash_asset_ids(asset_ids: list[str] | tuple[str, ...]) -> str:
@@ -159,6 +161,7 @@ class DatasetRegistry:
         manifest_sha256: str,
         category_id: str,
         selected_asset_ids: list[str],
+        selection_mode: str = "balanced",
     ) -> CVSelection:
         if (
             dataset_id != DATASET_ID
@@ -171,14 +174,11 @@ class DatasetRegistry:
         classes = categories.get(category_id)
         if not isinstance(classes, list) or len(classes) < 2:
             raise DatasetContractError("Unknown or unsupported T05 category.")
+        if selection_mode not in {"balanced", "class_balance_experiment"}:
+            raise DatasetContractError("Unknown T07 training selection mode.")
         if len(selected_asset_ids) != len(set(selected_asset_ids)):
             raise DatasetContractError("Duplicate selected asset identifiers.")
-        if len(selected_asset_ids) != len(classes) * IMAGES_PER_CLASS:
-            raise DatasetContractError(
-                f"Select exactly {IMAGES_PER_CLASS} training images per class."
-            )
-
-        selected: list[dict[str, str]] = []
+remove fixed total        selected: list[dict[str, str]] = []
         counts = {class_name: 0 for class_name in classes}
         for asset_id in selected_asset_ids:
             row = self.by_id.get(asset_id)
@@ -191,10 +191,20 @@ class DatasetRegistry:
             counts[row["class_name"]] += 1
             selected.append(row)
 
-        if any(count != IMAGES_PER_CLASS for count in counts.values()):
-            raise DatasetContractError(
-                f"Select exactly {IMAGES_PER_CLASS} training images per class."
-            )
+replace fixed class counts        if selection_mode == "balanced":
+            if any(count != IMAGES_PER_CLASS for count in counts.values()):
+                raise DatasetContractError(
+                    f"Select exactly {IMAGES_PER_CLASS} training images per class."
+                )
+        else:
+            if any(count < 1 or count > 20 for count in counts.values()):
+                raise DatasetContractError(
+                    "Class-balance experiments require 1 to 20 distinct training images per class."
+                )
+            if len(set(counts.values())) == 1:
+                raise DatasetContractError(
+                    "A class-balance experiment must use unequal class counts."
+                )
 
         category_rows = [row for row in self.rows if row["category_id"] == category_id]
         validation = sorted(
@@ -229,6 +239,8 @@ class DatasetRegistry:
                 "validation": hash_asset_ids(validation_ids),
                 "test": hash_asset_ids(test_ids),
             },
+            selection_mode=selection_mode,
+            training_class_counts=dict(counts),
         )
 
     def resolve_asset(self, record: dict[str, str]) -> Path:
