@@ -257,6 +257,8 @@ def train_cv_model(
                 "dataset_id": selection.dataset_id,
                 "dataset_version": selection.dataset_version,
                 "manifest_sha256": selection.manifest_sha256,
+                "selection_mode": selection.selection_mode,
+                "training_class_counts": selection.training_class_counts,
             },
             temporary,
         )
