@@ -10,6 +10,7 @@ from app.api.access import router as access_router
 from app.api.adaptive import router as adaptive_router
 from app.api.health import router as health_router
 from app.api.learning import router as learning_router
+from app.api.micro import router as micro_router
 from app.config import Settings
 from app.database.connection import create_database_engine, create_session_factory
 from app.schemas.access import Problem
@@ -135,6 +136,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(access_router)
     app.include_router(learning_router)
     app.include_router(adaptive_router)
+    app.include_router(micro_router)
     if config.flutter_web_dir is not None:
         app.mount(
             "/",

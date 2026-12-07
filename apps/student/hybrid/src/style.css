@@ -188,3 +188,19 @@ main{isolation:isolate}
  .steps li:nth-child(even){translate:-12%}
 }
 @media (prefers-reduced-motion:reduce){.atmosphere i,.world-effect *{animation:none!important}}
+
+.micro-mission { max-width: 41rem; margin: 1rem auto; padding: 1rem 1.25rem; text-align: start; }
+.micro-mission h2:focus { outline-offset: .25rem; }
+.micro-level { font-weight: 700; color: #513183; }
+.micro-note { font-size: .9rem; }
+.micro-clue { padding: .7rem 1rem; background: #eee7fb; border-inline-start: .25rem solid #633c9b; border-radius: .35rem; }
+.micro-mission fieldset { margin: .85rem 0; border: 1px solid #8d79a6; border-radius: .75rem; }
+.micro-mission legend { font-weight: 700; }
+.micro-option { display: flex; align-items: center; gap: .65rem; padding: .6rem .35rem; min-height: 44px; cursor: pointer; }
+.micro-option:focus-within { outline: 2px solid #633c9b; border-radius: .35rem; }
+.micro-option input { accent-color: #633c9b; }
+.micro-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.micro-mission textarea { display: block; width: 100%; min-height: 4rem; margin-block: .5rem; font: inherit; }
+.micro-mission details { margin-block-start: .9rem; }
+.micro-skill-picker { display: flex; gap: .6rem; align-items: center; max-width: 41rem; margin: 1rem auto; }
+.micro-skill-picker select { font: inherit; padding: .35rem; border-radius: .5rem; }

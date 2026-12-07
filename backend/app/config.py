@@ -1,4 +1,6 @@
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urlsplit
 from uuid import UUID
 
 from pydantic import Field, SecretStr, field_validator
@@ -30,7 +32,32 @@ class Settings(BaseSettings):
     flutter_web_dir: Path | None = None
     allow_loopback_http_cookie: bool = False
     local_demo_passwords: bool = False
-    adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(default_factory=dict)
+    adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(
+        default_factory=dict
+    )
+
+    t15_generation_version: Literal["v1", "v2"] = "v1"
+    t15_provider: Literal["bank", "mock", "hosted"] = "bank"
+    t15_url: str = "https://api.openai.com/v1/chat/completions"
+    t15_model: str = "gpt-4.1-mini"
+    t15_api_key: SecretStr | None = Field(default=None, repr=False)
+
+    @field_validator("t15_url")
+    @classmethod
+    def secure_t15_endpoint(cls, value: str) -> str:
+        url = urlsplit(value)
+        if (
+            url.scheme != "https"
+            or not url.hostname
+            or url.username
+            or url.password
+            or url.query
+            or url.fragment
+        ):
+            raise ValueError(
+                "Expected an HTTPS completion endpoint without embedded credentials."
+            )
+        return value
 
     def access_key(self) -> bytes:
         value = self.t01_secret_key

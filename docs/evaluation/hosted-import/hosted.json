@@ -1,0 +1,37 @@
+{
+  "source": "sanitized-hosted-aggregate",
+  "versions": {
+    "v1": {
+      "requests": 5,
+      "provider_calls": 5,
+      "provider_responses": 4,
+      "accepted_proposals": 4,
+      "novel_fact_sets": 0,
+      "fallbacks": 1,
+      "served_questions": 5,
+      "skill_matches": 5,
+      "difficulty_matches": 5,
+      "verified_keys": 5,
+      "duplicate_proposals": 0,
+      "median_provider_latency_ms": 1676.326,
+      "reported_tokens": 1210,
+      "token_reported_requests": 4
+    },
+    "v2": {
+      "requests": 5,
+      "provider_calls": 5,
+      "provider_responses": 5,
+      "accepted_proposals": 5,
+      "novel_fact_sets": 5,
+      "fallbacks": 0,
+      "served_questions": 5,
+      "skill_matches": 5,
+      "difficulty_matches": 5,
+      "verified_keys": 5,
+      "duplicate_proposals": 0,
+      "median_provider_latency_ms": 1686.407,
+      "reported_tokens": 1663,
+      "token_reported_requests": 5
+    }
+  }
+}

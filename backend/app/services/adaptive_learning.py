@@ -188,7 +188,16 @@ def recommend(
             "repeated_errors_or_hints",
             "خلّنا نحل مثالًا خطوة بخطوة.",
         )
-    elif latest and not latest.correct:
+    elif latest and (
+        not latest.correct
+        or (
+            latest.attempt_index > 1
+            and any(
+                not event.correct and event.challenge_id == latest.challenge_id
+                for event in recent[:-1]
+            )
+        )
+    ):
         action, reason, message = (
             "alternative_explanation",
             "incorrect_assessment",
@@ -199,7 +208,10 @@ def recommend(
         and state.independent_count >= 2
         and state.mastery >= 0.80
         and latest == state.independent[-1]
-        and all(event.correct for event in state.independent[-2:])
+        and all(
+            event.correct and event.difficulty == desired
+            for event in state.independent[-2:]
+        )
         and desired < bounds.maximum
     ):
         desired += 1

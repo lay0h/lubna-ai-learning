@@ -2,6 +2,7 @@
 
 import json
 from collections import Counter
+from itertools import chain
 from pathlib import Path
 from typing import Literal
 
@@ -22,6 +23,8 @@ from app.services.adaptive_learning import (
     estimate,
     recommend,
 )
+from app.services.micro_challenges import CONTENT
+from app.services.micro_evidence import trusted_events
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/learning/adaptive", tags=["T13 adaptive"]
@@ -33,6 +36,27 @@ CATALOG = json.loads(
     ).read_text(encoding="utf-8")
 )
 ACTIVE_SKILLS = {skill["id"]: skill for skill in CATALOG["skills"] if "t03" in skill}
+T15_SKILLS = {
+    skill["id"]: skill for skill in CATALOG["skills"] if skill["id"] in CONTENT
+}
+assert CONTENT.keys() == T15_SKILLS.keys()
+
+
+def skill_state(db, student, skill):
+    member = student.membership
+    membership_id = str(member.id)
+    mapping = skill.get("t03")
+    t03_events = (
+        _adapt_t03(
+            _scoped_evidence(db, student, mapping["lesson"]), membership_id, skill
+        )
+        if mapping
+        else ()
+    )
+    t15_events = (
+        trusted_events(db, member, skill["id"]) if skill["id"] in T15_SKILLS else ()
+    )
+    return estimate(membership_id, skill["id"], chain(t03_events, t15_events))
 
 
 class AdaptiveResult(BaseModel):
@@ -127,25 +151,22 @@ def adaptive_skill(
 ):
     with db.begin():
         student = principal(db, school_slug, token)
-        skill = ACTIVE_SKILLS.get(skill_id)
+        skill = ACTIVE_SKILLS.get(skill_id) or T15_SKILLS.get(skill_id)
         if skill is None:
             raise AccessError(
                 404, "SKILL_NOT_AVAILABLE", "This adaptive skill is unavailable."
             )
         member = student.membership
-        membership_id = str(member.id)
-        events = _adapt_t03(
-            _scoped_evidence(db, student, skill["t03"]["lesson"]), membership_id, skill
-        )
-        state = estimate(membership_id, skill_id, events)
+        state = skill_state(db, student, skill)
         bounds = request.app.state.settings.adaptive_classroom_bounds.get(
             member.classroom_id, DifficultyBounds()
         )
         recommendation = recommend(state, bounds, interest=interest)
-        mapping = skill["t03"]
+        mapping = skill.get("t03")
         next_item_id = None
         if (
-            recommendation.action == "independent_check"
+            mapping
+            and recommendation.action == "independent_check"
             and mapping["kind"] == "independent"
             and mapping["difficulty"] == recommendation.difficulty
         ):
