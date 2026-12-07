@@ -78,6 +78,7 @@ def get_catalog(
             "manifest_sha256": registry.manifest_sha256,
             "category_id": category_id,
             "images_per_class": 10,
+            "max_images_per_class": 20,
             "preview_available": settings.cv_internal_preview_enabled,
             "classes": classes,
         }
