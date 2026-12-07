@@ -115,6 +115,43 @@ def test_validates_t05_selection_and_fixed_evaluation_splits(tmp_path, monkeypat
     assert result.split_hashes["training_selected"] == hash_asset_ids(selected)
 
 
+def test_class_balance_experiment_accepts_unequal_train_counts_and_keeps_fixed_splits(tmp_path, monkeypatch):
+    registry, selected, _rows = _registry(tmp_path, monkeypatch)
+    result = registry.validate_selection(
+        dataset_id=DATASET_ID,
+        dataset_version=DATASET_VERSION,
+        manifest_sha256=registry.manifest_sha256,
+        category_id="animals",
+        selected_asset_ids=selected[:-1],
+        selection_mode="class_balance_experiment",
+    )
+    assert result.selection_mode == "class_balance_experiment"
+    assert result.training_class_counts == {"cat": 10, "dog": 9}
+    assert len(result.validation_records) == 2
+    assert len(result.test_records) == 2
+    with pytest.raises(DatasetContractError, match="exactly 10"):
+        registry.validate_selection(
+            dataset_id=DATASET_ID,
+            dataset_version=DATASET_VERSION,
+            manifest_sha256=registry.manifest_sha256,
+            category_id="animals",
+            selected_asset_ids=selected[:-1],
+        )
+
+
+def test_class_balance_experiment_rejects_equal_counts(tmp_path, monkeypatch):
+    registry, selected, _rows = _registry(tmp_path, monkeypatch)
+    with pytest.raises(DatasetContractError, match="unequal class counts"):
+        registry.validate_selection(
+            dataset_id=DATASET_ID,
+            dataset_version=DATASET_VERSION,
+            manifest_sha256=registry.manifest_sha256,
+            category_id="animals",
+            selected_asset_ids=selected,
+            selection_mode="class_balance_experiment",
+        )
+
+
 def test_rejects_evaluation_leakage_and_duplicate_selection(tmp_path, monkeypatch):
     registry, selected, rows = _registry(tmp_path, monkeypatch)
     validation_id = next(row["asset_id"] for row in rows if row["split"] == "validation")
