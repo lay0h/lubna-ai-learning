@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../auth.dart';
+import '../companion_assets.dart';
 import '../learning/learning_gateway.dart';
 import 'hybrid_platform.dart';
 
@@ -58,7 +59,7 @@ class _HybridExperienceState extends State<HybridExperience> {
     try {
       final assets = await Future.wait([
         rootBundle.loadString(asset),
-        rootBundle.loadString('assets/avatar.html'),
+        CompanionAssets.loadSandboxDocument(),
       ]);
       final data = await widget.request('GET', 'worlds');
       if (enableDiscovery) {

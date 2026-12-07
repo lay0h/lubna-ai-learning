@@ -19,11 +19,13 @@ import detective from '../../assets/worlds/detective.webp';
 import studio from '../../assets/worlds/studio.webp';
 import { StationProp } from './station_prop';
 import { DiscoveryPreview, discoveryStages } from './discovery-preview';
+import { CompanionMessage } from './companion-message';
 import type { DiscoveryState } from './discovery-preview';
 import { DetectiveV2 } from './detective-v2';
 import type { DetectiveState } from './detective-v2';
 import { PromptLabV2 } from './prompt-lab-v2';
 import './style.css';
+import './prototype-theme.css';
 
 type Node = { id: string; title: string; state: string; playable?: boolean; presentation?: string; summary?: string; stage?: string; release?: string };
 type World = { id: string; title: string; lessons: Node[] };
@@ -305,7 +307,8 @@ function App({ data }: { data: Initial }) {
   }
   const journeyEntryVisible = active?.id === 'language_lab' && !!journey &&
     (journey.showPicker || !!journey.selected);
-  return <main data-world={world ?? 0} className={data.reduced ? 'reduce' : ''}>
+  const playing = Boolean(progress || language || discovery || detective || promptLab);
+  return <main data-world={world ?? 0} data-view={playing ? 'lesson' : 'map'} className={data.reduced ? 'reduce' : ''}>
     {!progress && <div className="atmosphere" aria-hidden="true"><i /><i /><i /></div>}
     <header className="bar">
       <img src={wordmark} alt="لَبِنة LABNA" />
@@ -342,6 +345,7 @@ function App({ data }: { data: Initial }) {
         })}
       </ol>}
       {discovery && <DiscoveryPreview key={discovery.stage} stage={discovery.stage} initial={discovery.state}
+        avatar={<Companion data={data} cue={cue} />}
         send={(command, value, interests) => request({ action: discovery.preview ? 'discovery' : 'discovery-student', stage: discovery.stage, command, value, interests })}
         close={closeDiscovery} cue={activityCue} />}
       {detective && <DetectiveV2 key={detective.experience === 'detective-v2' ? `${detective.stage}-${detective.lessonId}` : 'detective-secret'} initial={detective} avatar={<Companion data={data} cue={cue} />}
@@ -393,14 +397,19 @@ function App({ data }: { data: Initial }) {
         hint={hint} checkpoint={id => request<Progress>({ action: 'checkpoint', scene: id })} close={close} />}
       {progress && !progress.vision && scene && !practicing && <section className="question story">
         <p>{progress.lesson.objective}</p>
-        <p>{scene.dialogue}</p><p>{scene.prompt}</p>
+        <CompanionMessage scene={scene.id} message={[scene.dialogue, scene.prompt].filter(Boolean).join(' ')} avatar={<Companion data={data} cue={cue} />} />
         {nextScene && <button disabled={busy} className="primary" onClick={() => void checkpoint(nextScene.id)}>ابدأ التحدي</button>}
       </section>}
-      {progress && !progress.vision && practicing && <ActivityHost key={progress.lesson.activity} initial={progress}
-        submit={answer} reveal={hint} close={close} cue={activityCue} />}
+      {progress && !progress.vision && practicing && <>
+        <CompanionMessage scene={scene?.id ?? progress.lesson.activity}
+          message={[scene?.dialogue, scene?.prompt].filter(Boolean).join(' ') || progress.lesson.objective}
+          avatar={<Companion data={data} cue={cue} />} />
+        <ActivityHost key={progress.lesson.activity} initial={progress}
+          submit={answer} reveal={hint} close={close} cue={activityCue} />
+      </>}
       {progress && !progress.vision && practicing && nextScene && <button className="secondary" onClick={() => void checkpoint(nextScene.id)}>التالي</button>}
     </div>
-    {!language && !discovery && !detective && !promptLab && !progress?.vision && !journeyEntryVisible && <Companion data={data} cue={cue} />}
+    {!language && !discovery && !detective && !promptLab && !progress && !journeyEntryVisible && <Companion data={data} cue={cue} />}
   </main>;
 }
 

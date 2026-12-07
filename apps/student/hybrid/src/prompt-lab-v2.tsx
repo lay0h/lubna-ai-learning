@@ -106,15 +106,19 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
     </header>
 
     {state.stage === 'different-prompts' && !entryDone && <div className="plv2-welcome">
-      {state.entryBubbles.map((message, index) => <CompanionMessage key={index} scene={`prompt-entry-${index}`} message={message} avatar={avatar} state="explain" />)}
+      <CompanionMessage scene="prompt-entry" message={state.entryBubbles.join(' ')} avatar={avatar} state="explain" />
       <button type="button" className="plv2-primary" onClick={() => { setEntryDone(true); cue('challenge'); }}>{state.entryCta}</button>
     </div>}
 
     {(entryDone || state.stage !== 'different-prompts') && <>
-      {!state.complete && <CompanionMessage scene={`prompt-${state.stage}-intro`} message={state.intro} avatar={avatar} state="prompt" />}
+      {!state.complete && <CompanionMessage scene={`prompt-${state.stage}-intro`}
+        message={localFeedback ?? state.feedback?.message ?? (current?.justificationSaved
+          ? 'ثبّتت طلبك وتوضيحك. ما قيّمنا نصك حفاظًا على خصوصيتك، لكن تقدر تقارن بنفسك بين المهمة وطلبك.'
+          : state.intro)} avatar={avatar}
+        state={localFeedback || state.feedback ? 'practice-feedback' : 'prompt'} />}
       {state.complete ? <div className="plv2-finish">
         {state.stage === 'refine-compare' ? <>
-          {state.closingBubbles.map((message, index) => <CompanionMessage key={index} scene={`prompt-finish-${index}`} message={message} avatar={avatar} state="completion" />)}
+          <CompanionMessage scene="prompt-finish" message={state.closingBubbles.join(' ')} avatar={avatar} state="completion" />
           <p>{state.celebration}</p><small>هذا إكمال للمحطة، مو نتيجة إتقان.</small>
         </> : <CompanionMessage scene={`prompt-${state.stage}-closing`} message={state.closing} avatar={avatar} state="completion" />}
         <button type="button" className="plv2-primary" onClick={close}>{state.stage === 'refine-compare' ? 'العودة لعالم الأوامر' : 'العودة للمحطات'}</button>
@@ -134,7 +138,6 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
             <p className="plv2-question">{current.question}</p>
             {current.options?.map(option => <Choice key={option.id} option={{ id: option.id, label: option.prompt }} selected={current.selectedOption === option.id} disabled={!!current.solved} onClick={() => void act('answer', { value: option.id })} />)}
           </>}
-          {state.feedback && <CompanionMessage scene="compare-feedback" message={state.feedback.message} avatar={avatar} state={state.feedback.kind === 'correct' ? 'practice-feedback' : 'explain'} />}
           {current.solved && <button className="plv2-primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهي المحطة' : 'التحدي التالي'}</button>}
         </div>}
 
@@ -144,7 +147,6 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
             {!current.selectedCorrect && <><p className="plv2-question">{current.question}</p><div className="plv2-choice-list">
               {current.options?.map(option => <Choice key={option.id} option={option} selected={current.selectedOption === option.id} onClick={() => void act('answer', { value: option.id })} />)}
             </div></>}
-            {state.feedback && <CompanionMessage scene="context-feedback" message={state.feedback.message} avatar={avatar} state="practice-feedback" />}
             {current.selectedCorrect && !current.afterReply && <article className="plv2-prompt-card"><strong>الطلب بعد التعديل</strong><p>{current.improvedPrompt}</p><button className="plv2-primary" disabled={busy} onClick={() => void act('resend')}>{current.retryLabel}</button></article>}
             {current.afterReply && <><Reply label={state.replyLabel} text={current.afterReply} />
               {itemKey === 'PL02-study-format' && <div className="plv2-table-wrap"><table><caption>خطة المذاكرة</caption><thead><tr><th scope="col">اليوم</th><th scope="col">المادة</th><th scope="col">الوقت</th></tr></thead><tbody><tr><th scope="row">الأحد</th><td>رياضيات</td><td>٢٠ دقيقة</td></tr><tr><th scope="row">الاثنين</th><td>علوم</td><td>٢٠ دقيقة</td></tr><tr><th scope="row">الثلاثاء</th><td>قراءة</td><td>٢٠ دقيقة</td></tr></tbody></table></div>}
@@ -159,7 +161,6 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
           </fieldset>)}</div>
           <article className="plv2-prompt-card"><strong>طلبك</strong><p aria-live="polite">{reply || 'اختر قطعة من كل مجموعة، وبيظهر طلبك هنا.'}</p></article>
           {current.reply && <Reply label={state.replyLabel} text={current.reply} />}
-          {state.feedback && <CompanionMessage scene="build-feedback" message={state.feedback.message} avatar={avatar} state={current.lastCorrect ? 'practice-feedback' : 'explain'} />}
           {current.solved ? <button className="plv2-primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهي المحطة' : 'التحدي التالي'}</button> : <button className="plv2-primary" disabled={busy || selectedParts.some(part => !selections[part.id])} onClick={() => void act('send', { selections })}>{current.sendLabel}</button>}
           <p className="plv2-note">{state.replyLabel}</p>
         </div>}
@@ -170,7 +171,6 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
           </label>
           <div className="plv2-meta"><small id="plv2-privacy">نصك يبقى على جهازك ولا ينحفظ.</small><small id="plv2-length">{new Intl.NumberFormat('ar').format(localDraft.length)} / ٣٠٠</small></div>
           <button className="plv2-primary" disabled={!canSendLocal} onClick={() => void localPracticeStep()}>{current.sendLabel}</button>
-          {localFeedback && <CompanionMessage scene="local-practice-feedback" message={localFeedback} avatar={avatar} state="practice-feedback" />}
           {localFeedback && <div className="plv2-inline-actions">
             <button className="plv2-secondary" disabled={busy || (current.hintCount ?? 0) >= 4} onClick={() => void act('hint')}>أعطني تلميحًا</button>
             {current.hintCount! > 0 && <p aria-live="polite">{state.hint ?? localHint}</p>}
@@ -194,7 +194,6 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
               <div className="plv2-choice-list">{current.justificationOptions?.map(option => <Choice key={option.id} option={option} selected={criteria.includes(option.id)} onClick={() => setCriteria(previous => previous.includes(option.id) ? previous.filter(id => id !== option.id) : [...previous, option.id])} />)}</div>
               <button className="plv2-primary" disabled={busy || !criteria.length} onClick={() => void act('justification', { criteria })}>ثبّت توضيحي</button>
             </> : <>
-              <CompanionMessage scene="final-ungraded" message="ثبّتت طلبك وتوضيحك. ما قيّمنا نصك حفاظًا على خصوصيتك، لكن تقدر تقارن بنفسك بين المهمة وطلبك." avatar={avatar} state="practice-feedback" />
               <button className="plv2-primary" disabled={busy} onClick={() => void act('complete')}>أنهي الرحلة</button>
             </>}
           </>}

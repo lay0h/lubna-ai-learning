@@ -300,19 +300,19 @@ void main() {
     expect(tester.getRect(find.byKey(avatarKey)).top, greaterThanOrEqualTo(0));
     await tapText(tester, 'هلال');
     await tapText(tester, 'زهرة');
-    await tapText(tester, 'لون الأجزاء الثانوية');
+    await tapText(tester, 'الجسم من تحت');
     final mint = find.byTooltip('نعناعي');
     await tester.ensureVisible(mint);
     await tester.tap(mint);
     await tester.pumpAndSettle();
     expect(avatar['eye'], '#a6e1ce');
-    await tapText(tester, 'لون الشاشة');
+    await tapText(tester, 'البتلات');
     final navy = find.byTooltip('أزرق ليلي');
     await tester.ensureVisible(navy);
     await tester.tap(navy);
     await tester.pumpAndSettle();
     expect(avatar['visor'], '#233951');
-    await tapText(tester, 'لون الجسم');
+    await tapText(tester, 'الجسم من فوق');
     await tester.ensureVisible(lavender);
     await tester.tap(lavender);
     await tester.pumpAndSettle();
@@ -400,6 +400,59 @@ void main() {
     expect(find.text('خلّها على ذوقك!'), findsOneWidget);
     expect(find.text('يلا يا demo learner!'), findsNothing);
   });
+
+  testWidgets(
+    'flower customization keeps the chosen look on the interest step',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      var avatar = <String, dynamic>{};
+      await tester.pumpWidget(
+        LubnaApp(
+          initialRole: AccessRole.student,
+          auth: MockAuth(connect: () async {}),
+          avatarBuilder: (config) {
+            avatar = config;
+            return const SizedBox.expand();
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), 'student');
+      await tester.enterText(fields.at(1), MockAuth.demoPassword);
+      await tapText(tester, 'تسجيل الدخول');
+      expect(avatar['style'], 'flower');
+
+      for (final (area, swatch) in [
+        ('الذهبي', 'سماوي لامع'),
+        ('الجسم من فوق', 'وردي'),
+        ('الجسم من تحت', 'بنفسجي ناعم'),
+        ('البتلات', 'تركواز'),
+      ]) {
+        await tapText(tester, area);
+        final color = find.byTooltip(swatch);
+        await tester.ensureVisible(color);
+        await tester.tap(color);
+        await tester.pumpAndSettle();
+      }
+      for (final item in ['نظارة', 'ربطة', 'زهرة', 'نجمة']) {
+        await tapText(tester, item);
+      }
+      expect(
+        find.textContaining('يمكنك اختيار ٣ إكسسوارات فقط'),
+        findsOneWidget,
+      );
+      await tapText(tester, 'التالي');
+      expect(find.text('وش تحب؟'), findsOneWidget);
+      expect(avatar['style'], 'flower');
+      expect(avatar['light'], '#80bafb');
+      expect(avatar['body'], '#f3b7c8');
+      expect(avatar['eye'], '#9775d1');
+      expect(avatar['visor'], '#53bdb0');
+      expect(avatar['accessories'], ['glasses', 'bowtie', 'flower']);
+    },
+  );
 
   testWidgets('back stays within onboarding or returns to clean sign-in', (
     tester,

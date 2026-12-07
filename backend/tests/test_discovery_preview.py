@@ -1,4 +1,5 @@
 import asyncio
+import json
 from collections import Counter
 from itertools import combinations
 from uuid import uuid4
@@ -150,15 +151,29 @@ def test_short_visual_da01_practice_and_assessment_are_separate():
 
 
 def test_short_visual_da02_interest_scope_and_protected_assessment():
-    state = compile_visual_da02(17, ["space"])
+    saved_profile_interests = ["space"]
+    interest_examples = json.loads(
+        (ROOT / "da-02" / "short-visual" / "lesson.json").read_text(encoding="utf-8")
+    )["interests"]
+    state = compile_visual_da02(17, saved_profile_interests)
     assert len(view(state)["step"]["comparisons"]) == 3
     mutate(state, PreviewCommand(command="next"))
-    assert view(state)["step"]["options"] == [{"id": "space", "label": "الفضاء"}]
-    with pytest.raises(AccessError):
-        mutate(state, PreviewCommand(command="answer", value="sports"))
-    mutate(state, PreviewCommand(command="answer", value="space"))
+    options = view(state)["step"]["options"]
+    assert {option["id"] for option in options} == {
+        "art_design", "science", "nature", "space", "robotics", "stories", "sports", "puzzles"
+    }
     assert view(state)["step"]["interestSource"] == "profile"
-    assert "القمر" in view(state)["step"]["example"]
+    with pytest.raises(AccessError):
+        mutate(state, PreviewCommand(command="answer", value="not-an-interest"))
+    mutate(state, PreviewCommand(command="answer", value="space"))
+    assert view(state)["step"]["example"] == interest_examples["space"][1]
+    mutate(state, PreviewCommand(command="answer", value="sports"))
+    assert any(
+        option["id"] == "sports" and option["label"] == interest_examples["sports"][0]
+        for option in view(state)["step"]["options"]
+    )
+    assert view(state)["step"]["example"] == interest_examples["sports"][1]
+    assert saved_profile_interests == ["space"]
     mutate(state, PreviewCommand(command="next"))
     public_cards = view(state)["step"]["cards"]
     assert len(public_cards) == 3 and all(len(card["options"]) == 3 for card in public_cards)
@@ -179,7 +194,6 @@ def test_short_visual_da02_interest_scope_and_protected_assessment():
     assert len(view(default)["step"]["options"]) == 8
     mutate(default, PreviewCommand(command="answer", value="space"))
     assert view(default)["step"]["interestSource"] == "activity"
-
 
 def test_routes_absent_by_default_and_remote_database_rejected():
     app = create_app(Settings(_env_file=None))

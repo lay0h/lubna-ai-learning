@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { CompanionMessage } from './companion-message';
 import { StationProp } from './station_prop';
 import { VisualDA01 } from './da01-visual';
 import type { VisualStep } from './da01-visual';
@@ -45,8 +47,9 @@ function Comparison({ scene, changed }: { scene: string; changed: boolean }) {
   </div>;
 }
 
-export function DiscoveryPreview({ stage, initial, send, close, cue }: {
+export function DiscoveryPreview({ stage, initial, send, close, cue, avatar }: {
   stage: string; initial: DiscoveryState;
+  avatar: ReactNode;
   send: (command: string, value?: string, interests?: string[]) => Promise<DiscoveryState>;
   close: () => void;
   cue: (name: 'encourage' | 'celebrate' | 'challenge') => void;
@@ -59,15 +62,27 @@ export function DiscoveryPreview({ stage, initial, send, close, cue }: {
   const [branch, setBranch] = useState<Branch>();
   const [moving, setMoving] = useState(false);
   const [revision, setRevision] = useState(0);
+  const [interestTrail, setInterestTrail] = useState<string[]>([]);
   const step = state.step;
   const preview = state.preview !== false;
   const lines = step ? (typeof step.text === 'string' ? step.text.split('\n') : step.text) : [];
+  const companionMessage = state.feedback ?? (
+    stage === 'human-vs-ai' && step?.phase === 'human-comparisons' ? 'تعال نشوف الفرق بيني وبينك!' :
+    stage === 'human-vs-ai' && step?.phase === 'human-interests' ? 'تتوقع كيف تعرف التطبيقات وش يعجبك؟ اختر شيء تحبه وخلّنا نجرب!' :
+    stage === 'human-vs-ai' && step?.phase === 'human-practice' ? 'يلا نجرب مع بعض!' :
+    stage === 'human-vs-ai' && step?.phase === 'human-assessment' ? 'خذ وقتك وفكّر في السؤال.' :
+    state.complete ? (state.explorerComplete || 'خلصت النشاط!') :
+    step?.title || lines[dialogue] || state.title
+  );
   async function command(name: string, value?: string) {
     if (busy) return;
     setBusy(true);
     setError('');
     try {
       const next = await send(name, value, name === 'reset' ? interests : undefined);
+      if (stage === 'human-vs-ai' && state.step?.phase === 'human-interests' && name === 'answer' && value) {
+        setInterestTrail(previous => previous[previous.length - 1] === value ? previous : [...previous, value]);
+      }
       setState(next);
       setRevision(value => value + 1);
       setDialogue(0);
@@ -84,6 +99,8 @@ export function DiscoveryPreview({ stage, initial, send, close, cue }: {
     </div>
     <h2 id="discovery-heading">{state.title}</h2>
     <progress aria-label={preview ? 'تقدّم المعاينة' : 'تقدّم النشاط'} max={state.total} value={state.index} />
+    <CompanionMessage scene={step?.sceneId ?? step?.phase ?? state.title} message={companionMessage} avatar={avatar}
+      state={state.complete ? 'completion' : state.feedback ? 'practice-feedback' : step?.phase.includes('assessment') ? 'prompt' : 'explain'} />
     {preview && <details>
       <summary>أدوات المعاينة</summary>
       <fieldset>
@@ -101,7 +118,6 @@ export function DiscoveryPreview({ stage, initial, send, close, cue }: {
       </div>
     </details>}
     {error && <p role="alert">{error}</p>}
-    {state.feedback && <p role="status" className="discovery-dialogue">{state.feedback}</p>}
     {state.complete && <section>
       <h3>{state.explorerComplete || (preview ? 'خلصت المعاينة!' : 'خلصت النشاط!')}</h3>
       {preview && <p>نتيجة للتجربة المحلية فقط.</p>}
@@ -113,7 +129,7 @@ export function DiscoveryPreview({ stage, initial, send, close, cue }: {
       <button disabled={busy} className="secondary" onClick={() => void command(preview ? 'reset' : 'restart')}>ابدأ من جديد</button>
     </section>}
     {step?.phase.startsWith('visual-') && <VisualDA01 key={revision} step={step as VisualStep} busy={busy} send={command} />}
-    {step?.phase.startsWith('human-') && <VisualDA02 key={revision} step={step} busy={busy} send={command} />}
+    {step?.phase.startsWith('human-') && <VisualDA02 key={revision} step={{ ...step, interestTrail }} busy={busy} send={command} />}
     {step?.phase.startsWith('safety-') && <VisualDA03 key={revision} step={step as SafetyStep} busy={busy} send={command} />}
     {(step?.explorer || step?.explorerButton) && <VisualDA04 step={step as ExplorerStep} busy={busy} send={command} />}
     {step && !step.explorer && !step.explorerButton && !/^(visual|human|safety)-/.test(step.phase) && <section className="discovery-step" aria-label={phases[step.phase]}>

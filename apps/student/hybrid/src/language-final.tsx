@@ -181,7 +181,7 @@ export function LanguageFinal({ initial, journey, avatar, send, selectStarter, c
     </div>}
 
     {state.complete && <div className="final-panel final-complete">
-      <CompanionMessage scene="final-complete" message={state.closing} avatar={avatar} state="completion" />
+      <CompanionMessage scene="final-complete" message={`${state.closing} ${state.bridge}`} avatar={avatar} state="completion" />
       {state.starter && <>
         <div className="language-entry-selected">سؤالك الأول: <bdi>{state.starter.question}</bdi></div>
         {state.starter.answer && <article className="final-authored-answer">
@@ -193,7 +193,6 @@ export function LanguageFinal({ initial, journey, avatar, send, selectStarter, c
         <span aria-hidden="true">✦</span><h3>{state.award}</h3>
         <p>أنهيت المهمة! هذي احتفالية إكمال، مو نتيجة إتقان.</p>
       </div>
-      <CompanionMessage scene="ai-detective-bridge" message={state.bridge} avatar={avatar} state="prompt" />
       {button('إلى عالم المحقق الذكي', toDetective, false, true)}
     </div>}
   </section>;

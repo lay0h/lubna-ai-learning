@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../auth.dart';
+import '../entry_theme.dart';
 import '../labna_brand.dart';
 import 'learning_gateway.dart';
 import 'lesson_shell.dart';
@@ -147,10 +148,10 @@ class _LearningExperienceState extends State<LearningExperience> {
           if (!popped) back();
         },
         child: Scaffold(
-          backgroundColor: const Color(0xfffff9ff),
+          backgroundColor: const Color(0xffd6f5e6),
           appBar: AppBar(
-            backgroundColor: hub ? const Color(0xffcad8ff) : theme.glow,
-            foregroundColor: hub ? const Color(0xff2e2d54) : theme.ink,
+            backgroundColor: hub ? EntryTheme.sky : theme.glow,
+            foregroundColor: EntryTheme.navy,
             leading: IconButton(
               onPressed: back,
               tooltip: 'رجوع إلى الرحلة',

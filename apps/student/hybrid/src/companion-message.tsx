@@ -1,5 +1,7 @@
 ﻿import { type ReactNode } from 'react';
 
+import './companion-message.css';
+
 export function CompanionMessage({ scene, message, avatar, state = 'explain' }: {
   scene: string;
   message: string;

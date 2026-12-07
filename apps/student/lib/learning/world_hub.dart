@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../entry_theme.dart';
 import 'learning_gateway.dart';
 import 'world_theme.dart';
 
@@ -90,14 +91,9 @@ class _WorldHubState extends State<WorldHub>
       final focused = destination ?? widget.focused;
       Offset point(Offset fraction) =>
           Offset(fraction.dx * width, fraction.dy * height);
-      return DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topRight,
-            end: Alignment.bottomLeft,
-            colors: [Color(0xffcad8ff), Color(0xffe0dcf9), Color(0xffb9c9f1)],
-          ),
-        ),
+      return EntryBackdrop(
+        palette: const EntryTheme(false),
+        scene: EntryScene.map,
         child: SingleChildScrollView(
           child: Center(
             child: SizedBox(
@@ -391,7 +387,7 @@ class _HubRoute extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0x389181c8)
+        ..color = const Color(0x389ccfe0)
         ..strokeWidth = 18
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round,
@@ -399,7 +395,7 @@ class _HubRoute extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0xfff6efff)
+        ..color = Colors.white
         ..strokeWidth = 10
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round,
@@ -407,7 +403,7 @@ class _HubRoute extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0xffbcafff)
+        ..color = const Color(0xffffd23f)
         ..strokeWidth = 2
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round,

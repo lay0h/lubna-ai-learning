@@ -10,12 +10,7 @@ enum AvatarColor {
 
 class AvatarPreferences {
   AvatarPreferences()
-    : _colors = {
-        AvatarColor.body: '#ffffff',
-        AvatarColor.light: '#ffffff',
-        AvatarColor.glow: '#c7cdd6',
-        AvatarColor.visor: defaultVisor,
-      },
+    : _colors = {...defaultColors},
       accessories = {},
       fly = false;
 
@@ -29,6 +24,12 @@ class AvatarPreferences {
   bool fly;
   static const defaultVisor = '#252039';
   static const accessoryLimit = 3;
+  static const defaultColors = {
+    AvatarColor.body: '#ffffff',
+    AvatarColor.light: '#ffffff',
+    AvatarColor.glow: '#c7cdd6',
+    AvatarColor.visor: defaultVisor,
+  };
 
   String color(AvatarColor part) => _colors[part]!;
   void setColor(AvatarColor part, String value) => _colors[part] = value;

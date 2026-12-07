@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../auth.dart';
+import '../entry_theme.dart';
 import 'learning_gateway.dart';
 import 'world_theme.dart';
 
@@ -252,11 +253,26 @@ class _LessonShellState extends State<LessonShell> {
               const SizedBox(height: 12),
               if (progress['activityCompleted'] == true ||
                   progress['completed'] == true) ...[
-                Text(switch (progress['mastery']) {
-                  true => 'اكتمل النشاط وتحقّق معيار الإتقان.',
-                  false => 'اكتمل النشاط. يمكنك إعادة المحاولة.',
-                  _ => 'اكتمل النشاط التدريبي.',
-                }),
+                EntrySpeech(
+                  palette: const EntryTheme(false),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.auto_awesome,
+                        color: EntryTheme.orangeDepth,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(switch (progress['mastery']) {
+                          true => 'اكتمل النشاط وتحقّق معيار الإتقان.',
+                          false => 'اكتمل النشاط. يمكنك إعادة المحاولة.',
+                          _ => 'اكتمل النشاط التدريبي.',
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
                 FilledButton(
                   onPressed: widget.onExit,
                   child: const Text('العودة إلى الخريطة'),
@@ -277,19 +293,23 @@ class _LessonShellState extends State<LessonShell> {
               ),
           ],
         );
-        return SingleChildScrollView(
-          controller: scroll,
-          padding: const EdgeInsets.all(19),
-          child: box.maxWidth > 620
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: companion),
-                    const SizedBox(width: 25),
-                    Expanded(flex: 2, child: content),
-                  ],
-                )
-              : Column(children: [companion, content]),
+        return EntryBackdrop(
+          palette: const EntryTheme(false),
+          scene: EntryScene.lesson,
+          child: SingleChildScrollView(
+            controller: scroll,
+            padding: const EdgeInsets.all(19),
+            child: box.maxWidth > 620
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: companion),
+                      const SizedBox(width: 25),
+                      Expanded(flex: 2, child: content),
+                    ],
+                  )
+                : Column(children: [companion, content]),
+          ),
         );
       },
     );

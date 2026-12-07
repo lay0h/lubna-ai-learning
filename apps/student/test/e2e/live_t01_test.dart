@@ -132,11 +132,11 @@ void main() {
     await enter('رمز الفصل', fixture['code'] as String);
     await tap('إنشاء حساب', next: 'خلّها على ذوقك!');
     await swatch('لافندر');
-    await tap('لون الإضاءة');
+    await tap('الذهبي');
     await swatch('خوخي');
-    await tap('لون الأجزاء الثانوية');
+    await tap('الجسم من تحت');
     await swatch('نعناعي');
-    await tap('لون الشاشة');
+    await tap('البتلات');
     await swatch('أزرق ليلي');
     await tap('تاج');
     await tap('زهرة');

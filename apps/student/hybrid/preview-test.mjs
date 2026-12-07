@@ -4,17 +4,28 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { loadCompanionDocument } from './companion-document.mjs';
 
 const folder = new URL('../../../design/hybrid-prototype/', import.meta.url);
 const assets = new URL('../assets/', import.meta.url);
 const document = await readFile(new URL('worlds/hybrid_experience.html', assets), 'utf8');
-const avatar = await readFile(new URL('avatar.html', assets), 'utf8');
+const avatar = await loadCompanionDocument();
 const { worlds } = JSON.parse(await readFile(new URL('learning_preview.json', assets), 'utf8'));
 const release = JSON.parse(await readFile(new URL('../../../curriculum/grade-4/release-1.0.0.json', import.meta.url), 'utf8'));
 const lesson = release.lessons['ai-around-me'];
 worlds[0].lessons[0].state = 'available';
 worlds[0].lessons[0].playable = true;
 const { dialogue, prompt } = lesson.scenes[0];
+
+async function verifyCompanion(view) {
+  const companion = view.frameLocator('.companion').locator('html[data-model="ready"]');
+  await companion.waitFor();
+  const appearance = await companion.evaluate(() => ({
+    tints: [paint[3], paint[7], paint[11], paint[15]],
+    accessories: selectedAccessories,
+  }));
+  assert.deepEqual(appearance, { tints: [1, 1, 1, 1], accessories: ['flower'] });
+}
 
 const server = createServer((req, res) => {
   if (req.url !== '/') { res.writeHead(404).end(); return; }
@@ -62,7 +73,7 @@ try {
         tried: [...tried], correct: [...correct], mastery: correct.size >= lesson.threshold,
       });
       frame.onload = () => frame.contentWindow.postMessage(JSON.stringify({ type: 'init', version: 1, channel, value: {
-        worlds, avatar, config: { body: '#ffffff', light: '#ffc9a0', eye: '#a6e1ce', visor: '#252039', accessories: ['flower'] },
+        worlds, avatar, config: { body: '#f3b7c8', light: '#ffc9a0', eye: '#a6e1ce', visor: '#53bdb0', accessories: ['flower'] },
         reduced: true,
       } }), '*', [bridge.port2]);
       bridge.port1.onmessage = event => {
@@ -86,6 +97,7 @@ try {
     }, { documentText: document, avatar, worlds, width, lesson, dialogue, prompt });
     const ui = page.frameLocator('iframe').first();
     await ui.getByRole('heading', { name: 'رحلة لَبِنة' }).waitFor();
+    if (name === 'phone') await verifyCompanion(ui);
     assert.equal(await ui.locator('html').getAttribute('dir'), 'rtl');
     const bounds = await ui.locator('.trail li').evaluateAll(views => views.map(node => {
       const { left, right, top, bottom } = node.getBoundingClientRect();
@@ -106,6 +118,7 @@ try {
     if (name === 'phone' || name === 'ipad-portrait') {
       await ui.locator('.steps button').first().click();
       await ui.getByText(dialogue).waitFor();
+      if (name === 'phone') await verifyCompanion(ui);
       await ui.getByRole('button', { name: 'ابدأ التحدي' }).click();
       const questions = ui.locator('.question');
       await questions.first().waitFor();

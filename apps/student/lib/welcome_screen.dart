@@ -1,320 +1,367 @@
-// Keep the welcome screen on the app's bundled Material implementation.
+import 'dart:async';
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import 'labna_brand.dart';
+import 'entry_theme.dart';
 
-class WelcomeScreen extends StatelessWidget {
+typedef WelcomeAvatar = Widget Function(
+  String scene,
+  ValueChanged<bool> onStatus,
+  Rect region,
+);
+
+enum _WelcomePhase { closeUp, entrance, roles }
+
+class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({
     super.key,
+    required this.palette,
     required this.avatar,
     required this.scrollController,
     required this.onStudent,
     required this.onTeacher,
     required this.onRetry,
+    required this.onToggleTheme,
+    required this.playIntroduction,
+    required this.initialRoleScene,
+    required this.fullCanvas,
     this.studentSelected = false,
     this.teacherSelected = false,
     this.message,
   });
 
-  final Widget avatar;
+  final EntryTheme palette;
+  final WelcomeAvatar avatar;
   final ScrollController scrollController;
   final VoidCallback? onStudent;
   final VoidCallback? onTeacher;
   final VoidCallback onRetry;
+  final VoidCallback onToggleTheme;
+  final bool playIntroduction;
+  final String initialRoleScene;
+  final bool fullCanvas;
   final String? message;
   final bool studentSelected;
   final bool teacherSelected;
 
   @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      const _WelcomeBackground(),
-      SafeArea(
-        child: LayoutBuilder(
-          builder: (context, bounds) {
-            final sideBySide =
-                bounds.maxWidth >= 760 && bounds.maxWidth > bounds.maxHeight;
-            final tablet = bounds.maxWidth >= 760;
-            final padding = tablet ? 48.0 : 24.0;
-            final heroHeight = sideBySide
-                ? (bounds.maxHeight * .65).clamp(350.0, 560.0)
-                : (bounds.maxHeight * .50).clamp(244.0, 650.0);
-            final hero = _MascotHero(height: heroHeight, child: avatar);
-            final roles = _RoleSelection(
-              message: message,
-              onRetry: onRetry,
-              onStudent: onStudent,
-              onTeacher: onTeacher,
-              studentSelected: studentSelected,
-              teacherSelected: teacherSelected,
-            );
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
+}
 
-            return SingleChildScrollView(
-              controller: scrollController,
-              padding: EdgeInsets.fromLTRB(padding, 0, padding, 28),
-              child: Center(
+class _WelcomeScreenState extends State<WelcomeScreen> {
+  _WelcomePhase? phase;
+  Timer? timer;
+  bool started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.playIntroduction || MediaQuery.disableAnimationsOf(context)) {
+      timer?.cancel();
+      phase = _WelcomePhase.roles;
+    } else if (phase == null) {
+      phase = _WelcomePhase.closeUp;
+      // Keep the entry usable on devices where WebGL cannot initialize.
+      timer = Timer(const Duration(seconds: 4), _start);
+    }
+  }
+
+  void _start() {
+    if (phase != _WelcomePhase.closeUp || started) return;
+    started = true;
+    timer?.cancel();
+    timer = Timer(EntryTheme.intro, () {
+      setState(() => phase = _WelcomePhase.entrance);
+      timer = Timer(EntryTheme.entrance, _showRoles);
+    });
+  }
+
+  void _showRoles() {
+    timer?.cancel();
+    if (phase != _WelcomePhase.roles) {
+      setState(() => phase = _WelcomePhase.roles);
+    }
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = widget.palette;
+    final closeUp = phase == _WelcomePhase.closeUp;
+    final roles = phase == _WelcomePhase.roles;
+    final leaving = widget.studentSelected || widget.teacherSelected;
+    final scene = switch (phase) {
+      _WelcomePhase.closeUp => 'intro',
+      _WelcomePhase.entrance => 'entrance',
+      _ => leaving ? 'exit' : widget.initialRoleScene,
+    };
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    return Theme(
+      data: palette.data,
+      child: LayoutBuilder(
+        builder: (context, bounds) {
+          final wide =
+              bounds.maxWidth >= 760 && bounds.maxWidth > bounds.maxHeight;
+          final inset = bounds.maxWidth >= 760 ? 44.0 : 22.0;
+          final gutter = MediaQuery.paddingOf(context);
+          final heroHeight = wide
+              ? bounds.maxHeight
+              : (bounds.maxHeight * .51).clamp(174.0, 560.0);
+          final heroWidth = wide ? bounds.maxWidth * .51 : bounds.maxWidth;
+          final hero = closeUp
+              ? Offset.zero & bounds.biggest
+              : Rect.fromLTWH(
+                  bounds.maxWidth - heroWidth,
+                  0,
+                  heroWidth,
+                  heroHeight,
+                );
+          final canvas = widget.fullCanvas
+              ? Offset.zero & bounds.biggest
+              : hero;
+          final region = Rect.fromLTWH(
+            (hero.left - canvas.left) / canvas.width,
+            0,
+            hero.width / canvas.width,
+            hero.height / canvas.height,
+          );
+          final showLeftControls = !closeUp || reduce;
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              EntryBackdrop(palette: palette, closeUp: closeUp),
+              SingleChildScrollView(
+                controller: widget.scrollController,
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: sideBySide ? 1056 : 560,
-                  ),
-                  child: Column(
+                  constraints: BoxConstraints(minHeight: bounds.maxHeight),
+                  child: Stack(
+                    clipBehavior: Clip.hardEdge,
                     children: [
-                      Stack(
-                        children: [
-                          if (sideBySide)
-                            Row(
-                              children: [
-                                Expanded(child: hero),
-                                const SizedBox(width: 48),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 48),
-                                    child: roles,
-                                  ),
+                      if (roles)
+                        SizedBox(
+                          width: bounds.maxWidth,
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(
+                              inset,
+                              wide
+                                  ? (bounds.maxHeight * .30).clamp(78.0, 236.0)
+                                  : heroHeight + 2,
+                              wide ? heroWidth + 12 : inset,
+                              gutter.bottom + 22,
+                            ),
+                            child: Align(
+                              alignment: wide
+                                  ? Alignment.centerLeft
+                                  : Alignment.topCenter,
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 510,
                                 ),
-                              ],
-                            )
-                          else ...[
-                            hero,
-                            const SizedBox(height: 24),
-                          ],
-                          const PositionedDirectional(
-                            top: 10,
-                            start: 0,
-                            child: IgnorePointer(
-                              child: LabnaWordmark(width: 96),
+                                child: _RoleSelection(widget: widget),
+                              ),
                             ),
                           ),
-                        ],
+                        )
+                      else
+                        SizedBox(
+                          width: bounds.maxWidth,
+                          height: bounds.maxHeight,
+                        ),
+                      Positioned.fromRect(
+                        rect: canvas,
+                        child: IgnorePointer(
+                          child: widget.avatar(scene, (_) => _start(), region),
+                        ),
                       ),
-                      if (!sideBySide) roles,
+                      if (roles && widget.fullCanvas && !leaving)
+                        PositionedDirectional(
+                          top: gutter.top + 80,
+                          start: inset,
+                          child: EntrySpeech(
+                            palette: palette,
+                            child: Text(
+                              'أهلًا! أنا لَبِنة',
+                              style: palette.heading(22),
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
               ),
-            );
-          },
-        ),
-      ),
-    ],
-  );
-}
-
-class _WelcomeBackground extends StatelessWidget {
-  const _WelcomeBackground();
-
-  @override
-  Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0xffe2d7fa), Color(0xfff8f1fb), Color(0xfffffdfd)],
-        stops: [0, .44, .8],
-      ),
-    ),
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment(-.78, -.55),
-          radius: .8,
-          colors: [Color(0xcaffdfce), Color(0x00ffdfce)],
-        ),
-      ),
-    ),
-  );
-}
-
-class _MascotHero extends StatelessWidget {
-  const _MascotHero({required this.height, required this.child});
-
-  final double height;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      SizedBox(
-        height: height,
-        width: double.infinity,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment(0, -.12),
-                  radius: .48,
-                  colors: [Color(0xeafffbff), Color(0x00fffbff)],
+              if (closeUp)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: (bounds.maxHeight * .32).clamp(125.0, 340.0),
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0, .76],
+                          colors: [
+                            palette.background.withValues(alpha: 0),
+                            palette.background.withValues(alpha: .93),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            Align(
-              alignment: const Alignment(0, .66),
-              child: Container(
-                width: height * .51,
-                height: height * .026,
-                decoration: const BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(color: Color(0x447d62bd), blurRadius: 22),
-                  ],
-                  borderRadius: BorderRadius.all(Radius.elliptical(160, 14)),
+              if (closeUp)
+                Positioned(
+                  left: 20,
+                  right: 20,
+                  bottom:
+                      gutter.bottom +
+                      (bounds.maxHeight * .09).clamp(22.0, 112.0),
+                  child: IgnorePointer(
+                    child: Center(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: 1),
+                        duration: const Duration(milliseconds: 620),
+                        curve: EntryTheme.ease,
+                        builder: (context, value, child) => Opacity(
+                          opacity: value,
+                          child: Transform.translate(
+                            offset: Offset(0, 12 * (1 - value)),
+                            child: child,
+                          ),
+                        ),
+                        child: EntryWordmark(palette: palette, large: true),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            child,
-          ],
-        ),
+              if (showLeftControls)
+                PositionedDirectional(
+                  top: gutter.top + 9,
+                  start: inset,
+                  end: inset,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      EntryWordmark(palette: palette),
+                      const Spacer(),
+                      if (!roles)
+                        TextButton(
+                          onPressed: _showRoles,
+                          child: const Text('تخطّي المقدمة'),
+                        ),
+                      EntryRoundControl(
+                        palette: palette,
+                        icon: palette.dark
+                            ? Icons.light_mode_outlined
+                            : Icons.dark_mode_outlined,
+                        tooltip: palette.dark ? 'الوضع الفاتح' : 'الوضع الداكن',
+                        onPressed: widget.onToggleTheme,
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        },
       ),
-    ],
-  );
-}
-
-class _RoleSelection extends StatelessWidget {
-  const _RoleSelection({
-    required this.message,
-    required this.onRetry,
-    required this.onStudent,
-    required this.onTeacher,
-    required this.studentSelected,
-    required this.teacherSelected,
-  });
-
-  final String? message;
-  final VoidCallback onRetry;
-  final VoidCallback? onStudent;
-  final VoidCallback? onTeacher;
-  final bool studentSelected;
-  final bool teacherSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    const alignment = TextAlign.center;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'اختر كيف تبدأ رحلتك؟',
-            textAlign: alignment,
-            style: Theme.of(context).textTheme.headlineLarge,
-          ),
-        ),
-        if (message case final error?) ...[
-          const SizedBox(height: 12),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              error,
-              textAlign: alignment,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
-          TextButton(onPressed: onRetry, child: const Text('إعادة المحاولة')),
-        ],
-        const SizedBox(height: 22),
-        _RoleButton(
-          title: 'أنا طالب',
-          icon: Icons.rocket_launch_outlined,
-          fill: const Color(0xfffff0e9),
-          accent: const Color(0xffffd8c5),
-          foreground: const Color(0xff743c35),
-          onPressed: onStudent,
-          selected: studentSelected,
-        ),
-        const SizedBox(height: 16),
-        _RoleButton(
-          title: 'أنا معلم',
-          icon: Icons.school_outlined,
-          fill: const Color(0xfff0ebfb),
-          accent: const Color(0xffe2d8fa),
-          foreground: const Color(0xff504081),
-          onPressed: onTeacher,
-          selected: teacherSelected,
-        ),
-      ],
     );
   }
 }
 
-class _RoleButton extends StatelessWidget {
-  const _RoleButton({
-    required this.title,
-    required this.icon,
-    required this.fill,
-    required this.accent,
-    required this.foreground,
-    required this.onPressed,
-    required this.selected,
-  });
+class _RoleSelection extends StatelessWidget {
+  const _RoleSelection({required this.widget});
 
-  final String title;
-  final IconData icon;
-  final Color fill;
-  final Color accent;
-  final Color foreground;
-  final VoidCallback? onPressed;
-  final bool selected;
+  final WelcomeScreen widget;
 
   @override
   Widget build(BuildContext context) {
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 160);
-    final button = TextButton(
-      onPressed: onPressed,
-      style:
-          TextButton.styleFrom(
-            backgroundColor: fill,
-            disabledBackgroundColor: selected ? accent : fill,
-            foregroundColor: foreground,
-            disabledForegroundColor: foreground,
-            overlayColor: foreground,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(36),
-              side: const BorderSide(color: Colors.white),
-            ),
-            elevation: 3,
-            shadowColor: const Color(0x33524283),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-            minimumSize: const Size(0, 94),
-            animationDuration: duration,
-          ).copyWith(
-            elevation: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.pressed)) return 1;
-              if (states.contains(WidgetState.hovered)) return 6;
-              return 3;
-            }),
+    final palette = widget.palette;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            'تعال نكتشف الذكاء الاصطناعي سوا!',
+            textAlign: TextAlign.center,
+            style: palette.heading(34),
           ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            backgroundColor: accent,
-            foregroundColor: foreground,
-            radius: 30,
-            child: Icon(icon, size: 31),
+        ),
+        const SizedBox(height: 19),
+        Text(
+          'اختر كيف تبدأ رحلتك؟',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: palette.ink,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
           ),
-          const SizedBox(width: 16),
-          Expanded(
+        ),
+        if (widget.message case final error?) ...[
+          const SizedBox(height: EntryTheme.compactGap),
+          Semantics(
+            liveRegion: true,
             child: Text(
-              title,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+              error,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: palette.error),
             ),
           ),
-          const SizedBox(width: 6),
-          const Icon(Icons.arrow_forward_ios_rounded, size: 17),
-          const SizedBox(width: 4),
+          TextButton(
+            onPressed: widget.onRetry,
+            child: const Text('إعادة المحاولة'),
+          ),
         ],
-      ),
-    );
-    return AnimatedScale(
-      scale: duration != Duration.zero && selected ? .98 : 1,
-      duration: duration,
-      curve: Curves.easeOutCubic,
-      child: button,
+        const SizedBox(height: 8),
+        EntryRaisedButton(
+          onPressed: widget.onStudent,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 10,
+            children: [
+              const Icon(Icons.rocket_launch_rounded),
+              const Text(
+                'يلّا نبدأ!',
+                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
+              ),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: .55),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 9, vertical: 1),
+                  child: Text(
+                    'أنا طالب',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        TextButton(
+          onPressed: widget.onTeacher,
+          style: TextButton.styleFrom(
+            foregroundColor: palette.ink,
+            minimumSize: const Size(0, 48),
+          ),
+          child: const Text(
+            'أنا معلم',
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -40,8 +40,19 @@ try {
       await player.getByRole('button', { name: 'روح للتحدي' }).click();
     } else if (i === 1 || i === 2) {
       if (i === 1) {
-        await player.getByRole('button', { name: 'شوف اقتراح لَبِنة' }).click();
-        await player.locator('.da02-interests button').first().click();
+        const visual = player.locator('.da02-visual');
+        assert.equal(await visual.locator('.da02-comparison-card').count(), 3);
+        assert.equal(await visual.locator('.da02-comparison-card img').count(), 3);
+        assert.equal(await player.locator('.companion-message-avatar iframe.companion').count(), 1);
+        await player.getByRole('button', { name: 'شوف كيف يتغيّر الاقتراح' }).click();
+        await visual.getByRole('button', { name: 'الفضاء', exact: true }).click();
+        await visual.getByText(/لأنك اخترت الفضاء/).waitFor();
+        await visual.getByRole('button', { name: 'جرّب اهتمام ثاني' }).click();
+        await visual.getByRole('button', { name: 'الرياضة', exact: true }).click();
+        await visual.getByText(/لأنك اخترت الرياضة/).waitFor();
+        await visual.getByText('وش خلّى الاقتراح يتغيّر؟').waitFor();
+        await visual.getByRole('button', { name: 'لأني اخترت اهتمام ثاني' }).click();
+        await visual.getByText(/تغيّر الاقتراح لأن الاهتمام اللي اخترته تغيّر/).waitFor();
       } else {
         await player.getByRole('button', { name: 'يلا نكتشف!' }).click();
       }

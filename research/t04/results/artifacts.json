@@ -1,0 +1,33 @@
+{
+  "runtime": {
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13007",
+    "variant": "Windows x64 CPU",
+    "sha256": "ccabb7900ef842f72679b64845596c9fe67f17e6a3881c820bee56c58991ad26"
+  },
+  "qwen": {
+    "source": "https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/tree/ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "file": "Qwen_Qwen3-4B-Instruct-2507-Q2_K.gguf",
+    "sha256": "7f9efe8a86c1d200139801642dcf8c0d9f2cf09c89ef4e8f0ea525536368c4ca"
+  },
+  "granite": {
+    "source": "https://huggingface.co/mradermacher/granite-4.0-h-3b-ar-GGUF/tree/2efdbdcd6e48e326fa58965a6c1bddb761914b88",
+    "file": "granite-4.0-h-3b-ar.Q4_K_M.gguf",
+    "sha256": "54b17f6d0dcfb3e8d9b5d98af050e1aa6d1e64d4f5cd167d506230aa7ddfeeb7"
+  },
+  "allam": {
+    "source": "https://huggingface.co/bartowski/ALLaM-AI_ALLaM-7B-Instruct-preview-GGUF/tree/45e76a03c7eaab4ef74d9f4e8a2d77cadab55d1d",
+    "file": "ALLaM-AI_ALLaM-7B-Instruct-preview-Q2_K.gguf",
+    "sha256": "1f4310d8165404559f1e1b21ae038fa92376dfb45efe3921a7e7ecb74a74e593",
+    "note": "Community checkpoint. Exact equivalence to the current official preview is unverified."
+  },
+  "e5": {
+    "source": "https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "file": "onnx/model_quantized.onnx",
+    "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+  },
+  "bge": {
+    "source": "https://huggingface.co/onnx-community/bge-m3-ONNX/tree/25b9af8e87a38eb120cfe87125383677b9cd309e",
+    "file": "onnx/model_quantized.onnx",
+    "sha256": "2237f770aad5c71bbc1fc2d361a57f9a37400574cc9eff32626f0cdb49234730"
+  }
+}

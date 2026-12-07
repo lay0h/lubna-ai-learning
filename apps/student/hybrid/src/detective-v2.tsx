@@ -179,7 +179,7 @@ export function DetectiveV2({ initial, avatar, send, close, cue }: {
       <div className="t11-secret-envelope" aria-hidden="true">✉</div>
       <button type="button" className="primary" disabled={busy} onClick={() => void openSecret()}>افتح الرسالة</button>
     </> : <div className="t11-secret-messages">
-      {state.messages.map((message, index) => <CompanionMessage key={index} scene={`secret-${index + 1}`} message={message} avatar={avatar} state="completion" />)}
+      <CompanionMessage scene="secret-complete" message={state.messages.join(' ')} avatar={avatar} state="completion" />
       <p className="t11-finish-note">أنهيت الرسالة. هذا ختام للتأمل، وليس اختبارًا أو درجة إتقان.</p>
       <button type="button" className="primary" onClick={close}>ارجع للعالم</button>
     </div>}
@@ -202,7 +202,8 @@ export function DetectiveV2({ initial, avatar, send, close, cue }: {
     </header>
     <div className="t11-progress-copy"><span>التحقيق {new Intl.NumberFormat('ar').format(state.index + 1)} من {new Intl.NumberFormat('ar').format(state.total)}</span><span>أكملت {new Intl.NumberFormat('ar').format(state.resolved)} من {new Intl.NumberFormat('ar').format(state.total)}</span></div>
     <progress className="t11-progress" value={state.index} max={state.total} aria-label="تقدّم التحقيق" />
-    <CompanionMessage scene={scenario.id} message={scenario.claim} avatar={avatar} state="prompt" />
+    <CompanionMessage scene={scenario.id} message={state.feedback?.message ?? scenario.claim} avatar={avatar}
+      state={state.feedback ? (state.feedback.kind === 'correct' ? 'practice-feedback' : 'prompt') : 'prompt'} />
     <p className="t11-prepared">{state.exampleLabel}</p>
     {state.revealed && <section className="t11-evidence" aria-label="الدليل">
       {scenario.assetId && images[scenario.assetId] ? <img className="t11-evidence-image" src={images[scenario.assetId]} alt={scenario.alt ?? ''} /> : tool ? <NumberTool key={scenario.id} kind={tool} /> : null}
@@ -215,7 +216,6 @@ export function DetectiveV2({ initial, avatar, send, close, cue }: {
         <legend>وش حكمك على المعلومة؟</legend>
         {(scenario.options ?? []).map(option => <button type="button" className="t11-choice" key={option.id} aria-pressed={choice === option.id} onClick={() => void act('answer', option.id)}>{option.label}</button>)}
       </fieldset>
-      {state.feedback && <CompanionMessage scene={`${scenario.id}-${state.feedback.kind}`} message={state.feedback.message} avatar={avatar} state={state.feedback.kind === 'correct' ? 'practice-feedback' : 'prompt'} />}
       {state.solved && <button type="button" className="primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهِ المهمة' : 'التحقيق التالي'}</button>}
     </>}
     <p className="t11-smallprint">المساعد قد يخطئ؛ أنت تقرر بعد ما تشوف الدليل.</p>

@@ -1,0 +1,147 @@
+@font-face {
+  font-family: 'BalooBhaijaan2';
+  src: url('../../assets/fonts/entry/BalooBhaijaan2.ttf?inline') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #24304f;
+  --muted: #5b6480;
+  --paper: #fff;
+  --bg: #d6f5e6;
+  --sky: #a9e4ff;
+  --cream: #fff3d6;
+  --lilac: #e9e2ff;
+  --accent: #16756c;
+  --mint: #22b8a6;
+  --orange: #ff8a3d;
+  --orange-depth: #d9651f;
+  --gold: #ffd23f;
+  --line: #bfd9e6;
+  --shadow: 0 5px 0 #bfd9e6;
+  font-family: 'BalooBhaijaan2', Tahoma, sans-serif;
+  color: var(--ink);
+}
+
+main[data-view="map"] {
+  background: linear-gradient(180deg, var(--sky), #d6f5e6 45%, #a8e6be);
+}
+
+main[data-view="lesson"] {
+  --line: #d6ccf2;
+  --shadow: 0 5px 0 #d6ccf2;
+  background: linear-gradient(180deg, var(--lilac), var(--cream));
+}
+
+main[data-view="map"] .atmosphere {
+  background:
+    radial-gradient(ellipse 55px 16px at 18% 28%, #fff, transparent 98%),
+    radial-gradient(ellipse 33px 18px at 22% 26%, #fff, transparent 97%),
+    radial-gradient(ellipse 62px 18px at 81% 17%, #fff, transparent 98%),
+    radial-gradient(ellipse 40px 18px at 84% 15%, #fff, transparent 97%),
+    radial-gradient(ellipse 65% 11% at 71% 100%, #78cb9f 99%, transparent 100%),
+    radial-gradient(ellipse 70% 16% at 23% 102%, #97dcb4 99%, transparent 100%);
+}
+
+main[data-view="lesson"] .atmosphere { display: none; }
+main[data-view="map"] .atmosphere i {
+  filter: none;
+  background: #ffffffd4;
+  height: clamp(14px, 3.6vw, 32px);
+  width: clamp(50px, 11vw, 130px);
+}
+
+.bar .prototype-wordmark,
+.intro h1,
+.activity h1,
+.activity h2,
+.discovery-player h2 {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.bar .prototype-wordmark { font-size: 2rem; line-height: 1; }
+.trail path, .challenge-line path {
+  stroke: #fff;
+  stroke-width: 18;
+  filter: drop-shadow(0 4px 0 #9ccfe0);
+}
+.steps::before { border-color: #d9a800; }
+.trail .world-label, .steps button > span + span {
+  background: var(--paper);
+  border: 1px solid #eff8fc;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #9ccfe0;
+}
+.trail [data-state="current"] .world-label {
+  outline: 2px solid var(--orange-depth);
+  background: #fff5d1;
+}
+.steps [data-state="completed"] button > span + span { background: #e6f7ee; }
+.steps .node {
+  color: var(--ink);
+  background: var(--mint);
+  border-color: #8ce5d3;
+  box-shadow: 0 3px 0 #168a7c;
+}
+.steps [data-state="current"] .node {
+  background: var(--orange);
+  border-color: #ffe27a;
+  box-shadow: 0 3px 0 var(--orange-depth);
+  outline-color: var(--gold);
+}
+.steps [data-state="completed"] .node {
+  background: var(--mint);
+  color: var(--ink);
+}
+.steps button:disabled .node {
+  background: #e4e9f2;
+  color: var(--muted);
+  border-color: #fff;
+  box-shadow: 0 3px 0 #a6b4ca;
+}
+
+.bar .back, .bar .link, .bar .preview-reset {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #edf4f7;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--line);
+}
+
+main .companion-message > p {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: #eee9fa;
+  border-radius: 26px 26px 26px 8px;
+  box-shadow: var(--shadow);
+}
+
+main .primary, main .plv2-primary, main .t11-v2 .primary {
+  min-height: 52px;
+  color: var(--ink);
+  background: var(--orange);
+  border: 1px solid transparent;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--orange-depth);
+  font-weight: 800;
+}
+main .primary:disabled, main .plv2-primary:disabled { box-shadow: none; }
+main .answer, main .secondary, main .plv2-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: #d6ccf2;
+  border-radius: 17px;
+}
+main .answer.ok { background: #d6f5e6; }
+main .answer.try { background: #fff0d5; }
+main progress { accent-color: var(--orange); }
+main button:focus-visible { outline-color: #7051e4; }
+
+main .finish, main .final-celebration, main .celebration:not(:empty) {
+  background: linear-gradient(180deg, #fff0a6, #ffdd62);
+  color: var(--ink);
+  border: 1px solid #ffe27a;
+  box-shadow: 0 5px 0 #d9a800;
+}

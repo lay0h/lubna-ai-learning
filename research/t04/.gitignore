@@ -1,0 +1,7 @@
+.venv/
+.models/
+.runtime/
+.ipynb_checkpoints/
+*.onnx
+*.gguf
+/results/local-*

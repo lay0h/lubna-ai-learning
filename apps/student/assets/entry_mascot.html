@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ar" data-scene="intro" data-companion-mode="asset">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<img id="poster" alt="" hidden>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl2', {alpha: true, antialias: true});
+const parentOrigin = new URL(document.baseURI).origin;
+const bundled = document.documentElement.dataset.companionMode === 'bundled';
+let scene = bundled ? 'steady' : 'intro', sceneStart = performance.now(), reduced = false, active = false;
+let region = [0,0,1,1], regionChanged = false;
+let nativeBytes, bundledAccessories;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const colorDefaults = ['#ffffff','#c7cdd6','#252039','#ffffff'];
+const accessoryFit = {
+  glasses: [0,-.065,.735,.89], crown: [-.23,.67,.20,.49],
+  antenna: [-.52,.61,-.06,.13], bowtie: [0,-.38,.65,.39],
+  star: [.32,-.46,.57,.18], flower: [-.53,.22,.50,.19],
+  heart: [.52,-.53,.49,.21], leaf: [-.34,-.47,.57,.17],
+  headband: [0,.26,.28,1.67], moon: [.57,.225,.49,.16],
+};
+let paint = new Float32Array(16), selectedAccessories = [], rotation = 0;
+let customizationKey = '';
+let action = '', actionStart = 0, dragX = null, dragRotation = 0;
+
+function configureCustomLook(config) {
+  const colors = ['body','eye','visor','light'].map((channel,index) => {
+    const color = config[channel];
+    return typeof color === 'string' && /^#[0-9a-f]{6}$/.test(color)
+      ? color : colorDefaults[index];
+  });
+  const accessories = Array.isArray(config.accessories)
+    ? [...new Set(config.accessories.filter(name => typeof name === 'string' && Object.hasOwn(accessoryFit,name)))].slice(0,3)
+    : [];
+  const yaw = Number.isFinite(config.rotation) ? config.rotation % (Math.PI*2) : 0;
+  const key = JSON.stringify([colors,accessories,yaw]);
+  if (key === customizationKey) return;
+  customizationKey = key;
+  paint = new Float32Array(colors.flatMap((color,index) => [
+    ...[1,3,5].map(offset => Number.parseInt(color.slice(offset,offset+2),16)/255),
+    Number(color !== colorDefaults[index]),
+  ]));
+  selectedAccessories = accessories;
+  rotation = yaw;
+  regionChanged = true;
+}
+function notify(status) {
+  if (bundled) document.getElementById('poster').hidden = status === 'ready';
+  if (window.EntryMascotStatus) window.EntryMascotStatus.postMessage(status);
+  else if (parent !== window) parent.postMessage('labna-entry-' + status, parentOrigin);
+  document.documentElement.dataset.model = status;
+}
+function configure(config) {
+  if (!config || typeof config !== 'object') return;
+  if (['intro','entrance','welcome','steady','exit','side'].includes(config.scene) && config.scene !== scene) {
+    scene = config.scene;
+    document.documentElement.dataset.scene = scene;
+    sceneStart = performance.now();
+  }
+  reduced = config.reducedMotion === true;
+  if (['look','nod','jump'].includes(config.action)) {
+    action = config.action;
+    actionStart = performance.now();
+  }
+  configureCustomLook(config);
+  if (Array.isArray(config.region) && config.region.length === 4 &&
+      config.region.every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
+    regionChanged = regionChanged || region.some((value,index) => value !== config.region[index]);
+    region = config.region;
+  }
+}
+window.applyConfig = configure;
+window.addEventListener('message', event => {
+  if (event.source !== parent || (event.origin !== parentOrigin && !(bundled && event.origin === 'null')) ||
+      typeof event.data !== 'string') return;
+  try { configure(JSON.parse(event.data)); } catch (_) {}
+});
+canvas.addEventListener('pointerdown', event => {
+  dragX = event.clientX;
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointermove', event => {
+  if (dragX === null) return;
+  dragRotation = (dragRotation+(event.clientX-dragX)*.012) % (Math.PI*2);
+  dragX = event.clientX;
+  regionChanged = true;
+});
+for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+  canvas.addEventListener(event, () => { dragX = null; });
+}
+canvas.style.touchAction = 'pan-y';
+const decode = base64 => Uint8Array.from(atob(base64), letter => letter.charCodeAt(0)).buffer;
+window.setCompanionAccessories = data => { bundledAccessories = data; };
+window.installBundledCompanion = (model, accessories, poster) => {
+  if (!bundled) return;
+  const image = document.getElementById('poster');
+  image.src = poster;
+  image.hidden = false;
+  bundledAccessories = accessories;
+  start(decode(model)).catch(fail);
+};
+// Native WebViews load the same bundled GLB as the browser. Transfer it in
+// bounded batches since file-origin fetch differs across native WebViews.
+window.beginEntryModel = size => { nativeBytes = new Uint8Array(size); };
+window.appendEntryModel = (offset, chunk) => {
+  const binary = atob(chunk);
+  for (let i = 0; i < binary.length; i++) nativeBytes[offset + i] = binary.charCodeAt(i);
+};
+window.finishEntryModel = () => {
+  const buffer = nativeBytes.buffer;
+  nativeBytes = null;
+  start(buffer).catch(fail);
+};
+
+const clamp = (n, min=0, max=1) => Math.max(min, Math.min(max, n));
+const ease = n => { const f = clamp(n); return f*f*(3-2*f); };
+const mix = (a,b,t) => a+(b-a)*t;
+function pose(t) {
+  const elapsed = t-sceneStart;
+  const still = reduced || motion.matches;
+  const idle = still ? 0 : Math.sin(elapsed/720);
+  if (scene === 'intro') return [0,.03*idle,0, .075*idle,.035, 1.64, -.12];
+  if (scene === 'entrance' && !still) {
+    if (elapsed < 260) return [0,1.13,Math.PI,.10,0,.80,0];
+    const drop = ease((elapsed-260)/860);
+    const rebound = .11 * Math.sin(clamp((elapsed-1110)/310)*Math.PI);
+    return [0,mix(1.13,0,drop)+rebound,Math.PI*(1-drop),.10*(1-drop),-.035,.80,0];
+  }
+  if (scene === 'exit' && !still) {
+    const e = ease(elapsed/440);
+    return [-1.85*e,.35*e,-.48*e,-.36*e,0,.80,0];
+  }
+  if (scene === 'side' && !still && elapsed < 860) {
+    const e = ease(elapsed/670);
+    const spring = .065*Math.sin(clamp((elapsed-570)/290)*Math.PI);
+    return [1.6*(1-e)-spring,.09*(1-e),.34*(1-e),-.30*(1-e),-.03,.80,0];
+  }
+  const cue = still ? 0 : Math.sin(clamp((t-actionStart)/600)*Math.PI);
+  return [
+    0,.021*idle+(action==='jump' ? .18*cue : 0),.025*idle,
+    .10*idle+(action==='look' ? .25*cue : 0),
+    -.035+(action==='nod' ? .19*cue : 0),.80,0,
+  ];
+}
+function fail(error) {
+  console.warn('LABNA entry mascot rendering unavailable', error.message);
+  notify('unavailable');
+}
+function program(vertex, fragment) {
+  const result = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(result, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(result);
+  if (!gl.getProgramParameter(result, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(result));
+  return result;
+}
+const vertex = `#version 300 es
+layout(location=0) in vec3 aPosition;
+layout(location=1) in vec3 aNormal;
+layout(location=2) in vec2 aUV;
+uniform vec3 angles;
+uniform vec2 slide, framing;
+uniform float aspect;
+out vec3 p, n;
+out vec2 uv;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+void main() {
+  p=aPosition; n=aNormal;
+  p.xz=rot(angles.x)*p.xz; n.xz=rot(angles.x)*n.xz;
+  p.yz=rot(angles.y)*p.yz; n.yz=rot(angles.y)*n.yz;
+  p.xy=rot(angles.z)*p.xy; n.xy=rot(angles.z)*n.xy;
+  uv=aUV;
+  float w=1.-p.z*.095;
+  vec2 fit=vec2(1./aspect,1.)*framing.x;
+  gl_Position=vec4((p.xy+vec2(0.,framing.y))*fit+slide*w,-p.z*.25,w);
+}`;
+const fragment = `#version 300 es
+precision highp float;
+in vec3 p,n;
+in vec2 uv;
+uniform sampler2D albedo, materialMap, normalMap;
+uniform vec2 materialFactors;
+uniform vec4 paints[4], solidSurface;
+out vec4 pixel;
+vec3 mappedNormal(){
+  vec3 normal=normalize(n);
+  vec3 q1=dFdx(p), q2=dFdy(p);
+  vec2 st1=dFdx(uv), st2=dFdy(uv);
+  vec3 tangent=cross(q2,normal)*st1.x+cross(normal,q1)*st2.x;
+  vec3 bitangent=cross(q2,normal)*st1.y+cross(normal,q1)*st2.y;
+  float base=max(dot(tangent,tangent),dot(bitangent,bitangent));
+  if(base<1e-12)return normal;
+  float scale=inversesqrt(base);
+  vec3 map=texture(normalMap,uv).xyz*2.-1.;
+  return normalize(mix(normal,mat3(tangent*scale,bitangent*scale,normal)*map,.34));
+}
+vec3 recolor(vec3 source) {
+  float value=dot(source,vec3(.2126,.7152,.0722));
+  float detail=mix(.53,1.12,value);
+  float gold=smoothstep(.10,.22,source.r-source.b)
+    *smoothstep(.05,.13,source.g-source.b)
+    *(1.-smoothstep(.18,.29,source.r-source.g))
+    *smoothstep(-.16,.07,p.y);
+  float brim=mix(.19,-.18,smoothstep(.29,.83,abs(p.x)));
+  float petals=smoothstep(brim-.035,brim+.035,p.y)*(1.-gold);
+  float faceZone=smoothstep(.36,.54,p.z)*smoothstep(-.33,-.24,p.y)
+    *(1.-smoothstep(.09,.18,p.y));
+  float feature=faceZone*max(1.-smoothstep(.33,.57,value),
+    smoothstep(.018,.106,source.r-source.g));
+  float body=(1.-gold)*(1.-petals)*(1.-feature);
+  float top=smoothstep(-.90,-.03,p.y);
+  vec3 upper=mix(source,clamp(paints[0].rgb*detail,0.,1.),paints[0].a);
+  vec3 lower=mix(source,clamp(paints[1].rgb*detail,0.,1.),paints[1].a);
+  vec3 blend=mix(source,mix(lower,upper,top),body);
+  blend=mix(blend,clamp(paints[2].rgb*detail,0.,1.),petals*paints[2].a);
+  return mix(blend,clamp(paints[3].rgb*(.72+.49*value),0.,1.),gold*paints[3].a);
+}
+void main() {
+  bool solid=solidSurface.a>=0.;
+  vec3 base=solid ? solidSurface.rgb : pow(recolor(texture(albedo,uv).rgb),vec3(2.2));
+  vec3 mr=solid ? vec3(1.,solidSurface.a,.08) : texture(materialMap,uv).rgb;
+  float rough=solid ? mr.g : clamp(.22+.72*mr.g*materialFactors.y,.24,.89);
+  float metal=mr.b*materialFactors.x*.68;
+  vec3 normal=solid ? normalize(n) : mappedNormal();
+  vec3 eye=normalize(vec3(0.,0.,5.)-p);
+  vec3 key=normalize(vec3(-.5,.78,1.));
+  vec3 fill=normalize(vec3(.82,.26,.75));
+  vec3 rim=normalize(vec3(.2,.67,-1.));
+  float lit=.57+.47*max(dot(normal,key),0.)+.22*max(dot(normal,fill),0.);
+  vec3 warm=vec3(1.02,.99,.965);
+  vec3 reflected=reflect(-eye,normal);
+  float studio=.33+.55*smoothstep(-.8,.9,reflected.y);
+  float gloss=pow(max(dot(normal,normalize(eye+key)),0.),mix(110.,5.,rough));
+  vec3 f0=mix(vec3(.04),base,metal);
+  vec3 shaded=base*lit*warm*(1.-metal)+f0*(studio+.42*gloss)
+    + .035*max(dot(normal,rim),0.);
+  pixel=vec4(pow(clamp(shaded,0.,1.),vec3(1./2.2)),1.);
+}`;
+
+function readModel(bytes) {
+  const header = new DataView(bytes);
+  if (header.getUint32(0,true) !== 0x46546c67 || header.getUint32(4,true) !== 2) throw Error('Invalid GLB');
+  const jsonLength = header.getUint32(12,true);
+  const doc = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,jsonLength)));
+  const binaryStart = 28+jsonLength;
+  const view = index => {
+    const {byteOffset=0,byteLength} = doc.bufferViews[index];
+    return new Uint8Array(bytes,binaryStart+byteOffset,byteLength);
+  };
+  return {doc, view};
+}
+
+function modelAsset(name) {
+  const path = location.href === 'about:srcdoc' ? `assets/assets/${name}` : name;
+  return new URL(path,document.baseURI);
+}
+
+async function loadAccessories() {
+  const bytes = bundledAccessories ? decode(bundledAccessories) : await fetchAsset('companion_accessories.glb');
+  const {doc, view} = readModel(bytes);
+  const groups = new Map();
+  for (const node of doc.nodes) {
+    const [,name] = node.name?.split('_') ?? [];
+    if (!node.name?.startsWith('acc_') || !Object.hasOwn(accessoryFit,name)) continue;
+    const parts = groups.get(name) ?? [];
+    parts.push(...doc.meshes[node.mesh].primitives);
+    groups.set(name,parts);
+  }
+  for (const [name, parts] of groups) {
+    const position = parts.map(part => doc.accessors[part.attributes.POSITION]);
+    const low = [0,1,2].map(axis => Math.min(...position.map(accessor => accessor.min[axis])));
+    const high = [0,1,2].map(axis => Math.max(...position.map(accessor => accessor.max[axis])));
+    const center = low.map((value,axis) => (value+high[axis])/2);
+    const anchor = accessoryFit[name];
+    const scale = anchor[3]/(high[0]-low[0]);
+    groups.set(name,parts.map(part => {
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      for (const [slot, key] of [[0,'POSITION'],[1,'NORMAL']]) {
+        const a = doc.accessors[part.attributes[key]];
+        const raw = view(a.bufferView);
+        const input = new DataView(raw.buffer,raw.byteOffset,raw.byteLength);
+        const stride = doc.bufferViews[a.bufferView].byteStride || 12;
+        const values = new Float32Array(a.count*3);
+        for (let vertex=0;vertex<a.count;vertex++) {
+          for (let axis=0;axis<3;axis++) {
+            const value = input.getFloat32((a.byteOffset || 0)+vertex*stride+axis*4,true);
+            values[vertex*3+axis] = slot === 0 ? anchor[axis]+scale*(value-center[axis]) : value;
+          }
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
+        gl.vertexAttribPointer(slot,3,gl.FLOAT,false,0,0);
+        gl.enableVertexAttribArray(slot);
+      }
+      const indices = doc.accessors[part.indices];
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,view(indices.bufferView),gl.STATIC_DRAW);
+      const pbr = doc.materials[part.material].pbrMetallicRoughness;
+      return {vao,indices,surface:[...pbr.baseColorFactor.slice(0,3),pbr.roughnessFactor ?? .36]};
+    }));
+  }
+  regionChanged = true;
+  return groups;
+}
+
+async function fetchAsset(name) {
+  const response = await fetch(modelAsset(name));
+  if (!response.ok) throw Error('A companion asset could not load');
+  return response.arrayBuffer();
+}
+
+async function decodeTexture(bytes, type) {
+  const blob = new Blob([bytes],{type});
+  if (typeof createImageBitmap === 'function') {
+    try { return await createImageBitmap(blob); } catch (_) { /* Use the image element decoder. */ }
+  }
+  const image = new Image();
+  image.src = await new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+  await image.decode();
+  return image;
+}
+
+async function start(bytes) {
+  if (!gl || active) throw Error('WebGL 2 unavailable or model already loaded');
+  const {doc, view} = readModel(bytes);
+  const mesh = doc.meshes[0].primitives[0];
+  const material = doc.materials[mesh.material];
+  const pbr = material.pbrMetallicRoughness;
+  const shader = program(vertex,fragment);
+  gl.useProgram(shader);
+  const uniforms = Object.fromEntries(['angles','slide','framing','aspect','albedo','materialMap','normalMap','materialFactors','paints[0]','solidSurface']
+    .map(name => [name,gl.getUniformLocation(shader,name)]));
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  for (const [index, key, size] of [[0,'POSITION',3],[1,'NORMAL',3],[2,'TEXCOORD_0',2]]) {
+    const acc = doc.accessors[mesh.attributes[key]];
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,view(acc.bufferView),gl.STATIC_DRAW);
+    gl.vertexAttribPointer(index,size,acc.componentType,acc.normalized || false,
+      doc.bufferViews[acc.bufferView].byteStride || 0,acc.byteOffset || 0);
+    gl.enableVertexAttribArray(index);
+  }
+  const indices = doc.accessors[mesh.indices];
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,view(indices.bufferView),gl.STATIC_DRAW);
+  const maps = [[pbr.baseColorTexture,'albedo'],[pbr.metallicRoughnessTexture,'materialMap'],[material.normalTexture,'normalMap']];
+  for (const [unit,[map,name]] of maps.entries()) {
+    const {bufferView,mimeType} = doc.images[doc.textures[map.index].source];
+    const image = await decodeTexture(view(bufferView),mimeType);
+    try {
+      // Keep the source textures intact. Smaller GPU copies limit memory on
+      // phones and tablets whose canvases are well below the source resolution.
+      let upload = image;
+      const imageWidth = image.naturalWidth || image.width;
+      const imageHeight = image.naturalHeight || image.height;
+      const textureLimit = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),
+        unit === 0 && canvas.clientWidth >= 1000 ? 4096 : 2048);
+      if (Math.max(imageWidth,imageHeight) > textureLimit) {
+        const scale = textureLimit/Math.max(imageWidth,imageHeight);
+        upload = document.createElement('canvas');
+        upload.width = Math.round(imageWidth*scale);
+        upload.height = Math.round(imageHeight*scale);
+        const resample = upload.getContext('2d');
+        resample.imageSmoothingQuality = 'high';
+        resample.drawImage(image,0,0,upload.width,upload.height);
+      }
+      gl.activeTexture(gl.TEXTURE0+unit);
+      gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,upload);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.uniform1i(uniforms[name], unit);
+    } finally { image.close?.(); }
+  }
+  gl.uniform2f(uniforms.materialFactors,pbr.metallicFactor ?? 1,pbr.roughnessFactor ?? 1);
+  gl.enable(gl.DEPTH_TEST);
+  if (!material.doubleSided) gl.enable(gl.CULL_FACE);
+  active = true;
+  let accessories, loadStarted = false;
+  let last = -Infinity, lastScene, lastSize, lastReduced;
+  function render(now) {
+    requestAnimationFrame(render);
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    const still = reduced || motion.matches;
+    if (document.hidden || !width || !height || now-last < 31 ||
+        (still && lastReduced && !regionChanged && scene===lastScene && width*65536+height===lastSize)) return;
+    const scale = Math.min(devicePixelRatio,1.35,Math.sqrt(1_100_000/(width*height)));
+    const w = Math.round(width*scale), h = Math.round(height*scale);
+    if (canvas.width !== w || canvas.height !== h) {canvas.width=w;canvas.height=h;}
+    gl.viewport(0,0,w,h);
+    gl.clearColor(0,0,0,0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const vw = Math.max(1,Math.round(w*region[2])), vh = Math.max(1,Math.round(h*region[3]));
+    gl.viewport(Math.round(w*region[0]),h-vh-Math.round(h*region[1]),vw,vh);
+    if (lastScene === undefined) sceneStart = now;
+    const [x,y,roll,yaw,pitch,zoom,target] = pose(now);
+    if (!loadStarted && selectedAccessories.length) {
+      loadStarted = true;
+      loadAccessories().then(parts => {accessories = parts;}).catch(() => {});
+    }
+    const aspect = vw/vh;
+    const fitted = scene==='intro'
+      ? zoom*Math.max(.83,Math.min(1,aspect/.57),aspect*.76)
+      : zoom*Math.min(1,aspect*1.06);
+    gl.uniform2f(uniforms.slide,x,y);
+    gl.uniform2f(uniforms.framing,fitted,target);
+    gl.uniform1f(uniforms.aspect,aspect);
+    gl.uniform3f(uniforms.angles,yaw+rotation+dragRotation,pitch,roll);
+    gl.uniform4fv(uniforms['paints[0]'],paint);
+    gl.uniform4f(uniforms.solidSurface,0,0,0,-1);
+    gl.bindVertexArray(vao);
+    gl.drawElements(gl.TRIANGLES,indices.count,indices.componentType,indices.byteOffset||0);
+    if (accessories) {
+      for (const name of selectedAccessories) {
+        for (const part of accessories.get(name) ?? []) {
+          gl.bindVertexArray(part.vao);
+          gl.uniform4fv(uniforms.solidSurface,part.surface);
+          gl.drawElements(gl.TRIANGLES,part.indices.count,part.indices.componentType,part.indices.byteOffset||0);
+        }
+      }
+    }
+    if (lastScene === undefined) notify('ready');
+    regionChanged = false;
+    last=now;lastSize=width*65536+height;lastScene=scene;lastReduced=still;
+  }
+  requestAnimationFrame(render);
+}
+canvas.addEventListener('webglcontextlost', event => {
+  event.preventDefault();
+  notify('unavailable');
+});
+if (!window.EntryMascotStatus && !bundled) {
+  if (!gl) fail(Error('WebGL 2 unavailable'));
+  else fetchAsset('companion.glb').then(start).catch(fail);
+}
+</script>
+<!-- bundled-companion -->
+</body>
+</html>

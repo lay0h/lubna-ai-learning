@@ -48,12 +48,16 @@ try {
     const player = ui.locator('.discovery-player');
     await player.waitFor();
     assert.equal(await player.getAttribute('dir'), 'rtl');
+    assert.equal(await player.evaluate(async node => {
+      await node.ownerDocument.fonts.ready;
+      return node.ownerDocument.fonts.check('16px NotoSansArabic');
+    }), true, 'The local Arabic font should load inside the restricted embedded document.');
     if (i === 1) {
       const visual = player.locator('.da02-visual');
       await player.locator('summary').click();
       await player.getByLabel('الفضاء', { exact: true }).check();
       await player.getByRole('button', { name: 'أعد المرحلة بهذه الاهتمامات' }).click();
-      await visual.getByRole('button', { name: 'شوف اقتراح لَبِنة' }).waitFor();
+      await visual.getByRole('button', { name: 'شوف كيف يتغيّر الاقتراح' }).waitFor();
       await player.locator('summary').click();
       const capture = async name => {
         if (captures) await page.screenshot({ path: join(captures, 'ipad-da02-' + name + '.png') });
@@ -61,9 +65,19 @@ try {
       assert.equal(await visual.locator('article img').count(), 3);
       await visual.locator('article img').first().evaluate(img => img.decode());
       await capture('comparisons');
-      await visual.getByRole('button', { name: 'شوف اقتراح لَبِنة' }).click();
+      assert.equal(await player.locator('.companion-message').count(), 1);
+      assert.equal(await player.locator('.companion-message-avatar iframe.companion').count(), 1);
+      await visual.getByRole('button', { name: 'شوف كيف يتغيّر الاقتراح' }).click();
       await visual.getByRole('button', { name: 'الفضاء', exact: true }).click();
+      await visual.getByText(/لأنك اخترت الفضاء/).waitFor();
       await visual.getByText(/مغامرة على القمر/).waitFor();
+      await visual.getByRole('button', { name: 'جرّب اهتمام ثاني' }).click();
+      await visual.getByRole('button', { name: 'الرياضة', exact: true }).click();
+      await visual.getByText(/لأنك اخترت الرياضة/).waitFor();
+      await visual.getByText(/لعبة بالكرة/).waitFor();
+      await visual.getByText('وش خلّى الاقتراح يتغيّر؟').waitFor();
+      await visual.getByRole('button', { name: 'لأني اخترت اهتمام ثاني' }).click();
+      await visual.getByText(/تغيّر الاقتراح لأن الاهتمام اللي اخترته تغيّر/).waitFor();
       await capture('interests');
       await visual.getByRole('button', { name: 'نجرب مع بعض' }).click();
       const practice = visual.locator('article');
@@ -76,7 +90,7 @@ try {
       await practice.nth(1).getByRole('button', { name: 'ذكاء اصطناعي', exact: true }).click();
       await practice.nth(2).getByRole('button', { name: 'الاثنين', exact: true }).click();
       await visual.getByRole('button', { name: 'تأكد من اختياراتك' }).click();
-      await visual.getByText('أحسنت! فرّقت بين طرقهم.').waitFor();
+      await visual.locator('.da01-feedback').waitFor();
       await visual.getByRole('button', { name: 'روح للتحدي' }).click();
       await visual.locator('img').waitFor();
       await capture('challenge');
@@ -89,7 +103,8 @@ try {
       await player.getByRole('heading', { name: 'خلصت المعاينة!' }).waitFor();
       await player.locator('summary').click();
       await player.getByRole('button', { name: 'أعد المرحلة بهذه الاهتمامات' }).click();
-      await visual.getByRole('button', { name: 'شوف اقتراح لَبِنة' }).waitFor();
+      await player.locator('.companion-message').waitFor();
+      await visual.locator('.da02-visual .primary').waitFor();
       if (process.env.LABNA_DA02_ONLY === '1') break;
       await player.getByRole('button', { name: 'رجوع إلى العالم' }).click();
       continue;

@@ -180,7 +180,9 @@ def compile_visual_da02(seed, interests, source="profile"):
     labels = {"human": "إنسان", "ai": "ذكاء اصطناعي", "both": "الاثنين"}
     examples = content["interests"]
     eligible = [key for key in dict.fromkeys(interests) if key in examples]
-    choices = eligible or list(examples)
+    # Let learners try any authored interest, including one different from onboarding.
+    # This is activity-local; it never writes to the saved student profile.
+    choices = list(examples)
     steps = [
         {"phase": "human-comparisons", "comparisons": content["comparisons"], "text": ""},
         {"phase": "human-interests", "text": "اختَر اهتمام وشوف كيف يطلع اقتراح.",
