@@ -33,6 +33,7 @@ type Result = {
   split_hashes: Record<string, string>;
   model_config: Record<string, unknown>;
   preprocessing: Record<string, unknown>;
+  model_id?: string | null;
   metrics: {
     test?: {
       accuracy?: number;
