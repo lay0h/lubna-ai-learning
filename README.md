@@ -36,7 +36,7 @@ See the [API contracts](docs/API_CONTRACTS.md) and [T18 QA record](docs/T18_RELE
 
 ## Evidence and notebooks
 
-The [offline V1/V2 evidence](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) preserves the reported model checksums and fixed evaluation fingerprints. The authenticated real-data CV comparison remains pending.
+The [T05/T07/T08 evidence](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) records the authenticated V1/V2 API acceptance and persisted T08 comparison from [Actions run #48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543). This PR also maps source-published licenses to every selected asset; its updated CI is rechecking the new licensing manifest.
 
 See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATION.md) for artifact provenance, reproduction and release gates.
 
