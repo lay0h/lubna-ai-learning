@@ -56,10 +56,6 @@ def hash_asset_ids(asset_ids: list[str] | tuple[str, ...]) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def _is_false(value: Any) -> bool:
-    return value is False or str(value).strip().lower() in {"false", "0", "no"}
-
-
 class DatasetRegistry:
     """Read and validate the generated T05 V2 workspace."""
 
@@ -145,7 +141,7 @@ class DatasetRegistry:
             for field in ("source_license", "license_url", "attribution", "license_obligations"):
                 if not policy.get(field) or license_row.get(field) != policy[field]:
                     raise DatasetContractError(f"T05 source license metadata mismatch: {field}.")
-            if license_row.get("source_repository") != row.get("source_repository"):
+            if license_row.get("source_dataset") != row.get("source_dataset") or license_row.get("source_repository") != row.get("source_repository") or policy.get("repository") != row.get("source_repository"):
                 raise DatasetContractError("T05 licensing source repository mismatch.")
             if (
                 license_row.get("usage_rights_status") != "SOURCE_LICENSE_DECLARED"
@@ -189,7 +185,7 @@ class DatasetRegistry:
                 row.get("approved_for_classroom_use") is True
                 or str(row.get("approved_for_classroom_use", "")).strip().lower() in {"true", "1", "yes"}
             ):
-                raise DatasetContractError("T05 asset is missing its declared classroom-use license.");
+                raise DatasetContractError("T05 asset is missing its declared classroom-use license.")
 
     def validate_selection(
         self,
