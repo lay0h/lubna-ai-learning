@@ -135,14 +135,14 @@ jobs:
           uv pip install --python backend/.venv/bin/python -r ai/computer-vision/requirements.txt
       - name: Verify isolated TensorFlow and sklearn runtime
         run: |
-          uv run --directory backend --locked python - <<'PY'
+          backend/.venv/bin/python - <<'PY'
           import numpy
           import sklearn
           import tensorflow
           from tensorflow.keras.applications import MobileNetV2
           from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
-          assert numpy.__version__ == "2.4.6", numpy.__version__
+          assert numpy.__version__ == "2.1.3", numpy.__version__
           assert sklearn.__version__ == "1.6.1", sklearn.__version__
           assert tensorflow.__version__ == "2.21.0", tensorflow.__version__
           assert callable(MobileNetV2) and callable(preprocess_input)
@@ -158,8 +158,8 @@ jobs:
             -v ON_ERROR_STOP=1 -c "CREATE DATABASE lubna_test_real_cv"
           export LUBNA_T01_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
           echo "LUBNA_T01_SECRET_KEY=$LUBNA_T01_SECRET_KEY" >> "$GITHUB_ENV"
-          uv run --directory backend --locked alembic upgrade head
-          uv run --directory backend --locked python -m app.services.seed > "$RUNNER_TEMP/lubna-seed.json"
+          backend/.venv/bin/alembic upgrade head
+          backend/.venv/bin/python -m app.services.seed > "$RUNNER_TEMP/lubna-seed.json"
           student_password="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["student_password"])' "$RUNNER_TEMP/lubna-seed.json")"
           echo "::add-mask::$student_password"
           echo "LUBNA_CV_TEST_STUDENT_PASSWORD=$student_password" >> "$GITHUB_ENV"
@@ -167,7 +167,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          nohup uv run --directory backend --locked uvicorn app.main:app \
+          nohup backend/.venv/bin/uvicorn app.main:app \
             --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/lubna-api.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/lubna-api.pid"
           for attempt in $(seq 1 60); do
