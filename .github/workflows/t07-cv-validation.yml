@@ -127,3 +127,68 @@ jobs:
       - name: Render the complete migration chain
         working-directory: backend
         run: uv run --locked alembic upgrade head --sql > /tmp/lubna-migrations.sql
+      - name: Prepare Node for signed-in candidate smoke
+        if: github.ref_name == 'integration/final-release-candidate'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/student/hybrid/package-lock.json
+      - name: Prepare Flutter for signed-in candidate smoke
+        if: github.ref_name == 'integration/final-release-candidate'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Build the signed-in candidate web app
+        if: github.ref_name == 'integration/final-release-candidate'
+        run: |
+          npm --prefix apps/student/hybrid ci
+          npm --prefix apps/student/hybrid run build
+          cd apps/student
+          flutter pub get
+          flutter build web --dart-define=T03_HYBRID=true --dart-define=T01_SCHOOL_SLUG=synthetic
+      - name: Run signed-in candidate smoke against PostgreSQL
+        if: github.ref_name == 'integration/final-release-candidate'
+        env:
+          LUBNA_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_rc_browser
+          LUBNA_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_rc_browser
+          LUBNA_ALLOW_LOOPBACK_HTTP_COOKIE: "true"
+          LUBNA_T15_PROVIDER: bank
+        run: |
+          set -eu
+          private_dir="$(mktemp -d)"
+          trap 'if [ -n "${server_pid:-}" ]; then kill "$server_pid" 2>/dev/null || true; fi; rm -rf "$private_dir"' EXIT
+          export LUBNA_T01_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          export LUBNA_FLUTTER_WEB_DIR="$PWD/apps/student/build/web"
+          psql postgresql://postgres:postgres@127.0.0.1:5432/postgres \
+            -v ON_ERROR_STOP=1 -c "CREATE DATABASE lubna_test_rc_browser"
+          (
+            cd backend
+            uv run --locked alembic upgrade head
+            uv run --locked python -m app.services.seed > "$private_dir/seed.json"
+          )
+          export LABNA_HYBRID_TEST_PASSWORD="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["student_password"])' "$private_dir/seed.json")"
+          export LABNA_HYBRID_REGISTRATION_FIXTURE="$private_dir/registration.json"
+          python - "$private_dir/seed.json" "$LABNA_HYBRID_REGISTRATION_FIXTURE" <<'PYTHON'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as source:
+              seed = json.load(source)
+          with open(sys.argv[2], "w", encoding="utf-8") as destination:
+              json.dump({"code": seed["classroom_code"], "teacherPassword": seed["teacher_password"]}, destination)
+          PYTHON
+          uv run --directory backend --locked uvicorn app.main:app \
+            --host 127.0.0.1 --port 8765 > "$private_dir/application.log" 2>&1 &
+          server_pid=$!
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then
+              node apps/student/hybrid/live-preview-test.mjs
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "The synthetic candidate service did not start."
+          exit 1
