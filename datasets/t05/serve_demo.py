@@ -39,7 +39,7 @@ def build_catalog(root, limit=None):
         for field in ("source_license", "license_url", "attribution", "license_obligations"):
             if not license_row.get(field) or license_row[field] != source_policy[field]:
                 raise ValueError(f"Invalid T05 license metadata: {field}")
-        if license_row["source_repository"] != row["source_repository"]:
+        if license_row["source_dataset"] != row["source_dataset"] or license_row["source_repository"] != row["source_repository"]:
             raise ValueError("Licensing source repository mismatch")
         if license_row["usage_rights_status"] != "SOURCE_LICENSE_DECLARED" or license_row["approved_for_classroom_use"].lower() != "true":
             raise ValueError("T05 source-license policy is not resolved")
@@ -72,7 +72,7 @@ def build_catalog(root, limit=None):
     if sum(g["train_count"] for g in groups) != CONTRACT["split_counts"]["train"]:
         raise ValueError("Invalid training category counts")
     return {"dataset_id": CONTRACT["dataset_id"], "version": CONTRACT["dataset_version"], "status": "candidate",
-        "classroom_release_ready": False, "description": "Internal technical candidate; no classroom release approval.",
+        "classroom_release_ready": False, "description": "Source-license terms are declared per asset; full product rollout remains gated on integration and deployment acceptance.",
         "manifest_sha256": CONTRACT["dataset_manifest_sha256"], "catalog_mode": "full" if limit is None else "preview",
         "totals": {"images": CONTRACT["total_images"], **CONTRACT["split_counts"]}, "categories": groups}
 
