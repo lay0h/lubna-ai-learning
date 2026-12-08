@@ -1,0 +1,224 @@
+.progress-mission {
+  --ink: #1f2a37;
+  --muted: #5b6675;
+  --paper: #fffdf8;
+  --line: #e6e1d6;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --try: #b45309;
+  --try-soft: #fff7ed;
+  --focus: #f59e0b;
+
+  font-family: "Tajawal", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  font-size: 1.05rem;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+.progress-mission * { box-sizing: border-box; min-width: 0; }
+.progress-mission h1 { font-size: clamp(1.5rem, 4vw, 1.9rem); margin: 0 0 1rem; line-height: 1.3; }
+.progress-mission h1:focus { outline: none; }
+.progress-mission h3 { font-size: 1.1rem; margin: 0 0 .6rem; font-weight: 600; }
+.progress-mission .eyebrow { margin: 0; color: var(--muted); }
+.progress-mission .muted { color: var(--muted); }
+.progress-mission .small { font-size: .9rem; margin-top: -.5rem; }
+.progress-mission .instructions { font-weight: 700; font-size: 1.1rem; }
+
+/* Lubna (placeholder for the T04 companion) */
+.progress-mission .guide { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1.25rem; }
+.progress-mission .guide-avatar {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 1.5rem; font-weight: 700;
+}
+.progress-mission .guide-bubble { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 16px; padding: .7rem 1rem; }
+.progress-mission .guide-bubble p { margin: .15rem 0; }
+.progress-mission .guide-name { font-weight: 700; color: var(--accent); }
+
+/* Activity cards */
+.progress-mission .activity-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .75rem; }
+.progress-mission .activity-card {
+  font: inherit; color: inherit; text-align: start; width: 100%; cursor: pointer;
+  display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center;
+  background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 1rem 1.1rem;
+}
+.progress-mission .activity-card:hover { border-color: var(--accent); }
+.progress-mission .activity-card.done { border-color: #86efac; background: var(--ok-soft); }
+.progress-mission .card-num {
+  grid-row: span 3; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 1.2rem;
+}
+.progress-mission .card-title { font-weight: 800; font-size: 1.15rem; }
+.progress-mission .card-blurb { color: var(--muted); }
+.progress-mission .card-state { font-size: .9rem; font-weight: 600; color: var(--accent); }
+
+/* Questions */
+.progress-mission .question { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1rem; margin-bottom: .9rem; }
+.progress-mission .qnum {
+  display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: .95rem;
+}
+.progress-mission .answers { display: flex; flex-wrap: wrap; gap: .5rem; }
+.progress-mission .answer {
+  font: inherit; color: inherit; cursor: pointer; text-align: start; min-height: 44px;
+  display: flex; align-items: center; gap: .4rem; flex: 1 1 200px;
+  background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: .5rem .8rem;
+}
+.progress-mission .answer:hover { border-color: var(--accent); }
+.progress-mission .answer.ok { border-color: var(--ok); background: var(--ok-soft); }
+.progress-mission .answer.try { border-color: var(--try); background: var(--try-soft); }
+.progress-mission .mark { font-weight: 800; min-width: 1ch; }
+.progress-mission .answer.ok .mark { color: var(--ok); }
+.progress-mission .answer.try .mark { color: var(--try); }
+.progress-mission .feedback { min-height: 1.5em; margin: .6rem 0 0; font-weight: 600; }
+.progress-mission .feedback.ok { color: var(--ok); }
+.progress-mission .feedback.try { color: var(--try); }
+
+/* Buttons */
+.progress-mission button.primary, .progress-mission button.secondary {
+  font: inherit; font-weight: 600; border-radius: 999px; padding: .55rem 1.3rem; cursor: pointer; min-height: 44px;
+}
+.progress-mission button.primary { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
+.progress-mission button.secondary { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.progress-mission button.link {
+  font: inherit; background: none; border: 0; padding: .4rem 0; color: var(--accent); text-decoration: underline; cursor: pointer; min-height: 44px;
+}
+.progress-mission button:disabled { opacity: .45; cursor: not-allowed; }
+.progress-mission button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.progress-mission .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.progress-mission .finish { margin-top: 1.25rem; }
+.progress-mission .summary { font-weight: 700; font-size: 1.1rem; }
+.progress-mission .crumbs { margin-bottom: .25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-mission *, .progress-mission *::before, .progress-mission *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- T17 ---------- */
+.progress-mission { max-width: 880px; }
+.progress-mission h1 { margin-bottom: .6rem; }
+.progress-mission h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+.progress-mission h2:focus { outline: none; }
+.progress-mission q { quotes: '«' '»'; }
+.progress-mission .demo-banner { background: #fff7d6; border: 1px dashed #d9b84a; border-radius: 12px; padding: .5rem .8rem; font-weight: 700; color: #6b4e00; }
+.progress-mission .overall { font-size: 1.15rem; margin: .2rem 0 .4rem; }
+.progress-mission .empty { background: #fff; border: 1px dashed var(--line); border-radius: 16px; padding: .8rem 1rem; margin-bottom: .6rem; }
+.progress-mission .empty p { margin: 0 0 .5rem; }
+.progress-mission .legend { color: var(--muted); font-size: .9rem; margin: 0 0 .8rem; }
+
+.progress-mission .worlds { display: grid; gap: .6rem; margin-bottom: 1.2rem; }
+.progress-mission .world { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: .2rem .9rem; }
+.progress-mission .world summary { cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: center; padding: .6rem 0; min-height: 44px; }
+.progress-mission .world-title { font-weight: 800; font-size: 1.1rem; }
+.progress-mission .world-nums { color: var(--muted); font-size: .95rem; }
+.progress-mission .bar { grid-column: 1 / -1; height: 10px; background: #eef0f3; border-radius: 999px; overflow: hidden; }
+.progress-mission .bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.progress-mission .lessons { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; gap: .35rem; }
+.progress-mission .lesson { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .45rem .6rem; border-radius: 12px; background: #f8fafc; }
+.progress-mission .lesson-title { font-weight: 700; flex: 1 1 12rem; }
+.progress-mission .lesson.not-started .lesson-title { color: var(--muted); font-weight: 600; }
+.progress-mission .chips { display: inline-flex; gap: .3rem; }
+.progress-mission .chip { font-size: .85rem; font-weight: 700; border-radius: 999px; padding: .1rem .6rem; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+.progress-mission .chip.in-progress { color: #1d4f8c; border-color: #c9ddf5; background: #eef6ff; }
+.progress-mission .chip.completed { color: var(--ok); border-color: #86efac; background: var(--ok-soft); }
+.progress-mission .chip.mastered { color: #7a5d00; border-color: #e2c86a; background: #fff7d6; }
+.progress-mission .compare, .progress-mission .estimate { flex-basis: 100%; font-size: .88rem; color: var(--muted); }
+
+.progress-mission .badges { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); }
+.progress-mission .badge { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; align-items: center; border-radius: 14px; padding: .5rem .7rem; border: 2px solid var(--line); background: #fff; }
+.progress-mission .badge-icon { grid-row: span 2; font-size: 1.6rem; }
+.progress-mission .badge-title { font-weight: 800; }
+.progress-mission .badge-how { font-size: .82rem; color: var(--muted); }
+.progress-mission .badge.earned { border-color: #e2c86a; background: #fffbea; }
+.progress-mission .badge.earned .badge-icon { color: #d4a514; }
+.progress-mission .badge.locked { opacity: .7; }
+
+.progress-mission .mission-card { background: linear-gradient(135deg, #f5f3ff, #ecfeff); border: 2px solid #c4b5fd; border-radius: 18px; padding: 1rem 1.1rem; }
+.progress-mission .mission-card p { margin: 0 0 .7rem; }
+
+/* Mission */
+.progress-mission .steps { list-style: none; padding: 0; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+.progress-mission .steps li { font-size: .9rem; font-weight: 700; border-radius: 999px; padding: .2rem .7rem; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+.progress-mission .steps li.current { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.progress-mission .steps li.done { color: var(--ok); }
+.progress-mission .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.1rem; }
+.progress-mission .step-world { margin: 0; color: var(--muted); font-size: .9rem; }
+.progress-mission .lead { font-weight: 700; font-size: 1.08rem; background: #eef6ff; border: 1px solid #c9ddf5; border-radius: 12px; padding: .5rem .8rem; }
+.progress-mission .reply { background: #fff; border: 2px solid #e2c86a; border-radius: 14px; padding: .5rem .8rem; margin-bottom: .5rem; }
+.progress-mission .reply p { margin: .1rem 0; }
+.progress-mission .reply-who { font-weight: 800; color: #7a5d00; }
+.progress-mission .example-label { font-size: .8rem; color: #7a5d00; }
+.progress-mission .ev { background: #f4f7fb; border: 1px solid #d6e2f0; border-radius: 14px; padding: .5rem .8rem; margin-bottom: .4rem; }
+.progress-mission .ev h3 { margin: 0; font-size: 1rem; color: #1d4f8c; }
+.progress-mission .ev p { margin: .15rem 0; }
+.progress-mission .ref { font-size: .8rem; color: var(--muted); }
+.progress-mission .item { margin-top: .7rem; }
+.progress-mission .ask { margin: 0 0 .35rem; font-weight: 800; }
+.progress-mission .choices { display: flex; flex-wrap: wrap; gap: .45rem; }
+.progress-mission .choice {
+  font: inherit; font-weight: 600; color: inherit; cursor: pointer; min-height: 48px; flex: 1 1 140px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-align: center;
+  background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: .4rem .8rem;
+}
+.progress-mission .choice:hover { border-color: var(--accent); }
+.progress-mission .choice.ok { border-color: var(--ok); background: var(--ok-soft); }
+.progress-mission .choice.try { border-color: var(--try); background: var(--try-soft); }
+.progress-mission .swatch { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.3); flex: none; }
+.progress-mission .sym { font-weight: 900; }
+.progress-mission .next { margin-top: .8rem; }
+
+/* Poster */
+.progress-mission .poster { margin: 0 auto 1rem; max-width: 420px; background: #fffdf5; border: 6px solid #1f2a37; border-radius: 8px; padding: 1rem 1.2rem; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.12); }
+.progress-mission .poster-title { font-size: 2.2rem; margin: 0; }
+.progress-mission .poster-art { display: flex; justify-content: center; margin: .3rem 0; }
+.progress-mission .poster-facts { text-align: start; font-size: 1.15rem; font-weight: 700; padding-inline-start: 1.3rem; }
+.progress-mission .poster-credit { font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .5rem; }
+.progress-mission .done { font-weight: 800; color: var(--accent); font-size: 1.1rem; text-align: center; }
+.progress-mission .finish { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .8rem; }
+.progress-mission .finish .summary { flex-basis: 100%; margin: 0; }
+
+.progress-mission .removed { max-width: 420px; margin: 0 auto 1rem; background: #fff1f2; border: 1px dashed #fecdd3; border-radius: 12px; padding: .5rem .9rem; }
+.progress-mission .removed-h { margin: 0; font-weight: 700; }
+.progress-mission .removed ul { margin: .2rem 0 0; padding-inline-start: 1.2rem; color: var(--muted); }
+
+/* v2 */
+.progress-mission .checks-line { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: 0 0 .5rem; }
+.progress-mission .prepost { font-weight: 800; color: #1d4f8c; background: #eef6ff; border: 1px solid #c9ddf5; border-radius: 999px; padding: .1rem .7rem; }
+.progress-mission button.mini { font: inherit; font-size: .9rem; font-weight: 700; min-height: 40px; padding: .2rem .8rem; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+.progress-mission .estimate.secure { color: var(--ok); }
+.progress-mission .estimate.growing { color: #1d4f8c; }
+.progress-mission .estimate.practice { color: var(--try); }
+.progress-mission .accessories { margin: 0 0 .5rem; font-weight: 700; color: #6d28d9; }
+.progress-mission .check-q { border: 0; padding: 0; margin: 0 0 .9rem; }
+.progress-mission .radio { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .2rem .8rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; flex: 1 1 160px; }
+.progress-mission .radio:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.progress-mission .radio input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.progress-mission .goal { margin: 0 0 .6rem; font-weight: 800; background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 12px; padding: .5rem .8rem; }
+.progress-mission .goal::before { content: 'الهدف: '; color: #6d28d9; }
+.progress-mission .prompt-input { width: 100%; font: inherit; font-size: 1.1rem; line-height: 1.7; padding: .6rem .8rem; border: 2px solid var(--line); border-radius: 14px; background: #fffef9; margin-bottom: .5rem; }
+.progress-mission .prompt-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.progress-mission .reply { margin-top: .7rem; }
+.progress-mission .reply.long .reply-body { max-height: 8rem; overflow: auto; border-bottom: 2px dashed #e2c86a; }
+.progress-mission .reply-notes { margin: .3rem 0 0; font-weight: 700; color: var(--try); }
+.progress-mission .history { color: var(--muted); font-weight: 600; margin: .4rem 0 0; }
+.progress-mission .sentence { border-radius: 6px; padding: 0 .15rem; }
+.progress-mission .sentence.current { background: #fde68a; text-decoration: underline 2px #b45309; text-underline-offset: 5px; }
+.progress-mission .sentence.solved:not(.current) { color: var(--muted); }
+.progress-mission .cards { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: .5rem 0; }
+.progress-mission .ask.small { font-size: .98rem; margin-top: .6rem; }
+
+.progress-mission .pre-list { background: #eef6ff; border: 1px solid #c9ddf5; border-radius: 16px; padding: .7rem 1rem; margin-bottom: .9rem; }
+.progress-mission .pre-list .legend { margin: 0 0 .5rem; }
+.progress-mission .pre-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* The page is designed light. Keep form controls light even when the host page or viewer uses a dark
+   colour scheme; otherwise typed text turns white on the light box and is invisible. */
+.progress-mission { color-scheme: light; }
+.progress-mission textarea, .progress-mission input { color: var(--ink); background-color: #fffef9; caret-color: var(--ink); }
+
+.progress-mission .restart { margin: -.4rem 0 .5rem; }
+.progress-mission button.link.armed { color: #b42318; font-weight: 800; }
