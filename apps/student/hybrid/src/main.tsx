@@ -14,10 +14,11 @@ import studio from '../../assets/worlds/studio.webp';
 import { StationProp } from './station_prop';
 import { MicroActivity, microSkills } from './micro-activity';
 import { CVTrainingPanel } from './cv-training';
+import { CompanionMessage } from './companion-message';
 import './style.css';
 import './journey-theme.css';
 
-type Node = { id: string; title: string; state: string; playable?: boolean };
+type Node = { id: string; title: string; state: string; playable?: boolean; reason?: string | null };
 type World = { id: string; title: string; lessons: Node[] };
 type Initial = { worlds: World[]; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; cvAvailable?: boolean };
 const art: Record<string, string> = {
@@ -26,6 +27,10 @@ const art: Record<string, string> = {
 };
 const stateLabels: Record<string, string> = {
   locked: 'مغلق', unfinished: 'قيد الإعداد', available: 'متاح', current: 'تابع رحلتك', completed: 'مكتمل',
+};
+const lockLabels: Record<string, string> = {
+  PREREQUISITES_REQUIRED: 'أكمل التحديات السابقة أولًا',
+  TEACHER_APPROVAL_REQUIRED: 'بانتظار موافقة المعلم',
 };
 const embedded = window.parent !== window;
 let channel = '';
@@ -108,7 +113,7 @@ function Companion({ data, cue }: { data: Initial; cue: { name: CompanionCue } }
   }
   useEffect(pose, [data, cue]);
   return data.avatar ? <iframe className={`companion ${cue.name === 'world' ? 'side' : ''}`} ref={frame} srcDoc={data.avatar} sandbox="allow-scripts"
-    title="مجسّم لَبِنة" onLoad={pose} /> : null;
+    title="مجسّم لَبِنة" tabIndex={-1} onLoad={pose} /> : null;
 }
 
 function App({ data }: { data: Initial }) {
@@ -205,7 +210,12 @@ function App({ data }: { data: Initial }) {
     </label>
     <MicroActivity key={microSkill} skill={microSkill} send={request} cue={activityCue} />
   </> : null;
-  const state = (node: Node) => stateLabels[node.state] ?? node.state;
+  const state = (node: Node) =>
+    (node.state === 'locked' && node.reason ? lockLabels[node.reason] : undefined) ??
+    stateLabels[node.state] ?? node.state;
+  const introduction = scene && !practicing
+    ? [scene.dialogue, scene.prompt].filter(Boolean).join(' ')
+    : '';
   return <main data-world={world ?? 0} data-view={progress ? "lesson" : active ? "map" : "journey"} className={data.reduced ? 'reduce' : ''}>
     {!progress && <div className="atmosphere" aria-hidden="true"><i /><i /><i /></div>}
     <header className="bar">
@@ -237,7 +247,13 @@ function App({ data }: { data: Initial }) {
                 {i === 2 ? <><b>أ</b><b>ب</b><b>ت</b></> : <><i /><i /><i /></>}
               </span>
             </span>
-            <span className="world-label"><strong>{entry.title}</strong><small>{status} · {complete}/{entry.lessons.length}</small></span>
+            <span className="world-label">
+              <strong>{entry.title}</strong>
+              <small>{status} · {complete}/{entry.lessons.length}</small>
+              {entry.lessons.length > 0 && <span className="world-progress" aria-hidden="true">
+                <span style={{ width: `${100 * complete / entry.lessons.length}%` }} />
+              </span>}
+            </span>
           </button></li>;
         })}
       </ol>}
@@ -263,7 +279,8 @@ function App({ data }: { data: Initial }) {
       </section>}
       {progress && scene && !practicing && <section className="question story">
         <p>{progress.lesson.objective}</p>
-        <p>{scene.dialogue}</p><p>{scene.prompt}</p>
+        {introduction && <CompanionMessage scene={scene.id} message={introduction}
+          avatar={<Companion data={data} cue={cue} />} />}
         {nextScene && <button disabled={busy} className="primary" onClick={() => void checkpoint(nextScene.id)}>ابدأ التحدي</button>}
       </section>}
       {progress && practicing && <ActivityHost key={progress.lesson.activity} initial={progress}
@@ -271,7 +288,7 @@ function App({ data }: { data: Initial }) {
       {!progress && active && !active.lessons.some(node => node.playable) && supplemental}
       {progress && practicing && nextScene && <button className="secondary" onClick={() => void checkpoint(nextScene.id)}>التالي</button>}
     </div>
-    <Companion data={data} cue={cue} />
+    {!introduction && <Companion data={data} cue={cue} />}
   </main>;
 }
 

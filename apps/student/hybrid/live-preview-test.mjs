@@ -115,6 +115,33 @@ try {
   assert.equal(await ui.getByText('✓ إجابة صحيحة محفوظة').count(), 8);
   if (fixture) {
     await ui.locator('.crumbs button').click();
+    for (const lessonId of ['human-vs-ai', 'responsible-ai']) {
+      const lesson = release.lessons[lessonId];
+      const node = release.worlds.find(world => world.id === 'discover_ai')
+        .lessons.find(entry => entry.id === lessonId);
+      await ui.locator('.steps button').filter({ hasText: node.title }).click();
+      await ui.getByRole('button', { name: 'ابدأ التحدي' }).click();
+      for (const [index, item] of lesson.items.entries()) {
+        const question = ui.locator('.question').nth(index);
+        await question.locator(`[data-id="${item.answer}"]`).click();
+        await question.getByText(item.success, { exact: false }).waitFor();
+      }
+      await ui.getByRole('button', { name: 'أنهيت النشاط' }).click();
+      await ui.getByText(`أحسنت! أجبت ${lesson.items.length} من ${lesson.items.length} إجابات صحيحة.`).waitFor();
+      await ui.locator('.crumbs button').click();
+      await ui.locator('.steps li[data-state="completed"]').filter({ hasText: node.title }).waitFor();
+    }
+    for (const lessonId of ['human-vs-ai', 'responsible-ai']) {
+      const verify = await context.request.post(path + `/learning/lessons/${lessonId}/start`, { headers });
+      assert.equal(verify.status(), 200);
+      assert.equal((await verify.json()).completed, true);
+    }
+    await ui.getByRole('button', { name: 'رجوع', exact: true }).click();
+    await ui.getByRole('button', { name: /عالم المحقق الذكي/ }).click();
+    const secretCase = ui.locator('.steps button').filter({ hasText: 'القضية السرية' });
+    assert.equal(await secretCase.isDisabled(), true);
+    const blocked = await context.request.post(path + '/learning/lessons/secret-case/start', { headers });
+    assert.equal(blocked.status(), 403);
     await ui.getByRole('button', { name: 'رجوع', exact: true }).click();
     await ui.getByRole('button', { name: /عالم الرؤية/ }).click();
     await ui.locator('.steps button').first().click();
@@ -153,7 +180,7 @@ try {
     assert.equal(envelope.attempts.length, 4);
     assert.equal(envelope.attempts.filter(attempt => attempt.correct === false).length, 1);
     assert.equal(envelope.hints.length, 1);
-    console.log('PASS registration, teacher sign-in, and hybrid Colour Lab with hint and practice resume');
+    console.log('PASS registration, teacher sign-in, all T02 lessons, locked Detective case, RGB and practice resume');
   }
   console.log('PASS signed-in Flutter → sandboxed T02 → FastAPI → PostgreSQL, including reload');
 } finally {

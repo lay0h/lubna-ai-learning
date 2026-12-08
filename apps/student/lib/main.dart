@@ -9,6 +9,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'access_flow.dart';
 import 'api_auth.dart';
 import 'auth.dart';
+import 'entry_auth_screen.dart';
+import 'entry_theme.dart';
 import 'hybrid/hybrid_experience.dart';
 import 'labna_brand.dart';
 import 'learning/learning_experience.dart';
@@ -128,6 +130,13 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
   final code = TextEditingController();
   final focus = {for (final field in AuthField.values) field: FocusNode()};
   bool showPassword = false;
+  bool? entryDark;
+
+  EntryTheme get entryPalette => EntryTheme(
+    entryDark ?? (MediaQuery.platformBrightnessOf(context) == Brightness.dark),
+  );
+
+  void toggleEntryTheme() => setState(() => entryDark = !entryPalette.dark);
 
   AccessScreen get page => flow.screen;
   Set<String> get liked => flow.profile?.interests ?? const {};
@@ -734,6 +743,8 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
   }
 
   Widget welcomeScreen() => WelcomeScreen(
+    palette: entryPalette,
+    onToggleTheme: toggleEntryTheme,
     avatar: buildAvatar(),
     scrollController: scroll,
     onStudent: leavingWelcome ? null : () => chooseRole(AccessRole.student),
@@ -742,6 +753,19 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
     teacherSelected: pendingWelcomeRole == AccessRole.teacher,
     message: accessMessage,
     onRetry: verifySession,
+  );
+
+  Widget authenticationScreen() => EntryAuthScreen(
+    palette: entryPalette,
+    avatar: buildAvatar(),
+    form: screenContent(),
+    scrollController: scroll,
+    onBack: back,
+    onToggleTheme: toggleEntryTheme,
+    companionMessage: flow.role == AccessRole.teacher
+        ? 'أهلًا بك في مساحة المعلم.'
+        : 'رحلتك معي تبدأ هنا!',
+    message: accessMessage,
   );
 
   Widget stage(double height) {
@@ -939,6 +963,8 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
           child: Scaffold(
             body: page == AccessScreen.welcome
                 ? welcomeScreen()
+                : page == AccessScreen.signIn || page == AccessScreen.register
+                ? authenticationScreen()
                 : Container(
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(

@@ -25,3 +25,7 @@ flutter:
     - assets/labna-wordmark.png
     - assets/learning_preview.json
     - assets/worlds/
+  fonts:
+    - family: BalooBhaijaan2
+      fonts:
+        - asset: assets/fonts/entry/BalooBhaijaan2.ttf
