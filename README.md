@@ -10,7 +10,7 @@ journey with a configurable mascot.
 | Status | Features |
 | --- | --- |
 | Integrated | T01 student registration and authentic student/teacher sessions. T02 Discover AI, Human vs AI and Responsible AI. T03 versioned lessons, server grading, saved progress and resume. T06 RGB practice, pixel and resolution exploration, and optional camera-free practice support. T13 adaptive estimates and next-step recommendations. T15 independent challenges with deterministic grading and replay-safe evidence. |
-| Integrated, default off | T05 candidate dataset pipeline and T07/T08 authenticated CV training and model comparison. A real integrated run requires the authorized prepared-image workspace. |
+| Integrated, default off | T05 candidate dataset pipeline and T07/T08 authenticated CV training and model comparison. Real authenticated V1/V2 API acceptance and the persisted T08 comparison passed on PR #39 (Actions run #48120156019); classroom release remains disabled pending asset-rights approval. |
 | Research-only | T04 curriculum RAG and T14 adult camera-policy research. Learner tutoring and camera support are disabled. |
 | Approval-gated or incomplete | Explorer Challenge, the remaining T06 assessment, full T09–T12 lesson activities, T16 persisted teacher approvals, and T17 live progress and final mission. T15 offers supplemental micro-challenges in other worlds. |
 
@@ -36,7 +36,7 @@ See the [API contracts](docs/API_CONTRACTS.md) and [T18 QA record](docs/T18_RELE
 
 ## Evidence and notebooks
 
-The [offline V1/V2 evidence](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) preserves the reported model checksums and fixed evaluation fingerprints. The authenticated real-data CV comparison remains pending.
+The [T05/T07/T08 evidence report](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) records both the earlier offline experiments and the completed authenticated real-data API acceptance on PR #39. The run rebuilt the pinned T05 candidate, trained V1/V2 through the student API, and persisted the T08 comparison in PostgreSQL. The CV feature remains default-off and classroom approval remains false.
 
 See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATION.md) for artifact provenance, reproduction and release gates.
 
@@ -44,7 +44,7 @@ See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATIO
 | --- | --- |
 | T05 dataset and EDA | [Original validated Colab notebook](datasets/t05/T05_Dataset_Library_V2_Validated.ipynb) · [Manifest contract](datasets/t05/dataset_contract.json) · [Sources and attribution](datasets/t05/README.md#dataset-sources--attribution). The candidate contains 3,320 images across 10 classes, split into 2,324 train / 498 validation / 498 test. The notebook reconstructs the prepared workspace from pinned sources and verifies its manifest and split identities. |
 | T07 CV | [Training method and runner](docs/T07_CV_MODEL_TRAINING.md#reproducible-fruits-and-sports-balls-held-out-evaluation) · [Archived held-out evaluation](ai/computer-vision/reports/t07-held-out-evaluation.json). Frozen ImageNet MobileNetV2 features from 224×224 RGB inputs, StandardScaler and logistic regression. Fruits 63.56% accuracy / 0.6264 macro F1 (225 examples), Sports Balls 79.17% / 0.7815 (48). The report includes per-class metrics and confusion matrices. |
-| T08 model comparison | [Versioned method and evidence](docs/T08_DATA_QUALITY_MODEL_IMPROVEMENT.md). Archived Colab comparisons are validation-only. The candidate API has automated tests with synthetic assets and stub training. The real authenticated V1/V2 reproduction is blocked pending the authorized T05 workspace. |
+| T08 model comparison | [Versioned method and evidence](docs/T08_DATA_QUALITY_MODEL_IMPROVEMENT.md). Archived Colab comparisons are validation-only. The candidate API has automated contract tests, and a separate GitHub Actions run completed authenticated V1/V2 training with the rebuilt T05 candidate and persisted the T08 comparison in PostgreSQL. |
 | T13 BKT | [Adaptive learning notebook](notebooks/T13_Adaptive_Learning_Demo.ipynb) · [Evaluation report](docs/T13_T15_EVALUATION_REPORT.md). Synthetic event histories test evidence eligibility, replay protection, and recommendation changes. They do not establish calibrated mastery or learning gains. |
 | T15 generation and items | [Generation evaluation notebook](notebooks/T15_Generation_Quality_Evaluation.ipynb) · [Reproduction and item-quality method](docs/T15_GENERATION_EVALUATION.md). Archived hosted results predate the item revision. Post-revision metrics come from deterministic fixtures, with human review pending. |
 | T04 RAG | [Reviewed research notebook](notebooks/LABNA_RAG_T04_Reviewed.ipynb). Archived retrieval and generation experiments, including their recorded limitations. The authenticated tutoring runtime and curriculum approval remain pending. |
@@ -89,12 +89,12 @@ tests and the gated real-data run.
 
 ## Testing, privacy and limitations
 
-The functional candidate passed **242 backend tests**, one Alembic head,
+The functional candidate passed **244 backend tests**, one Alembic head,
 Flutter analysis and tests, Arabic responsive and keyboard checks, and a
 signed-in Flutter → React → FastAPI → PostgreSQL browser smoke. The smoke
 covered all T02 lessons, RGB practice and hints, reload/resume, teacher
 sign-in and a locked Detective lesson. The assessment and CV bridge tests
-use synthetic inputs. [Exact functional candidate CI](https://github.com/lay0h/lubna-ai-learning/actions/runs/48034289457)
+use synthetic inputs. [Release-candidate CI](https://github.com/lay0h/lubna-ai-learning/actions/runs/48104374042) · [Current T07 validation](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156012) · [Real T05/T07/T08 API acceptance](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019)
 
 The standard journey requests neither camera nor microphone access. Private
 keys and raw learner histories stay on the server. Engagement signals, lesson
