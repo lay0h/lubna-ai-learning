@@ -1,6 +1,7 @@
 name: T07 CV validation
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "backend/**"
@@ -11,6 +12,7 @@ on:
       - ".github/workflows/t07-cv-validation.yml"
   push:
     branches:
+      - main
       - feature/t07-cv-model-training-integration
       - "integration/final-release-candidate"
       - "integration/complete-learning-worlds"
@@ -202,7 +204,7 @@ jobs:
 
 
   real-data-api-acceptance:
-    if: github.event_name == 'pull_request' && github.head_ref == 'ci/real-t05-t07-t08-api-acceptance'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.head_ref == 'ci/real-t05-t07-t08-api-acceptance') || (github.event_name == 'push' && github.ref_name == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 360
     services:
