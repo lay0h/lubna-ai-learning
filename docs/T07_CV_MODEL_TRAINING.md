@@ -48,7 +48,7 @@ The backend exposes `GET /v1/schools/{school_slug}/cv/catalog/{category_id}` thr
 - It returns asset IDs and sample numbers only. It does not return image bytes, source paths, manifest rows, validation records, or test records.
 - The route requires an authenticated student membership and returns a generic unavailable response if the private T05 workspace cannot be validated.
 - The catalog exposes `preview_available` only when `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`; this is an internal development switch, not classroom approval.
-- T05 PR #25 remains open and leaves deployment hosting, classroom authorization, and release approval open. Candidate data must retain `classroom_release_ready=false` and `approved_for_classroom_use=false`.
+- The original T05 PR #25 was superseded by the graduation integration and closed. Deployment hosting, asset-rights review, classroom authorization, and release approval remain open under Issue #5. Candidate data must retain `classroom_release_ready=false` and `approved_for_classroom_use=false`.
 
 The catalog contract is covered by a PostgreSQL-backed API test that verifies authentication, expected class coverage, unique identifiers, train-only membership, and omission of filesystem/image fields. On the latest T07 validation run, backend tests and the migration-chain check passed; the hybrid type-check/build and preview/bridge checks also passed.
 
