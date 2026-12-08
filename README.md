@@ -10,7 +10,7 @@ journey with a configurable mascot.
 | Status | Features |
 | --- | --- |
 | Integrated | T01 student registration and authentic student/teacher sessions. T02 Discover AI, Human vs AI and Responsible AI. T03 versioned lessons, server grading, saved progress and resume. T06 RGB practice, pixel and resolution exploration, and optional camera-free practice support. T13 adaptive estimates and next-step recommendations. T15 independent challenges with deterministic grading and replay-safe evidence. |
-| Integrated, default off | T05 candidate dataset pipeline and T07/T08 authenticated CV training and model comparison. Real authenticated V1/V2 API acceptance and the persisted T08 comparison passed on PR #39 (Actions run #48120156019); classroom release remains disabled pending asset-rights approval. |
+| Integrated, default off | T05 candidate dataset pipeline and T07/T08 authenticated CV training and model comparison. Real authenticated V1/V2 API acceptance and the persisted T08 comparison passed on PR #39 (Actions run #48121924543); classroom release remains disabled pending asset-rights approval. |
 | Research-only | T04 curriculum RAG and T14 adult camera-policy research. Learner tutoring and camera support are disabled. |
 | Approval-gated or incomplete | Explorer Challenge, the remaining T06 assessment, full T09–T12 lesson activities, T16 persisted teacher approvals, and T17 live progress and final mission. T15 offers supplemental micro-challenges in other worlds. |
 
@@ -94,7 +94,7 @@ Flutter analysis and tests, Arabic responsive and keyboard checks, and a
 signed-in Flutter → React → FastAPI → PostgreSQL browser smoke. The smoke
 covered all T02 lessons, RGB practice and hints, reload/resume, teacher
 sign-in and a locked Detective lesson. The assessment and CV bridge tests
-use synthetic inputs. [Release-candidate CI](https://github.com/lay0h/lubna-ai-learning/actions/runs/48104374042) · [Current T07 validation](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156012) · [Real T05/T07/T08 API acceptance](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019)
+use synthetic inputs. [Release-candidate CI](https://github.com/lay0h/lubna-ai-learning/actions/runs/48104374042) · [Current T07 validation](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156012) · [Real T05/T07/T08 API acceptance](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543)
 
 The standard journey requests neither camera nor microphone access. Private
 keys and raw learner histories stay on the server. Engagement signals, lesson
