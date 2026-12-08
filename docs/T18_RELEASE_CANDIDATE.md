@@ -88,8 +88,8 @@ stub training.
 2. **Prepare images.** The dedicated [T05/T07/T08 real-acceptance workflow](../.github/workflows/t05-t07-t08-real-acceptance.yml)
    rebuilds the pinned T05 notebook from its public source revisions inside an
    isolated GitHub Actions runner; Google Drive and a manually uploaded image
-   archive are not required. After the workflow is merged through review, its
-   main-branch push trigger rebuilds the workspace and verifies the exact
+   archive are not required. The workflow runs for scoped pull requests and, after reviewed merge,
+   on matching main-branch pushes; it rebuilds the workspace and verifies the exact
    3,320-image manifest, split counts, split fingerprints, and unchanged
    classroom-approval flags before setting `LUBNA_CV_DATASET_ROOT`. A failed
    or mismatched rebuild must leave the real-data acceptance gate blocked.
