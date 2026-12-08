@@ -85,7 +85,7 @@ uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8765
 Open `http://127.0.0.1:8765/` and use the seeded synthetic student credentials.
 Bank mode makes no hosted generation requests. Follow the [T18 reproduction
 checklist](docs/T18_RELEASE_CANDIDATE.md#reproduce-and-review) for automated
-tests and the gated real-data run.
+tests and the completed real-data acceptance run.
 
 ## Testing, privacy and limitations
 
