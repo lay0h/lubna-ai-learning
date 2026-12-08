@@ -2,6 +2,21 @@ name: T05 T07 T08 Real API Acceptance
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/t05-t07-t08-real-acceptance.yml"
+      - "ai/computer-vision/real_api_acceptance.py"
+      - "ai/computer-vision/requirements.txt"
+      - "datasets/t05/T05_Dataset_Library_V2_Validated.ipynb"
+      - "datasets/t05/dataset_contract.json"
+      - "backend/app/api/cv.py"
+      - "backend/app/api/cv_improvement.py"
+      - "backend/app/services/cv_dataset.py"
+      - "backend/app/services/cv_model.py"
+      - "backend/app/services/cv_runs.py"
+      - "backend/alembic/**"
   push:
     branches:
       - main
