@@ -174,6 +174,24 @@ try {
     await ui.getByRole('button', { name: /عالم الرؤية/ }).click();
     await ui.locator('.steps button').first().click();
     await ui.getByRole('button', { name: 'ابدأ التحدي' }).click();
+    const practiceBar = ui.getByRole('progressbar', { name: 'تقدّم التدريب' });
+    await practiceBar.waitFor();
+    assert.equal(await practiceBar.getAttribute('aria-valuenow'), '0');
+    const rgbStart = path + '/learning/lessons/how-ai-sees/start';
+    const beforeSupport = await context.request.post(rgbStart, { headers });
+    assert.equal(beforeSupport.status(), 200);
+    const before = await beforeSupport.json();
+    const support = ui.locator('.practice-support');
+    await support.locator('summary').press('Enter');
+    await support.getByRole('button', { name: 'راجع الفكرة' }).press('Enter');
+    await support.getByText(release.lessons['how-ai-sees'].objective, { exact: true }).waitFor();
+    await support.getByRole('button', { name: 'استراحة قصيرة' }).press('Enter');
+    await support.getByText('ودّك ترتاح شوي أو نكمل؟', { exact: true }).waitFor();
+    await support.getByRole('button', { name: 'متابعة التدريب' }).press('Enter');
+    assert.equal(await support.getByText('ودّك ترتاح شوي أو نكمل؟', { exact: true }).count(), 0);
+    const afterSupport = await context.request.post(rgbStart, { headers });
+    assert.equal(afterSupport.status(), 200);
+    assert.deepEqual(await afterSupport.json(), before, 'Optional support must not change lesson state.');
     await ui.locator('.pixel-explorer summary').click();
     const resolution = ui.getByRole('group', { name: 'جرّب دقّة الصورة' });
     const higher = resolution.getByRole('button', { name: 'زِد البكسلات' });
@@ -200,10 +218,12 @@ try {
       await ui.getByText(item.success, { exact: false }).waitFor();
     }
     await ui.getByText('أحسنت! أكملت تدريب خلط الألوان.').waitFor();
+    assert.equal(await practiceBar.getAttribute('aria-valuenow'), '3');
     await page.reload();
     await ui.getByRole('button', { name: /عالم الرؤية/ }).click();
     await ui.locator('.steps button').first().click();
     await ui.getByText('الهدف: أبيض').waitFor();
+    assert.equal(await practiceBar.getAttribute('aria-valuenow'), '3');
     await ui.locator('.chip').getByText(colour.items[0].prompt, { exact: true }).click();
     await ui.getByText(colour.items[0].hint).waitFor();
     assert.equal(await ui.locator('.chip[aria-label$="، تم"]').count(), 3);
@@ -219,7 +239,7 @@ try {
     assert.equal(envelope.attempts.length, 4);
     assert.equal(envelope.attempts.filter(attempt => attempt.correct === false).length, 1);
     assert.equal(envelope.hints.length, 1);
-    console.log('PASS registration, teacher sign-in, all T02 lessons, locked Detective, Language and Prompt activities, keyboard resolution controls, RGB and practice resume');
+    console.log('PASS registration, teacher sign-in, all T02 lessons, locked Detective, Language and Prompt activities, keyboard resolution controls, camera-free practice support, RGB and practice resume');
   }
   assert.equal(mediaRequests, 0, 'The learning journey must not ask for a camera or microphone.');
   console.log('PASS signed-in Flutter → sandboxed T02 → FastAPI → PostgreSQL, including reload');

@@ -14,6 +14,7 @@ on:
       - feature/t07-cv-model-training-integration
       - "integration/final-release-candidate"
       - "integration/complete-learning-worlds"
+      - "integration/t18-practice-support"
     paths:
       - "backend/**"
       - "ai/computer-vision/**"
@@ -44,6 +45,8 @@ jobs:
       - name: Type-check and build hybrid renderer
         working-directory: apps/student/hybrid
         run: npm run build
+      - name: Run camera-independent engagement and adult synthetic policy checks
+        run: node --test ai/engagement/engagement-policy.test.mjs
       - name: Run hybrid preview tests
         working-directory: apps/student/hybrid
         run: npm test
@@ -132,21 +135,21 @@ jobs:
         working-directory: backend
         run: uv run --locked alembic upgrade head --sql > /tmp/lubna-migrations.sql
       - name: Prepare Node for signed-in candidate smoke
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/student/hybrid/package-lock.json
       - name: Prepare Flutter for signed-in candidate smoke
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.50.1"
           channel: stable
           cache: true
       - name: Build the signed-in candidate web app
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         run: |
           npm --prefix apps/student/hybrid ci
           npm --prefix apps/student/hybrid run build
@@ -154,7 +157,7 @@ jobs:
           flutter pub get
           flutter build web --dart-define=T03_HYBRID=true --dart-define=T01_SCHOOL_SLUG=synthetic
       - name: Run signed-in candidate smoke against PostgreSQL
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         env:
           LUBNA_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_rc_browser
           LUBNA_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_rc_browser

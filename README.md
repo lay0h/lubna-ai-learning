@@ -36,6 +36,8 @@ See the [API contracts](docs/API_CONTRACTS.md) and [T18 QA record](docs/T18_RELE
 
 ## Evidence and notebooks
 
+See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATION.md) for artifact provenance, reproduction and release gates.
+
 | Track | Artifact and evidence type |
 | --- | --- |
 | T05 dataset and EDA | [Original validated Colab notebook](datasets/t05/T05_Dataset_Library_V2_Validated.ipynb) · [Manifest contract](datasets/t05/dataset_contract.json) · [Sources and attribution](datasets/t05/README.md#dataset-sources--attribution). The candidate contains 3,320 images across 10 classes, split into 2,324 train / 498 validation / 498 test. The notebook reconstructs the prepared workspace from pinned sources and verifies its manifest and split identities. |

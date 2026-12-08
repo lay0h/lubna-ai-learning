@@ -245,3 +245,10 @@ main{isolation:isolate}
 .cv-sample-card button{font-size:.8rem;padding:.25rem}
 .cv-preview{margin:.75rem 0;text-align:center}
 .cv-preview img{display:block;max-width:100%;width:220px;height:180px;object-fit:contain;margin:auto;border-radius:12px}
+
+.lesson-progress { padding: 8px 0; }
+.lesson-progress-track { height: 8px; overflow: hidden; border-radius: 8px; background: #e1e8f4; }
+.lesson-progress-track > span { display: block; height: 100%; background: #315cb4; }
+.practice-support { margin-block: 12px; }
+.practice-support summary { cursor: pointer; }
+.practice-support-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
