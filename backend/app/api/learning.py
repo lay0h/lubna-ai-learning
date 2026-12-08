@@ -52,7 +52,9 @@ def roadmap(version=CURRENT):
             base = nodes.get(key, {})
             requires = list(dict.fromkeys([*base.get("requires", []), *draft.get("requires", [])]))
             nodes[key] = {**base, **draft, "requires": requires, "approval": "curriculum-release"}
-        ordered = [nodes.pop(draft["id"]) for draft in drafts]
+        published = [node["id"] for node in world["lessons"] if node["id"] in content["lessons"]]
+        ordered = [nodes.pop(key) for key in published]
+        ordered.extend(nodes.pop(draft["id"]) for draft in drafts)
         worlds.append({**world, "lessons": [*ordered, *nodes.values()]})
     return worlds
 

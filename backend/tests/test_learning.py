@@ -274,6 +274,9 @@ def test_five_world_roadmap_enforces_gates_before_creating_progress(database):
             response = await client.get(f"{base}/worlds", headers=headers)
             assert response.status_code == 200
             worlds = {world["id"]: world["lessons"] for world in response.json()["worlds"]}
+            assert [node["id"] for node in worlds["discover_ai"]] == [
+                "ai-around-me", "human-vs-ai", "responsible-ai", "explorer-challenge"
+            ]
             assert [node["alias"] for node in worlds["language_lab"]] == [
                 "LL-01", "LL-02", "LL-03", "LL-04", "LL-05"
             ]
