@@ -1,0 +1,1 @@
+{"name":"@lubna/teacher-dashboard","private":true,"type":"module","description":"T16 Teacher dashboard and approvals (framework-free prototype)","scripts":{"test":"node --test"}}
