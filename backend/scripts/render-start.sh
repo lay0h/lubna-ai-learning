@@ -18,6 +18,9 @@ if [[ "${LUBNA_HOSTED_TEAM_TESTING:-false}" == true ]]; then
   : "${LUBNA_T04_HOSTED_URL:?Set the hosted tutor chat completions endpoint.}"
   : "${LUBNA_T04_HOSTED_MODEL:?Set the hosted tutor model.}"
   : "${LUBNA_T04_HOSTED_API_KEY:?Set the hosted tutor API key.}"
+  # Match the one-worker CPU profile used to size hosted CV training.
+  export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
   export KERAS_HOME="$PWD/backend/.venv/labna-keras"
   weights="$KERAS_HOME/models/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224_no_top.h5"
   if ! test -s "$weights"; then
