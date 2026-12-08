@@ -12,7 +12,6 @@ on:
   push:
     branches:
       - "main"
-      - "main"
       - feature/t07-cv-model-training-integration
       - "integration/final-release-candidate"
       - "integration/complete-learning-worlds"
@@ -75,6 +74,7 @@ jobs:
         env:
           CHROMIUM_CHANNEL: msedge
         run: npm run test:cv
+
 
   flutter:
     runs-on: ubuntu-latest
