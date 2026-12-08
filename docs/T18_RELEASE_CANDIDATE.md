@@ -63,7 +63,8 @@ stub training.
   fingerprints, preprocessing and model configuration. It records exact
   added/removed training IDs and suppresses deltas for non-comparable runs.
   Historical Colab comparisons were validation-only. The authenticated
-  integrated reproduction stays blocked.
+  integrated V1/V2 reproduction and persisted PostgreSQL comparison passed
+  on PR #39 Actions run #48121924543; rerun the gate on the merged main SHA.
 - [T13/T15 report](T13_T15_EVALUATION_REPORT.md) distinguishes provisional
   BKT tested with synthetic event histories, archived V1/V2 hosted
   aggregates, and post-revision deterministic item checks. Hosted accepted
@@ -87,19 +88,21 @@ stub training.
    `uv run --locked alembic heads` and `uv run --locked pytest -q`.
    The [workflow](../.github/workflows/t07-cv-validation.yml) shows the
    complete synthetic browser smoke setup. Use bank mode for no paid calls.
-2. **Prepare images.** Maljumhur runs the [pinned T05 notebook](../datasets/t05/T05_Dataset_Library_V2_Validated.ipynb)
-   in an authorized runtime or provides its existing verified prepared
-   workspace through team-approved private storage. Verify the manifest
-   and split hashes before mounting it at `LUBNA_CV_DATASET_ROOT`. Set a
-   separate private path for `LUBNA_CV_MODEL_DIR`. Keep classroom access off.
-3. **Verify the integrated experiment.** In an isolated authorized instance,
-   enable `LUBNA_CV_STUDENT_ENABLED=true` for the synthetic student. Complete a
-   balanced baseline and a second run with a documented training-only
-   intervention and identical evaluation fingerprints. Persist the pair at
-   `POST /v1/schools/{school_slug}/cv/comparisons`. Attach redacted run and
-   comparison IDs, manifest and split-fingerprint evidence, accuracy, macro
-   F1 and comparison outcome. To reproduce the separate archived experiment,
-   install `ai/computer-vision/requirements.txt` and use the [T07 runner](T07_CV_MODEL_TRAINING.md#reproducible-fruits-and-sports-balls-held-out-evaluation).
+2. **Prepare private deployment storage.** The CI acceptance workflow rebuilds
+   the pinned T05 workspace from source revisions and does not require a Drive
+   archive. For deployment, mount the verified prepared workspace at
+   `LUBNA_CV_DATASET_ROOT` and a separate private path at `LUBNA_CV_MODEL_DIR`.
+   Keep both outside the Git checkout and web root; keep classroom access off.
+3. **Verify the integrated experiment.** The authenticated V1/V2 experiment
+   has already passed through the integrated FastAPI application with a
+   synthetic student and disposable PostgreSQL in PR #39, Actions run
+   #48121924543. It persisted T08 comparison
+   `30c68287-b4f4-42cc-9e1d-c48a9267689f` and verified matching validation/test
+   fingerprints, model checksums and no mastery emission. After PR #39 merges,
+   rerun this gate on the merged main SHA. No claim of classroom readiness or
+   model improvement follows from this technical acceptance. To reproduce the
+   separate archived evaluation, install `ai/computer-vision/requirements.txt`
+   and use the [T07 runner](T07_CV_MODEL_TRAINING.md#reproducible-fruits-and-sports-balls-held-out-evaluation).
 
 ### Main merge conditions
 
