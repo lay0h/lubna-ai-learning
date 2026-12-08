@@ -2,7 +2,7 @@
 
 The graduation submission includes [Learning Worlds PR #36](https://github.com/lay0h/lubna-ai-learning/pull/36) and [practice support PR #37](https://github.com/lay0h/lubna-ai-learning/pull/37). The combined runtime merge is `ff635f74dc7e052b975716ca324f35925003971c`. The current `main` merge commit is `8e77dc21227ad63e842bdeaf51923b245351270f`. [PR #34](https://github.com/lay0h/lubna-ai-learning/pull/34) records the graduation integration; [PR #39](https://github.com/lay0h/lubna-ai-learning/pull/39) adds the real T05/T07/T08 API acceptance evidence and CI gate.
 
-The accepted scope includes the three published Discover AI lessons, RGB practice with camera-free support, and existing T13/T15 adaptive assessment. Draft lessons, learner tutoring and child camera support retain their existing approval gates. The [T05/T07/T08 evidence](T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) now includes a passing authenticated real-data API run using a synthetic student and isolated PostgreSQL. This acceptance does not approve classroom use or production deployment; T05 rights/approval and persistent deployment storage remain separate gates.
+The accepted scope includes the three published Discover AI lessons, RGB practice with camera-free support, and existing T13/T15 adaptive assessment. Draft lessons, learner tutoring and child camera support retain their existing approval gates. The [T05/T07/T08 evidence](T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) now includes a passing authenticated real-data API run using a synthetic student and isolated PostgreSQL. This acceptance does not approve production deployment. T05 source-license eligibility is documented per asset under the published dataset licenses; persistent deployment storage, integrated student acceptance, privacy, accessibility and T18 release checks remain separate gates.
 
 ## Pinned sources
 
@@ -49,7 +49,7 @@ stub training.
   SHA-256 is `fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e`.
   [Attribution and source licenses](../datasets/t05/README.md#dataset-sources--attribution)
   accompany the pinned revisions. Classroom use and redistribution await
-  asset-rights and rollout approval.
+  source-license mapping is complete; private hosting and product rollout checks remain.
 - [T07 method](T07_CV_MODEL_TRAINING.md#reproducible-fruits-and-sports-balls-held-out-evaluation)
   uses frozen MobileNetV2 features, StandardScaler and logistic regression.
   The [archived held-out report](../ai/computer-vision/reports/t07-held-out-evaluation.json)
@@ -124,7 +124,7 @@ The exact combined candidate must pass the release checks on PR #34. Merge only 
 | T02 [#2](https://github.com/lay0h/lubna-ai-learning/issues/2) | Lujainalibrahim | Eligible after scoped owner acceptance | All three lessons work. Confirm age-appropriate content and evidence mapping, or keep the issue open for outstanding cross-track acceptance. |
 | T03 [#3](https://github.com/lay0h/lubna-ai-learning/issues/3) | Fay1Altheeb | Eligible after owner acceptance | Shared shell, two labs, persistence and handoff passed. Confirm merged curriculum contract. |
 | T04 [#4](https://github.com/lay0h/lubna-ai-learning/issues/4) | Fay1Altheeb | Keep open | Authenticated tutor, grounding, curriculum and privacy acceptance. |
-| T05 [#5](https://github.com/lay0h/lubna-ai-learning/issues/5) | Maljumhur | Keep open | Prepared asset access and classroom rights/approval. |
+| T05 [#5](https://github.com/lay0h/lubna-ai-learning/issues/5) | Maljumhur | Eligible for technical closure after licensing-manifest CI | Per-asset source licenses, attribution and obligations are mapped; private hosting and product rollout remain separate T18 gates. |
 | T06 [#6](https://github.com/lay0h/lubna-ai-learning/issues/6) | Lujainalibrahim | Keep open | Remaining walkthrough and resolution work. |
 | T07 [#7](https://github.com/lay0h/lubna-ai-learning/issues/7) | Maljumhur | Keep open until real-run acceptance | Authenticated real training and held-out evaluation. |
 | T08 [#8](https://github.com/lay0h/lubna-ai-learning/issues/8) | Maljumhur | Keep open until real comparison acceptance | Persisted real baseline/intervention and split provenance. |
