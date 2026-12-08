@@ -162,10 +162,11 @@ def test_short_visual_da02_interest_scope_and_protected_assessment():
     assert {option["id"] for option in options} == {
         "art_design", "science", "nature", "space", "robotics", "stories", "sports", "puzzles"
     }
-    assert view(state)["step"]["interestSource"] == "profile"
+    assert "interestSource" not in view(state)["step"]
     with pytest.raises(AccessError):
         mutate(state, PreviewCommand(command="answer", value="not-an-interest"))
     mutate(state, PreviewCommand(command="answer", value="space"))
+    assert view(state)["step"]["interestSource"] == "profile"
     assert view(state)["step"]["example"] == interest_examples["space"][1]
     mutate(state, PreviewCommand(command="answer", value="sports"))
     assert any(

@@ -12,12 +12,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
-from app.api import vision_lab
-from app.services.profiles import get_profile
+from app.api import vision_lab, vision_stations
 from app.api.access import Database, SchoolSlug, SessionToken
 from app.database.learning import ActivityAttempt, ActivityHint, LessonProgress
 from app.services.access import authenticate
 from app.services.access_errors import AccessError
+from app.services.journey_rewards import achievements
+from app.services.profiles import get_profile
 
 router = APIRouter(prefix="/v1/schools/{school_slug}/learning", tags=["T03 learning"])
 CURRENT = "1.0.0"
@@ -27,6 +28,17 @@ RELEASES = Path(__file__).resolve().parents[3] / "curriculum" / "grade-4"
 @lru_cache
 def release(version=CURRENT):
     # A stored version is selected only from registered, immutable releases.
+    if version == vision_stations.VERSION:
+        original = release()
+        drafts = vision_stations.definitions()
+        return {
+            **original, "version": version, "lessons": drafts,
+            "worlds": [{
+                **world, "lessons": [
+                    {"id": key, "title": lesson["title"]} for key, lesson in drafts.items()
+                ],
+            } for world in original["worlds"] if world["id"] == "visual_intelligence"],
+        }
     if version == vision_lab.VIRTUAL_RELEASE:
         original = release()
         lab = json.loads((RELEASES / "vi-01-1.1.0.json").read_text(encoding="utf-8"))
@@ -44,6 +56,8 @@ class Checkpoint(BaseModel):
     model_config = ConfigDict(extra="forbid")
     scene: Annotated[str, Field(pattern=r"^[a-z0-9-]{1,32}$")]
     revision: Annotated[StrictInt, Field(ge=1)]
+    runId: UUID | None = None
+    comparisonId: UUID | None = None
 
 
 Channel = Annotated[StrictInt, Field(ge=0, le=255)]
@@ -113,6 +127,10 @@ def progress(db, p, progress_id, *, write=False):
     row = db.scalar(query.with_for_update() if write else query)
     if row is None or (row.visual_plan is not None and row.release != vision_lab.VIRTUAL_RELEASE):
         raise AccessError(404, "PROGRESS_NOT_FOUND", "Lesson progress is unavailable.")
+    if row.release == vision_stations.VERSION and not vision_stations.enabled(
+        db.info["settings"], row.lesson
+    ):
+        raise AccessError(404, "LESSON_UNAVAILABLE", "This lesson is not available.")
     return row
 
 
@@ -169,6 +187,7 @@ def view(db, row):
         state = item_state.setdefault(entry.item, {"attempts": 0, "hints": []})
         state["hints"].append(hint_texts(items[entry.item])[entry.hint_index])
     practice = lesson["adapter"] == "rgb"
+    draft_station = row.release == vision_stations.VERSION
     last = max((*attempts[-1:], *hints[-1:]), key=lambda event: event.created_at, default=None)
     return {
         "id": row.id,
@@ -179,7 +198,10 @@ def view(db, row):
         "skillCandidate": "pixel_vision" if is_vision and all(
             item["id"] in correct for item in items.values() if item["scene"] == "skill-unlocked"
         ) else None,
-        "activityCompleted": row.completed if is_vision else len(correct if practice else tried) == len(items),
+        "activityCompleted": (
+            row.completed if is_vision or draft_station
+            else len(correct if practice else tried) == len(items)
+        ),
         "vision": vision_lab.public_lab(lesson, row.visual_plan) if is_vision else None,
         "evidenceKind": "practice" if practice else "activity",
         "itemState": item_state,
@@ -228,52 +250,63 @@ def scoped_rows(db, p):
 def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database, request: Request):
     with db.begin():
         p = principal(db, school_slug, token)
+        settings = request.app.state.settings
         rows = scoped_rows(db, p)
-        content = release()
-        full_preview = bool(request.app.state.settings.full_journey_preview)
-        result = []
-        for world in content["worlds"]:
-            if request.app.state.settings.detective_v2_student_flow and world["id"] == "ai_detective":
-                from app.api.detective_v2 import roadmap
+        journey = roadmap(settings, rows, full_preview=settings.full_journey_preview)
+        return {
+            "worlds": journey,
+            "release": CURRENT,
+            "achievements": achievements(journey, {key for key, row in rows.items() if row.completed}),
+            **({"tutorPreview": True} if settings.t04_tutor_preview else {}),
+        }
 
-                result.append(roadmap(world, rows, full_preview=full_preview))
+
+def roadmap(settings, rows, *, full_preview=False):
+    content = release()
+    result = []
+    for world in content["worlds"]:
+        if settings.detective_v2_student_flow and world["id"] == "ai_detective":
+            from app.api.detective_v2 import roadmap as detective_roadmap
+
+            result.append(detective_roadmap(world, rows, full_preview=full_preview))
+            continue
+        if settings.prompt_lab_v2_student_flow and world["id"] == "prompt_lab":
+            from app.api.prompt_lab_v2 import roadmap as prompt_roadmap
+
+            result.append(prompt_roadmap(world, rows, full_preview=full_preview))
+            continue
+        if settings.language_student_flow and world["id"] == "language_lab":
+            from app.api.language_lab import roadmap as language_roadmap
+
+            result.append(language_roadmap(world, rows, full_preview=full_preview))
+            continue
+        nodes = []
+        for node in world["lessons"]:
+            if settings.discovery_student_flow and world["id"] == "discover_ai":
+                from app.api.discovery_student import roadmap_node
+
+                nodes.append(roadmap_node(node, rows, full_preview=full_preview))
                 continue
-            if request.app.state.settings.prompt_lab_v2_student_flow and world["id"] == "prompt_lab":
-                from app.api.prompt_lab_v2 import roadmap
-
-                result.append(roadmap(world, rows, full_preview=full_preview))
-                continue
-            if request.app.state.settings.language_student_flow and world["id"] == "language_lab":
-                from app.api.language_lab import roadmap
-
-                result.append(roadmap(world, rows, full_preview=full_preview))
-                continue
-            nodes = []
-            for node in world["lessons"]:
-                if request.app.state.settings.discovery_student_flow and world["id"] == "discover_ai":
-                    from app.api.discovery_student import roadmap_node
-
-                    nodes.append(roadmap_node(node, rows, full_preview=full_preview))
-                    continue
-                row = rows.get(node["id"])
-                state = "unfinished"
-                reason = block_reason(node, rows, full_preview=full_preview)
-                if reason:
-                    state = "locked"
-                elif node["id"] in content["lessons"]:
-                    state = (
-                        "available"
-                        if row is None
-                        else "completed"
-                        if row.completed
-                        else "current"
-                    )
-                nodes.append({
-                    **node, "state": state, "reason": reason,
-                    "playable": state in {"available", "current", "completed"},
-                })
-            result.append(vision_lab.roadmap(world, nodes) if request.app.state.settings.vision_student_flow and world["id"] == "visual_intelligence" else {**world, "lessons": nodes})
-        return {"worlds": result, "release": CURRENT}
+            row = rows.get(node["id"])
+            state = "unfinished"
+            reason = block_reason(node, rows, full_preview=full_preview)
+            if reason:
+                state = "locked"
+            elif node["id"] in content["lessons"]:
+                state = "available" if row is None else "completed" if row.completed else "current"
+            nodes.append({
+                **node, "state": state, "reason": reason,
+                "playable": state in {"available", "current", "completed"},
+            })
+        result.append(
+            vision_lab.roadmap(world, nodes, {
+                key: vision_stations.VERSION for key in vision_stations.STATIONS
+                if full_preview and vision_stations.enabled(settings, key)
+            }, rows)
+            if settings.vision_student_flow and world["id"] == "visual_intelligence"
+            else {**world, "lessons": nodes}
+        )
+    return result
 
 
 @router.post("/lessons/{lesson_key}/start")
@@ -282,6 +315,12 @@ def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Dat
         p = principal(db, school_slug, token)
         rows = scoped_rows(db, p)
         existing = rows.get(lesson_key)
+        settings = request.app.state.settings
+        station = lesson_key in vision_stations.STATIONS
+        if station and not vision_stations.enabled(settings, lesson_key) and (
+            existing is None or existing.release == vision_stations.VERSION
+        ):
+            raise AccessError(404, "LESSON_UNAVAILABLE", "This lesson is not available.")
         if (existing is not None and existing.visual_plan is not None
                 and existing.release != vision_lab.VIRTUAL_RELEASE) or (
             request.app.state.settings.discovery_student_flow and lesson_key in {
@@ -289,7 +328,9 @@ def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Dat
             }
         ):
             raise AccessError(409, "USE_DISCOVERY_ACTIVITY", "Open the visual Discovery activity.")
-        content = release(existing.release if existing else CURRENT)
+        content = release(
+            existing.release if existing else vision_stations.VERSION if station else CURRENT
+        )
         node = next(
             (
                 node
@@ -311,8 +352,12 @@ def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Dat
             raise AccessError(
                 404, "LESSON_UNAVAILABLE", "This lesson is not published."
             )
-        version = vision_lab.VIRTUAL_RELEASE if request.app.state.settings.vision_student_flow and lesson_key == vision_lab.LESSON else CURRENT
-        plan = vision_lab.asset_plan(get_profile(db, p).interests) if version != CURRENT else None
+        version = (
+            vision_stations.VERSION if station else vision_lab.VIRTUAL_RELEASE
+            if settings.vision_student_flow and lesson_key == vision_lab.LESSON else CURRENT
+        )
+        plan = (vision_lab.asset_plan(get_profile(db, p).interests)
+                if version == vision_lab.VIRTUAL_RELEASE else None)
         db.execute(
             insert(LessonProgress)
             .values(
@@ -356,8 +401,34 @@ def checkpoint(
     db: Database,
 ):
     with db.begin():
-        row = progress(db, principal(db, school_slug, token), progress_id, write=True)
+        student = principal(db, school_slug, token)
+        row = progress(db, student, progress_id, write=True)
         check_revision(row, data.revision)
+        if row.release == vision_stations.VERSION:
+            next_scene = {"intro": "challenge" if row.lesson == "vi-vision-mission" else "experiment",
+                          "experiment": "challenge"}.get(row.scene)
+            if row.scene != data.scene and next_scene != data.scene:
+                raise AccessError(409, "INVALID_TRANSITION", "This scene cannot be opened yet.")
+            if row.scene == "experiment" and data.scene == "challenge":
+                evidence = vision_stations.require_experiment(
+                    db, student, row.lesson, data.runId, data.comparisonId,
+                )
+                db.add(ActivityAttempt(
+                    school_id=row.school_id, progress_id=row.id, event_id=uuid4(),
+                    activity=row.lesson, item="observe-model", correct=None,
+                    response={"answer": "observed", "activityType": "practice",
+                              "objectiveId": release(row.release)["lessons"][row.lesson]["objectiveId"],
+                              "independent": False, **evidence},
+                    created_at=datetime.now(UTC),
+                ))
+            elif data.runId or data.comparisonId:
+                raise AccessError(422, "INVALID_ACTIVITY_RESPONSE", "No experiment belongs here.")
+            if row.scene != data.scene:
+                row.scene = data.scene
+                advance(row)
+            return view(db, row)
+        if data.runId or data.comparisonId:
+            raise AccessError(422, "INVALID_ACTIVITY_RESPONSE", "No experiment belongs here.")
         if row.scene != data.scene:
             scenes = release(row.release)["lessons"][row.lesson]["scenes"]
             keys = [scene["id"] for scene in scenes]
@@ -429,7 +500,12 @@ def result(progress_id: UUID, school_slug: SchoolSlug, token: SessionToken, db: 
         return {
             "schemaVersion": 1, "curriculumVersion": row.release,
             "worldId": world, "lessonId": row.lesson, "activityId": lesson["activity"],
-            "objectiveIds": [entry["id"] for entry in lesson["vi"]["objectives"]] if "vi" in lesson else [lesson["objectiveId"]], "evidenceKind": state["evidenceKind"],
+            "objectiveIds": (
+                list(dict.fromkeys(item["objectiveId"] for item in lesson["items"]))
+                if row.release == vision_stations.VERSION else
+                [entry["id"] for entry in lesson["vi"]["objectives"]]
+                if "vi" in lesson else [lesson["objectiveId"]]
+            ), "evidenceKind": state["evidenceKind"],
             "activityCompleted": state["activityCompleted"], "lessonCompleted": row.completed,
             "mastery": state["mastery"], "updatedAt": row.updated_at,
             "attempts": [
@@ -459,12 +535,13 @@ def attempt(
         item = next((item for item in lesson["items"] if item["id"] == data.item), None)
         answer = data.model_dump(mode="json")["answer"]
         is_vision = row.release == vision_lab.VIRTUAL_RELEASE
+        draft_station = row.release == vision_stations.VERSION
         if is_vision and item and item["id"] == "resolution-guess":
             item = vision_lab.resolution_item(item, row.visual_plan)
         is_rgb = item is not None and "target" in item
         if (item is None or isinstance(data.answer, tuple) != is_rgb
                 or ("options" in item and answer not in {option["id"] for option in item["options"]})
-                or (not is_vision and not is_rgb and answer not in {"ai", "not-ai"})
+                or (not draft_station and not is_vision and not is_rgb and answer not in {"ai", "not-ai"})
                 or ((data.resolution is not None) != (data.item == "resolution-guess"))):
             raise AccessError(
                 422,
@@ -490,6 +567,18 @@ def attempt(
                 raise AccessError(409, "EVENT_CONFLICT", "The event was already used.")
             check_revision(row, data.revision)
             require_activity_scene(row, lesson, item)
+            if draft_station:
+                previous = {entry.item for entry in activity_events(db, ActivityAttempt, row)}
+                current = next((entry for entry in lesson["items"] if entry["id"] not in previous), None)
+                if current is None or current["id"] != data.item:
+                    raise AccessError(409, "INVALID_TRANSITION", "Open the next independent question.")
+                response.update(
+                    curriculumVersion=row.release, questionVersion="t15-missions-v1",
+                    worldId="visual_intelligence", lessonId=row.lesson,
+                    objectiveId=item["objectiveId"], activityType="independent-assessment",
+                    independent=True, attemptNumber=1, hintCount=0,
+                    responseDurationMs=max(0, int((datetime.now(UTC) - row.updated_at).total_seconds() * 1000)),
+                )
             correct = (
                 all(
                     abs(value - target) <= lesson["tolerance"]
@@ -504,8 +593,12 @@ def attempt(
                 response.update(
                     curriculumVersion=row.release, worldId="visual_intelligence", lessonId=row.lesson,
                     objectiveId=item.get("objectiveId", "VI-01"), scene=row.scene,
-                    activityType="teaching" if correct is None else "practice",
-                    independent=False, attemptNumber=1 + sum(entry.item == data.item for entry in attempts),
+                    activityType=("independent-assessment" if row.scene == "skill-unlocked"
+                                  else "teaching" if correct is None else "practice"),
+                    independent=row.scene == "skill-unlocked" and not any(
+                        event.item == data.item for event in (*attempts, *hints)
+                    ),
+                    attemptNumber=1 + sum(entry.item == data.item for entry in attempts),
                     hintCount=sum(entry.item == data.item for entry in hints),
                     responseDurationMs=max(0, int((datetime.now(UTC) - row.updated_at).total_seconds() * 1000)),
                 )
@@ -531,12 +624,14 @@ def attempt(
             if is_vision:
                 required = {entry["id"] for entry in lesson["items"] if entry["scene"] == "skill-unlocked"}
                 row.completed = row.completed or required.issubset(record["tried"])
+            elif draft_station:
+                row.completed = all(item["id"] in record["tried"] for item in lesson["items"])
             elif not is_rgb:
                 row.completed = record["activityCompleted"]
         return {
             "progress": view(db, row),
             "correct": correct,
-            "feedback": (item.get("response") if correct is None else item["success"]) if correct is not False else (
+            "feedback": "تم تسجيل إجابتك." if draft_station else (item.get("response") if correct is None else item["success"]) if correct is not False else (
                 "قريب! قارن لونك بالهدف وعدّل الأرقام. يجب أن يكون كل رقم قريبًا من الهدف (±5)."
                 if is_rgb else item.get("incorrect") or item["hint"]
             ),

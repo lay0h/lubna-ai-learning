@@ -64,7 +64,7 @@ def public_lab(lesson, plan):
     }
 
 
-def roadmap(world, nodes):
+def roadmap(world, nodes, extra, rows):
     stations = draft("world_map.draft.json")["stations"]
     ids = [LESSON, "how-ai-recognises", "vi-train-model", "why-ai-makes-mistakes", "vi-vision-mission"]
     existing = {node["id"]: node for node in nodes}
@@ -72,4 +72,16 @@ def roadmap(world, nodes):
                 "alias": station["alias"], "state": "unfinished", "playable": False}
                for key, station in zip(ids, stations, strict=True)]
     entries[0].update({key: existing[LESSON][key] for key in ("state", "playable", "reason")})
+    entries[1]["omitFromSequence"] = True
+    if LESSON in rows:
+        entries[0]["lastActive"] = rows[LESSON].updated_at.isoformat()
+    for entry in entries[1:]:
+        key = entry["id"]
+        if key in extra:
+            row = rows.get(key)
+            entry.update(
+                release=extra[key], presentation="vision-station", playable=True, reason=None,
+                state="available" if row is None else "completed" if row.completed else "current",
+                **({"lastActive": row.updated_at.isoformat()} if row is not None else {}),
+            )
     return {**world, "lessons": entries}

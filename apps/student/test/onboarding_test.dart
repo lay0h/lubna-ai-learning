@@ -23,10 +23,19 @@ Widget testApp([
 );
 
 Future<void> tapText(WidgetTester tester, String text) async {
+  if (text == 'أنا طالب' || text == 'أنا معلم') {
+    await showRoles(tester);
+  }
   final target = find.text(text);
   await tester.ensureVisible(target);
   await tester.tap(target);
   await tester.pumpAndSettle();
+}
+
+Future<void> showRoles(WidgetTester tester) async {
+  if (find.text('يلّا نبدأ!').evaluate().isNotEmpty) {
+    await tapText(tester, 'يلّا نبدأ!');
+  }
 }
 
 Future<void> signInStudent(WidgetTester tester, String username) async {
@@ -200,8 +209,8 @@ void main() {
     MediaQueryData screen(String label) =>
         MediaQuery.of(tester.element(find.text(label)));
 
-    expect(screen('أنا طالب').size, const Size(1024, 1366));
-    expect(screen('أنا طالب').orientation, Orientation.portrait);
+    expect(screen('يلّا نبدأ!').size, const Size(1024, 1366));
+    expect(screen('يلّا نبدأ!').orientation, Orientation.portrait);
     await tapText(tester, 'أنا طالب');
     await tester.enterText(find.byType(TextField).first, 'demo learner');
 
@@ -224,8 +233,16 @@ void main() {
     await tester.pumpWidget(testApp((config) => avatar = config));
     await tester.pumpAndSettle();
 
-    expect(avatar['scene'], 'welcome');
+    expect(avatar['scene'], 'welcome-peek');
+    expect(find.text('تعال نكتشف الذكاء الاصطناعي سوا!'), findsOneWidget);
+    expect(find.text('اختر كيف تبدأ رحلتك؟'), findsNothing);
+    await showRoles(tester);
+    expect(avatar['scene'], 'steady');
     expect(find.text('اختر كيف تبدأ رحلتك؟'), findsOneWidget);
+    await back(tester);
+    expect(find.text('يلّا نبدأ!'), findsOneWidget);
+    expect(avatar['scene'], 'steady');
+    await showRoles(tester);
     expect(find.textContaining('نسخة تجريبية'), findsNothing);
     final student = find.text('أنا طالب');
     await tester.ensureVisible(student);
@@ -253,7 +270,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(avatar['reducedMotion'], true);
     expect(avatar['fly'], false);
+    expect(avatar['scene'], 'steady');
 
+    await showRoles(tester);
     final teacher = find.text('أنا معلم');
     await tester.ensureVisible(teacher);
     await tester.tap(teacher);
@@ -271,6 +290,7 @@ void main() {
     await tester.pumpWidget(testApp((config) => avatar = config));
     await tester.pumpAndSettle();
 
+    await showRoles(tester);
     final student = find.text('أنا طالب');
     expect(Directionality.of(tester.element(student)), TextDirection.rtl);
     expect(
@@ -369,6 +389,7 @@ void main() {
     await tester.pumpWidget(testApp());
     await tester.pumpAndSettle();
 
+    await showRoles(tester);
     final student = find.text('أنا طالب');
     expect(
       tester.getTopLeft(find.byKey(avatarKey)).dx,

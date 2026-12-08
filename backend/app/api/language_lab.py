@@ -44,7 +44,7 @@ def tokenizer():
         raise AccessError(503, "TOKENIZER_UNAVAILABLE", "Install the local tokenizer runtime.") from None
     model = PACK / "tokenizer/labna_demo_ar.model"
     identity = load("tokenizer/manifest.json")
-    if (sentencepiece.__version__ != identity["library_version"]
+    if (getattr(sentencepiece, "__version__", None) != identity["library_version"]
             or hashlib.sha256(model.read_bytes()).hexdigest() != identity["model_sha256"]):
         raise AccessError(503, "TOKENIZER_UNAVAILABLE", "The tokenizer identity could not be verified.")
     return sentencepiece.SentencePieceProcessor(model_file=str(model))
@@ -196,7 +196,8 @@ def transition(state, data, entries, interests):
                         correct=correct, assistance=["prior_practice_feedback"] if any(
                             entry.item == item["id"] for entry in entries) else [])
     elif command == "next" and ((scene == 0 and state["sentence"]) or (scene == 1 and state["split"])
-                                or (scene == 2 and state["tokenized"]) or (scene == 3 and len(state["orders"]) == 2)):
+                                or (scene == 2 and state["tokenized"])
+                                or (scene == 3 and isinstance(state.get("orderFeedback"), bool))):
         state["scene"] += 1
         if scene == 3:
             state["assessment"] = assign(entries)

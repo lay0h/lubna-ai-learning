@@ -125,6 +125,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     var auth = gateway();
     await tester.pumpWidget(app(auth));
+    await tap('يلّا نبدأ!', next: 'اختر كيف تبدأ رحلتك؟');
     await tap('أنا طالب', next: 'تسجيل الدخول');
     await tap('طالب جديد؟', next: 'إنشاء حساب');
     await enter('اسم المستخدم', fixture['student'] as String);
@@ -169,6 +170,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     auth = gateway();
     await tester.runAsync(() => tester.pumpWidget(app(auth)));
+    await tap('يلّا نبدأ!', next: 'اختر كيف تبدأ رحلتك؟');
     await tap('أنا طالب', next: 'تسجيل الدخول');
     await enter('اسم المستخدم', fixture['student'] as String);
     await enter('كلمة المرور', fixture['studentPassword'] as String);

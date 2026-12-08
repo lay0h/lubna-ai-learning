@@ -17,11 +17,13 @@ class LearningExperience extends StatefulWidget {
     required this.avatar,
     required this.onExit,
     required this.onSessionRejected,
+    this.onWardrobe,
     this.initialWorld,
   });
   final LearningRequest request;
   final Widget avatar;
   final VoidCallback onExit, onSessionRejected;
+  final VoidCallback? onWardrobe;
   final String? initialWorld;
 
   @override
@@ -176,11 +178,18 @@ class _LearningExperienceState extends State<LearningExperience> {
                     ),
                   ),
                 ),
-                IconButton(
-                  tooltip: 'ملفي',
-                  onPressed: widget.onExit,
-                  icon: const Icon(Icons.account_circle_outlined),
-                ),
+                if (widget.onWardrobe case final open?)
+                  TextButton.icon(
+                    onPressed: open,
+                    icon: const Icon(Icons.checkroom_outlined),
+                    label: const Text('خزانتي'),
+                  )
+                else
+                  IconButton(
+                    tooltip: 'ملفي',
+                    onPressed: widget.onExit,
+                    icon: const Icon(Icons.account_circle_outlined),
+                  ),
                 IconButton(
                   tooltip: 'الإعدادات',
                   icon: const Icon(Icons.settings_outlined),

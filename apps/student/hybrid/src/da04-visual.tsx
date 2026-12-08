@@ -30,19 +30,13 @@ export function VisualDA04({ step, busy, send }: {
 }) {
   const art = step.illustration;
   return <section className="da01-visual da04-visual">
-    {step.explorerButton ? <>
-      {Array.isArray(step.text) && step.text.map(line => <p className="da01-intro" key={line}>{line}</p>)}
-      <button className="primary" disabled={busy} onClick={() => void send('next')}>{step.explorerButton}</button>
-    </> : <>
-      <p className="da01-count" aria-live="polite">{step.position}</p>
       <div className="explorer-card">
         {art && <figure className="explorer-image">
           <img className="da01-illustration" src={art.src} alt={art.alt} />
           {art.pairedDevices && <figcaption dir="ltr"><span>جهاز أ</span><span>جهاز ب</span></figcaption>}
         </figure>}
-        <p>{step.situation}</p>
+        <p className="lesson-question">{step.situation}</p>
         <Choices key={step.position + ':' + Boolean(step.reason)} step={step} busy={busy} send={send} />
       </div>
-    </>}
   </section>;
 }

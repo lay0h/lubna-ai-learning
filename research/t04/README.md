@@ -2,6 +2,16 @@
 
 This is an isolated, adult-only feasibility study for [Issue #4](https://github.com/lay0h/lubna-ai-learning/issues/4). The branch starts at the pushed [T03 commit](https://github.com/lay0h/lubna-ai-learning/commit/24c868a6c72e01b736791de11e211dd31bef87f8). Production app code, dependencies, backend, database, and deployment settings are outside this phase.
 
+## Ask Labna in the local journey
+
+The local integration adapts the Arabic BM25 retrieval and soft world preference from the [reviewed T04 notebook](https://github.com/lay0h/lubna-ai-learning/blob/7883dc9e8cde65a1b927db27d0c6d6a4bfa3628c/notebooks/LABNA_RAG_T04_Reviewed.ipynb). It uses an explicit list of general teaching concepts from the research source corpus, for adult review through synthetic accounts. The reviewed notebook's hosted configuration and full draft corpus remain research artifacts.
+
+1. Run the existing Full Journey Preview with `LUBNA_T04_TUTOR_PREVIEW=true`. If a local llama.cpp chat server is running, set `LUBNA_T04_LOCAL_MODEL_PORT` to its port. The backend only connects to `127.0.0.1` and does not follow redirects or use proxies.
+2. Sign in as a synthetic student and open «اسأل لَبِنة» at the lower right of the world map. The chat UI is available between activities. Its history is kept in the open dialog and discarded on close.
+3. The versioned API is `POST /v1/schools/{school_slug}/learning/tutor/v1/question` with `question` and an optional `world`. The model selects one retrieved source or abstains. The server displays that source's explanation. If inference is unavailable, eligible retrieval results still work. Assessment banks and student records are outside the model's inputs.
+
+Educator approval of the corpus and independent safety and Arabic evaluation are required before student deployment. The preview does not send questions to the notebook's hosted models.
+
 ## Run the notebooks
 
 From the repository root on Windows:

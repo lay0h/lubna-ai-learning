@@ -7,27 +7,8 @@
   max-width: 920px;
   padding: clamp(12px, 4vw, 30px);
 }
-.vision-lesson .vision-stepper {
-  display: flex;
-  justify-content: center;
-  gap: clamp(5px, 3vw, 22px);
-  padding: 0;
-  list-style: none;
-}
-.vision-stepper button { border-radius: 50%; min-width: 44px; min-height: 44px; }
-.vision-stepper button[aria-current="step"] { background: var(--accent); color: white; }
 .vision-lesson .guide:empty { display: none; }
 .vision-lesson .res-label { direction: ltr; unicode-bidi: isolate; }
-.language-lesson .language-step {
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.language-lesson [aria-current="step"] .language-step { color: white; background: var(--accent); }
 .language-lesson .language-interaction { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 1rem; }
 .language-lesson .language-tiles { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin-block: .8rem; }
 .language-lesson .language-tiles li:not(:has(button)) { background: var(--accent-soft); padding: .4rem .65rem; border-radius: 10px; }

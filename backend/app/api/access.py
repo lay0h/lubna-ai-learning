@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Header, Path, Request, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.schemas.access import (
     Avatar,
     ClassroomList,
@@ -17,7 +18,6 @@ from app.schemas.access import (
     SignIn,
     SwitchClassroom,
 )
-from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.services import access, profiles
 from app.services.access_errors import AccessError
 
@@ -62,6 +62,7 @@ def database_session(request: Request, school_slug: SchoolSlug):
             request.app.state.settings.full_journey_preview
         )
         db.info["preview_mode"] = preview_mode
+        db.info["settings"] = request.app.state.settings
         yield db
 
 

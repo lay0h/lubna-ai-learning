@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.api.access import Database, SchoolSlug, SessionToken
-from app.api.learning import activity_events, principal, scoped, scoped_rows
+from app.api.learning import activity_events, principal, scoped
 from app.database.learning import ActivityAttempt, ActivityHint, LessonProgress
 from app.services.access_errors import AccessError
 
@@ -46,7 +46,6 @@ OPTIONS = {
         {"id": "incorrect", "label": "أكذّب المعلومة"},
     ],
 }
-RETRY = "خلّك محقّقًا: راجع الدليل وجرب حكمًا آخر."
 PREPARED_LABEL = "مثال تعليمي معدّ مسبقًا"
 
 
@@ -227,10 +226,13 @@ def _public(progress, db, student, stage: str) -> dict:
         })
     result.update(current=current, revealed=revealed, solved=solved)
     if answers:
-        latest = answers[-1]
         result["feedback"] = {
             "kind": "correct" if solved else "retry",
-            "message": (f"أحسنت يا محقّق! {scenario['feedback']}" if solved else RETRY),
+            "message": scenario["feedback"] if solved else {
+                "science": "إذا سمعت معلومة عن الطبيعة، دوّر على دليل يشرح السبب أو يبيّن الاستثناء.",
+                "visual": "شوف تفاصيل الصورة قبل ما تحكم. بعض الأشياء تتشابه، بس التفاصيل تفرق.",
+                "numbers": "قارن الأرقام بنفس الوحدة، وانتبه لأي رقم يدل على المعلومة.",
+            }[stage],
         }
     result["attemptsForCurrent"] = len(answers)
     return result
@@ -280,8 +282,8 @@ def _record(db, row, data, *, event_type, answer=None, correct=None, stage, scen
         "itemId": scenario["id"],
         "eventType": event_type,
         "activityType": ANSWER_EVENT if event_type == ANSWER_EVENT else "teaching",
-        "independent": event_type == ANSWER_EVENT,
-        "assistance": [],
+        "independent": event_type == ANSWER_EVENT and attempt_number == 1,
+        "assistance": ["prior_practice_feedback"] if event_type == ANSWER_EVENT and attempt_number > 1 else [],
         "hintCount": 0,
         "attemptNumber": attempt_number if event_type == ANSWER_EVENT else None,
         "firstAttempt": attempt_number == 1 if event_type == ANSWER_EVENT else None,
@@ -347,10 +349,8 @@ def station(stage: str, data: StationCommand, school_slug: SchoolSlug, token: Se
         events = _events(db, row)
         revealed = any(event.item == scenario["id"] and event.response.get("eventType") == EVIDENCE_EVENT
                        for event in events)
-        solved = any(event.item == scenario["id"] and event.correct is True
-                     and event.response.get("eventType") == ANSWER_EVENT for event in events)
-        now = datetime.now(UTC)
-
+        answers = _answers(events, scenario["id"])
+        solved = any(event.correct is True for event in answers)
         if data.command == "reveal":
             if revealed:
                 raise AccessError(409, "INVALID_TRANSITION", "The evidence is already visible.")
@@ -364,7 +364,7 @@ def station(stage: str, data: StationCommand, school_slug: SchoolSlug, token: Se
             _record(db, row, data, event_type=ANSWER_EVENT, answer=data.value, correct=correct,
                     stage=stage, scenario=scenario)
         elif data.command == "next":
-            if not solved:
+            if not answers:
                 raise AccessError(409, "INVALID_TRANSITION", "Finish checking this claim first.")
             _record(db, row, data, event_type=PROGRESSION_EVENT, stage=stage, scenario=scenario)
             next_index = index + 1

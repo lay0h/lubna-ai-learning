@@ -49,7 +49,7 @@ export async function mountVisionScene(root, vision, scene, progress, adapter, c
   };
   const evidence = { practice: { ...remembered }, assessment: { ...remembered }, warmup: null };
   const built = factories[scene.id]({
-    lesson, screen: { ...scene, dialogue: scene.id === 'colour-lab' ? scene.dialogue : [] },
+    lesson, screen: { ...scene, dialogue: [] }, showQuestion: false,
     source, evidence, emit: () => {}, onResult: close,
     adapter: scene.id === 'colour-lab' ? {
       ...adapter, activeItem: progress.activeItem,

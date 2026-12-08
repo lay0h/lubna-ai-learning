@@ -5,23 +5,17 @@ import 'avatar.dart';
 import 'companion_assets.dart';
 
 class EntryMascot extends StatefulWidget {
-  const EntryMascot({
-    super.key,
-    required this.config,
-    required this.region,
-    this.onStatus,
-  });
+  const EntryMascot({super.key, required this.config, required this.region});
 
   final Map<String, dynamic> config;
   final Rect region;
-  final ValueChanged<bool>? onStatus;
 
   @override
   State<EntryMascot> createState() => _EntryMascotState();
 }
 
 class _EntryMascotState extends State<EntryMascot> {
-  bool ready = false;
+  bool? modelReady;
 
   bool get supported =>
       kIsWeb ||
@@ -30,22 +24,15 @@ class _EntryMascotState extends State<EntryMascot> {
       defaultTargetPlatform == TargetPlatform.macOS;
 
   @override
-  void initState() {
-    super.initState();
-    if (!supported) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) widget.onStatus?.call(false);
-      });
-    }
-  }
-
-  @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: Stack(
       fit: StackFit.expand,
       clipBehavior: Clip.hardEdge,
       children: [
-        if (!ready)
+        if (modelReady != true &&
+            (!supported ||
+                modelReady == false ||
+                widget.config['scene'] != 'welcome-peek'))
           LayoutBuilder(
             builder: (context, bounds) => Stack(
               children: [
@@ -54,14 +41,10 @@ class _EntryMascotState extends State<EntryMascot> {
                   top: widget.region.top * bounds.maxHeight,
                   width: widget.region.width * bounds.maxWidth,
                   height: widget.region.height * bounds.maxHeight,
-                  child: Transform.scale(
-                    scale: widget.config['scene'] == 'intro' ? 1.85 : 1,
-                    alignment: const Alignment(0, -.46),
-                    child: Image.asset(
-                      CompanionAssets.poster,
-                      fit: BoxFit.contain,
-                      filterQuality: FilterQuality.medium,
-                    ),
+                  child: Image.asset(
+                    CompanionAssets.poster,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.medium,
                   ),
                 ),
               ],
@@ -73,8 +56,7 @@ class _EntryMascotState extends State<EntryMascot> {
             config: widget.config,
             entryMascot: true,
             onModelStatus: (value) {
-              if (ready != value) setState(() => ready = value);
-              widget.onStatus?.call(value);
+              if (modelReady != value) setState(() => modelReady = value);
             },
           ),
       ],

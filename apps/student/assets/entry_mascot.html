@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" data-scene="intro" data-companion-mode="asset">
+<html lang="ar" data-scene="steady" data-companion-mode="asset">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@ const canvas = document.querySelector('canvas');
 const gl = canvas.getContext('webgl2', {alpha: true, antialias: true});
 const parentOrigin = new URL(document.baseURI).origin;
 const bundled = document.documentElement.dataset.companionMode === 'bundled';
-let scene = bundled ? 'steady' : 'intro', sceneStart = performance.now(), reduced = false, active = false;
+let scene = 'steady', sceneStart = performance.now(), reduced = false, active = false;
 let region = [0,0,1,1], regionChanged = false;
 let nativeBytes, bundledAccessories;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -30,7 +30,15 @@ const accessoryFit = {
   heart: [.52,-.53,.49,.21], leaf: [-.34,-.47,.57,.17],
   headband: [0,.26,.28,1.67], moon: [.57,.225,.49,.16],
 };
+const rewardProfiles = {
+  'discovery-gem': [[0,1],[-.78,.3],[-.56,-.52],[0,-1],[.56,-.52],[.78,.3]],
+  'pixel-prism': [[0,1],[-.87,-.67],[.87,-.67]],
+  'word-tablet': [[.58,.78],[-.58,.78],[-.8,.52],[-.8,-.52],[-.58,-.78],[.58,-.78],[.8,-.52],[.8,.52]],
+  'evidence-compass': [[0,1],[-.25,.33],[-1,0],[-.25,-.33],[0,-1],[.25,-.33],[1,0],[.25,.33]],
+  'ideas-capsule': [[.4,.88],[-.4,.88],[-.72,.48],[-.72,-.36],[-.25,-.8],[.25,-.8],[.72,-.36],[.72,.48]],
+};
 let paint = new Float32Array(16), selectedAccessories = [], rotation = 0;
+let award = null;
 let customizationKey = '';
 let action = '', actionStart = 0, dragX = null, dragRotation = 0;
 
@@ -44,7 +52,11 @@ function configureCustomLook(config) {
     ? [...new Set(config.accessories.filter(name => typeof name === 'string' && Object.hasOwn(accessoryFit,name)))].slice(0,3)
     : [];
   const yaw = Number.isFinite(config.rotation) ? config.rotation % (Math.PI*2) : 0;
-  const key = JSON.stringify([colors,accessories,yaw]);
+  const trial = config.award;
+  const awardColor = Object.hasOwn(rewardProfiles, trial?.id) &&
+    typeof trial.color === 'string' && /^#[0-9a-f]{6}$/.test(trial.color)
+    ? trial.color : null;
+  const key = JSON.stringify([colors,accessories,yaw,awardColor && trial.id,awardColor]);
   if (key === customizationKey) return;
   customizationKey = key;
   paint = new Float32Array(colors.flatMap((color,index) => [
@@ -52,6 +64,9 @@ function configureCustomLook(config) {
     Number(color !== colorDefaults[index]),
   ]));
   selectedAccessories = accessories;
+  award = awardColor
+    ? {id:trial.id, rgb:[1,3,5].map(offset => (Number.parseInt(awardColor.slice(offset,offset+2),16)/255)**2.2)}
+    : null;
   rotation = yaw;
   regionChanged = true;
 }
@@ -63,7 +78,7 @@ function notify(status) {
 }
 function configure(config) {
   if (!config || typeof config !== 'object') return;
-  if (['intro','entrance','welcome','steady','exit','side'].includes(config.scene) && config.scene !== scene) {
+  if (['intro','entrance','welcome','welcome-peek','steady','exit','side'].includes(config.scene) && config.scene !== scene) {
     scene = config.scene;
     document.documentElement.dataset.scene = scene;
     sceneStart = performance.now();
@@ -130,6 +145,13 @@ function pose(t) {
   const elapsed = t-sceneStart;
   const still = reduced || motion.matches;
   const idle = still ? 0 : Math.sin(elapsed/720);
+  if (scene === 'welcome-peek' && !still && elapsed < 1820) {
+    const peek = ease(elapsed / 350);
+    const rise = ease((elapsed - 530) / 940);
+    const settle = .075 * Math.sin(clamp((elapsed - 1470) / 350) * Math.PI);
+    const height = mix(mix(-1.85, -1.25, peek), 0, rise) + settle;
+    return [0, height, -.06 * peek * (1 - rise), .11 * peek * (1 - rise), -.035, .80, 0];
+  }
   if (scene === 'intro') return [0,.03*idle,0, .075*idle,.035, 1.64, -.12];
   if (scene === 'entrance' && !still) {
     if (elapsed < 260) return [0,1.13,Math.PI,.10,0,.80,0];
@@ -321,6 +343,30 @@ async function loadAccessories() {
   return groups;
 }
 
+function rewardMesh(profile) {
+  const points = [];
+  const normals = [];
+  const attach = (x,y,z) => [.27+x*.11,-.46+y*.11,z];
+  for (let i=0;i<profile.length;i++) {
+    const [x,y] = profile[i], [nx,ny] = profile[(i+1)%profile.length];
+    const a = attach(0,0,.72), b = attach(x,y,.68), c = attach(nx,ny,.68);
+    const u = b.map((value,j) => value-a[j]), v = c.map((value,j) => value-a[j]);
+    const n = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const length = Math.hypot(...n);
+    points.push(...a,...b,...c);
+    for (let corner=0;corner<3;corner++) normals.push(...n.map(value => value/length));
+  }
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  [points,normals].forEach((values,slot) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);
+    gl.vertexAttribPointer(slot,3,gl.FLOAT,false,0,0);
+    gl.enableVertexAttribArray(slot);
+  });
+  return {vao,count:points.length/3};
+}
+
 async function fetchAsset(name) {
   const response = await fetch(modelAsset(name));
   if (!response.ok) throw Error('A companion asset could not load');
@@ -403,6 +449,7 @@ async function start(bytes) {
   active = true;
   let accessories, loadStarted = false;
   let last = -Infinity, lastScene, lastSize, lastReduced;
+  const rewardMeshes = new Map();
   function render(now) {
     requestAnimationFrame(render);
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -443,6 +490,13 @@ async function start(bytes) {
           gl.drawElements(gl.TRIANGLES,part.indices.count,part.indices.componentType,part.indices.byteOffset||0);
         }
       }
+    }
+    if (award) {
+      if (!rewardMeshes.has(award.id)) rewardMeshes.set(award.id,rewardMesh(rewardProfiles[award.id]));
+      const badge = rewardMeshes.get(award.id);
+      gl.bindVertexArray(badge.vao);
+      gl.uniform4f(uniforms.solidSurface,...award.rgb,.27);
+      gl.drawArrays(gl.TRIANGLES,0,badge.count);
     }
     if (lastScene === undefined) notify('ready');
     regionChanged = false;

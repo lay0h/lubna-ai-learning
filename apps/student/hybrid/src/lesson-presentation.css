@@ -1,0 +1,211 @@
+.lesson-experience {
+  --lesson-ink: #24304f;
+  --lesson-depth: #d6ccf2;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding-block: 0 clamp(22px, 5vw, 44px);
+}
+
+.lesson-experience :is(.discovery-player, .vision-lesson, .t11-v2, .plv2-shell, .question.story) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lesson-ink);
+  font-family: inherit;
+}
+
+.lesson-experience :is(.discovery-step, .language-interaction, .final-panel, .reply-panel, .plv2-task, .plv2-finish, .question, .da04-visual .explorer-card) {
+  min-inline-size: 0;
+  width: 100%;
+  margin-block: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lesson-progress {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3vw, 18px);
+  margin-block: 2px 10px;
+}
+
+.lesson-progress-count {
+  color: var(--lesson-ink);
+  font-size: clamp(.95rem, 2.5vw, 1.2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-progress-rail { display: grid; flex: 1; min-width: 0; align-items: center; }
+.lesson-progress-track {
+  flex: 1;
+  grid-area: 1 / 1;
+  height: clamp(18px, 4vw, 24px);
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.lesson-continue { display: grid; width: min(100%, 420px); margin: 20px auto 8px; }
+.lesson-continue button { min-height: 52px; }
+.lesson-stack .explorer-options {
+  display: grid;
+  gap: .65rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lesson-stack .explorer-options label {
+  min-height: 52px;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 var(--lesson-depth);
+}
+.lesson-stack .explorer-options input { accent-color: #16756c; }
+.lesson-actions-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lesson-actions-pair button { min-width: 0; min-height: 52px; }
+.lesson-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to left, #ff903e, #ffc21b);
+}
+.lesson-progress-stops {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lesson-progress-stops li { flex: 1; min-width: 0; }
+.lesson-progress-stops button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lesson-ink);
+  font-weight: 800;
+  font-size: .83rem;
+}
+.lesson-progress-stops button:disabled { color: #5b6480; }
+.lesson-progress-stops button[aria-current="step"] { text-decoration: underline; text-underline-offset: .18em; }
+.lesson-progress-stops button:focus-visible { outline-offset: -3px; }
+
+main .lesson-experience .companion-message {
+  --peek-width: clamp(84px, 28vw, 154px);
+  grid-template-columns: var(--peek-width) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(5px, 1.8vw, 17px);
+  width: 100%;
+  margin-block: 0 clamp(14px, 3vw, 22px);
+}
+
+main .lesson-experience .companion-message-avatar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.36;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 84%, #0008 96%, transparent 100%);
+}
+
+.lesson-experience .companion-message-avatar .companion {
+  inset: auto;
+  inset-block-start: -12%;
+  inset-inline-start: -10%;
+  width: 120%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+main .lesson-experience .companion-message > p {
+  align-self: center;
+  margin: 0;
+  padding: clamp(9px, 2.8vw, 17px) clamp(12px, 3vw, 23px);
+  border: 0;
+  border-radius: clamp(16px, 6vw, 29px) clamp(16px, 6vw, 29px) clamp(16px, 6vw, 29px) 9px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--lesson-depth);
+  color: var(--lesson-ink);
+  font-size: clamp(1.04rem, 4.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.42;
+  text-align: start;
+}
+main .lesson-experience .companion-message[data-state="practice-feedback"] > p {
+  background: #f3fcf8;
+}
+
+.lesson-experience :is(.lesson-title, .lesson-question, .question h3, .plv2-question) {
+  margin-block: 0 8px;
+  color: var(--lesson-ink);
+  font-size: clamp(1.17rem, 3.6vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.lesson-experience .lesson-meta {
+  margin-block: 2px 9px;
+  color: #525d75;
+  font-size: .9rem;
+}
+
+.lesson-experience .da01-visual { padding-block: 0; }
+.lesson-experience .da01-visual > :is(h3, h4) { margin-block: .45rem .25rem; }
+
+main .lesson-experience :is(.answer, .question .option, .language-choice, .discovery-options button, .plv2-choice, .t11-choice) {
+  min-height: 50px;
+  padding: .55rem .8rem;
+  border: 1px solid #ffffffdb;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--lesson-depth);
+  color: var(--lesson-ink);
+  font-weight: 700;
+}
+
+main .lesson-experience :is(.answer, .question .option, .language-choice, .discovery-options button, .plv2-choice, .t11-choice)
+  :where(input[type="radio"], input[type="checkbox"]) {
+  accent-color: #16756c;
+}
+
+main .lesson-experience :is(.question .option, .language-choice):has(input:checked),
+main .lesson-experience :is(.plv2-choice.selected, .discovery-options button[aria-pressed="true"], .t11-choice[aria-pressed="true"]) {
+  border-color: #58ad9b;
+  background: #d6f5e6;
+}
+main .lesson-experience .answer.ok { background: #d6f5e6; }
+main .lesson-experience .answer.try { background: #fff0d5; }
+
+main .lesson-experience :is(.primary, .plv2-primary) {
+  background: #22b8a6;
+  box-shadow: 0 5px 0 #168a7c;
+  color: #182843;
+}
+
+.lesson-experience .pixel-lab :is(.eyes-row, .zoom-view) { border-radius: 24px; }
+.lesson-experience .pixel-lab .eyes-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(6px, 2.3vw, 20px);
+  justify-items: center;
+  align-items: start;
+  padding: clamp(10px, 2.4vw, 17px);
+  background: #24304f;
+  color: #fff;
+}
+.lesson-experience .pixel-lab .eyes-fig { width: min(100%, 288px); }
+.lesson-experience .pixel-lab .eyes-fig :is(.photo, .num-table) { width: 100%; }
+.lesson-experience .pixel-lab .eyes-arrow { align-self: center; color: #c8d6f3; font-size: clamp(1rem, 4vw, 2rem); }
+.lesson-experience .pixel-lab .num-cell { font-size: clamp(.55rem, 2.5vw, .85rem); }
+.lesson-experience .pixel-lab .eyes-row figcaption { color: #fff; }

@@ -11,6 +11,41 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
+    'CV reports unavailable data while T01 keeps generic server errors',
+    () async {
+      final gateway = ApiAuth(
+        apiBase: 'https://api.example.test',
+        school: 'synthetic-preview',
+        browser: false,
+        client: MockClient(
+          (request) async => http.Response(
+            jsonEncode({'code': 'CV_STORAGE_NOT_CONFIGURED'}),
+            503,
+          ),
+        ),
+      );
+      await expectLater(
+        gateway.cvRequest('GET', 'status'),
+        throwsA(
+          isA<AuthApiException>().having(
+            (error) => error.code,
+            'code',
+            'CV_STORAGE_NOT_CONFIGURED',
+          ),
+        ),
+      );
+      await expectLater(
+        gateway.authenticate(
+          role: AccessRole.student,
+          username: 'student',
+          password: 'synthetic',
+        ),
+        throwsA(isA<AuthConnectionException>()),
+      );
+    },
+  );
+
+  test(
     'native client restores secure token and clears it after revocation',
     () async {
       FlutterSecureStorage.setMockInitialValues({});

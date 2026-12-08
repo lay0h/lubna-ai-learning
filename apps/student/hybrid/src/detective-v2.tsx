@@ -1,5 +1,7 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { CompanionMessage } from './companion-message';
+import { LessonProgress } from './lesson-progress';
+import { LessonChoices, LessonContinue, LessonIntro } from './lesson-flow';
 import './detective-v2.css';
 
 type Option = { id: string; label: string };
@@ -132,30 +134,44 @@ function NumberTool({ kind }: { kind: Tool }) {
   </div>;
 }
 
-export function DetectiveV2({ initial, avatar, send, close, cue }: {
+export function DetectiveV2({ initial, avatar, send, cue }: {
   initial: DetectiveState;
   avatar: ReactNode;
   send: (stage: string, command: string, value?: string) => Promise<DetectiveState>;
-  close: () => void;
   cue: (value: 'challenge' | 'encourage' | 'celebrate') => void;
 }) {
   const [state, setState] = useState(initial);
-  const [choice, setChoice] = useState<string>();
+  const [started, setStarted] = useState(
+    initial.experience === 'detective-v2' && initial.revision > 1,
+  );
+  const [reflection, setReflection] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (initial.experience === 'detective-v2' && initial.revision > 1 && initial.current && !initial.revealed) {
+      void act('reveal');
+    }
+  }, []);
 
   async function act(command: Command, value?: string) {
     if (busy || state.experience !== 'detective-v2') return;
     setBusy(true); setError('');
     try {
-      const result = await send(state.stage, command, value);
+      let result = await send(state.stage, command, value);
       setState(result);
       if (command === 'answer') {
-        setChoice(value);
         const station = result as StationState;
-        cue(station.feedback?.kind === 'correct' ? 'celebrate' : 'encourage');
-      } else if (command === 'next') { setChoice(undefined); cue('challenge'); }
+        setReflection(station.feedback?.message ?? 'خلّنا نبحث عن دليل للمعلومة الجاية.');
+        cue('encourage');
+        result = await send(state.stage, 'next');
+        setState(result);
+      } else if (command === 'next') { setReflection(state.feedback?.message ?? ''); cue('challenge'); }
       else if (command === 'reveal') cue('challenge');
+      if ((command === 'answer' || command === 'next') && result.experience === 'detective-v2'
+          && result.current && !result.revealed) {
+        setState(await send(result.stage, 'reveal'));
+      }
     } catch (issue) { setError((issue as Error).message || 'تعذّر حفظ التقدم. حاول مرة أخرى.'); }
     finally { setBusy(false); }
   }
@@ -169,41 +185,36 @@ export function DetectiveV2({ initial, avatar, send, close, cue }: {
   }
 
   if (state.experience === 'detective-v2-secret') return <section className="t11-v2" dir="rtl" lang="ar" aria-label="السر الأخير">
-    <header className="t11-header">
-      <button type="button" className="secondary" onClick={close}>رجوع إلى العالم</button>
-      <h2>{state.opened ? state.title : 'السر الأخير'}</h2>
-    </header>
+    <LessonProgress current={state.opened ? 1 : 0} total={1} />
+    {state.opened
+      ? <CompanionMessage scene="secret-complete" message={state.messages.join(' ')} avatar={avatar} state="completion" />
+      : <CompanionMessage scene="secret-invitation" message={state.intro ?? 'أنهيت التحقيقات الثلاثة. عندي لك رسالة صغيرة.'} avatar={avatar} state="prompt" />}
+    <h2 className="lesson-title">{state.opened ? state.title : 'السر الأخير'}</h2>
     {!state.opened ? <>
-      <CompanionMessage scene="secret-invitation" message={state.intro ?? 'أنهيت التحقيقات الثلاثة. عندي لك رسالة صغيرة.'} avatar={avatar} state="prompt" />
       {error && <p className="t11-error" role="alert">{error}</p>}
       <div className="t11-secret-envelope" aria-hidden="true">✉</div>
       <button type="button" className="primary" disabled={busy} onClick={() => void openSecret()}>افتح الرسالة</button>
-    </> : <div className="t11-secret-messages">
-      <CompanionMessage scene="secret-complete" message={state.messages.join(' ')} avatar={avatar} state="completion" />
-      <p className="t11-finish-note">أنهيت الرسالة. هذا ختام للتأمل، وليس اختبارًا أو درجة إتقان.</p>
-      <button type="button" className="primary" onClick={close}>ارجع للعالم</button>
-    </div>}
+    </> : null}
   </section>;
 
   const scenario = state.current;
   if (state.complete || !scenario) return <section className="t11-v2" dir="rtl" lang="ar" aria-label={state.title}>
-    <header className="t11-header"><button type="button" className="secondary" onClick={close}>رجوع إلى العالم</button><h2>{state.title}</h2></header>
-    <CompanionMessage scene="station-complete" message={`أحسنت يا محقّق! أنهيت ${state.title}.`} avatar={avatar} state="completion" />
-    <div className="t11-result"><strong>٦ / ٦</strong><span>أنهيت التحقيقات الستة</span><span>من أول محاولة: {new Intl.NumberFormat('ar').format(state.firstTryCorrect)} من ٦</span></div>
-    <p className="t11-finish-note">إكمال المحطة محفوظ. الإتقان والتقدّم التعليمي يقررهما النظام التعليمي المعتمد.</p>
-    <button type="button" className="primary" onClick={close}>ارجع للعالم</button>
+    <LessonProgress current={state.index + 1} total={state.total} label="تقدّم التحقيق" />
+    <CompanionMessage scene="station-complete" message="الحين عرفت كيف تتحقق من كلامي: ابحث عن دليل، وقارنه بالمعلومة قبل ما تصدّقها أو تشاركها." avatar={avatar} state="completion" />
+    <h2 className="lesson-title">{state.title}</h2>
   </section>;
 
   const tool = scenario.tool as Tool | null | undefined;
   return <section className="t11-v2" dir="rtl" lang="ar" aria-label={state.title}>
-    <header className="t11-header">
-      <button type="button" className="secondary" disabled={busy} onClick={close}>رجوع إلى العالم</button>
-      <div><h2>{state.title}</h2><p>{state.subtitle}</p></div>
-    </header>
-    <div className="t11-progress-copy"><span>التحقيق {new Intl.NumberFormat('ar').format(state.index + 1)} من {new Intl.NumberFormat('ar').format(state.total)}</span><span>أكملت {new Intl.NumberFormat('ar').format(state.resolved)} من {new Intl.NumberFormat('ar').format(state.total)}</span></div>
-    <progress className="t11-progress" value={state.index} max={state.total} aria-label="تقدّم التحقيق" />
-    <CompanionMessage scene={scenario.id} message={state.feedback?.message ?? scenario.claim} avatar={avatar}
-      state={state.feedback ? (state.feedback.kind === 'correct' ? 'practice-feedback' : 'prompt') : 'prompt'} />
+    <LessonProgress current={state.index + 1} total={state.total} label="تقدّم التحقيق" />
+    <CompanionMessage scene={scenario.id} message={!started
+      ? 'حان وقت التحقيق! بقول لك بعض المعلومات، لكن مو كل كلامي صحيح. مهمتك تكتشف الحقيقة باستخدام الأدلة. جاهز يا محقق؟'
+      : state.feedback?.message ?? (reflection ? `${reflection} المعلومة الجديدة: ${scenario.claim}` : scenario.claim)} avatar={avatar}
+      state={started && (state.feedback || reflection) ? 'practice-feedback' : 'prompt'} />
+    <h2 className="lesson-title">{state.title}</h2>
+    <LessonIntro started={started} start={() => { setStarted(true); void act('reveal'); }}>أنا جاهز!</LessonIntro>
+    {started && <>
+    {state.feedback && <p className="lesson-question">{scenario.claim}</p>}
     <p className="t11-prepared">{state.exampleLabel}</p>
     {state.revealed && <section className="t11-evidence" aria-label="الدليل">
       {scenario.assetId && images[scenario.assetId] ? <img className="t11-evidence-image" src={images[scenario.assetId]} alt={scenario.alt ?? ''} /> : tool ? <NumberTool key={scenario.id} kind={tool} /> : null}
@@ -211,13 +222,13 @@ export function DetectiveV2({ initial, avatar, send, close, cue }: {
       {!scenario.assetId && !tool && scenario.alt && <p className="t11-evidence-copy">{scenario.alt}</p>}
     </section>}
     {error && <p className="t11-error" role="alert">{error}</p>}
-    {!state.revealed ? <button type="button" className="primary t11-reveal" disabled={busy} onClick={() => void act('reveal')}>بتحقّق بنفسي</button> : <>
-      <fieldset className="t11-choices" disabled={busy || state.solved}>
-        <legend>وش حكمك على المعلومة؟</legend>
-        {(scenario.options ?? []).map(option => <button type="button" className="t11-choice" key={option.id} aria-pressed={choice === option.id} onClick={() => void act('answer', option.id)}>{option.label}</button>)}
-      </fieldset>
-      {state.solved && <button type="button" className="primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهِ المهمة' : 'التحقيق التالي'}</button>}
+    {!state.revealed ? error
+      ? <LessonContinue disabled={busy} onClick={() => void act('reveal')}>أعد تحميل الدليل</LessonContinue>
+      : <p role="status">جارٍ فتح الدليل…</p> : <>
+      {state.feedback ? <LessonContinue disabled={busy} onClick={() => void act('next')} />
+        : <LessonChoices key={scenario.id} label="وش حكمك على المعلومة؟" options={scenario.options ?? []}
+          busy={busy} onAnswer={value => void act('answer', value)} />}
     </>}
-    <p className="t11-smallprint">المساعد قد يخطئ؛ أنت تقرر بعد ما تشوف الدليل.</p>
+    </>}
   </section>;
 }

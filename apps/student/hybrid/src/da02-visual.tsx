@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LessonChoices } from './lesson-flow';
 
 const imageRoot = '../../../../curriculum/drafts/da-02/short-visual/images/';
 const images = import.meta.glob<string>(
@@ -83,8 +84,6 @@ export function VisualDA02({ step, busy, send }: {
           <p><strong>اقتراح لَبِنة:</strong> لأنك اخترت {step.options?.find(option => option.id === step.interest)?.label}، {step.example}</p>
         </div>}
         <p className="da02-simulation-note">هذا مثال مبسّط. التطبيقات الحقيقية ممكن تنتبه لأشياء ثانية شفتها أو أعجبتك؛ ما تقرأ أفكارك.</p>
-        {!changingInterest && <button className="secondary" type="button" disabled={busy}
-          onClick={() => setChangingInterest(true)}>جرّب اهتمام ثاني</button>}
         {changingInterest && <div className="discovery-options da02-interests" role="group" aria-label="جرّب اهتمامًا آخر">
           {step.options?.map(option => <button key={option.id} aria-pressed={step.interest === option.id}
             disabled={busy} onClick={() => void send('answer', option.id)}>{option.label}</button>)}
@@ -102,7 +101,11 @@ export function VisualDA02({ step, busy, send }: {
             : 'مو بالضبط؛ التطبيق استخدم اهتمامك اللي اخترته، وما قرأ أفكارك.'}</p>}
         </fieldset>}
       </>}
-      <button className="primary" disabled={busy || !step.interest} onClick={advance}>نجرب مع بعض</button>
+      {step.interest && <div className="lesson-actions-pair">
+        <button className="secondary" type="button" disabled={busy} aria-expanded={changingInterest}
+          onClick={() => setChangingInterest(value => !value)}>اهتمام آخر</button>
+        <button className="primary" disabled={busy} onClick={advance}>نجرب مع بعض</button>
+      </div>}
     </>}
     {step.cards && <>
       <h3>نجرب مع بعض</h3><p>{step.text}</p>
@@ -126,18 +129,14 @@ export function VisualDA02({ step, busy, send }: {
         <p>{result.matched ? 'أحسنت! فرّقت بين الأشخاص والبرنامج.' : 'قريب! جرّب تفكّر مين يسوي كل خطوة.'}</p>
         {result.messages.map(message => <p key={message}>{message}</p>)}
         {!result.matched && <button className="secondary" onClick={() => setRetrying(true)}>أجرّب مرة ثانية</button>}
-        <button className="primary" disabled={busy} onClick={advance}>روح للتحدي</button>
+        <button className="primary" disabled={busy} onClick={advance}>كمّل!</button>
       </div> : <button className="primary" disabled={busy || !step.cards.every((_, i) => selected[i])}
         onClick={() => void send('answer', selected.join(','))}>تأكد من اختياراتك</button>}
     </>}
     {step.number && <>
-      <h3>التحدي</h3><p className="da01-count">السؤال {step.number} من ٤</p>
       {step.image && <Illustration name={step.image} />}
       <p>{step.text}</p>
-      <div className="discovery-options">
-        {step.options?.map(option => <button disabled={busy} key={option.id}
-          onClick={() => void send('answer', option.id)}>{option.label}</button>)}
-      </div>
+      <LessonChoices options={step.options ?? []} busy={busy} onAnswer={id => void send('answer', id)} />
     </>}
   </section>;
 }

@@ -28,6 +28,7 @@ flutter:
     - assets/fonts/entry/Baloo-OFL.txt
     - assets/fonts/entry/IBM-Plex-OFL.txt
     - assets/labna-wordmark.png
+    - assets/labina-logo-transparent.png
     - assets/learning_preview.json
     - assets/worlds/
   fonts:

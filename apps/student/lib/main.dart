@@ -20,6 +20,8 @@ import 'avatar_customization.dart';
 import 'mock_auth.dart';
 import 'student_profile.dart';
 import 'welcome_screen.dart';
+import 'teacher_dashboard.dart';
+import 'wardrobe_screen.dart';
 
 void main() => runApp(const LubnaApp());
 const ink = EntryTheme.navy,
@@ -117,6 +119,7 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
   bool hasWelcomed = false;
   bool sideEntrance = false;
   bool learningOpen = false;
+  String? wardrobeReward;
   final scroll = ScrollController();
   final user = TextEditingController();
   final password = TextEditingController();
@@ -206,6 +209,14 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
   void resetViewport() {
     FocusScope.of(context).unfocus();
     if (scroll.hasClients) scroll.jumpTo(0);
+  }
+
+  void continueFromInterests({bool skip = false}) {
+    if (unifiedJourney) {
+      unawaited(runAccess(() => flow.completeInterests(skip: skip)));
+    } else {
+      navigate(() => flow.finishInterests(skip: skip));
+    }
   }
 
   void navigate(VoidCallback action) {
@@ -629,12 +640,14 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
           interestGrid(),
           gap(22),
           primary(
-            'التالي',
-            liked.isEmpty ? null : () => navigate(flow.finishInterests),
+            flow.loading ? 'جارٍ الحفظ…' : 'التالي',
+            liked.isEmpty ? null : continueFromInterests,
           ),
           Center(
             child: TextButton(
-              onPressed: () => navigate(() => flow.finishInterests(skip: true)),
+              onPressed: flow.loading
+                  ? null
+                  : () => continueFromInterests(skip: true),
               child: const Text('تخطي'),
             ),
           ),
@@ -642,19 +655,6 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
       );
     }
     if (page == AccessScreen.activity) {
-      if (unifiedJourney) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            title('عالمك جاهز!', 'لَبِنة جاهزة تبدأ المغامرة معك.'),
-            gap(24),
-            primary(
-              flow.loading ? 'لحظة وننطلق…' : 'ادخل إلى عالمي',
-              flow.loading ? null : () => runAccess(flow.finishOnboarding),
-            ),
-          ],
-        );
-      }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -724,47 +724,10 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
           'يلا يا ${flow.username}!',
           'رفيقك جاهز، وأول محطة هي اكتشاف الذكاء الاصطناعي.',
         ),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xff433493), Color(0xff705bc9)],
-            ),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Row(
-            children: [
-              const CircleAvatar(
-                backgroundColor: Color(0x29ffffff),
-                foregroundColor: Colors.white,
-                child: Icon(Icons.auto_awesome),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'اكتشف الذكاء الاصطناعي',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: () => setState(() => learningOpen = true),
-                      child: const Text('افتح خريطة العوالم'),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+        TextButton.icon(
+          onPressed: showWorlds,
+          icon: const Icon(Icons.map_outlined),
+          label: const Text('رحلتي'),
         ),
         gap(),
         if (liked.isNotEmpty) Text('اهتماماتك: ${liked.join('، ')}'),
@@ -786,7 +749,6 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
       AccessScreen.welcome when leavingWelcome => 'exit',
       AccessScreen.welcome when !hasWelcomed => 'welcome',
       AccessScreen.signIn when sideEntrance => 'side',
-      AccessScreen.activity when unifiedJourney => 'side',
       _ => 'steady',
     };
     return {
@@ -795,18 +757,17 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
       // Flight belongs to the presentation. The saved profile stays intact.
       'fly': false,
       'scene': scene,
-      if (unifiedJourney && page == AccessScreen.activity && flow.loading)
-        'action': 'jump',
       'reducedMotion': MediaQuery.disableAnimationsOf(context),
     };
   }
 
   Widget buildAvatar() => flowerAvatar(interactive: true);
 
-  Widget flowerAvatar({bool interactive = false}) {
+  Widget flowerAvatar({bool interactive = false, ChapterReward? award}) {
     final config = {
       ...avatarConfig(),
       if (interactive) 'rotation': flowerRotation,
+      if (award != null) 'award': {'id': award.accessory, 'color': award.tint},
     };
     final model =
         widget.avatarBuilder?.call(config) ??
@@ -823,32 +784,21 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
     );
   }
 
-  Widget buildEntryMascot(
-    String scene, [
-    ValueChanged<bool>? onStatus,
-    Rect region = const Rect.fromLTWH(0, 0, 1, 1),
-  ]) {
-    final config = {
-      ...avatarConfig(),
-      'scene': scene,
-      'region': [region.left, region.top, region.width, region.height],
-    };
+  Widget buildEntryMascot(String scene) {
+    final config = {...avatarConfig(), 'scene': scene};
     return widget.avatarBuilder?.call(config) ??
-        EntryMascot(config: config, region: region, onStatus: onStatus);
+        EntryMascot(config: config, region: const Rect.fromLTWH(0, 0, 1, 1));
   }
 
   Widget welcomeScreen() => WelcomeScreen(
     palette: entryPalette,
     avatar: buildEntryMascot,
     scrollController: scroll,
-    playIntroduction: !hasWelcomed && widget.avatarBuilder == null,
-    fullCanvas: widget.avatarBuilder == null,
-    initialRoleScene: hasWelcomed ? 'steady' : 'welcome',
+    startAtRoleSelection: hasWelcomed,
+    leaving: leavingWelcome,
     onToggleTheme: toggleEntryTheme,
     onStudent: leavingWelcome ? null : () => chooseRole(AccessRole.student),
     onTeacher: leavingWelcome ? null : () => chooseRole(AccessRole.teacher),
-    studentSelected: pendingWelcomeRole == AccessRole.student,
-    teacherSelected: pendingWelcomeRole == AccessRole.teacher,
     message: accessMessage,
     onRetry: verifySession,
   );
@@ -915,7 +865,7 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
           const Spacer(),
           if (step != null)
             Text(
-              '$step / 3',
+              '$step / ${unifiedJourney ? 2 : 3}',
               textDirection: TextDirection.ltr,
               style: const TextStyle(
                 color: purple,
@@ -941,7 +891,7 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
             child: Row(
               spacing: 6,
               children: List.generate(
-                3,
+                unifiedJourney ? 2 : 3,
                 (index) => Expanded(
                   child: Container(
                     height: 6,
@@ -1026,11 +976,30 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
     );
   }
 
+  LearningRequest get learningRequest => switch (gateway) {
+    ApiAuth api => api.learningRequest,
+    _ => previewWorlds,
+  };
+
+  void showWorlds() => updateAccess(() {
+    wardrobeReward = null;
+    learningOpen = true;
+  });
+
+  Widget wardrobe() => WardrobeScreen(
+    request: learningRequest,
+    avatar: (reward) => flowerAvatar(interactive: true, award: reward),
+    initialReward: wardrobeReward,
+    onBack: showWorlds,
+    onEdit: () {
+      if (flow.profile != null) setState(flow.beginAvatarEdit);
+    },
+    onSignOut: signOut,
+    onSessionRejected: verifySession,
+  );
+
   Widget learningExperience() {
-    final LearningRequest request = switch (gateway) {
-      ApiAuth api => api.learningRequest,
-      _ => previewWorlds,
-    };
+    final request = learningRequest;
     void exit() => setState(() => learningOpen = false);
     void sessionRejected() {
       exit();
@@ -1045,98 +1014,121 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
         request: request,
         avatar: buildAvatar(),
         onExit: exit,
+        onWardrobe: unifiedJourney ? exit : null,
         onSessionRejected: sessionRejected,
       );
     }
     return HybridExperience(
       request: request,
+      cvRequest: gateway is ApiAuth ? (gateway as ApiAuth).cvRequest : null,
       avatar: avatarConfig(),
       onExit: exit,
+      onWardrobe: (reward) => setState(() {
+        wardrobeReward = reward;
+        learningOpen = false;
+      }),
       onSessionRejected: sessionRejected,
     );
   }
 
   @override
-  Widget build(BuildContext context) =>
-      learningOpen && page == AccessScreen.studentHome
-      ? learningExperience()
-      : PopScope(
-          canPop: page == AccessScreen.welcome,
-          onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) back();
-          },
-          child: Scaffold(
-            body: page == AccessScreen.welcome
-                ? welcomeScreen()
-                : page == AccessScreen.signIn || page == AccessScreen.register
-                ? authenticationScreen()
-                : EntryBackdrop(
-                    palette: const EntryTheme(false),
-                    scene:
-                        isCustomizing ||
-                            page == AccessScreen.interests ||
-                            page == AccessScreen.activity
-                        ? EntryScene.interests
-                        : EntryScene.sky,
-                    child: SafeArea(
-                      child: LayoutBuilder(
-                        builder: (context, c) {
-                          final wide = c.maxWidth >= 760;
-                          final step = flow.onboardingStep;
-                          if (isCustomizing) {
-                            return customizationLayout(c, step);
-                          }
-                          final interestsPage = page == AccessScreen.interests;
-                          final hasStage =
-                              !interestsPage &&
-                              page != AccessScreen.teacher &&
-                              page != AccessScreen.sessionExpired &&
-                              page != AccessScreen.accessDenied;
-                          return Center(
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxWidth: interestsPage ? 650 : 1120,
-                              ),
-                              child: SingleChildScrollView(
-                                controller: scroll,
-                                padding: EdgeInsets.all(wide ? 32 : 20),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    accessHeader(step),
-                                    gap(14),
-                                    if (wide && hasStage)
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Expanded(child: stage(550)),
-                                          const SizedBox(width: 28),
-                                          Expanded(child: card(content())),
-                                        ],
-                                      )
-                                    else
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.stretch,
-                                        children: [
-                                          if (hasStage) stage(210),
-                                          gap(),
-                                          if (interestsPage)
-                                            content()
-                                          else
-                                            card(content()),
-                                        ],
-                                      ),
-                                  ],
+  Widget build(BuildContext context) {
+    if (gateway case final ApiAuth api when page == AccessScreen.teacher) {
+      return TeacherDashboard(
+        key: ValueKey(flow.classroomId),
+        classrooms: flow.classrooms,
+        classroomId: flow.classroomId!,
+        request: api.teacherRequest,
+        switchClassroom: (id) => runAccess(() => flow.switchClassroom(id)),
+        switching: flow.loading,
+        onSignOut: signOut,
+        onSessionRejected: verifySession,
+      );
+    }
+    return learningOpen && page == AccessScreen.studentHome
+        ? learningExperience()
+        : page == AccessScreen.studentHome && unifiedJourney
+        ? wardrobe()
+        : PopScope(
+            canPop: page == AccessScreen.welcome,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) back();
+            },
+            child: Scaffold(
+              body: page == AccessScreen.welcome
+                  ? welcomeScreen()
+                  : page == AccessScreen.signIn || page == AccessScreen.register
+                  ? authenticationScreen()
+                  : EntryBackdrop(
+                      palette: const EntryTheme(false),
+                      scene:
+                          isCustomizing ||
+                              page == AccessScreen.interests ||
+                              page == AccessScreen.activity
+                          ? EntryScene.interests
+                          : EntryScene.sky,
+                      child: SafeArea(
+                        child: LayoutBuilder(
+                          builder: (context, c) {
+                            final wide = c.maxWidth >= 760;
+                            final step = flow.onboardingStep;
+                            if (isCustomizing) {
+                              return customizationLayout(c, step);
+                            }
+                            final interestsPage =
+                                page == AccessScreen.interests;
+                            final hasStage =
+                                !interestsPage &&
+                                page != AccessScreen.teacher &&
+                                page != AccessScreen.sessionExpired &&
+                                page != AccessScreen.accessDenied;
+                            return Center(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: interestsPage ? 650 : 1120,
+                                ),
+                                child: SingleChildScrollView(
+                                  controller: scroll,
+                                  padding: EdgeInsets.all(wide ? 32 : 20),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      accessHeader(step),
+                                      gap(14),
+                                      if (wide && hasStage)
+                                        Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Expanded(child: stage(550)),
+                                            const SizedBox(width: 28),
+                                            Expanded(child: card(content())),
+                                          ],
+                                        )
+                                      else
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            if (hasStage) stage(210),
+                                            gap(),
+                                            if (interestsPage)
+                                              content()
+                                            else
+                                              card(content()),
+                                          ],
+                                        ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
                     ),
-                  ),
-          ),
-        );
+            ),
+          );
+  }
 }

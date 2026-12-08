@@ -26,7 +26,7 @@ def test_full_preview_requires_its_own_loopback_database():
     with pytest.raises(RuntimeError, match="lubna_preview"):
         create_app(preview_settings(database="lubna_dev_shared"))
     with pytest.raises(RuntimeError, match="requires a PostgreSQL connection"):
-        create_app(Settings(_env_file=None, full_journey_preview=True))
+        create_app(Settings(_env_file=None, database_url=None, full_journey_preview=True))
 
 
 def test_full_preview_enables_only_currently_registered_student_world_routes():
@@ -87,7 +87,7 @@ def test_full_preview_api_rejects_other_school_slugs():
 
 
 def test_normal_app_cannot_route_to_reserved_preview_school():
-    app = create_app(Settings(_env_file=None))
+    app = create_app(Settings(_env_file=None, database_url=None))
 
     async def scenario():
         async with (

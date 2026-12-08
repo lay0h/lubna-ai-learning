@@ -82,7 +82,9 @@ def test_vi01_integrated_experiments(database):  # noqa: F811
         with Session(engine) as db:
             rows = list(db.scalars(select(ActivityAttempt)))
             assert len(rows) == 11
-            assert all(row.response["independent"] is False for row in rows)
+            assert all(row.response["independent"] is (
+                row.response["scene"] == "skill-unlocked" and row.response["attemptNumber"] == 1
+            ) for row in rows)
     finally:
         with Session(engine) as db, db.begin():
             db.execute(delete(LessonProgress).where(LessonProgress.release == VIRTUAL_RELEASE))

@@ -25,6 +25,9 @@ export type Progress = {
     options?: Option[];
     tolerance?: number;
     items: Item[];
+    lab?: 'training' | 'comparison' | 'mission';
+    cta?: string;
+    closing?: string;
   };
   tried: string[];
   correct: string[];
@@ -48,7 +51,7 @@ export type PromptLabState = {
     parts?: { id: string; label: string; options: PromptLabOption[] }[]; joinOrder?: string[];
     revealed?: Record<string, string>; beforeReply?: string | null; afterReply?: string | null;
     improvedPrompt?: string | null; selectedCorrect?: boolean; selectedOption?: string | null;
-    solved?: boolean; selection?: Record<string, string> | null; reply?: string | null; lastCorrect?: boolean | null;
+    solved?: boolean; answered?: boolean; selection?: Record<string, string> | null; reply?: string | null; lastCorrect?: boolean | null;
     sendLabel?: string; revealCta?: string; retryLabel?: string; sendCta?: string; maxChars?: number;
     practiceSubmissions?: number; hintCount?: number; textSubmitted?: boolean; justificationSaved?: boolean;
     justificationOptions?: PromptLabOption[]; comparisonQuestion?: string; gradingStatus?: string;
@@ -59,19 +62,30 @@ export type PromptLabState = {
 };
 export type PromptLabCommand = 'start' | 'resume' | 'reveal' | 'answer' | 'resend' | 'send' | 'next' | 'hint' | 'practice-step' | 'lock-independent' | 'justification' | 'complete';
 export type PromptLabData = { item?: string; value?: string; selections?: Record<string, string>; criteria?: string[] };
+export type CVCommand =
+  | { action: 'cv'; op: 'status' | 'history' }
+  | { action: 'cv'; op: 'catalog'; category: string }
+  | { action: 'cv'; op: 'image'; assetId: string }
+  | { action: 'cv'; op: 'error-image'; runId: string; assetId: string }
+  | { action: 'cv'; op: 'poll' | 'result' | 'cancel'; runId: string }
+  | { action: 'cv'; op: 'train'; category: string; manifest: string;
+      assets: string[]; mode: 'balanced' | 'class_balance_experiment'; operationId: string }
+  | { action: 'cv'; op: 'compare'; runId: string; alternative: string };
 export type BridgeCommand =
+  | CVCommand
   | { action: 'discovery' | 'discovery-student' | 'language-student'; stage: string; command: string; value?: string; interests?: string[] }
   | { action: 'detective-v2'; stage: string; command: string; value?: string }
   | ({ action: 'prompt-lab-v2'; stage: string; command: PromptLabCommand } & PromptLabData)
-  | { action: 'worlds' | 'exit' | 'close' | 'resume' | 'result' | 'preview-reset' }
+  | { action: 'worlds' | 'journey' | 'exit' | 'close' | 'resume' | 'result' }
+  | { action: 'wardrobe'; reward?: string }
+  | { action: 'tutor-question'; question: string; world?: string }
   | { action: 'start'; lesson: string }
-  | { action: 'checkpoint'; scene: string }
+  | { action: 'checkpoint'; scene: string; runId?: string; comparisonId?: string }
   | { action: 'answer'; item: string; choice: Answer; resolution?: number }
   | { action: 'hint'; item: string };
 
 export type AdapterContext = {
   initial: Progress;
-  state: () => Progress;
   answer: (item: string, choice: Answer) => Promise<Feedback>;
   hint: (item: string) => Promise<string>;
   close: () => void;
@@ -83,7 +97,7 @@ export type ActivityAdapter = {
 
 const classification: ActivityAdapter = {
   mount(root, context) {
-    const { initial, state, answer, hint, close } = context;
+    const { initial, answer, hint, close } = context;
     const { lesson } = initial;
     const content = { version: initial.release, activities: [{
       activityId: lesson.activity, title: lesson.title, instructions: lesson.instructions,
@@ -100,7 +114,7 @@ const classification: ActivityAdapter = {
       storage: { get: () => null, set: () => {} },
       onResult: () => {},
       onExit: close,
-      getOutcome: () => ({ score: state().correct.length, maxScore: lesson.items.length, meetsMastery: state().mastery }),
+      showExit: false,
       onAttempt: async (item, choice) => ({ ...await answer(item, choice), answer: choice }),
       onHint: hint,
     });
@@ -112,7 +126,7 @@ function rgb([r, g, b]: [number, number, number]) { return { r, g, b }; }
 
 const colourLab: ActivityAdapter = {
   mount(root, context) {
-    const { initial, answer, hint, close } = context;
+    const { initial, answer, hint } = context;
     const { lesson } = initial;
     const targets = lesson.items.map(item => {
       if (!item.target) throw new Error('هدف اللون غير متاح.');
@@ -137,14 +151,10 @@ const colourLab: ActivityAdapter = {
         hint,
       },
     });
-    const back = document.createElement('button');
-    back.className = 'link';
-    back.textContent = 'رجوع إلى المسار';
-    back.onclick = close;
     const title = document.createElement('h1');
     title.textContent = lesson.title;
     title.tabIndex = -1;
-    root.replaceChildren(back, title, node);
+    root.replaceChildren(title, node);
     title.focus();
     return () => root.replaceChildren();
   },
@@ -182,7 +192,7 @@ export function ActivityHost({ initial, submit, reveal, close, cue }: {
     let unmount: (() => void) | undefined;
     try {
       unmount = adapter.mount(element, {
-        initial, close, cue, state: () => state,
+        initial, close, cue,
         answer: async (item, choice) => {
           const result = await submit(item, choice);
           const justCompleted = !state.activityCompleted && result.progress.activityCompleted;
@@ -203,7 +213,7 @@ export function ActivityHost({ initial, submit, reveal, close, cue }: {
     return () => { active = false; unmount?.(); element.replaceChildren(); };
   }, [initial, submit, reveal, close, cue]);
   return <section className="activity">
-    {error && <p className="notice" role="alert">{error} <button onClick={close}>رجوع</button></p>}
+    {error && <p className="notice" role="alert">{error}</p>}
     <div ref={root} />
     {initial.evidenceKind === 'practice' && completed &&
       <p className="notice" role="status">أحسنت! أكملت تدريب خلط الألوان.</p>}

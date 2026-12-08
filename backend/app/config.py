@@ -30,11 +30,27 @@ class Settings(BaseSettings):
     discovery_preview: bool = False
     discovery_student_flow: bool = False
     vision_student_flow: bool = False
+    vision_mission_preview: bool = False
+    cv_student_enabled: bool = False
+    cv_internal_preview_enabled: bool = False
+    cv_dataset_root: Path | None = None
+    cv_model_dir: Path | None = None
+    cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
+    cv_max_active_runs: int = Field(default=2, ge=1, le=8)
     language_student_flow: bool = False
     detective_v2_student_flow: bool = False
     prompt_lab_v2_student_flow: bool = False
     full_journey_preview: bool = False
     discovery_preview_state: Path | None = None
+    t04_tutor_preview: bool = False
+    t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
+
+    @field_validator("cv_dataset_root", "cv_model_dir")
+    @classmethod
+    def validate_cv_directories(cls, value: Path | None) -> Path | None:
+        if value is not None and not value.is_absolute():
+            raise ValueError("CV data and model directories must be absolute paths.")
+        return value
 
     def access_key(self) -> bytes:
         value = self.t01_secret_key

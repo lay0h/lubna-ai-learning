@@ -2,7 +2,7 @@
 import { getBlock } from '../pixel-lab.js';
 import { choiceOptions, el, feedbackLine, guide, nextId, rgbText } from './common.js';
 
-export function createThroughEyesScreen({ lesson, screen, source, evidence, adapter }) {
+export function createThroughEyesScreen({ lesson, screen, source, evidence, adapter, showQuestion = true }) {
   const { block, question } = lesson.throughEyes;
   const cells = getBlock(source.image, block.x, block.y, block.w, block.h); // numbers come from the image itself
 
@@ -68,7 +68,7 @@ export function createThroughEyesScreen({ lesson, screen, source, evidence, adap
         el('div', { class: 'eyes-arrow', 'aria-hidden': 'true', text: '←' }),
         el('figure', { class: 'eyes-fig' }, [table, el('figcaption', { text: 'ما يقرؤه الحاسوب من المربع المحدَّد' })]),
       ]),
-      el('section', { class: 'question' }, [
+      showQuestion && el('section', { class: 'question' }, [
         el('h3', { id: qId, text: question.prompt }),
         options.node,
         el('div', { class: 'actions' }, [send]),

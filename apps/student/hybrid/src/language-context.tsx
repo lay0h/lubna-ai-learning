@@ -1,5 +1,7 @@
 ﻿import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { CompanionMessage } from './companion-message';
+import { LessonProgress } from './lesson-progress';
+import { LessonContinue, LessonIntro } from './lesson-flow';
 import { libraryCover } from './library-covers';
 import './language-context.css';
 
@@ -18,13 +20,15 @@ export type ContextState = {
   reviewNeeded?: boolean;
 };
 
-export function LanguageContext({ initial, avatar, send, close }: {
+export function LanguageContext({ initial, avatar, send }: {
   initial: ContextState;
   avatar: ReactNode;
   send: (command: string, value?: string) => Promise<ContextState>;
-  close: () => void;
 }) {
   const [state, setState] = useState(initial);
+  const [started, setStarted] = useState(
+    initial.index > 0 || initial.complete || !!initial.examples?.some(example => example.meaning),
+  );
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -47,15 +51,13 @@ export function LanguageContext({ initial, avatar, send, close }: {
   }
 
   return <section className="pixel-lab vision-lesson language-lesson language-context" dir="rtl" lang="ar" aria-label="كيف أعرف وش تقصد؟">
-    <button className="secondary" disabled={busy} onClick={close}>رجوع إلى العالم</button>
-    <ol className="vision-stepper" aria-label="خطوات الدرس">{state.steps.map((item, index) =>
-      <li key={item.id} aria-current={state.index === index ? 'step' : undefined}>
-        <span className="language-step" aria-label={item.title_ar}>{index + 1}</span>
-      </li>)}</ol>
-    <h2 ref={heading} tabIndex={-1}>{scene?.title_ar ?? 'خلصت التجربة!'}</h2>
+    <LessonProgress current={state.index + 1} total={state.steps.length} />
     <CompanionMessage scene={scene?.id ?? 'complete'} message={scene?.dialogue_ar ?? state.closing} avatar={avatar}
       state={state.complete ? 'completion' : 'prompt'} />
+    <h2 ref={heading} className="lesson-title" tabIndex={-1}>{scene?.title_ar ?? 'خلصت التجربة!'}</h2>
     {error && <p role="alert">{error}</p>}
+    <LessonIntro started={started} start={() => setStarted(true)}>ودّي أعرف!</LessonIntro>
+    {started && <>
     <div className="language-interaction">
       {state.choices && <label className="context-select">اختر كلمة
         <select value={state.card} disabled={busy} onChange={event => void run('card', event.target.value)}>
@@ -126,18 +128,15 @@ export function LanguageContext({ initial, avatar, send, close }: {
       </>}
       {state.reviewNeeded && <p role="status">تحتاج الجولة الجديدة أسئلة جديدة من المعلّم.</p>}
       {state.question && <fieldset key={state.question.number}>
-        <legend>السؤال <bdi>{state.question.number} / 4</bdi></legend><h3>{state.question.prompt}</h3>
+        <h3 className="lesson-question">{state.question.prompt}</h3>
         {state.question.options.map(option => <label className="language-choice" key={option.id}>
           <input type="radio" name="ll03-answer" disabled={busy} checked={answer === option.id}
             onChange={() => setAnswer(option.id)} /> {option.text}
         </label>)}
-        <button className="primary" disabled={busy || !answer} onClick={() => void run('answer', answer)}>أرسل إجابتي</button>
+        <button className="primary" disabled={busy || !answer} onClick={() => void run('answer', answer)}>كمّل!</button>
       </fieldset>}
-      {state.complete && <button className="secondary" disabled={busy} onClick={() => void run('restart')}>ابدأ جولة جديدة</button>}
     </div>
-    {state.index < 4 && <nav className="pager" aria-label="التنقّل داخل الدرس">
-      {state.index > 0 && <button className="secondary" disabled={busy} onClick={() => void run('back')}>السابق</button>}
-      <button className="primary" disabled={busy || !state.ready} onClick={() => void run('next')}>التالي</button>
-    </nav>}
+    {state.index < 4 && <LessonContinue disabled={busy || !state.ready} onClick={() => void run('next')} />}
+    </>}
   </section>;
 }

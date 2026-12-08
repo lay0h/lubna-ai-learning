@@ -4,6 +4,7 @@ import { LanguageContext, type ContextState } from './language-context';
 import { LanguageReply, type ReplyState } from './language-reply';
 import { LanguageFinal, LanguageJourneyEntry, type FinalState, type JourneyState } from './language-final';
 import { VisionLesson } from './vision-lesson';
+import { VisionStation } from './vision-station';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -11,7 +12,7 @@ import type { Group } from 'three';
 import { ActivityHost, protocolVersion } from './activity-adapter';
 import type { Answer, BridgeCommand, Feedback, Hint, Progress, PromptLabCommand, PromptLabData, PromptLabState } from './activity-adapter';
 import fixture from '../../assets/learning_preview.json';
-import wordmark from '../../assets/labna-wordmark.png';
+import wordmark from '../../assets/labina-logo-transparent.png';
 import town from '../../assets/worlds/town.webp';
 import vision from '../../assets/worlds/vision.webp';
 import library from '../../assets/worlds/library.webp';
@@ -20,16 +21,23 @@ import studio from '../../assets/worlds/studio.webp';
 import { StationProp } from './station_prop';
 import { DiscoveryPreview, discoveryStages } from './discovery-preview';
 import { CompanionMessage } from './companion-message';
+import { LessonProgress } from './lesson-progress';
+import { LessonContinue, LessonIntro } from './lesson-flow';
 import type { DiscoveryState } from './discovery-preview';
 import { DetectiveV2 } from './detective-v2';
 import type { DetectiveState } from './detective-v2';
 import { PromptLabV2 } from './prompt-lab-v2';
+import { activityCompleted, followingLesson, resumeLesson, worldCompleted } from './journey-navigation';
+import type { ChapterReward, LessonNode as Node, World } from './journey-navigation';
+import { JourneyFinish, type JourneyFinishState } from './journey-finish';
+import { AchievementsPage, type Achievements } from './achievements';
+import { AskLabna, type TutorReply } from './ask-labna';
 import './style.css';
 import './prototype-theme.css';
+import './lesson-presentation.css';
 
-type Node = { id: string; title: string; state: string; playable?: boolean; presentation?: string; summary?: string; stage?: string; release?: string };
-type World = { id: string; title: string; lessons: Node[] };
-type Initial = { worlds: World[]; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; discoveryPreview?: boolean; fullJourneyPreview?: boolean };
+type Initial = { worlds: World[]; achievements?: Achievements; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; discoveryPreview?: boolean; fullJourneyPreview?: boolean; wardrobe?: boolean; tutorPreview?: boolean };
+type JourneySnapshot = { worlds: World[]; achievements?: Achievements };
 const art: Record<string, string> = {
   discover_ai: town, visual_intelligence: vision, language_lab: library,
   ai_detective: detective, prompt_lab: studio,
@@ -135,6 +143,11 @@ function App({ data }: { data: Initial }) {
   const [promptLab, setPromptLab] = useState<PromptLabState>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [readyToContinue, setReadyToContinue] = useState(false);
+  const [finish, setFinish] = useState<JourneyFinishState>();
+  const [rewardOverview, setRewardOverview] = useState(data.achievements);
+  const [achievementsVisible, setAchievementsVisible] = useState(false);
+  const openedLesson = useRef<Node | undefined>(undefined);
   const [cue, setCue] = useState<{ name: CompanionCue }>({ name: 'arrival' });
   const [turns, setTurns] = useState(0);
   const [visible, setVisible] = useState(!document.hidden);
@@ -147,10 +160,18 @@ function App({ data }: { data: Initial }) {
     entry.lessons.some(node => node.state === 'current'),
   )?.id;
   const active = world === null ? null : worlds[world];
+  const developerRoadmap = !embedded || (data.discoveryPreview && !data.fullJourneyPreview);
+  const roadmapMode = (entry: World | null) => developerRoadmap &&
+    (!embedded || entry?.id !== 'visual_intelligence');
+  const showRoadmap = roadmapMode(active);
   const sceneIndex = progress?.lesson.scenes.findIndex(scene => scene.id === progress.scene) ?? -1;
   const scene = progress?.lesson.scenes[sceneIndex];
   const nextScene = progress?.lesson.scenes[sceneIndex + 1];
   const practicing = !!scene?.activity;
+  const genericLesson = progress && !progress.vision && !progress.lesson.lab ? progress : undefined;
+  const openIndex = active?.lessons.findIndex(node => node.id === openedLesson.current?.id) ?? -1;
+  const nextVisionPreview = data.fullJourneyPreview && active?.id === 'visual_intelligence' && openIndex >= 0
+    ? followingLesson(active, openIndex) : undefined;
   const activityCue = React.useCallback((value: 'challenge' | 'encourage' | 'celebrate') => {
     setCue({ name: value });
   }, []);
@@ -168,7 +189,7 @@ function App({ data }: { data: Initial }) {
       window.scrollTo(0, world === null ? journeyScroll.current : 0);
       heading.current?.focus({ preventScroll: true });
     }
-  }, [world, !!progress]);
+  }, [world, !!progress, achievementsVisible]);
   useEffect(() => {
     if (!embedded || active?.id !== 'language_lab') return;
     let current = true;
@@ -177,95 +198,102 @@ function App({ data }: { data: Initial }) {
       .catch(issue => { if (current) setError((issue as Error).message); });
     return () => { current = false; };
   }, [active?.id]);
-  const close = React.useCallback(() => {
+  const clearLesson = React.useCallback(() => {
+    openedLesson.current = undefined;
+    setReadyToContinue(false);
+    setFinish(undefined);
     setProgress(undefined);
+    setDiscovery(undefined);
     setLanguage(undefined);
     setDetective(undefined);
     setPromptLab(undefined);
+  }, []);
+  const refreshJourney = React.useCallback(async (): Promise<JourneySnapshot> => {
+    const snapshot = data.achievements
+      ? await request<JourneySnapshot>({ action: 'journey' })
+      : { worlds: await request<World[]>({ action: 'worlds' }) };
+    setWorlds(snapshot.worlds);
+    setRewardOverview(snapshot.achievements);
+    return snapshot;
+  }, [data.achievements]);
+  const close = React.useCallback(() => {
+    clearLesson();
+    if (!showRoadmap) setWorld(null);
     setCue({ name: 'rest' });
     if (embedded) {
       void request({ action: 'close' })
-        .then(() => request<World[]>({ action: 'worlds' }))
-        .then(setWorlds).catch(error => setError(error.message));
+        .then(refreshJourney).catch(error => setError(error.message));
     }
-  }, []);
+  }, [clearLesson, refreshJourney, showRoadmap]);
   const closeDiscovery = React.useCallback(() => {
     setDiscovery(undefined);
     void request<World[]>({ action: 'worlds' }).then(setWorlds).catch(ex => setError(ex.message));
   }, []);
-  async function resetPreview() {
-    if (!data.fullJourneyPreview || busy) return;
-    setBusy(true);
-    setError('');
-    try {
-      setWorlds(await request<World[]>({ action: 'preview-reset' }));
-      setWorld(null);
-      setProgress(undefined);
-      setDiscovery(undefined);
-      setLanguage(undefined);
-      setJourney(undefined);
-      setDetective(undefined);
-      setPromptLab(undefined);
-      setCue({ name: 'rest' });
-      journeyScroll.current = 0;
-      hasFocusedCurrent.current = false;
-      window.scrollTo(0, 0);
-    } catch (issue) {
-      setError((issue as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
   const back = React.useCallback(() => {
-    if (discovery) closeDiscovery();
-    else if (progress || language || detective || promptLab) close();
+    if (busy) return;
+    if (achievementsVisible) setAchievementsVisible(false);
+    else if (discovery?.preview) closeDiscovery();
+    else if (finish || progress || language || discovery || detective || promptLab) close();
     else if (active) { setWorld(null); setCue({ name: 'rest' }); }
-    else if (embedded) void request({ action: 'exit' }).catch(error => setError(error.message));
-  }, [active, close, closeDiscovery, detective, discovery, progress, language, promptLab]);
+    else if (embedded && !data.wardrobe) void request({ action: 'exit' }).catch(error => setError(error.message));
+  }, [achievementsVisible, active, busy, close, closeDiscovery, data.wardrobe, detective, discovery, finish, progress, language, promptLab]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') back(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [back]);
-  const answer = React.useCallback((item: string, choice: Answer) =>
-    request<Feedback>({ action: 'answer', item, choice }), []);
+  const observe = React.useCallback(async <T extends object>(
+    pending: Promise<T>, completion: (response: T) => boolean,
+  ) => {
+    const opened = openedLesson.current;
+    const state = await pending;
+    if (opened && opened === openedLesson.current && !showRoadmap) {
+      setReadyToContinue(opened.state !== 'completed' && completion(state));
+    }
+    return state;
+  }, [showRoadmap]);
+  const watch = <T extends object>(command: BridgeCommand) =>
+    observe(request<T>(command), state => activityCompleted(state));
+  const answer = React.useCallback((item: string, choice: Answer, resolution?: number) =>
+    observe(request<Feedback>({ action: 'answer', item, choice, resolution }), state => state.progress.completed), [observe]);
   const hint = React.useCallback((item: string) => request<Hint>({ action: 'hint', item }), []);
-  async function begin(node: Node) {
-    if (busy || !embedded || !node.playable) return;
-    if (node.presentation === 'detective-v2' && node.stage) {
-      setBusy(true); setError('');
-      try {
-        const command = node.stage === 'secret' ? 'resume' : 'start';
-        setDetective(await request<DetectiveState>({ action: 'detective-v2', stage: node.stage, command }));
-        setCue({ name: 'challenge' });
-      } catch (issue) { setError((issue as Error).message); }
-      finally { setBusy(false); }
-      return;
-    }
-    if (node.presentation === 'prompt-lab-v2' && node.stage) {
-      setBusy(true); setError('');
-      try {
-        setPromptLab(await request<PromptLabState>({ action: 'prompt-lab-v2', stage: node.stage, command: 'start' }));
-        setCue({ name: 'challenge' });
-      } catch (issue) { setError((issue as Error).message); }
-      finally { setBusy(false); }
-      return;
-    }
-    if (node.presentation === 'discovery-v1') {
-      await openDiscovery(node.id, false);
-      return;
-    }
+  async function begin(node: Node, index = world) {
+    if (busy || !embedded || !node.playable || index === null) return;
     setBusy(true);
     setError('');
     try {
-      if (node.presentation === 'language-v1') {
-        if (node.id === 'll-transfer' && !journey) {
-          setJourney(await request<JourneyState>({ action: 'language-student', stage: 'journey', command: 'resume' }));
+      switch (node.presentation) {
+        case 'detective-v2': {
+          const saved = await request<DetectiveState>({ action: 'detective-v2', stage: node.stage!, command: node.stage === 'secret' ? 'resume' : 'start' });
+          setDetective(saved);
+          break;
         }
-        setLanguage(await request<LanguageState | LibraryState | ContextState | ReplyState | FinalState>({ action: 'language-student', stage: node.id, command: 'start' }));
-      } else {
-        setProgress(await request<Progress>({ action: 'start', lesson: node.id }));
+        case 'prompt-lab-v2': {
+          const saved = await request<PromptLabState>({ action: 'prompt-lab-v2', stage: node.stage!, command: 'start' });
+          setPromptLab(saved);
+          break;
+        }
+        case 'discovery-v1': {
+          const saved = await request<DiscoveryState>({ action: 'discovery-student', stage: node.id, command: 'start' });
+          setDiscovery({ stage: node.id, state: saved, preview: false });
+          break;
+        }
+        case 'language-v1': {
+          if (node.id === 'll-transfer' && !journey) {
+            setJourney(await request<JourneyState>({ action: 'language-student', stage: 'journey', command: 'resume' }));
+          }
+          setLanguage(await request<LanguageState | LibraryState | ContextState | ReplyState | FinalState>({
+            action: 'language-student', stage: node.id, command: 'start',
+          }));
+          break;
+        }
+        default:
+          setProgress(await request<Progress>({ action: 'start', lesson: node.id }));
       }
+      openedLesson.current = { ...node };
+      setReadyToContinue(false);
+      setFinish(undefined);
+      setWorld(index);
       setCue({ name: 'challenge' });
     } catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
@@ -274,8 +302,55 @@ function App({ data }: { data: Initial }) {
     if (busy) return;
     setBusy(true);
     setError('');
-    try { setProgress(await request<Progress>({ action: 'checkpoint', scene: id })); }
+    try { setProgress(await watch<Progress>({ action: 'checkpoint', scene: id })); }
     catch (error) { setError((error as Error).message); }
+    finally { setBusy(false); }
+  }
+  async function continueJourney() {
+    const node = openedLesson.current;
+    if (!readyToContinue || !node || !active || busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      const snapshot = await refreshJourney();
+      const updated = snapshot.worlds.find(entry => entry.id === active.id);
+      const index = updated?.lessons.findIndex(lesson => lesson.id === node.id) ?? -1;
+      if (!updated || index < 0 || updated.lessons[index].state !== 'completed') {
+        throw new Error('ما تأكدنا من إكمال الدرس. حاول مرة ثانية.');
+      }
+      await request({ action: 'close' });
+      clearLesson();
+      const worldProgress = snapshot.achievements?.worlds.find(entry => entry.id === active.id);
+      const newlyEarned = snapshot.achievements?.collectibles.filter(item =>
+        item.earned && (item.world === active.id || item.world === null) &&
+        !rewardOverview?.collectibles.some(previous => previous.earned && previous.id === item.id),
+      );
+      setFinish({
+        title: node.title, number: index + 1,
+        worldComplete: worldProgress ? worldProgress.completed === worldProgress.total : worldCompleted(updated),
+        worldTitle: updated.title, collectibles: newlyEarned,
+        reward: data.wardrobe ? updated.lessons[index].reward : undefined,
+        next: followingLesson(updated, index)?.id,
+      });
+      setCue({ name: 'celebrate' });
+    } catch (issue) { setError((issue as Error).message); }
+    finally { setBusy(false); }
+  }
+  function wearReward(reward: ChapterReward) {
+    void request({ action: 'wardrobe', reward: reward.id }).catch(issue => setError(issue.message));
+  }
+  async function openAchievements() {
+    if (busy || !rewardOverview) return;
+    setBusy(true);
+    setError('');
+    try {
+      if (world === null) journeyScroll.current = window.scrollY;
+      await refreshJourney();
+      clearLesson();
+      setWorld(null);
+      setCue({ name: 'rest' });
+      setAchievementsVisible(true);
+    } catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   }
   const state = (node: Node) => stateLabels[node.state] ?? node.state;
@@ -285,6 +360,11 @@ function App({ data }: { data: Initial }) {
     return saved;
   }
   async function goToDetective() {
+    if (!developerRoadmap) {
+      if (readyToContinue) await continueJourney();
+      else close();
+      return;
+    }
     setBusy(true); setError('');
     try {
       const next = await request<World[]>({ action: 'worlds' });
@@ -307,53 +387,64 @@ function App({ data }: { data: Initial }) {
   }
   const journeyEntryVisible = active?.id === 'language_lab' && !!journey &&
     (journey.showPicker || !!journey.selected);
-  const playing = Boolean(progress || language || discovery || detective || promptLab);
-  return <main data-world={world ?? 0} data-view={playing ? 'lesson' : 'map'} className={data.reduced ? 'reduce' : ''}>
+  const playing = Boolean(progress || language || discovery || detective || promptLab || finish);
+  return <main data-world={world ?? 0} data-view={achievementsVisible ? 'achievements' : playing ? 'lesson' : 'map'} className={data.reduced ? 'reduce' : ''}>
     {!progress && <div className="atmosphere" aria-hidden="true"><i /><i /><i /></div>}
     <header className="bar">
-      <img src={wordmark} alt="لَبِنة LABNA" />
+      <span className="bar-wordmark"><img src={wordmark} alt="لَبِنة LABINA" /></span>
       <div className="bar-actions">
-        {data.fullJourneyPreview && <button type="button" className="preview-reset" onClick={() => void resetPreview()} disabled={busy}>إعادة بدء الرحلة</button>}
-        {(active || embedded) && !practicing && !detective && !promptLab && !discovery && <button type="button" className="back" onClick={back}>رجوع</button>}
+        {!active && !playing && !achievementsVisible && data.wardrobe &&
+          <button type="button" className="back" onClick={() => void request({ action: 'wardrobe' }).catch(error => setError(error.message))}>خزانتي</button>}
+        {!active && !playing && !achievementsVisible && rewardOverview &&
+          <button type="button" className="back" disabled={busy} onClick={() => void openAchievements()}>إنجازاتي</button>}
+        {(achievementsVisible || active || playing || (embedded && !data.wardrobe)) &&
+          <button type="button" className="back" disabled={busy} onClick={back}>
+            {achievementsVisible ? 'رجوع للخريطة' : active || playing ? 'رجوع للعالم' : 'رجوع'}
+          </button>}
       </div>
     </header>
-    <div className={progress ? 'experience lesson' : 'experience'}>
-      {!practicing && !language && !detective && !promptLab && !discovery && <div className="intro">
-        <h1 ref={heading} tabIndex={-1}>{progress ? progress.lesson.title : active?.title ?? 'رحلة لَبِنة'}</h1>
+    <div className={playing && !finish ? 'experience lesson-experience' : 'experience'}>
+      {!playing && !achievementsVisible && <div className="intro">
+        <h1 ref={heading} tabIndex={-1}>{active?.title ?? 'رحلة لَبِنة'}</h1>
         {!active && <p>اختر عالمًا لاستكشاف تحدياته</p>}
       </div>}
       {error && <p className="notice" role="alert">{error}</p>}
-      {!progress && !active && <ol className="trail" aria-label="عوالم لَبِنة">
+      {achievementsVisible && rewardOverview && <AchievementsPage summary={rewardOverview} avatar={<Companion data={data} cue={cue} />} />}
+      {!progress && !active && !achievementsVisible && <ol className="trail" aria-label="عوالم لَبِنة">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M79 88 C76 75 24 86 26 70 S78 63 73 51 S14 50 25 35 S68 32 62 14" vectorEffect="non-scaling-stroke" /></svg>
         {worlds.map((entry, i) => {
-          const complete = entry.lessons.filter(n => n.state === 'completed').length;
+          const tally = rewardOverview?.worlds.find(item => item.id === entry.id);
+          const complete = tally?.completed ?? entry.lessons.filter(n => n.state === 'completed').length;
           const current = entry.lessons.find(n => n.state === 'current') ?? entry.lessons.find(n => n.state === 'available');
-          const status = current ? stateLabels[current.state] : complete === entry.lessons.length ? 'مكتمل' : entry.lessons.some(n => n.state === 'unfinished') ? 'قيد الإعداد' : 'مغلق';
-          return <li key={entry.id} data-island={i} data-state={current?.state ?? (complete === entry.lessons.length ? 'completed' : 'unfinished')}><button className="world-button" type="button" ref={entry.id === currentWorldId ? currentWorld : undefined} onClick={() => {
+          const completeWorld = tally ? tally.completed === tally.total : worldCompleted(entry);
+          const status = current ? stateLabels[current.state] : completeWorld ? '✓ مكتمل' : entry.lessons.some(n => n.state === 'unfinished') ? 'قيد الإعداد' : 'مغلق';
+          const resume = resumeLesson(entry);
+          return <li key={entry.id} data-island={i} data-state={current?.state ?? (completeWorld ? 'completed' : 'unfinished')}><button className="world-button" type="button"
+            disabled={busy || (!roadmapMode(entry) && !resume)} ref={entry.id === currentWorldId ? currentWorld : undefined} onClick={() => {
             journeyScroll.current = window.scrollY;
             setError('');
-            setWorld(i);
-            setCue({ name: 'world' });
+            if (roadmapMode(entry)) { setWorld(i); setCue({ name: 'world' }); }
+            else if (resume) void begin(resume, i);
           }}>
             <span className="diorama"><img src={art[entry.id]} alt="" draggable={false} />
               <span className="world-effect" aria-hidden="true">
                 {i === 2 ? <><b>أ</b><b>ب</b><b>ت</b></> : <><i /><i /><i /></>}
               </span>
             </span>
-            <span className="world-label"><strong>{entry.title}</strong><small>{status} · {complete}/{entry.lessons.length}</small></span>
+            <span className="world-label"><strong>{entry.title}</strong><small>{status} · {complete}/{tally?.total ?? entry.lessons.length}</small></span>
           </button></li>;
         })}
       </ol>}
       {discovery && <DiscoveryPreview key={discovery.stage} stage={discovery.stage} initial={discovery.state}
         avatar={<Companion data={data} cue={cue} />}
-        send={(command, value, interests) => request({ action: discovery.preview ? 'discovery' : 'discovery-student', stage: discovery.stage, command, value, interests })}
-        close={closeDiscovery} cue={activityCue} />}
+        send={(command, value, interests) => watch({ action: discovery.preview ? 'discovery' : 'discovery-student', stage: discovery.stage, command, value, interests })}
+        cue={activityCue} />}
       {detective && <DetectiveV2 key={detective.experience === 'detective-v2' ? `${detective.stage}-${detective.lessonId}` : 'detective-secret'} initial={detective} avatar={<Companion data={data} cue={cue} />}
-        send={(stage, command, value) => request<DetectiveState>({ action: 'detective-v2', stage, command, value })} close={close} cue={activityCue} />}
+        send={(stage, command, value) => watch<DetectiveState>({ action: 'detective-v2', stage, command, value })} cue={activityCue} />}
       {promptLab && <PromptLabV2 key={`${promptLab.stage}-${promptLab.lessonId}`} initial={promptLab} avatar={<Companion data={data} cue={cue} />}
-        send={(stage: string, command: PromptLabCommand, payload: PromptLabData = {}) => request<PromptLabState>({ action: 'prompt-lab-v2', stage, command, ...payload })}
-        close={close} cue={activityCue} />}
-      {!language && !discovery && !detective && !promptLab && !progress && active && <section className="map" aria-label="مسار التحديات">
+        send={(stage: string, command: PromptLabCommand, payload: PromptLabData = {}) => watch<PromptLabState>({ action: 'prompt-lab-v2', stage, command, ...payload })}
+        cue={activityCue} />}
+      {showRoadmap && !playing && active && <section className="map" aria-label="مسار التحديات">
         {world === 0 && webgl && visible && <button type="button" className="beacon" aria-label="حرّك مجسّم الاكتشاف"
           onClick={() => { setTurns(value => value + 1); setCue({ name: 'world' }); }}>
           <Canvas aria-hidden="true" dpr={[1, 1.4]} frameloop="demand" camera={{ position: [0, 0, 3.5] }}>
@@ -377,39 +468,57 @@ function App({ data }: { data: Initial }) {
           {discoveryStages.map(stage => <button key={stage} className="secondary" disabled={busy}
             onClick={() => void openDiscovery(stage)}>{active.lessons.find(lesson => lesson.id === stage)?.title ?? stage}</button>)}
         </section>}
-        {busy && <p role="status">جارٍ فتح التحدي…</p>}
+        {busy && <p role="status">جارٍ فتح الدرس…</p>}
       </section>}
       {language && 'scenes' in language && <LanguageLesson initial={language} avatar={<Companion data={data} cue={cue} />}
-        send={(command, value) => request({ action: 'language-student', stage: 'll-01', command, value })} close={close} />}
+        send={(command, value) => watch({ action: 'language-student', stage: 'll-01', command, value })} />}
       {language && 'steps' in language && !('kind' in language) && !('experience' in language) && <LanguageLibrary initial={language} avatar={<Companion data={data} cue={cue} />}
-        send={(command, value) => request({ action: 'language-student', stage: 'patterns', command, value })} close={close} />}
+        send={(command, value) => watch({ action: 'language-student', stage: 'patterns', command, value })} />}
       {language && 'kind' in language && <LanguageContext initial={language} avatar={<Companion data={data} cue={cue} />}
-        send={(command, value) => request({ action: 'language-student', stage: 'context', command, value })} close={close} />}
+        send={(command, value) => watch({ action: 'language-student', stage: 'context', command, value })} />}
       {language && 'experience' in language && language.experience === 'll04-reply' && <LanguageReply initial={language} avatar={<Companion data={data} cue={cue} />}
-        send={(command, value) => request<ReplyState>({ action: 'language-student', stage: 'prediction', command, value })}
-        close={close} cue={activityCue} />}
+        send={(command, value) => watch<ReplyState>({ action: 'language-student', stage: 'prediction', command, value })}
+        cue={activityCue} />}
       {language && 'experience' in language && language.experience === 'll05-final' && journey && <LanguageFinal initial={language} journey={journey}
         avatar={<Companion data={data} cue={cue} />}
-        send={(command, value) => request<FinalState>({ action: 'language-student', stage: 'll-transfer', command, value })}
-        selectStarter={selectJourneyQuestion} close={close} toDetective={() => void goToDetective()} cue={activityCue} />}
+        send={(command, value) => watch<FinalState>({ action: 'language-student', stage: 'll-transfer', command, value })}
+        selectStarter={selectJourneyQuestion} toDetective={() => void goToDetective()} cue={activityCue} />}
       {progress?.vision && <VisionLesson initial={progress} avatar={<Companion data={data} cue={cue} />}
-        submit={(item, choice, resolution) => request<Feedback>({ action: 'answer', item, choice, resolution })}
-        hint={hint} checkpoint={id => request<Progress>({ action: 'checkpoint', scene: id })} close={close} />}
-      {progress && !progress.vision && scene && !practicing && <section className="question story">
-        <p>{progress.lesson.objective}</p>
+        submit={answer}
+        hint={hint} checkpoint={id => watch<Progress>({ action: 'checkpoint', scene: id })}
+        onFinish={() => { if (readyToContinue) void continueJourney(); else back(); }} />}
+      {progress?.lesson.lab && <VisionStation key={progress.lesson.activity} initial={progress}
+        avatar={<Companion data={data} cue={cue} />} send={request} submit={answer}
+        checkpoint={(id, proof) => watch<Progress>({ action: 'checkpoint', scene: id, ...proof })}
+        previewNext={nextVisionPreview && !busy ? () => void begin(nextVisionPreview) : undefined}
+        finish={() => { if (readyToContinue) void continueJourney(); else back(); }} />}
+      {genericLesson && <LessonProgress current={sceneIndex + 1} total={genericLesson.lesson.scenes.length} />}
+      {genericLesson && scene && !practicing && <section className="question story">
         <CompanionMessage scene={scene.id} message={[scene.dialogue, scene.prompt].filter(Boolean).join(' ')} avatar={<Companion data={data} cue={cue} />} />
-        {nextScene && <button disabled={busy} className="primary" onClick={() => void checkpoint(nextScene.id)}>ابدأ التحدي</button>}
+        <h1 ref={heading} className="lesson-title" tabIndex={-1}>{genericLesson.lesson.title}</h1>
+        <p>{genericLesson.lesson.objective}</p>
+        {nextScene && (sceneIndex === 0
+          ? <LessonIntro started={false} disabled={busy} start={() => void checkpoint(nextScene.id)} />
+          : <LessonContinue disabled={busy} onClick={() => void checkpoint(nextScene.id)} />)}
       </section>}
-      {progress && !progress.vision && practicing && <>
-        <CompanionMessage scene={scene?.id ?? progress.lesson.activity}
-          message={[scene?.dialogue, scene?.prompt].filter(Boolean).join(' ') || progress.lesson.objective}
+      {genericLesson && practicing && <>
+        <CompanionMessage scene={scene?.id ?? genericLesson.lesson.activity}
+          message={[scene?.dialogue, scene?.prompt].filter(Boolean).join(' ') || genericLesson.lesson.objective}
           avatar={<Companion data={data} cue={cue} />} />
-        <ActivityHost key={progress.lesson.activity} initial={progress}
+        <ActivityHost key={genericLesson.lesson.activity} initial={genericLesson}
           submit={answer} reveal={hint} close={close} cue={activityCue} />
       </>}
-      {progress && !progress.vision && practicing && nextScene && <button className="secondary" onClick={() => void checkpoint(nextScene.id)}>التالي</button>}
+      {genericLesson && practicing && nextScene && <button className="secondary" onClick={() => void checkpoint(nextScene.id)}>التالي</button>}
+      {readyToContinue && (genericLesson || !progress && !(language && 'experience' in language && language.experience === 'll05-final')) && <div className="journey-continue">
+        <button className="primary" disabled={busy} onClick={() => void continueJourney()}>كمّل!</button>
+      </div>}
+      {finish && <JourneyFinish result={finish} busy={busy} avatar={<Companion data={data} cue={cue} />}
+        onNext={() => { const next = active?.lessons.find(node => node.id === finish.next); if (next) void begin(next); }}
+        onWear={wearReward} onMap={back} onAchievements={() => void openAchievements()} />}
     </div>
-    {!language && !discovery && !detective && !promptLab && !progress && !journeyEntryVisible && <Companion data={data} cue={cue} />}
+    {!playing && !achievementsVisible && !journeyEntryVisible && <Companion data={data} cue={cue} />}
+    {embedded && data.tutorPreview && !playing && !achievementsVisible && <AskLabna key={active?.id ?? 'hub'} disabled={busy}
+      ask={question => request<TutorReply>({ action: 'tutor-question', question, world: active?.id })} />}
   </main>;
 }
 

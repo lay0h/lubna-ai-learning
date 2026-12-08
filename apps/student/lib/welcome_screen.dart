@@ -1,17 +1,8 @@
-import 'dart:async';
-
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'entry_theme.dart';
-
-typedef WelcomeAvatar = Widget Function(
-  String scene,
-  ValueChanged<bool> onStatus,
-  Rect region,
-);
-
-enum _WelcomePhase { closeUp, entrance, roles }
+import 'labna_brand.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({
@@ -23,263 +14,200 @@ class WelcomeScreen extends StatefulWidget {
     required this.onTeacher,
     required this.onRetry,
     required this.onToggleTheme,
-    required this.playIntroduction,
-    required this.initialRoleScene,
-    required this.fullCanvas,
-    this.studentSelected = false,
-    this.teacherSelected = false,
+    required this.startAtRoleSelection,
+    required this.leaving,
     this.message,
   });
 
   final EntryTheme palette;
-  final WelcomeAvatar avatar;
+  final Widget Function(String scene) avatar;
   final ScrollController scrollController;
-  final VoidCallback? onStudent;
-  final VoidCallback? onTeacher;
-  final VoidCallback onRetry;
-  final VoidCallback onToggleTheme;
-  final bool playIntroduction;
-  final String initialRoleScene;
-  final bool fullCanvas;
+  final VoidCallback? onStudent, onTeacher;
+  final VoidCallback onRetry, onToggleTheme;
+  final bool startAtRoleSelection, leaving;
   final String? message;
-  final bool studentSelected;
-  final bool teacherSelected;
 
   @override
   State<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
-  _WelcomePhase? phase;
-  Timer? timer;
-  bool started = false;
+  late bool choosingRole = widget.startAtRoleSelection;
+  late bool peek = !widget.startAtRoleSelection;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!widget.playIntroduction || MediaQuery.disableAnimationsOf(context)) {
-      timer?.cancel();
-      phase = _WelcomePhase.roles;
-    } else if (phase == null) {
-      phase = _WelcomePhase.closeUp;
-      // Keep the entry usable on devices where WebGL cannot initialize.
-      timer = Timer(const Duration(seconds: 4), _start);
-    }
-  }
-
-  void _start() {
-    if (phase != _WelcomePhase.closeUp || started) return;
-    started = true;
-    timer?.cancel();
-    timer = Timer(EntryTheme.intro, () {
-      setState(() => phase = _WelcomePhase.entrance);
-      timer = Timer(EntryTheme.entrance, _showRoles);
+  void showRoles(bool show) {
+    if (widget.leaving) return;
+    if (widget.scrollController.hasClients) widget.scrollController.jumpTo(0);
+    setState(() {
+      choosingRole = show;
+      peek = false;
     });
-  }
-
-  void _showRoles() {
-    timer?.cancel();
-    if (phase != _WelcomePhase.roles) {
-      setState(() => phase = _WelcomePhase.roles);
-    }
-  }
-
-  @override
-  void dispose() {
-    timer?.cancel();
-    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = widget.palette;
-    final closeUp = phase == _WelcomePhase.closeUp;
-    final roles = phase == _WelcomePhase.roles;
-    final leaving = widget.studentSelected || widget.teacherSelected;
-    final scene = switch (phase) {
-      _WelcomePhase.closeUp => 'intro',
-      _WelcomePhase.entrance => 'entrance',
-      _ => leaving ? 'exit' : widget.initialRoleScene,
-    };
     final reduce = MediaQuery.disableAnimationsOf(context);
-    return Theme(
-      data: palette.data,
-      child: LayoutBuilder(
-        builder: (context, bounds) {
-          final wide =
-              bounds.maxWidth >= 760 && bounds.maxWidth > bounds.maxHeight;
-          final inset = bounds.maxWidth >= 760 ? 44.0 : 22.0;
-          final gutter = MediaQuery.paddingOf(context);
-          final heroHeight = wide
-              ? bounds.maxHeight
-              : (bounds.maxHeight * .51).clamp(174.0, 560.0);
-          final heroWidth = wide ? bounds.maxWidth * .51 : bounds.maxWidth;
-          final hero = closeUp
-              ? Offset.zero & bounds.biggest
-              : Rect.fromLTWH(
-                  bounds.maxWidth - heroWidth,
-                  0,
-                  heroWidth,
-                  heroHeight,
-                );
-          final canvas = widget.fullCanvas
-              ? Offset.zero & bounds.biggest
-              : hero;
-          final region = Rect.fromLTWH(
-            (hero.left - canvas.left) / canvas.width,
-            0,
-            hero.width / canvas.width,
-            hero.height / canvas.height,
-          );
-          final showLeftControls = !closeUp || reduce;
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              EntryBackdrop(palette: palette, closeUp: closeUp),
-              SingleChildScrollView(
-                controller: widget.scrollController,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: bounds.maxHeight),
-                  child: Stack(
-                    clipBehavior: Clip.hardEdge,
-                    children: [
-                      if (roles)
-                        SizedBox(
-                          width: bounds.maxWidth,
-                          child: Padding(
-                            padding: EdgeInsets.fromLTRB(
-                              inset,
-                              wide
-                                  ? (bounds.maxHeight * .30).clamp(78.0, 236.0)
-                                  : heroHeight + 2,
-                              wide ? heroWidth + 12 : inset,
-                              gutter.bottom + 22,
-                            ),
-                            child: Align(
-                              alignment: wide
-                                  ? Alignment.centerLeft
-                                  : Alignment.topCenter,
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 510,
-                                ),
-                                child: _RoleSelection(widget: widget),
+    final scene = widget.leaving
+        ? 'exit'
+        : peek && !reduce
+        ? 'welcome-peek'
+        : 'steady';
+
+    return PopScope(
+      canPop: !choosingRole,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped && choosingRole) showRoles(false);
+      },
+      child: Theme(
+        data: palette.data,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            EntryBackdrop(
+              palette: palette,
+              sunHeight: MediaQuery.orientationOf(context) == Orientation.landscape
+                  ? .25
+                  : .16,
+            ),
+            SafeArea(
+              child: LayoutBuilder(
+                builder: (context, viewport) {
+                  final wide =
+                      viewport.maxWidth >= 760 &&
+                      viewport.maxWidth > viewport.maxHeight;
+                  final inset = wide ? 44.0 : 20.0;
+                  final compact = viewport.maxHeight < 540;
+                  final headerHeight = wide ? 104.0 : 78.0;
+                  final avatarHeight = wide
+                      ? (viewport.maxHeight * .68).clamp(220.0, 540.0)
+                      : (viewport.maxHeight * .44).clamp(174.0, 400.0);
+
+                  final mascot = SizedBox(
+                    key: const ValueKey('welcome-mascot'),
+                    height: avatarHeight,
+                    width: wide ? double.infinity : avatarHeight * 1.28,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        IgnorePointer(child: widget.avatar(scene)),
+                        if (!widget.leaving)
+                          PositionedDirectional(
+                            top: wide ? 8 : 2,
+                            start: wide ? 0 : 4,
+                            child: EntrySpeech(
+                              palette: palette,
+                              child: Text(
+                                'أهلًا! أنا لَبِنة',
+                                style: palette.heading(wide ? 24 : 18),
                               ),
                             ),
                           ),
-                        )
-                      else
-                        SizedBox(
-                          width: bounds.maxWidth,
-                          height: bounds.maxHeight,
-                        ),
-                      Positioned.fromRect(
-                        rect: canvas,
-                        child: IgnorePointer(
-                          child: widget.avatar(scene, (_) => _start(), region),
-                        ),
-                      ),
-                      if (roles && widget.fullCanvas && !leaving)
-                        PositionedDirectional(
-                          top: gutter.top + 80,
-                          start: inset,
-                          child: EntrySpeech(
-                            palette: palette,
-                            child: Text(
-                              'أهلًا! أنا لَبِنة',
-                              style: palette.heading(22),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              if (closeUp)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: (bounds.maxHeight * .32).clamp(125.0, 340.0),
-                  child: IgnorePointer(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: const [0, .76],
-                          colors: [
-                            palette.background.withValues(alpha: 0),
-                            palette.background.withValues(alpha: .93),
-                          ],
-                        ),
-                      ),
+                      ],
                     ),
-                  ),
-                ),
-              if (closeUp)
-                Positioned(
-                  left: 20,
-                  right: 20,
-                  bottom:
-                      gutter.bottom +
-                      (bounds.maxHeight * .09).clamp(22.0, 112.0),
-                  child: IgnorePointer(
+                  );
+                  final actions = ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 570),
+                    child: _WelcomeActions(
+                      widget: widget,
+                      choosingRole: choosingRole,
+                      onStart: () => showRoles(true),
+                      wide: wide,
+                      compact: compact,
+                    ),
+                  );
+                  return SingleChildScrollView(
+                    controller: widget.scrollController,
                     child: Center(
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: 1),
-                        duration: const Duration(milliseconds: 620),
-                        curve: EntryTheme.ease,
-                        builder: (context, value, child) => Opacity(
-                          opacity: value,
-                          child: Transform.translate(
-                            offset: Offset(0, 12 * (1 - value)),
-                            child: child,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1440),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: inset),
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: headerHeight,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    LabnaWordmark(width: wide ? 132 : 101),
+                                    choosingRole
+                                        ? EntryRoundControl(
+                                            palette: palette,
+                                            icon: Icons.arrow_back_rounded,
+                                            tooltip: 'رجوع',
+                                            onPressed: () => showRoles(false),
+                                          )
+                                        : EntryRoundControl(
+                                            palette: palette,
+                                            icon: palette.dark
+                                                ? Icons.light_mode_outlined
+                                                : Icons.dark_mode_outlined,
+                                            tooltip: palette.dark
+                                                ? 'الوضع الفاتح'
+                                                : 'الوضع الداكن',
+                                            onPressed: widget.onToggleTheme,
+                                          ),
+                                  ],
+                                ),
+                              ),
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight:
+                                      (viewport.maxHeight - headerHeight - 20)
+                                          .clamp(0.0, double.infinity),
+                                ),
+                                child: Center(
+                                  child: wide
+                                      ? Row(
+                                          children: [
+                                            Expanded(child: mascot),
+                                            const SizedBox(width: 32),
+                                            Expanded(
+                                              child: Center(child: actions),
+                                            ),
+                                          ],
+                                        )
+                                      : Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            mascot,
+                                            const SizedBox(height: 8),
+                                            actions,
+                                          ],
+                                        ),
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                            ],
                           ),
                         ),
-                        child: EntryWordmark(palette: palette, large: true),
                       ),
                     ),
-                  ),
-                ),
-              if (showLeftControls)
-                PositionedDirectional(
-                  top: gutter.top + 9,
-                  start: inset,
-                  end: inset,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      EntryWordmark(palette: palette),
-                      const Spacer(),
-                      if (!roles)
-                        TextButton(
-                          onPressed: _showRoles,
-                          child: const Text('تخطّي المقدمة'),
-                        ),
-                      EntryRoundControl(
-                        palette: palette,
-                        icon: palette.dark
-                            ? Icons.light_mode_outlined
-                            : Icons.dark_mode_outlined,
-                        tooltip: palette.dark ? 'الوضع الفاتح' : 'الوضع الداكن',
-                        onPressed: widget.onToggleTheme,
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          );
-        },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _RoleSelection extends StatelessWidget {
-  const _RoleSelection({required this.widget});
+class _WelcomeActions extends StatelessWidget {
+  const _WelcomeActions({
+    required this.widget,
+    required this.choosingRole,
+    required this.onStart,
+    required this.wide,
+    required this.compact,
+  });
 
   final WelcomeScreen widget;
+  final bool choosingRole, wide, compact;
+  final VoidCallback onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -291,19 +219,17 @@ class _RoleSelection extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            'تعال نكتشف الذكاء الاصطناعي سوا!',
+            choosingRole
+                ? 'اختر كيف تبدأ رحلتك؟'
+                : 'تعال نكتشف الذكاء الاصطناعي سوا!',
             textAlign: TextAlign.center,
-            style: palette.heading(34),
-          ),
-        ),
-        const SizedBox(height: 19),
-        Text(
-          'اختر كيف تبدأ رحلتك؟',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: palette.ink,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
+            style: palette.heading(
+              wide
+                  ? 42
+                  : compact
+                  ? 27
+                  : 33,
+            ),
           ),
         ),
         if (widget.message case final error?) ...[
@@ -321,47 +247,77 @@ class _RoleSelection extends StatelessWidget {
             child: const Text('إعادة المحاولة'),
           ),
         ],
-        const SizedBox(height: 8),
-        EntryRaisedButton(
-          onPressed: widget.onStudent,
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 10,
+        SizedBox(height: wide ? 40 : 22),
+        if (choosingRole)
+          EntryChoiceGrid(
             children: [
-              const Icon(Icons.rocket_launch_rounded),
-              const Text(
-                'يلّا نبدأ!',
-                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
+              _RoleButton(
+                label: 'أنا طالب',
+                icon: Icons.school_outlined,
+                color: EntryTheme.orange,
+                depth: EntryTheme.orangeDepth,
+                onPressed: widget.onStudent,
+                wide: wide,
               ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: .55),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 9, vertical: 1),
-                  child: Text(
-                    'أنا طالب',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                  ),
-                ),
+              _RoleButton(
+                label: 'أنا معلم',
+                icon: Icons.trending_up_rounded,
+                color: EntryTheme.mint,
+                depth: const Color(0xff168a7c),
+                onPressed: widget.onTeacher,
+                wide: wide,
               ),
             ],
+          )
+        else
+          EntryRaisedButton(
+            onPressed: onStart,
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: wide ? 11 : 5),
+              child: Text(
+                'يلّا نبدأ!',
+                style: palette
+                    .heading(wide ? 30 : 25)
+                    .copyWith(color: EntryTheme.navy),
+              ),
+            ),
           ),
-        ),
-        TextButton(
-          onPressed: widget.onTeacher,
-          style: TextButton.styleFrom(
-            foregroundColor: palette.ink,
-            minimumSize: const Size(0, 48),
-          ),
-          child: const Text(
-            'أنا معلم',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-          ),
-        ),
       ],
     );
   }
+}
+
+class _RoleButton extends StatelessWidget {
+  const _RoleButton({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.depth,
+    required this.onPressed,
+    required this.wide,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color color, depth;
+  final VoidCallback? onPressed;
+  final bool wide;
+
+  @override
+  Widget build(BuildContext context) => EntryRaisedButton(
+    onPressed: onPressed,
+    color: color,
+    depth: depth,
+    child: Padding(
+      padding: EdgeInsets.symmetric(vertical: wide ? 17 : 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: wide ? 38 : 28),
+          const SizedBox(height: 7),
+          Text(label, style: const EntryTheme(false).heading(wide ? 28 : 21)),
+        ],
+      ),
+    ),
+  );
 }

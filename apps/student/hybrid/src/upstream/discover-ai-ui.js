@@ -44,7 +44,7 @@ function guide(lines) {
   ]);
 }
 
-export function mountDiscoverAI(root, { content, onResult, storage = localStore(), onAttempt, onExit, initialItems = {}, getOutcome, onHint } = {}) {
+export function mountDiscoverAI(root, { content, onResult, storage = localStore(), onAttempt, onExit, showExit = true, initialItems = {}, onHint } = {}) {
   if (!content) throw new Error('mountDiscoverAI needs content');
   root.classList.add('discover-ai');
   root.setAttribute('dir', 'rtl');
@@ -152,7 +152,7 @@ export function mountDiscoverAI(root, { content, onResult, storage = localStore(
       }) : null;
 
       return el('article', { class: 'question' }, [
-        el('h3', { id: promptId }, [el('span', { class: 'qnum', text: String(k + 1) }), ' ', item.prompt]),
+        el('h3', { id: promptId }, onAttempt ? item.prompt : [el('span', { class: 'qnum', text: String(k + 1) }), ' ', item.prompt]),
         el('div', { class: 'answers', role: 'group', 'aria-labelledby': promptId }, buttons),
         fb,
         hint,
@@ -162,10 +162,14 @@ export function mountDiscoverAI(root, { content, onResult, storage = localStore(
 
     finish.addEventListener('click', () => {
       const result = onAttempt ? null : buildActivityResult(content, activity, progress);
-      const { score, maxScore, meetsMastery } = onAttempt ? getOutcome() : result.outcome;
-      summary.textContent = meetsMastery
-        ? `أحسنت! أجبت ${score} من ${maxScore} إجابات صحيحة.`
-        : `أجبت ${score} من ${maxScore}. ارجع إلى الأسئلة التي عليها ↻ وجرّب مرة أخرى.`;
+      if (result) {
+        const { score, maxScore, meetsMastery } = result.outcome;
+        summary.textContent = meetsMastery
+          ? `أحسنت! أجبت ${score} من ${maxScore} إجابات صحيحة.`
+          : `أجبت ${score} من ${maxScore}. ارجع إلى الأسئلة التي عليها ↻ وجرّب مرة أخرى.`;
+      } else {
+        summary.textContent = 'الحين عرفت إن المهم تعرف كيف يشتغل الجهاز قبل تحكم إذا يستخدم الذكاء الاصطناعي.';
+      }
       if (result) progress.reported[activity.activityId] = result.eventId;
       save();
       if (result) {
@@ -177,7 +181,9 @@ export function mountDiscoverAI(root, { content, onResult, storage = localStore(
 
     const nextIndex = index + 1 < content.activities.length ? index + 1 : null;
     setView(
-      el('nav', { class: 'crumbs' }, [el('button', { type: 'button', class: 'link', text: 'رجوع إلى المسار', onclick: onExit ?? renderHome })]),
+      showExit ? el('nav', { class: 'crumbs' }, [
+        el('button', { type: 'button', class: 'link', text: 'رجوع إلى المسار', onclick: onExit ?? renderHome }),
+      ]) : null,
       el('h1', { tabindex: '-1', text: activity.title }),
       el('p', { class: 'muted small', text: content.examplesNote }),
       el('p', { class: 'instructions', text: activity.instructions }),
@@ -187,7 +193,7 @@ export function mountDiscoverAI(root, { content, onResult, storage = localStore(
           finish,
           nextIndex != null
             ? el('button', { type: 'button', class: 'secondary', text: `النشاط التالي: ${content.activities[nextIndex].title}`, onclick: () => renderActivity(nextIndex) })
-            : el('button', { type: 'button', class: 'secondary', text: 'العودة إلى المسار', onclick: onExit ?? renderHome }),
+            : showExit ? el('button', { type: 'button', class: 'secondary', text: 'العودة إلى المسار', onclick: onExit ?? renderHome }) : null,
         ]),
         summary,
       ]),

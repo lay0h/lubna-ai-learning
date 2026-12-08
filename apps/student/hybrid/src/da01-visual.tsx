@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LessonChoices } from './lesson-flow';
 
 const imageRoot = '../../../../curriculum/drafts/da-01/short-visual/';
 const images = import.meta.glob<string>('../../../../curriculum/drafts/da-01/short-visual/images/**/*.png', {
@@ -27,15 +28,9 @@ export function VisualDA01({ step, busy, send }: {
   const result = changed || retrying ? undefined : step.practiceResult;
   const next = () => void send('next');
   const headings: Record<string, string> = {
-    'visual-intro': 'هلا من لَبِنة', 'visual-discover': 'اكتشف',
-    'visual-practice': 'نجرب مع بعض', 'visual-assessment': 'التحدي',
+    'visual-discover': 'اكتشف', 'visual-practice': 'نجرب مع بعض', 'visual-assessment': 'أسئلة الفهم',
   };
   return <section className="da01-visual" data-section={step.phase} aria-label={headings[step.phase]}>
-    {step.phase !== 'visual-intro' && <h3>{headings[step.phase]}</h3>}
-    {step.phase === 'visual-intro' && <>
-      {(step.text as string[]).map(line => <p className="da01-intro" key={line}>{line}</p>)}
-      <button className="primary" onClick={next} disabled={busy}>يلا نكتشف!</button>
-    </>}
     {step.pairs && <>
       <div className="da01-pairs">
         {step.pairs.map((pair, index) => <div className="da01-pair" role="group" aria-label={'المقارنة ' + (index + 1)} key={pair[0].id}>
@@ -47,11 +42,9 @@ export function VisualDA01({ step, busy, send }: {
           </article>)}
         </div>)}
       </div>
-      <p>{step.text}</p>
       <button className="primary" onClick={next} disabled={busy}>نجرب مع بعض</button>
     </>}
     {step.cards && <>
-      <p>{step.text}</p>
       <div className="da01-practice-grid">
         {step.cards.map(card => <button type="button" className="da01-card" aria-pressed={selection.includes(card.id)}
           key={card.id} disabled={busy} onClick={() => {
@@ -65,19 +58,15 @@ export function VisualDA01({ step, busy, send }: {
         <p>{result.matched ? 'أحسنت! اختياراتك كلها صحيحة.' : 'قريب! خلّنا نشوف كيف يشتغل الجهاز.'}</p>
         {result.messages.map(message => <p key={message}>{message}</p>)}
         {!result.matched && <button className="secondary" disabled={busy} onClick={() => setRetrying(true)}>أجرب مرة ثانية</button>}
-        <button className="primary" disabled={busy} onClick={next}>روح للتحدي</button>
+        <button className="primary" disabled={busy} onClick={next}>كمّل!</button>
       </div> : <button className="primary" disabled={busy} onClick={async () => {
         await send('answer', selection.join(','));
       }}>تأكد من اختياراتك</button>}
     </>}
     {step.number && <>
-      <p className="da01-count">السؤال {step.number} من ٤</p>
       {step.image && <Illustration path={step.image} />}
       <p>{step.text}</p><p>هل تستخدم هذه الوظيفة الذكاء الاصطناعي؟</p>
-      <div className="discovery-options">
-        {step.options?.map(option => <button disabled={busy} key={option.id}
-          onClick={() => void send('answer', option.id)}>{option.label}</button>)}
-      </div>
+      <LessonChoices options={step.options ?? []} busy={busy} onAnswer={id => void send('answer', id)} />
     </>}
   </section>;
 }

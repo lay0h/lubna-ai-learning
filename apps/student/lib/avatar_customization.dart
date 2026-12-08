@@ -268,6 +268,8 @@ class _Swatch extends StatelessWidget {
     button: true,
     selected: selected,
     label: name,
+    onTap: onTap,
+    excludeSemantics: true,
     child: Tooltip(
       message: name,
       excludeFromSemantics: true,

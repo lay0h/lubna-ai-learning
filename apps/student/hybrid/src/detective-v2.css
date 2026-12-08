@@ -7,21 +7,8 @@
   color: #2e2146;
   line-height: 1.65;
 }
-.t11-header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: .8rem;
-  margin-block-end: .6rem;
-}
-.t11-header h2 { margin: 0; font-size: clamp(1.1rem, 4vw, 1.65rem); }
-.t11-header p { margin: .1rem 0 0; color: #665d72; }
-.t11-header > button, .t11-v2 > button { min-height: 46px; }
+.t11-v2 > button { min-height: 46px; }
 .t11-progress-copy { display: flex; justify-content: space-between; gap: .6rem; font-size: .9rem; }
-.t11-progress { display: block; width: 100%; height: .55rem; margin-block: .25rem .5rem; accent-color: #8b76bb; }
-.t11-v2 .companion-message { grid-template-columns: clamp(78px, 20vw, 142px) minmax(0, 1fr); margin-block: .5rem; }
-.t11-v2 .companion-message-avatar { height: clamp(86px, 20vw, 142px); }
-.t11-v2 .companion-message p { background: #f2ecff; border: 1px solid #dfd4ef; box-shadow: 0 5px 18px #39205212; font-size: clamp(1rem, 2.7vw, 1.25rem); }
 .t11-prepared { margin: -.45rem 0 .65rem; color: #70677d; text-align: end; font-size: .83rem; }
 .t11-evidence { display: grid; justify-items: center; gap: .6rem; padding: clamp(.6rem, 2vw, 1rem); background: #fffdfc; border: 1px solid #e4ddeb; border-radius: 1.25rem; box-shadow: 0 8px 24px #30204310; }
 .t11-evidence-image { display: block; width: min(100%, 36rem); max-height: min(46vh, 25rem); object-fit: contain; border-radius: .9rem; }
@@ -34,7 +21,6 @@
 .t11-choice[aria-pressed="true"] { outline: 2px solid #78659a; outline-offset: 2px; }
 .t11-choice:focus-visible, .t11-v2 :is(button):focus-visible { outline: 3px solid #7052a4; outline-offset: 3px; }
 .t11-v2 fieldset:disabled .t11-choice { cursor: default; opacity: .82; }
-.t11-v2 .companion-message[data-state="practice-feedback"] p { background: #eff5ed; border-color: #d4e4d0; }
 .t11-smallprint, .t11-finish-note { color: #6b6277; text-align: center; font-size: .88rem; }
 .t11-error { padding: .6rem .85rem; border-radius: .9rem; color: #672c36; background: #fff0f0; }
 .t11-tool { width: min(100%, 44rem); padding: .45rem; text-align: center; }
@@ -64,10 +50,6 @@
   .t11-evidence { min-height: 13rem; }
 }
 @media (max-width: 420px) {
-  .t11-header { grid-template-columns: minmax(0, 1fr); }
-  .t11-header > button { justify-self: start; }
-  .t11-v2 .companion-message { grid-template-columns: 74px minmax(0, 1fr); }
-  .t11-v2 .companion-message-avatar { height: 84px; }
   .t11-baskets button { font-size: .84rem; }
 }
 @media (prefers-reduced-motion: reduce) {

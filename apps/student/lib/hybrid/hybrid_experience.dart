@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import '../auth.dart';
 import '../companion_assets.dart';
 import '../learning/learning_gateway.dart';
+import '../wardrobe_screen.dart';
 import 'hybrid_platform.dart';
 
 class HybridExperience extends StatefulWidget {
@@ -17,11 +18,15 @@ class HybridExperience extends StatefulWidget {
     required this.avatar,
     required this.onExit,
     required this.onSessionRejected,
+    this.onWardrobe,
+    this.cvRequest,
   });
 
   final LearningRequest request;
+  final LearningRequest? cvRequest;
   final Map<String, dynamic> avatar;
   final VoidCallback onExit, onSessionRejected;
+  final ValueChanged<String?>? onWardrobe;
 
   @override
   State<HybridExperience> createState() => _HybridExperienceState();
@@ -31,12 +36,15 @@ class _HybridExperienceState extends State<HybridExperience> {
   final channel = newEvent();
   String? document, avatar, error;
   List<dynamic>? worlds;
+  Object? achievements;
   Map<String, dynamic>? progress;
   Map<String, dynamic>? pending;
   bool busy = false;
   bool discoveryPreview = false;
-  static const fullJourneyPreview =
-      bool.fromEnvironment('LABNA_FULL_JOURNEY_PREVIEW');
+  bool tutorPreview = false;
+  static const fullJourneyPreview = bool.fromEnvironment(
+    'LABNA_FULL_JOURNEY_PREVIEW',
+  );
   static const enableDiscovery =
       fullJourneyPreview || bool.fromEnvironment('LABNA_DISCOVERY_PREVIEW');
   final discoveryState = <String, Map<String, dynamic>>{};
@@ -78,7 +86,9 @@ class _HybridExperienceState extends State<HybridExperience> {
         setState(() {
           document = assets[0];
           avatar = assets[1];
-          worlds = data['worlds'] as List;
+          worlds = publicWorlds(data);
+          achievements = data['achievements'];
+          tutorPreview = data['tutorPreview'] == true;
         });
       }
     } catch (exception) {
@@ -88,6 +98,19 @@ class _HybridExperienceState extends State<HybridExperience> {
 
   String translate(Object exception) {
     if (exception is AuthApiException) {
+      final cvMessage = switch (exception.code) {
+        'CV_STORAGE_NOT_CONFIGURED' ||
+        'CV_DATASET_UNAVAILABLE' => 'صور التدريب غير متاحة في هذي النسخة الآن.',
+        'CV_ACTIVITY_UNAVAILABLE' ||
+        'CV_SERVICE_UNAVAILABLE' => 'مختبر التدريب غير متاح الآن.',
+        'CV_TRAINING_QUEUE_FULL' => 'المختبر مشغول. جرّب بعد شوي.',
+        'CV_DATASET_INVALID' => 'راجع الصور اللي اخترتها وجرّب مرة ثانية.',
+        'CV_COMPARISON_INVALID' =>
+          'ما قدرنا نقارن التدريبين بنفس صور الاختبار.',
+        'CV_EXPERIMENT_REQUIRED' => 'كمّل التجربة قبل ما تنتقل للتحدي.',
+        _ => null,
+      };
+      if (cvMessage != null) return cvMessage;
       if (const {
         'SESSION_EXPIRED',
         'INVALID_SESSION',
@@ -116,7 +139,11 @@ class _HybridExperienceState extends State<HybridExperience> {
       if (exception.code == 'NO_MORE_HINTS') {
         return 'خلصت التلميحات هنا. جرّب بنفسك أو انتقل للمحاولة التالية.';
       }
-      if (const {'CONTENT_VERSION_MISMATCH', 'CONTENT_UNAVAILABLE', 'RELEASE_UNAVAILABLE'}.contains(exception.code)) {
+      if (const {
+        'CONTENT_VERSION_MISMATCH',
+        'CONTENT_UNAVAILABLE',
+        'RELEASE_UNAVAILABLE',
+      }.contains(exception.code)) {
         return 'تعذّر فتح إصدار هذه المحطة. ارجع للخريطة وحاول مرة ثانية.';
       }
     }
@@ -149,9 +176,63 @@ class _HybridExperienceState extends State<HybridExperience> {
     ),
   );
 
+  List<Map<String, dynamic>> publicWorlds(Map<String, dynamic> roadmap) {
+    final rewards = {
+      for (final reward in completedChapterRewards(roadmap)) reward.id: reward,
+    };
+    return [
+      for (final world in records(roadmap['worlds']))
+        {
+          ...world,
+          'lessons': [
+            for (final lesson in records(world['lessons']))
+              {
+                ...lesson,
+                if (rewards["${world['id']}/${lesson['id']}"]
+                    case final reward?)
+                  'reward': {
+                    'id': reward.id,
+                    'name': reward.name,
+                    'accessory': reward.accessory,
+                    'tint': reward.tint,
+                  },
+              },
+          ],
+        },
+    ];
+  }
+
   Future<Object?> execute(Map<String, dynamic> message) async {
     final action = message['action'];
     switch (action) {
+      case 'cv':
+        return executeCV(message);
+      case 'tutor-question':
+        final question = message['question'];
+        final world = message['world'];
+        if (!tutorPreview ||
+            message.keys.any(
+              (key) => !const {
+                'channel',
+                'id',
+                'version',
+                'action',
+                'question',
+                'world',
+              }.contains(key),
+            ) ||
+            question is! String ||
+            question.trim().length < 2 ||
+            question.length > 300 ||
+            (world != null &&
+                !(worlds ?? []).any((entry) => entry['id'] == world))) {
+          throw const FormatException();
+        }
+        return widget.request(
+          'POST',
+          'tutor/v1/question',
+          body: {'question': question.trim(), 'world': ?world},
+        );
       case 'language-student':
         return executeDiscovery(message, preview: false, language: true);
       case 'discovery':
@@ -163,8 +244,11 @@ class _HybridExperienceState extends State<HybridExperience> {
       case 'prompt-lab-v2':
         return executePromptLab(message);
       case 'worlds':
-        return worlds =
-            (await widget.request('GET', 'worlds'))['worlds'] as List;
+        return worlds = publicWorlds(await widget.request('GET', 'worlds'));
+      case 'journey':
+        final data = await widget.request('GET', 'worlds');
+        worlds = publicWorlds(data);
+        return {'worlds': worlds, 'achievements': data['achievements']};
       case 'preview-reset':
         if (!fullJourneyPreview) throw const FormatException();
         await widget.request('POST', 'learning/preview/reset');
@@ -176,14 +260,33 @@ class _HybridExperienceState extends State<HybridExperience> {
         promptLabRetry.clear();
         progress = null;
         pending = null;
-        return worlds =
-            (await widget.request('GET', 'worlds'))['worlds'] as List;
+        return worlds = publicWorlds(await widget.request('GET', 'worlds'));
       case 'close':
         progress = null;
         pending = null;
         return null;
       case 'exit':
         widget.onExit();
+        return null;
+      case 'wardrobe':
+        final open = widget.onWardrobe;
+        if (open == null) throw const FormatException();
+        final reward = message['reward'];
+        if (reward == null) {
+          open(null);
+          return null;
+        }
+        if (reward is! String ||
+            !(worlds ?? []).any(
+              (world) => (world['lessons'] as List).any(
+                (lesson) =>
+                    lesson['state'] == 'completed' &&
+                    (lesson['reward'] as Map?)?['id'] == reward,
+              ),
+            )) {
+          throw const FormatException();
+        }
+        open(reward);
         return null;
       case 'start':
         final key = message['lesson'];
@@ -211,14 +314,24 @@ class _HybridExperienceState extends State<HybridExperience> {
       case 'checkpoint':
         final scene = message['scene'];
         final lesson = state['lesson'] as Map;
+        final run = message['runId'];
+        final comparison = message['comparisonId'];
         if (scene is! String ||
-            !(lesson['scenes'] as List).any((entry) => entry['id'] == scene)) {
+            !(lesson['scenes'] as List).any((entry) => entry['id'] == scene) ||
+            (run != null && (lesson['lab'] != 'training' || !cvUuid(run))) ||
+            (comparison != null &&
+                (lesson['lab'] != 'comparison' || !cvUuid(comparison)))) {
           throw const FormatException();
         }
         final next = await widget.request(
           'PATCH',
           '$resource/checkpoint',
-          body: {'revision': state['revision'], 'scene': scene},
+          body: {
+            'revision': state['revision'],
+            'scene': scene,
+            'runId': ?run,
+            'comparisonId': ?comparison,
+          },
         );
         progress = next;
         pending = null;
@@ -305,7 +418,14 @@ class _HybridExperienceState extends State<HybridExperience> {
     if ((preview && !discoveryPreview) ||
         stage is! String ||
         !(language
-                ? const {'ll-01', 'patterns', 'context', 'prediction', 'll-transfer', 'journey'}
+                ? const {
+                    'll-01',
+                    'patterns',
+                    'context',
+                    'prediction',
+                    'll-transfer',
+                    'journey',
+                  }
                 : const {
                     'ai-around-me',
                     'human-vs-ai',
@@ -364,7 +484,9 @@ class _HybridExperienceState extends State<HybridExperience> {
                     'explain',
                   })
             .contains(command) ||
-        (!preview && (!(language && stage == 'journey') && !playable(stage) || interests != null)) ||
+        (!preview &&
+            (!(language && stage == 'journey') && !playable(stage) ||
+                interests != null)) ||
         (value != null && (value is! String || value.length > 64)) ||
         (interests != null &&
             (interests is! List ||
@@ -416,10 +538,20 @@ class _HybridExperienceState extends State<HybridExperience> {
     final value = message['value'];
     const stations = {'science', 'visual', 'numbers'};
     const stationCommands = {'start', 'resume', 'reveal', 'answer', 'next'};
-    if (stage is! String || command is! String ||
+    if (stage is! String ||
+        command is! String ||
         !(stations.contains(stage) || stage == 'secret') ||
-        (stage == 'secret' ? !const {'resume', 'open'}.contains(command) : !stationCommands.contains(command)) ||
-        (command == 'answer' ? value is! String || !const {'supported', 'incorrect', 'unsupported'}.contains(value) : value != null) ||
+        (stage == 'secret'
+            ? !const {'resume', 'open'}.contains(command)
+            : !stationCommands.contains(command)) ||
+        (command == 'answer'
+            ? value is! String ||
+                  !const {
+                    'supported',
+                    'incorrect',
+                    'unsupported',
+                  }.contains(value)
+            : value != null) ||
         (stage != 'science' && value == 'unsupported') ||
         !playable('t11v2-$stage')) {
       throw const FormatException();
@@ -436,12 +568,17 @@ class _HybridExperienceState extends State<HybridExperience> {
           'event': newEvent(),
           'revision': detectiveState[stage]?['revision'],
         });
-        detectiveRetry[cacheKey] = {'signature': signature, 'body': Map.of(body)};
+        detectiveRetry[cacheKey] = {
+          'signature': signature,
+          'body': Map.of(body),
+        };
       }
     }
     final response = await widget.request(
       'POST',
-      stage == 'secret' ? 'detective/v2/secret' : 'detective/v2/stations/$stage',
+      stage == 'secret'
+          ? 'detective/v2/secret'
+          : 'detective/v2/stations/$stage',
       body: body,
     );
     detectiveRetry.remove(cacheKey);
@@ -455,53 +592,110 @@ class _HybridExperienceState extends State<HybridExperience> {
     final stage = message['stage'];
     final command = message['command'];
     const stages = {
-      'different-prompts', 'add-context', 'create-prompt',
-      'prompt-coach', 'refine-compare',
+      'different-prompts',
+      'add-context',
+      'create-prompt',
+      'prompt-coach',
+      'refine-compare',
     };
     const commands = {
       'different-prompts': {'start', 'resume', 'reveal', 'answer', 'next'},
       'add-context': {'start', 'resume', 'reveal', 'answer', 'resend', 'next'},
       'create-prompt': {'start', 'resume', 'send', 'next'},
       'prompt-coach': {'start', 'resume', 'hint', 'practice-step', 'next'},
-      'refine-compare': {'start', 'resume', 'lock-independent', 'justification', 'complete'},
+      'refine-compare': {
+        'start',
+        'resume',
+        'lock-independent',
+        'justification',
+        'complete',
+      },
     };
     const allowedKeys = {
-      'channel', 'id', 'version', 'action', 'stage', 'command',
-      'item', 'value', 'selections', 'criteria',
+      'channel',
+      'id',
+      'version',
+      'action',
+      'stage',
+      'command',
+      'item',
+      'value',
+      'selections',
+      'criteria',
     };
     final item = message['item'];
     final value = message['value'];
     final rawSelections = message['selections'];
     final rawCriteria = message['criteria'];
     if (message.keys.any((key) => !allowedKeys.contains(key)) ||
-        stage is! String || !stages.contains(stage) || command is! String ||
+        stage is! String ||
+        !stages.contains(stage) ||
+        command is! String ||
         !commands[stage]!.contains(command) ||
         (command == 'answer'
-            ? value is! String || !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(value)
+            ? value is! String ||
+                  !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(value)
             : command == 'reveal' && stage == 'different-prompts'
-                ? value is! String || !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(value)
-                : value != null) ||
+            ? value is! String ||
+                  !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(value)
+            : value != null) ||
         (command == 'send'
             ? rawSelections is! Map || rawSelections.length != 4
             : rawSelections != null) ||
-        (rawSelections is Map && rawSelections.entries.any((entry) =>
-            entry.key is! String ||
-            !const {'action', 'count', 'audience', 'format'}.contains(entry.key) ||
-            entry.value is! String ||
-            !RegExp(r'^[a-zA-Z0-9_-]{1,48}$').hasMatch(entry.value as String))) ||
+        (rawSelections is Map &&
+            rawSelections.entries.any(
+              (entry) =>
+                  entry.key is! String ||
+                  !const {
+                    'action',
+                    'count',
+                    'audience',
+                    'format',
+                  }.contains(entry.key) ||
+                  entry.value is! String ||
+                  !RegExp(r'^[a-zA-Z0-9_-]{1,48}$')
+                      .hasMatch(entry.value as String),
+            )) ||
         (command == 'justification'
-            ? rawCriteria is! List || rawCriteria.isEmpty || rawCriteria.length > 5 ||
-                rawCriteria.any((value) => value is! String || !RegExp(r'^[a-z_-]{1,16}$').hasMatch(value))
+            ? rawCriteria is! List ||
+                  rawCriteria.isEmpty ||
+                  rawCriteria.length > 5 ||
+                  rawCriteria.any(
+                    (value) =>
+                        value is! String ||
+                        !RegExp(r'^[a-z_-]{1,16}$').hasMatch(value),
+                  )
             : rawCriteria != null) ||
-        (command == 'send' && (item is! String ||
-            !const {'PL03-party', 'PL03-story', 'PL03-space'}.contains(item)) ) ||
+        (command == 'send' &&
+            (item is! String ||
+                !const {
+                  'PL03-party',
+                  'PL03-story',
+                  'PL03-space',
+                }.contains(item))) ||
         (!const {'start', 'resume'}.contains(command) &&
-            (item is! String || !RegExp(r'^PL0[1-5]-[a-z-]{1,40}$').hasMatch(item))) ||
-        (stage == 'different-prompts' && command == 'reveal' && !const {'a', 'b'}.contains(value)) ||
-        (stage == 'different-prompts' && command == 'answer' && !const {'a', 'b'}.contains(value)) ||
-        (stage == 'add-context' && command == 'answer' && !const {'0', '1', '2'}.contains(value)) ||
-        (stage == 'refine-compare' && command == 'justification' &&
-            (rawCriteria as List).any((entry) => !const {'action', 'topic', 'audience', 'length', 'style'}.contains(entry)))) {
+            (item is! String ||
+                !RegExp(r'^PL0[1-5]-[a-z-]{1,40}$').hasMatch(item))) ||
+        (stage == 'different-prompts' &&
+            command == 'reveal' &&
+            !const {'a', 'b'}.contains(value)) ||
+        (stage == 'different-prompts' &&
+            command == 'answer' &&
+            !const {'a', 'b'}.contains(value)) ||
+        (stage == 'add-context' &&
+            command == 'answer' &&
+            !const {'0', '1', '2'}.contains(value)) ||
+        (stage == 'refine-compare' &&
+            command == 'justification' &&
+            (rawCriteria as List).any(
+              (entry) => !const {
+                'action',
+                'topic',
+                'audience',
+                'length',
+                'style',
+              }.contains(entry),
+            ))) {
       throw const FormatException();
     }
     final body = <String, dynamic>{'command': command};
@@ -520,7 +714,10 @@ class _HybridExperienceState extends State<HybridExperience> {
           'event': newEvent(),
           'revision': promptLabState[stage]?['revision'],
         });
-        promptLabRetry[cacheKey] = {'signature': signature, 'body': Map.of(body)};
+        promptLabRetry[cacheKey] = {
+          'signature': signature,
+          'body': Map.of(body),
+        };
       }
     }
     final response = await widget.request(
@@ -531,6 +728,104 @@ class _HybridExperienceState extends State<HybridExperience> {
     promptLabRetry.remove(cacheKey);
     promptLabState[stage] = response;
     return response;
+  }
+
+  bool cvUuid(Object? value) =>
+      value is String &&
+      RegExp(r'^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$').hasMatch(value);
+
+  bool cvAsset(Object? value) =>
+      value is String && RegExp(r'^[0-9a-f]{24}$').hasMatch(value);
+
+  Future<Map<String, dynamic>> executeCV(Map<String, dynamic> message) async {
+    final send = widget.cvRequest;
+    final state = progress;
+    final lesson = state?['lesson'] as Map?;
+    final lab = lesson?['lab'];
+    if (send == null ||
+        state?['scene'] != 'experiment' ||
+        (lab != 'training' && lab != 'comparison')) {
+      throw const FormatException();
+    }
+    final run = message['runId'];
+    final asset = message['assetId'];
+    final category = message['category'];
+    final op = message['op'];
+    const categories = {'animals', 'fruits', 'sports-balls'};
+    switch (op) {
+      case 'status':
+        try {
+          return await send('GET', 'status');
+        } on AuthApiException catch (error) {
+          if (!fullJourneyPreview ||
+              !const {
+                'CV_STORAGE_NOT_CONFIGURED',
+                'CV_DATASET_UNAVAILABLE',
+              }.contains(error.code)) {
+            rethrow;
+          }
+          return {'available': false, 'message': translate(error)};
+        }
+      case 'history':
+        return send('GET', 'runs');
+      case 'catalog' when categories.contains(category):
+        return send('GET', 'catalog/$category');
+      case 'image' when cvAsset(asset):
+        return send('GET', 'assets/$asset/preview');
+      case 'error-image' when cvUuid(run) && cvAsset(asset):
+        return send('GET', 'runs/$run/errors/$asset/preview');
+      case 'poll' when cvUuid(run):
+        return send('GET', 'runs/$run');
+      case 'result' when cvUuid(run):
+        return send('GET', 'runs/$run/result');
+      case 'cancel' when cvUuid(run):
+        return send('POST', 'runs/$run/cancel');
+      case 'train':
+        final ids = message['assets'];
+        final hash = message['manifest'];
+        final operation = message['operationId'];
+        final mode = message['mode'];
+        if (!categories.contains(category) ||
+            hash is! String ||
+            !RegExp(r'^[0-9a-f]{64}$').hasMatch(hash) ||
+            !cvUuid(operation) ||
+            ids is! List ||
+            ids.length < 2 ||
+            ids.length > 40 ||
+            !ids.every(cvAsset) ||
+            !(mode == 'balanced' ||
+                lab == 'comparison' && mode == 'class_balance_experiment')) {
+          throw const FormatException();
+        }
+        return send(
+          'POST',
+          'runs',
+          body: {
+            'category_id': category,
+            'dataset_id': 'lubna-interest-collections',
+            'dataset_version': '2.0.0-candidate',
+            'manifest_sha256': hash,
+            'selected_asset_ids': ids,
+            'selection_mode': mode,
+            'operation_id': operation,
+          },
+        );
+      case 'compare'
+          when lab == 'comparison' &&
+              cvUuid(run) &&
+              cvUuid(message['alternative']):
+        return send(
+          'POST',
+          'comparisons',
+          body: {
+            'v1_run_id': run,
+            'v2_run_id': message['alternative'],
+            'change_type': 'class_balance',
+            'rationale': 'تغيير أعداد أمثلة التدريب بين الأنواع.',
+          },
+        );
+    }
+    throw const FormatException();
   }
 
   Future<String?> receive(String raw) async {
@@ -553,16 +848,19 @@ class _HybridExperienceState extends State<HybridExperience> {
       'channel': channel,
       'id': parsed['id'],
     };
-    if (busy) {
+    final cvRead =
+        parsed['action'] == 'cv' &&
+        const {'image', 'error-image', 'poll'}.contains(parsed['op']);
+    if (busy && !cvRead) {
       return jsonEncode({...reply, 'error': 'انتظر حفظ المحاولة الحالية.'});
     }
-    busy = true;
+    if (!cvRead) busy = true;
     try {
       return jsonEncode({...reply, 'value': await execute(parsed)});
     } catch (exception) {
       return jsonEncode({...reply, 'error': translate(exception)});
     } finally {
-      busy = false;
+      if (!cvRead) busy = false;
     }
   }
 
@@ -598,11 +896,14 @@ class _HybridExperienceState extends State<HybridExperience> {
                 'channel': channel,
                 'value': {
                   'worlds': worlds,
+                  'achievements': achievements,
                   'avatar': avatar,
                   'config': widget.avatar,
                   'reduced': MediaQuery.disableAnimationsOf(context),
                   'discoveryPreview': enableDiscovery && discoveryPreview,
                   'fullJourneyPreview': fullJourneyPreview,
+                  'wardrobe': widget.onWardrobe != null,
+                  'tutorPreview': tutorPreview,
                 },
               }),
               receive: receive,

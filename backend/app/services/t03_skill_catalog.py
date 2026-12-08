@@ -112,6 +112,18 @@ ACTIVITIES = (
         "Identify pixels, mix RGB light, and compare image detail.",
         "vi-l01-rubric-1",
     ),
+    *(
+        ActivitySkills(VISION, key, key, "1.2.0", objectives, task, "t15-missions-v1")
+        for key, objectives, task in (
+            ("vi-train-model", ("t13-label-quality", "t13-prediction-errors"),
+             "Identify a useful training label and a held-out test result."),
+            ("why-ai-makes-mistakes", ("t13-class-balance",),
+             "Compare class coverage using the same test examples."),
+            ("vi-vision-mission", ("VI-02", "t13-label-quality", "t13-prediction-errors",
+                                  "t13-class-balance"),
+             "Apply the visual lab concepts to distinct authored cases."),
+        )
+    ),
     ActivitySkills(
         LANGUAGE,
         "language-journey",

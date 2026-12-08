@@ -124,6 +124,9 @@ def test_t11_v2_authenticated_journey_persists_and_isolates_evidence(database): 
                         assert item["feedback"] not in state["feedback"]["message"]
                         resumed = await client.post(url, headers=student, json={"command": "resume"})
                         assert resumed.status_code == 200 and resumed.json() == state
+                        _, _, state = await send(stage, "next")
+                        assert state["index"] == 1
+                        continue
                     _, _, state = await send(stage, "answer", item["verdict"])
                     assert state["solved"] and state["feedback"]["kind"] == "correct"
                     _, _, state = await send(stage, "next")
@@ -133,7 +136,9 @@ def test_t11_v2_authenticated_journey_persists_and_isolates_evidence(database): 
                 record = result.json()
                 assert record["curriculumVersion"] == VERSION
                 assert record["lessonCompleted"] and record["mastery"] is None
-                assert len(record["attempts"]) == 7 if stage == "science" else len(record["attempts"]) == 6
+                assert len(record["attempts"]) == 6
+                if stage == "science":
+                    assert record["attempts"][0]["correct"] is False
                 assert all(attempt["correct"] is not None for attempt in record["attempts"])
 
             secret_url = f"{base}/detective/v2/secret"
@@ -153,7 +158,7 @@ def test_t11_v2_authenticated_journey_persists_and_isolates_evidence(database): 
             assert rows and all(row.response["curriculumVersion"] == VERSION for row in rows)
             assert all(row.response["independent"] for row in rows if row.correct is not None)
             assert all(row.correct is None or isinstance(row.correct, bool) for row in rows)
-            assert any(row.response.get("attemptNumber") == 2 for row in rows)
+            assert any(row.correct is False and row.response.get("attemptNumber") == 1 for row in rows)
             assert all(row.response.get("recordedAt") for row in rows)
             lesson_rows = list(db.scalars(select(LessonProgress).where(LessonProgress.release == VERSION)))
             assert len(lesson_rows) == 4 and all(row.completed for row in lesson_rows)

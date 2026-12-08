@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import 'entry_theme.dart';
+import 'labna_brand.dart';
 
 class EntryAuthScreen extends StatelessWidget {
   const EntryAuthScreen({
@@ -47,7 +48,7 @@ class EntryAuthScreen extends StatelessWidget {
                 tooltip: 'رجوع',
                 onPressed: onBack,
               );
-              final wordmark = EntryWordmark(palette: palette);
+              const wordmark = LabnaWordmark(width: 92);
               final panel = DecoratedBox(
                 decoration: BoxDecoration(
                   border: Border.all(color: palette.line),

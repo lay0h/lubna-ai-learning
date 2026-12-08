@@ -8,13 +8,17 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import OperationalError
 
 from app.api.access import router as access_router
+from app.api.cv import router as cv_router
+from app.api.cv_improvement import router as cv_improvement_router
 from app.api.health import router as health_router
 from app.api.learning import router as learning_router
+from app.api.teacher import router as teacher_router
 from app.config import Settings
 from app.database.connection import create_database_engine, create_session_factory
 from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.schemas.access import Problem
 from app.services.access_errors import AccessError
+from app.services.cv_runs import CVTrainingManager
 
 _PUBLIC_FIELDS = {
     "role",
@@ -73,6 +77,15 @@ def _problem(
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings if settings is not None else Settings()
+    if (
+        config.cv_student_enabled or config.cv_internal_preview_enabled
+        or config.vision_mission_preview
+    ) and not (config.full_journey_preview and config.vision_student_flow):
+        raise RuntimeError("Draft vision stations require the synthetic Full Journey Preview.")
+    if config.cv_student_enabled != config.cv_internal_preview_enabled:
+        raise RuntimeError("T05 candidate training requires both internal CV flags.")
+    if config.t04_tutor_preview and not config.full_journey_preview:
+        raise RuntimeError("T04 tutor requires the synthetic Full Journey Preview.")
     local_preview_database = False
     if config.full_journey_preview:
         if config.database_url is None:
@@ -115,14 +128,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.settings = config
+        app.state.cv_training_manager = None
         engine = None
         if config.database_url is not None:
             config.access_key()
             engine = create_database_engine(config)
             app.state.t01_sessions = create_session_factory(engine)
+            if config.cv_internal_preview_enabled:
+                app.state.cv_training_manager = CVTrainingManager(app.state.t01_sessions, config)
         try:
             yield
         finally:
+            if app.state.cv_training_manager is not None:
+                app.state.cv_training_manager.shutdown()
             if engine is not None:
                 app.state.t01_sessions = None
                 engine.dispose()
@@ -145,9 +163,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if request.client is None or request.client.host not in {"127.0.0.1", "::1"}:
                 return _problem(404, "PREVIEW_UNAVAILABLE", "Local journey preview is disabled.")
             path_parts = request.url.path.strip("/").split("/")
-            if len(path_parts) >= 3 and path_parts[:2] == ["v1", "schools"]:
-                if path_parts[2] != PREVIEW_SCHOOL_SLUG:
-                    return _problem(404, "PREVIEW_UNAVAILABLE", "Local journey preview is disabled.")
+            if (len(path_parts) >= 3 and path_parts[:2] == ["v1", "schools"]
+                    and path_parts[2] != PREVIEW_SCHOOL_SLUG):
+                return _problem(404, "PREVIEW_UNAVAILABLE", "Local journey preview is disabled.")
         response = await call_next(request)
         if request.url.path.startswith("/v1/schools/"):
             response.headers["Cache-Control"] = "no-store"
@@ -199,10 +217,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router)
     app.include_router(access_router)
     app.include_router(learning_router)
+    app.include_router(teacher_router)
+    app.include_router(cv_router)
+    app.include_router(cv_improvement_router)
     if config.language_student_flow:
-        from app.api import language_final  # noqa: F401
-        from app.api import language_context  # noqa: F401
-        from app.api import language_prediction  # noqa: F401
+        from app.api import (
+            language_context,  # noqa: F401
+            language_final,
+            language_prediction,  # noqa: F401
+        )
         from app.api.language_lab import router as language_router
 
         if config.runtime_url().host not in _LOOPBACK_DATABASE_HOSTS and not config.full_journey_preview:
@@ -237,7 +260,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if config.discovery_preview:
         from sqlalchemy.engine import make_url
 
-        from app.api.discovery_preview import PreviewStore, router as discovery_router
+        from app.api.discovery_preview import PreviewStore
+        from app.api.discovery_preview import router as discovery_router
 
         if config.database_url is None or (
             make_url(config.database_url.get_secret_value()).host not in _LOOPBACK_DATABASE_HOSTS
@@ -250,6 +274,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         from app.api.full_journey_preview import router as preview_router
 
         app.include_router(preview_router)
+    if config.t04_tutor_preview:
+        from app.api.tutor import router as tutor_router
+
+        app.include_router(tutor_router)
     if config.flutter_web_dir is not None:
         app.mount(
             "/",

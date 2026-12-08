@@ -102,7 +102,7 @@ main[data-view="map"] .atmosphere i {
   box-shadow: 0 3px 0 #a6b4ca;
 }
 
-.bar .back, .bar .link, .bar .preview-reset {
+.bar .back, .bar .link {
   color: var(--ink);
   background: #fff;
   border: 1px solid #edf4f7;

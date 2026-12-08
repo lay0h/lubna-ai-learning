@@ -135,8 +135,9 @@ def test_prompt_lab_student_flow_privacy_resume_and_classroom_isolation(database
             problem(early, 409, "INVALID_TRANSITION")
             state, _ = await act("different-prompts", state, "reveal", value="b")
             right = content()["keys"][item]["correct_option_id"]
-            state, _ = await act("different-prompts", state, "answer", value=right)
-            assert state["feedback"]["kind"] == "correct" and state["current"]["solved"]
+            wrong = "b" if right == "a" else "a"
+            state, _ = await act("different-prompts", state, "answer", value=wrong)
+            assert state["feedback"]["kind"] == "retry" and state["current"]["answered"]
             state, _ = await act("different-prompts", state, "next")
             assert state["index"] == 1
 

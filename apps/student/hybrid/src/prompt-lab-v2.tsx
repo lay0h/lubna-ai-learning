@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CompanionMessage } from './companion-message';
+import { LessonProgress } from './lesson-progress';
+import { LessonChoices, LessonContinue, LessonIntro } from './lesson-flow';
 import type { PromptLabCommand, PromptLabData, PromptLabOption, PromptLabState } from './activity-adapter';
 import { checkSafety } from './upstream/t12/prompt-rubric-v1.js';
 import './prompt-lab-v2.css';
@@ -30,13 +32,14 @@ function Choice({ option, selected, onClick, disabled = false }: {
   </button>;
 }
 
-export function PromptLabV2({ initial, avatar, send, close, cue }: {
-  initial: PromptLabState; avatar: ReactNode; send: Send; close: () => void; cue: (value: Cue) => void;
+export function PromptLabV2({ initial, avatar, send, cue }: {
+  initial: PromptLabState; avatar: ReactNode; send: Send; cue: (value: Cue) => void;
 }) {
   const [state, setState] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [entryDone, setEntryDone] = useState(initial.stage !== 'different-prompts' || initial.index > 0);
+  const [entryDone, setEntryDone] = useState(initial.complete || initial.revision > 1 || initial.index > 0);
+  const [reflection, setReflection] = useState('');
   const [selections, setSelections] = useState<Record<string, string>>(() => initial.current?.selection ?? {});
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [localFeedback, setLocalFeedback] = useState(initial.stage === 'prompt-coach' && (initial.current?.practiceSubmissions ?? 0) > 0 ? 'بداية حلوة! قارن طلبك بالمهمة وعدّله إذا احتجت. نصك ما ينحفظ.' : '');
@@ -77,6 +80,10 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
       const next = await send(state.stage, command, { item: current?.id, ...data });
       setState(next);
       if (command === 'hint' && next.hint) setLocalHint(next.hint);
+      if (command === 'answer' && state.stage === 'different-prompts') {
+        setReflection(next.feedback?.message ?? '');
+        setState(await send(state.stage, 'next', { item: current?.id }));
+      }
       if (command === 'answer' || command === 'send' || command === 'lock-independent') cue('encourage');
       else if (command === 'next' || command === 'resend') cue('challenge');
       else if (command === 'complete') cue('celebrate');
@@ -96,61 +103,61 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
     setLocalFeedback('بداية حلوة! قارن طلبك بالمهمة وعدّله إذا احتجت. نصك ما ينحفظ.');
   }
 
-  if (!current && !state.complete) return <section className="plv2-shell" dir="rtl" lang="ar"><p role="status">ما قدرنا نفتح المحطة. ارجع للخريطة وحاول مرة ثانية.</p><button className="plv2-secondary" onClick={close}>رجوع للخريطة</button></section>;
+  if (!current && !state.complete) return <section className="plv2-shell" dir="rtl" lang="ar"><p role="status">ما قدرنا نفتح المحطة. ارجع للخريطة وحاول مرة ثانية.</p></section>;
+
+  const entering = !entryDone && !state.complete;
+  const opening = state.stage === 'different-prompts'
+    ? 'جرّب طلبين لنفس المهمة وشوف وش يختلف في الردّين. التفاصيل في كلامنا تساعدني أفهم وش تبي.' : state.intro;
+  const conclusion = 'كل ما كان طلبنا أوضح وفيه تفاصيل أكثر، ساعدنا الذكاء الاصطناعي يفهم وش نبي!';
+  const dialogue = entering
+    ? { scene: 'prompt-entry', message: opening }
+    : state.complete
+      ? state.stage === 'refine-compare'
+        ? { scene: 'prompt-finish', message: state.closingBubbles.join(' ') }
+        : { scene: `prompt-${state.stage}-closing`, message: state.stage === 'different-prompts' ? conclusion : state.closing }
+      : { scene: `prompt-${current?.id}`, message: [localFeedback || state.feedback?.message || reflection || (current?.justificationSaved
+        ? 'ثبّتت طلبك وتوضيحك. ما قيّمنا نصك حفاظًا على خصوصيتك، لكن تقدر تقارن بنفسك بين المهمة وطلبك.'
+        : ''), current?.goal].filter(Boolean).join(' ') };
 
   return <section className="plv2-shell" dir="rtl" lang="ar" aria-label={state.title}>
-    <header className="plv2-header">
-      <button type="button" className="plv2-secondary" onClick={close}>رجوع للمحطات</button>
-      <div><p className="plv2-kicker">عالم الأوامر</p><h2 ref={titleRef} tabIndex={-1}>{state.title}</h2></div>
-      <span className="plv2-progress" aria-label={`التحدي ${Math.min(state.index + 1, state.total)} من ${state.total}`}>{new Intl.NumberFormat('ar').format(Math.min(state.index + 1, state.total))} / {new Intl.NumberFormat('ar').format(state.total)}</span>
-    </header>
+    <LessonProgress current={state.index + 1} total={state.total} />
+    <CompanionMessage {...dialogue} avatar={avatar}
+      state={entering ? 'explain' : state.complete ? 'completion' : localFeedback || state.feedback ? 'practice-feedback' : 'prompt'} />
+    <h2 ref={titleRef} className="lesson-title" tabIndex={-1}>{state.title}</h2>
 
-    {state.stage === 'different-prompts' && !entryDone && <div className="plv2-welcome">
-      <CompanionMessage scene="prompt-entry" message={state.entryBubbles.join(' ')} avatar={avatar} state="explain" />
-      <button type="button" className="plv2-primary" onClick={() => { setEntryDone(true); cue('challenge'); }}>{state.entryCta}</button>
-    </div>}
+    <LessonIntro started={!entering} start={() => { setEntryDone(true); cue('challenge'); }}>{state.entryCta || 'خلّنا نجرب!'}</LessonIntro>
 
-    {(entryDone || state.stage !== 'different-prompts') && <>
-      {!state.complete && <CompanionMessage scene={`prompt-${state.stage}-intro`}
-        message={localFeedback ?? state.feedback?.message ?? (current?.justificationSaved
-          ? 'ثبّتت طلبك وتوضيحك. ما قيّمنا نصك حفاظًا على خصوصيتك، لكن تقدر تقارن بنفسك بين المهمة وطلبك.'
-          : state.intro)} avatar={avatar}
-        state={localFeedback || state.feedback ? 'practice-feedback' : 'prompt'} />}
-      {state.complete ? <div className="plv2-finish">
-        {state.stage === 'refine-compare' ? <>
-          <CompanionMessage scene="prompt-finish" message={state.closingBubbles.join(' ')} avatar={avatar} state="completion" />
-          <p>{state.celebration}</p><small>هذا إكمال للمحطة، مو نتيجة إتقان.</small>
-        </> : <CompanionMessage scene={`prompt-${state.stage}-closing`} message={state.closing} avatar={avatar} state="completion" />}
-        <button type="button" className="plv2-primary" onClick={close}>{state.stage === 'refine-compare' ? 'العودة لعالم الأوامر' : 'العودة للمحطات'}</button>
+    {!entering && <>
+      {state.complete ? state.stage === 'refine-compare' && <div className="plv2-finish">
+        <p>{state.celebration}</p>
       </div> : current && <>
-        <div className="plv2-task">
-          <p className="plv2-task-label">مهمتك</p><p>{current.goal}</p>
-        </div>
-
-        {state.stage === 'different-prompts' && <div className="plv2-grid">
-          <p className="plv2-question">{current.question}</p>
+        {state.stage === 'different-prompts' && <>
+          <div className="plv2-grid">
           {current.options?.map(option => <article className="plv2-prompt-card" key={option.id}>
             <p>{option.prompt}</p>
             {current.revealed?.[option.id] ? <Reply label={state.replyLabel} text={current.revealed[option.id]} /> :
               <button type="button" className="plv2-secondary" disabled={busy} onClick={() => void reveal(option.id)}>{current.revealCta}</button>}
           </article>)}
-          {Object.keys(current.revealed ?? {}).length === 2 && <>
+          </div>
+          {current.answered ? <LessonContinue disabled={busy} onClick={() => void act('next')} />
+            : Object.keys(current.revealed ?? {}).length === 2 && <>
             <p className="plv2-question">{current.question}</p>
-            {current.options?.map(option => <Choice key={option.id} option={{ id: option.id, label: option.prompt }} selected={current.selectedOption === option.id} disabled={!!current.solved} onClick={() => void act('answer', { value: option.id })} />)}
+            <LessonChoices key={current.id} options={current.options?.map(option => ({ id: option.id, label: option.prompt ?? '' })) ?? []}
+              busy={busy} onAnswer={value => void act('answer', { value })} />
           </>}
-          {current.solved && <button className="plv2-primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهي المحطة' : 'التحدي التالي'}</button>}
-        </div>}
+        </>}
 
         {state.stage === 'add-context' && <div className="plv2-stack">
           {!current.revealed ? <button className="plv2-primary" disabled={busy} onClick={() => void act('reveal')}>أرسل الطلب</button> : <>
             <article className="plv2-prompt-card"><strong>طلبك</strong><p>{current.prompt}</p><Reply label={state.replyLabel} text={current.beforeReply ?? ''} /></article>
-            {!current.selectedCorrect && <><p className="plv2-question">{current.question}</p><div className="plv2-choice-list">
+            {!current.answered && <><p className="plv2-question">{current.question}</p><div className="plv2-choice-list">
               {current.options?.map(option => <Choice key={option.id} option={option} selected={current.selectedOption === option.id} onClick={() => void act('answer', { value: option.id })} />)}
             </div></>}
+            {current.answered && !current.selectedCorrect && <LessonContinue disabled={busy} onClick={() => void act('next')} />}
             {current.selectedCorrect && !current.afterReply && <article className="plv2-prompt-card"><strong>الطلب بعد التعديل</strong><p>{current.improvedPrompt}</p><button className="plv2-primary" disabled={busy} onClick={() => void act('resend')}>{current.retryLabel}</button></article>}
             {current.afterReply && <><Reply label={state.replyLabel} text={current.afterReply} />
               {itemKey === 'PL02-study-format' && <div className="plv2-table-wrap"><table><caption>خطة المذاكرة</caption><thead><tr><th scope="col">اليوم</th><th scope="col">المادة</th><th scope="col">الوقت</th></tr></thead><tbody><tr><th scope="row">الأحد</th><td>رياضيات</td><td>٢٠ دقيقة</td></tr><tr><th scope="row">الاثنين</th><td>علوم</td><td>٢٠ دقيقة</td></tr><tr><th scope="row">الثلاثاء</th><td>قراءة</td><td>٢٠ دقيقة</td></tr></tbody></table></div>}
-              <button className="plv2-primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهي المحطة' : 'التحدي التالي'}</button>
+              <LessonContinue disabled={busy} onClick={() => void act('next')} />
             </>}
           </>}
         </div>}
@@ -161,7 +168,7 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
           </fieldset>)}</div>
           <article className="plv2-prompt-card"><strong>طلبك</strong><p aria-live="polite">{reply || 'اختر قطعة من كل مجموعة، وبيظهر طلبك هنا.'}</p></article>
           {current.reply && <Reply label={state.replyLabel} text={current.reply} />}
-          {current.solved ? <button className="plv2-primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهي المحطة' : 'التحدي التالي'}</button> : <button className="plv2-primary" disabled={busy || selectedParts.some(part => !selections[part.id])} onClick={() => void act('send', { selections })}>{current.sendLabel}</button>}
+          {current.answered ? <LessonContinue disabled={busy} onClick={() => void act('next')} /> : <button className="plv2-primary" disabled={busy || selectedParts.some(part => !selections[part.id])} onClick={() => void act('send', { selections })}>{current.sendLabel}</button>}
           <p className="plv2-note">{state.replyLabel}</p>
         </div>}
 
@@ -174,7 +181,7 @@ export function PromptLabV2({ initial, avatar, send, close, cue }: {
           {localFeedback && <div className="plv2-inline-actions">
             <button className="plv2-secondary" disabled={busy || (current.hintCount ?? 0) >= 4} onClick={() => void act('hint')}>أعطني تلميحًا</button>
             {current.hintCount! > 0 && <p aria-live="polite">{state.hint ?? localHint}</p>}
-            <button className="plv2-primary" disabled={busy} onClick={() => void act('next')}>{state.index + 1 === state.total ? 'أنهي المحطة' : 'التحدي التالي'}</button>
+            <LessonContinue disabled={busy} onClick={() => void act('next')} />
           </div>}
         </div>}
 

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { CompanionMessage } from './companion-message';
+import { LessonProgress } from './lesson-progress';
+import { LessonChoices, LessonIntro } from './lesson-flow';
 import { StationProp } from './station_prop';
 import { VisualDA01 } from './da01-visual';
 import type { VisualStep } from './da01-visual';
@@ -25,7 +27,7 @@ export type DiscoveryState = {
   explorerComplete?: string;
   preview?: boolean;
   step?: (VisualStep | (Omit<VisualStep, 'cards'> & HumanVisualStep)) & {
-    title?: string; sceneId?: string; options?: Option[]; branches?: Branch[]; reason?: boolean;
+    title?: string; instruction?: string; sceneId?: string; options?: Option[]; branches?: Branch[]; reason?: boolean;
     explorer?: boolean; explorerButton?: string;
   };
 };
@@ -47,32 +49,45 @@ function Comparison({ scene, changed }: { scene: string; changed: boolean }) {
   </div>;
 }
 
-export function DiscoveryPreview({ stage, initial, send, close, cue, avatar }: {
+export function DiscoveryPreview({ stage, initial, send, cue, avatar }: {
   stage: string; initial: DiscoveryState;
   avatar: ReactNode;
   send: (command: string, value?: string, interests?: string[]) => Promise<DiscoveryState>;
-  close: () => void;
   cue: (name: 'encourage' | 'celebrate' | 'challenge') => void;
 }) {
   const [state, setState] = useState(initial);
   const [interests, setInterests] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [dialogue, setDialogue] = useState(0);
   const [branch, setBranch] = useState<Branch>();
   const [moving, setMoving] = useState(false);
   const [revision, setRevision] = useState(0);
   const [interestTrail, setInterestTrail] = useState<string[]>([]);
+  const [unitStarted, setUnitStarted] = useState(initial.index > 0 || initial.complete);
   const step = state.step;
   const preview = state.preview !== false;
   const lines = step ? (typeof step.text === 'string' ? step.text.split('\n') : step.text) : [];
-  const companionMessage = state.feedback ?? (
-    stage === 'human-vs-ai' && step?.phase === 'human-comparisons' ? 'تعال نشوف الفرق بيني وبينك!' :
-    stage === 'human-vs-ai' && step?.phase === 'human-interests' ? 'تتوقع كيف تعرف التطبيقات وش يعجبك؟ اختر شيء تحبه وخلّنا نجرب!' :
+  const phase = step?.phase ?? '';
+  const introStep = phase === 'visual-intro' || phase === 'safety-intro' || !!step?.explorerButton;
+  const showActivity = !introStep && (unitStarted || state.index > 0);
+  const startLabel = step?.explorerButton ?? (
+    phase === 'visual-intro' ? 'يلا نكتشف!' : phase === 'safety-intro' ? (step as SafetyStep).buttonLabel : undefined
+  );
+  const conclusions: Record<string, string> = {
+    'ai-around-me': 'شفت الفرق؟ مو كل جهاز أو برنامج يستخدم الذكاء الاصطناعي!',
+    'human-vs-ai': 'أنا أستخدم إشارات زي الأشياء اللي تختارها عشان أقترح عليك. وأنت تقرر إذا كان اقتراحي يناسبك.',
+    'responsible-ai': 'تذكّر: نحافظ على معلوماتنا الخاصة، ونتأكد من الكلام قبل ما نصدّقه أو نشاركه.',
+  };
+  const companionMessage = state.complete
+    ? state.explorerComplete || conclusions[stage] || 'خلصت النشاط!'
+    : introStep ? lines.join(' ') : state.feedback ?? (
+    phase === 'visual-discover' ? 'ممكن جهازين يسوّون الشي نفسه، وكل واحد يشتغل بطريقة مختلفة. تعال نشوف كيف يفرق الذكاء الاصطناعي بينهم.' :
+    phase === 'safety-discover' ? 'أحيانًا أقول معلومة غلط أو يطلب مني أحد شيء خاص. خلّنا نشوف متى نتأكد ومتى نوقف.' :
+    stage === 'human-vs-ai' && step?.phase === 'human-comparisons' ? 'أنت تتعلّم من اللي تعيشه وتحسّ فيه. أنا أستخدم أمثلة تساعدني ألاحظ الأنماط. تعال نشوف الفرق!' :
+    stage === 'human-vs-ai' && step?.phase === 'human-interests' ? 'لما تختار شيء تحبه، تعطيني إشارة تساعدني أقترح شيء يناسبك. جرّب تغيّر اهتمامك وشوف وش يصير للاقتراح!' :
     stage === 'human-vs-ai' && step?.phase === 'human-practice' ? 'يلا نجرب مع بعض!' :
     stage === 'human-vs-ai' && step?.phase === 'human-assessment' ? 'خذ وقتك وفكّر في السؤال.' :
-    state.complete ? (state.explorerComplete || 'خلصت النشاط!') :
-    step?.title || lines[dialogue] || state.title
+    step?.instruction || (step?.number ? 'خذ وقتك وفكّر في اللي شفته.' : (step?.branches ? lines[0] : lines.join(' ')) || step?.title) || state.title
   );
   async function command(name: string, value?: string) {
     if (busy) return;
@@ -84,8 +99,8 @@ export function DiscoveryPreview({ stage, initial, send, close, cue, avatar }: {
         setInterestTrail(previous => previous[previous.length - 1] === value ? previous : [...previous, value]);
       }
       setState(next);
+      if (name === 'reset') setUnitStarted(false);
       setRevision(value => value + 1);
-      setDialogue(0);
       setBranch(undefined);
       setMoving(false);
       cue(next.complete ? 'celebrate' : next.feedback ? 'encourage' : 'challenge');
@@ -93,14 +108,11 @@ export function DiscoveryPreview({ stage, initial, send, close, cue, avatar }: {
     finally { setBusy(false); }
   }
   return <section className="discovery-player" dir="rtl" aria-labelledby="discovery-heading" aria-busy={busy}>
-    <div className="discovery-toolbar">
-      {preview && <span>معاينة المطوّر المحلية</span>}
-      <button className="secondary" onClick={close}>رجوع إلى العالم</button>
-    </div>
-    <h2 id="discovery-heading">{state.title}</h2>
-    <progress aria-label={preview ? 'تقدّم المعاينة' : 'تقدّم النشاط'} max={state.total} value={state.index} />
+    {preview && <div className="discovery-toolbar"><span>معاينة المطوّر المحلية</span></div>}
+    <LessonProgress label={preview ? 'تقدّم المعاينة' : 'تقدّم النشاط'} current={state.index + 1} total={state.total} />
     <CompanionMessage scene={step?.sceneId ?? step?.phase ?? state.title} message={companionMessage} avatar={avatar}
       state={state.complete ? 'completion' : state.feedback ? 'practice-feedback' : step?.phase.includes('assessment') ? 'prompt' : 'explain'} />
+    <h2 id="discovery-heading" className="lesson-title">{state.title}</h2>
     {preview && <details>
       <summary>أدوات المعاينة</summary>
       <fieldset>
@@ -119,20 +131,17 @@ export function DiscoveryPreview({ stage, initial, send, close, cue, avatar }: {
     </details>}
     {error && <p role="alert">{error}</p>}
     {state.complete && <section>
-      <h3>{state.explorerComplete || (preview ? 'خلصت المعاينة!' : 'خلصت النشاط!')}</h3>
-      {preview && <p>نتيجة للتجربة المحلية فقط.</p>}
-      {state.previewEvidence && <p>
-        الاختيارات المناسبة {state.previewEvidence.actions} / {state.previewEvidence.items} ·
-        الأسباب المناسبة {state.previewEvidence.reasons} / {state.previewEvidence.items}
-      </p>}
       {state.canReassess && <button disabled={busy} className="primary" onClick={() => void command('reassess')}>جرّب مواقف جديدة للمفاهيم نفسها</button>}
-      <button disabled={busy} className="secondary" onClick={() => void command(preview ? 'reset' : 'restart')}>ابدأ من جديد</button>
     </section>}
-    {step?.phase.startsWith('visual-') && <VisualDA01 key={revision} step={step as VisualStep} busy={busy} send={command} />}
-    {step?.phase.startsWith('human-') && <VisualDA02 key={revision} step={{ ...step, interestTrail }} busy={busy} send={command} />}
-    {step?.phase.startsWith('safety-') && <VisualDA03 key={revision} step={step as SafetyStep} busy={busy} send={command} />}
-    {(step?.explorer || step?.explorerButton) && <VisualDA04 step={step as ExplorerStep} busy={busy} send={command} />}
-    {step && !step.explorer && !step.explorerButton && !/^(visual|human|safety)-/.test(step.phase) && <section className="discovery-step" aria-label={phases[step.phase]}>
+    {step && !state.complete && <LessonIntro started={showActivity} disabled={busy}
+      start={() => { if (introStep) void command('next'); else setUnitStarted(true); }}>
+      {startLabel}
+    </LessonIntro>}
+    {showActivity && step?.phase.startsWith('visual-') && <VisualDA01 key={revision} step={step as VisualStep} busy={busy} send={command} />}
+    {showActivity && step?.phase.startsWith('human-') && <VisualDA02 key={revision} step={{ ...step, interestTrail }} busy={busy} send={command} />}
+    {showActivity && step?.phase.startsWith('safety-') && <VisualDA03 key={revision} step={step as SafetyStep} busy={busy} send={command} />}
+    {showActivity && step?.explorer && <VisualDA04 step={step as ExplorerStep} busy={busy} send={command} />}
+    {showActivity && step && !step.explorer && !/^(visual|human|safety)-/.test(step.phase) && <section className="discovery-step" aria-label={phases[step.phase]}>
       <h3>{step.title || phases[step.phase]}</h3>
       {(step.phase === 'learn' || step.phase === 'synthesis') && <div className="discovery-stage">
         {step.sceneId ? <Comparison scene={step.sceneId} changed={moving} /> : <div className={'discovery-props' + (moving ? ' moved' : '')} aria-hidden="true">
@@ -141,23 +150,16 @@ export function DiscoveryPreview({ stage, initial, send, close, cue, avatar }: {
         {step.sceneId && <button className="secondary" type="button" aria-pressed={moving}
           onClick={() => setMoving(old => !old)}>جرّب الحركة</button>}
       </div>}
-      {lines.length > 0 && (step.phase === 'learn'
-        ? <p className="discovery-dialogue" aria-live="polite">{branch?.possibleOutcomeAr || lines[dialogue]}</p>
-        : <div className="discovery-dialogue">{lines.map((line, index) => <p key={index}>{line}</p>)}</div>)}
+      {step.phase === 'learn' && branch && <p className="discovery-dialogue" aria-live="polite">{branch.possibleOutcomeAr}</p>}
       {step.branches && <div className="discovery-options">
         {step.branches.map(option => <button key={option.id} aria-pressed={branch?.id === option.id}
           onClick={() => setBranch(option)}>{option.choiceAr}</button>)}
         {branch && lines[1] && <p>{lines[1]}</p>}
       </div>}
-      {step.options && <div className="discovery-options">
-        {step.reason && <strong>ليه اخترت كذا؟</strong>}
-        {step.options.map(option => <button disabled={busy} key={option.id}
-          onClick={() => void command('answer', option.id)}>{option.label}</button>)}
-      </div>}
-      {step.phase === 'learn' && <button className="primary" disabled={busy} onClick={() => {
-        if (!step.branches && dialogue < lines.length - 1) setDialogue(index => index + 1);
-        else void command('next');
-      }}>كمّل مع لَبِنة</button>}
+      {step.options && <LessonChoices key={revision} options={step.options} busy={busy}
+        label={step.reason ? 'ليه اخترت كذا؟' : undefined} onAnswer={choice => void command('answer', choice)} />}
+      {step.phase === 'learn' && <button className="primary" disabled={busy}
+        onClick={() => void command('next')}>كمّل مع لَبِنة</button>}
     </section>}
   </section>;
 }

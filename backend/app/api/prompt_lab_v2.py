@@ -162,6 +162,7 @@ def _public(db, row, stage: str) -> dict:
                        "revealed": revealed, "revealCta": item["reveal_cta_ar"]}
             answers = [event for event in item_events if event.response.get("eventType") == "answer"]
             current["selectedOption"] = answers[-1].response.get("optionId") if answers else None
+            current["answered"] = bool(answers)
             current["solved"] = any(event.correct is True for event in answers)
             if answers:
                 last = answers[-1]
@@ -179,6 +180,7 @@ def _public(db, row, stage: str) -> dict:
                        "sendLabel": item["send_cta_ar"], "retryLabel": item["retry_cta_ar"], "selectedCorrect": selected_correct}
             answers = [event for event in item_events if event.response.get("eventType") == "answer"]
             current["selectedOption"] = answers[-1].response.get("optionId") if answers else None
+            current["answered"] = bool(answers)
             if answers:
                 last = answers[-1]
                 feedback = {"kind": "correct" if last.correct else "retry",
@@ -192,6 +194,7 @@ def _public(db, row, stage: str) -> dict:
                        "selection": last.response.get("selections") if last else None,
                        "reply": last.response.get("simulatedReply") if last else None,
                        "lastCorrect": last.correct if last else None,
+                       "answered": bool(last),
                        "solved": bool(last and last.correct is True)}
             if last:
                 feedback = {"kind": "correct" if last.correct else "retry",
@@ -337,7 +340,6 @@ def resolve_build_reply(item: dict, key: dict, selections: dict[str, str]) -> tu
 def station(stage: str, data: StationCommand, school_slug: SchoolSlug, token: SessionToken, db: Database):
     if stage not in STAGES:
         raise AccessError(404, "LESSON_UNAVAILABLE", "This Prompt Lab station is unavailable.")
-    station_info = content()["station"][stage]
     with db.begin():
         student = principal(db, school_slug, token)
         from app.api.learning import block_reason, release as learning_release, scoped_rows
@@ -375,7 +377,13 @@ def station(stage: str, data: StationCommand, school_slug: SchoolSlug, token: Se
         if data.item not in {item["id"] for item in content()["byStage"][stage]}:
             raise AccessError(422, "INVALID_ACTIVITY_RESPONSE", "This activity item is unavailable.")
         if _replay(db, row, stage, data):
-            return _public(db, row, stage)
+            result = _public(db, row, stage)
+            current = result["current"]
+            if stage == "different-prompts" and data.command == "reveal" and current:
+                reply = current.get("revealed", {}).get(data.value) if current["id"] == data.item else None
+                if reply is not None:
+                    result["shownReply"] = {"optionId": data.value, "text": reply}
+            return result
         if data.revision != row.revision:
             raise AccessError(409, "PROGRESS_CHANGED", "Reload the saved activity and try again.")
         prior_hint = db.get(ActivityHint, (row.id, data.event))
@@ -399,11 +407,13 @@ def station(stage: str, data: StationCommand, school_slug: SchoolSlug, token: Se
 
         if data.command == "next":
             if stage == "different-prompts":
-                can_advance = any(event.response.get("eventType") == "answer" and event.correct is True for event in events)
+                can_advance = "answer" in event_types
             elif stage == "add-context":
-                can_advance = "resend" in event_types
+                can_advance = "resend" in event_types or any(
+                    event.response.get("eventType") == "answer" and event.correct is False for event in events
+                )
             elif stage == "create-prompt":
-                can_advance = any(event.response.get("eventType") == "send" and event.correct is True for event in events)
+                can_advance = "send" in event_types
             else:
                 can_advance = any(event.response.get("eventType") == "local-practice-step" for event in events)
             if not can_advance:

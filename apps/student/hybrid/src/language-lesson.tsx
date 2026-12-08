@@ -1,5 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { CompanionMessage } from './companion-message';
+import { LessonProgress } from './lesson-progress';
+import { LessonContinue, LessonIntro } from './lesson-flow';
 
 type Sentence = { id: string; text_ar: string; interest_ar: string };
 export type LanguageState = {
@@ -19,20 +21,25 @@ export type LanguageState = {
   closing: string;
 };
 
-export function LanguageLesson({ initial, avatar, send, close }: {
+export function LanguageLesson({ initial, avatar, send }: {
   initial: LanguageState;
   avatar: ReactNode;
   send: (command: string, value?: string) => Promise<LanguageState>;
-  close: () => void;
 }) {
   const [state, setState] = useState(initial);
+  const [started, setStarted] = useState(initial.index > 0 || initial.complete || !!initial.sentence);
   const [selection, setSelection] = useState<number[]>([]);
   const [option, setOption] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const scene = state.scenes[state.index];
-  const ready = [state.sentence, state.words, state.tokens, state.orders?.length === 2];
+  const ready = [state.sentence, state.words, state.tokens, typeof state.orderFeedback === 'boolean'];
+  const dialogue = state.index === 1
+    ? 'عشان أبدأ أفهم كلامك، أول شيء أسويه هو إني أقسّم الجملة إلى أجزاء صغيرة. خلنا نجرب نفصل الكلمات عند المسافات!'
+    : state.index === 2
+      ? 'فصلنا الجملة إلى كلمات. الحين بجرّب أقسّم الكلام بطريقة ثانية. ممكن تبقى كلمة كاملة، وممكن تطلع منها قطع أصغر.'
+      : scene?.companion_ar ?? state.closing;
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [state.index, state.question?.number]);
 
@@ -49,16 +56,13 @@ export function LanguageLesson({ initial, avatar, send, close }: {
   }
 
   return <section className="pixel-lab vision-lesson language-lesson" lang="ar" dir="rtl" aria-label="كيف أقرأ كلامك؟">
-    <button type="button" className="secondary" disabled={busy} onClick={close}>رجوع إلى العالم</button>
-    <ol className="vision-stepper" aria-label="خطوات الدرس">
-      {state.scenes.map((step, index) => <li key={step.id} aria-current={index === state.index ? 'step' : undefined}>
-        <span className="language-step" aria-label={step.title_ar}>{index + 1}</span>
-      </li>)}
-    </ol>
-    <h2 ref={heading} tabIndex={-1}>{scene?.title_ar ?? 'خلصت التجربة!'}</h2>
-    <CompanionMessage scene={scene?.id ?? 'complete'} message={scene?.companion_ar ?? state.closing}
+    <LessonProgress current={state.index + 1} total={state.scenes.length} />
+    <CompanionMessage scene={scene?.id ?? 'complete'} message={dialogue}
       avatar={avatar} state={state.complete ? 'completion' : 'prompt'} />
+    <h2 ref={heading} className="lesson-title" tabIndex={-1}>{scene?.title_ar ?? 'خلصت التجربة!'}</h2>
     {error && <p role="alert">{error}</p>}
+    <LessonIntro started={started} start={() => setStarted(true)}>ودّي أعرف!</LessonIntro>
+    {started && <>
     <div className="language-interaction">
       {state.index === 0 && <>
         <h3>{state.personalized ? 'اختر جملة من اهتماماتك' : 'اختر جملة نجرّبها مع بعض'}</h3>
@@ -68,7 +72,6 @@ export function LanguageLesson({ initial, avatar, send, close }: {
       </>}
       {state.index === 1 && <>
         <p className="language-text">{state.sentence?.text_ar}</p>
-        <p>نفصل الكلمات عند المسافات في هذي التجربة.</p>
         <button className="primary" disabled={busy} onClick={() => void command('split')}>قسّم الجملة</button>
         {state.words && <div aria-live="polite">
           <p>عدد الكلمات <bdi>{state.words.length}</bdi></p>
@@ -104,26 +107,22 @@ export function LanguageLesson({ initial, avatar, send, close }: {
         </ol>
         <button type="button" className="primary" disabled={busy || selection.length !== 3}
           onClick={() => void command('order', selection.join(''))}>تحقّق من الترتيب</button>
-        <p aria-live="polite">{state.orderFeedback === false ? 'جرّب ترتيبًا ثانيًا لهذي العلاقة.' :
+        <p aria-live="polite">{state.orderFeedback === false ? 'لما نبدّل ترتيب الكلمات، ممكن يتغيّر المعنى أو تصير الجملة مو واضحة.' :
           state.orders?.length === 2 ? 'تغيّر مين صار في المكان لما بدّلنا الكلمتين!' : state.orderFeedback ? 'حلو! جرّب ترتيبًا ثانيًا.' : ''}</p>
         {state.orders?.map(order => <p key={order.join('')}>{order.map(position => state.order!.tiles[position]).join(' ')}</p>)}
       </>}
       {state.reviewNeeded && <p role="status">تحتاج الجولة الجديدة أسئلة جديدة من المعلّم.</p>}
       {state.question && <fieldset key={state.question.number}>
-        <legend>السؤال <bdi>{state.question.number} / 3</bdi></legend>
-        <h3>{state.question.prompt}</h3>
+        <h3 className="lesson-question">{state.question.prompt}</h3>
         {state.question.options.map(choice => <label className="language-choice" key={choice.id}>
           <input type="radio" name="ll01-answer" checked={option === choice.id} disabled={busy}
             onChange={() => setOption(choice.id)} /> {choice.text}
         </label>)}
         <button type="button" className="primary" disabled={busy || !option}
-          onClick={() => void command('answer', option)}>أرسل إجابتي</button>
+          onClick={() => void command('answer', option)}>كمّل!</button>
       </fieldset>}
-      {state.complete && <button className="secondary" disabled={busy} onClick={() => void command('restart')}>ابدأ جولة جديدة</button>}
     </div>
-    {state.index < 4 && <nav className="pager" aria-label="التنقّل داخل الدرس">
-      {state.index > 0 && <button className="secondary" disabled={busy} onClick={() => void command('back')}>السابق</button>}
-      <button className="primary" disabled={busy || !ready[state.index]} onClick={() => void command('next')}>التالي</button>
-    </nav>}
+    {state.index < 4 && <LessonContinue disabled={busy || !ready[state.index]} onClick={() => void command('next')} />}
+    </>}
   </section>;
 }
