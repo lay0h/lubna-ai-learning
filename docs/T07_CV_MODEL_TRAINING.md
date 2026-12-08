@@ -124,9 +124,10 @@ T08 comparison endpoint, and verifies the corresponding PostgreSQL rows and
 private classifier artifact checksums.
 
 The runner is invoked by the `real-data-api-acceptance` job in
-`.github/workflows/t05-t07-t08-real-acceptance.yml` for the dedicated acceptance PR.
-The workflow rebuilds the authoritative T05 workspace from the notebook's
-pinned public source revisions. It keeps classroom approval flags false and
+`.github/workflows/t05-t07-t08-real-acceptance.yml` after the workflow is merged:
+the job runs on relevant `main` pushes and can also be started manually with
+`workflow_dispatch`. The workflow rebuilds the authoritative T05 workspace
+from the notebook's pinned public source revisions. It keeps classroom approval flags false and
 uploads only redacted evidence plus the small classifier artifacts as private
 GitHub Actions artifacts; raw image archives and prepared images are not
 uploaded or committed.
