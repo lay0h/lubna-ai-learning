@@ -1,6 +1,8 @@
 name: T05-T07-T08 Real Data API Acceptance
 
 on:
+  push:
+    branches: [ci/real-t05-t07-t08-api-acceptance]
   pull_request:
     branches: [main]
     paths:
