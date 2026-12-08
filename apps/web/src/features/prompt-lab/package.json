@@ -1,0 +1,1 @@
+{"name":"@lubna/prompt-lab","private":true,"type":"module","description":"T12 Prompt Lab: improve Arabic prompts with a rule-based rubric (framework-free prototype)","scripts":{"test":"node --test"}}

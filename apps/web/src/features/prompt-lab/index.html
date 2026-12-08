@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عالم الأوامر | لُبنى</title>
+  <link rel="stylesheet" href="./prompt-lab.css">
+</head>
+<body style="margin:0;background:#fffdf8">
+  <main id="app"></main>
+  <script type="module">
+    import { mountPromptLab } from './prompt-lab-ui.js';
+    import { content } from './content.v1.js';
+    mountPromptLab(document.getElementById('app'), {
+      content,
+      onResult: (result) => console.log('[T12] activity result', result),
+    });
+  </script>
+</body>
+</html>
