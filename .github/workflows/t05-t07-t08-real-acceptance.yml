@@ -77,7 +77,8 @@ jobs:
             "requests==2.32.4" \
             "matplotlib==3.10.0" \
             "tqdm==4.67.3"
-          mkdir -p /content
+          sudo mkdir -p /content
+          sudo chown "$USER" /content
       - name: Rebuild the pinned T05 V2 workspace from public source revisions
         run: |
           python -m nbconvert \
