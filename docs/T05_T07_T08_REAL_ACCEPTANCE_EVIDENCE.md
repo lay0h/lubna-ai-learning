@@ -7,16 +7,16 @@
 
 ## Executive result
 
-This record verifies the existing offline, real-image T07 V1/V2 experiment and independently rechecks the saved T08 comparison against the release-candidate `backend/app/services/cv_improvement.py`.
+This record now contains both the earlier offline experiment and the completed real authenticated API acceptance.
 
-- **Offline T05 data verification:** PASS (recorded in the completed Colab run; 3,320 images, manifest and asset checks).
-- **Offline T07 V1/V2 training:** PASS (two completed calls to the repository's `train_cv_model` implementation).
-- **Offline T08 comparison:** PASS (the comparison recomputed from the saved reports exactly matches `T08_FRUITS_COMPARISON.json`).
-- **Authenticated integrated API run:** **NOT RUN**.
-- **Persisted PostgreSQL comparison row:** **NOT CREATED**.
-- **Overall real API acceptance gate:** **BLOCKED / NOT PASS**.
+- **Offline T05 data verification:** PASS (3,320 candidate images, pinned manifest and split checks).
+- **Offline T07 V1/V2 training:** PASS (two completed runs using the repository training implementation).
+- **Offline T08 comparison:** PASS (recomputed comparison matches the archived report).
+- **Authenticated integrated API run:** **PASS** (GitHub Actions run [#48120156019](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019)).
+- **Persisted PostgreSQL comparison row:** **PASS** (Comparison ID `a8dfd59b-966f-4e82-b183-27e22af88db6`).
+- **Overall real API acceptance gate:** **PASS** on the reviewed PR branch; PR #39 is ready for review and has not been merged.
 
-This document deliberately does not equate offline training with the required authenticated application acceptance.
+The automated run rebuilt the exact T05 V2 workspace from pinned public source revisions, verified the manifest and split identities, trained two distinct runs through the authenticated student API, persisted the T08 comparison, verified model checksums and PostgreSQL records, and kept classroom approval flags false.
 
 ## 1. Dataset identity
 
@@ -112,29 +112,85 @@ The saved comparison was recomputed from the two reports using the release-candi
 
 This is a local comparison of offline run reports. It has **no API comparison ID** and no persisted `CVRunComparison` row.
 
-## 5. What remains for the required API acceptance
+## 5. Authenticated API acceptance
 
-The following steps remain mandatory before the gate can be marked PASS:
+| Field | Verified value |
+|---|---|
+| GitHub Actions run | [#48120156019](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019) |
+| Acceptance status | `PASS` |
+| Dataset | `lubna-interest-collections` / `2.0.0-candidate` |
+| Manifest SHA-256 | `fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e` |
+| Source revisions | Pinned Fruits-360, Animals-10 and Sports-Balls revisions recorded in the evidence artifact |
+| Synthetic authenticated student | `student` in isolated `synthetic` school |
+| PostgreSQL | Disposable PostgreSQL 16; Alembic migrated through `0009_t08_class_balance` |
 
-1. Mount the exact 3,320-image prepared workspace privately at `LUBNA_CV_DATASET_ROOT`; verify the manifest SHA above.
-2. Provision a disposable loopback PostgreSQL database and apply the complete Alembic chain through `0009_t08_class_balance`.
-3. Set a private `LUBNA_CV_MODEL_DIR`, enable `LUBNA_CV_STUDENT_ENABLED=true` only in this isolated synthetic test, and keep classroom release approval false.
-4. Seed the synthetic school and student, authenticate through `POST /v1/schools/{school_slug}/auth/session`, and obtain the train-only catalog.
-5. Create a balanced V1 and an imbalanced V2 through `POST /v1/schools/{school_slug}/cv/runs`; poll the authenticated run endpoint until both are completed.
-6. Submit `POST /v1/schools/{school_slug}/cv/comparisons` with the two API-created run IDs and `change_type=class_balance`.
-7. Verify the `CVRunComparison` row in PostgreSQL and record the API run IDs, comparison ID, result summaries, matching fingerprints, and model artifact checksums.
-8. Attach redacted evidence to the release-candidate review. Do not emit BKT/mastery evidence from model metrics or training completion.
+### API-created runs and saved models
 
-### Execution limitation for this record
+| Field | V1 baseline | V2 class-balance experiment |
+|---|---|---|
+| API run ID | `473bd15d-12bb-465d-ab98-a106f684f201` | `db771e3b-044b-41d1-b9c4-eff89bc71a8b` |
+| Selection mode | `balanced` | `class_balance_experiment` |
+| Training class counts | 10 / 10 / 10 | 20 / 10 / 5 |
+| Training samples | 30 | 35 |
+| Held-out validation/test | 225 / 225 | 225 / 225 |
+| Model ID | `t07-fruits-473bd15d-12bb-465d-ab98-a106f684f201` | `t07-fruits-db771e3b-044b-41d1-b9c4-eff89bc71a8b` |
+| Model SHA-256 | `3e5f070f8135e0983150d33224c7f92798073f142e3661de3bf9feb8fa16aac3` | `cab5a8551b7e84dffdbfc04c6694d3fee3dae286a7b7546bf761c1896565298e` |
+| Artifact size | 63,636 bytes | 63,652 bytes |
 
-The 1.11 GB `LUBNA_T05_V2_Final_Backup.zip` is stored in private Drive, but the prepared workspace was not mounted in this execution environment. The available local prepared-data ZIP is the older 3,469-record artifact described above and was rejected. This environment also has no PostgreSQL server, no installed `psycopg` driver or TensorFlow runtime, and no outbound package-network access. Therefore the authenticated API experiment and database persistence were not attempted or represented as successful.
+### Real held-out results
 
-## 6. Safety and scope
+The experiment used three fruit classes with 75 held-out test images per class. It did not train on all 3,320 images; the complete candidate was used as the validated source library, and the API selected the stated training examples.
 
-- No T05, T07, T08, T13, or T15 source code or shared contracts are changed by this evidence record.
-- No model accuracy, Macro F1, or training completion is learner mastery evidence.
-- Camera participation is not required.
-- No raw images, secrets, student data, or model binaries are committed.
-- T05 remains a technical candidate pending attribution, licensing, and classroom-release review.
+| Metric | V1 | V2 | Delta |
+|---|---:|---:|---:|
+| Test accuracy | 63.56% | 54.67% | -8.89 percentage points |
+| Test macro F1 | 0.6264 | 0.5078 | -0.1186 |
 
-**Acceptance status:** offline evidence verified; authenticated API acceptance remains **NOT RUN**.
+V1 test confusion matrix (class order `apple, cherry, tomato`):
+```text
+[[64,  2,  9],
+ [28, 45,  2],
+ [18, 23, 34]]
+```
+
+V2 test confusion matrix:
+```text
+[[67,  1,  7],
+ [33, 40,  2],
+ [25, 34, 16]]
+```
+
+The V2 decrease is a valid experimental result. It is not reported as a model improvement.
+
+### T08 comparison and safety verification
+
+- Comparison ID: `a8dfd59b-966f-4e82-b183-27e22af88db6`.
+- `comparable=true`; no comparison rejection reasons.
+- `change_type=class_balance`.
+- V1/V2 validation fingerprint: `69065f91ae41ea8d95550d5fbd3c5a11d40c9e0662e8e28aec38fba8cf89241a`.
+- V1/V2 held-out test fingerprint: `c7d5365b926468a48c0ce69723c4a4692dd3e0406c7a97910069b581db8722df`.
+- Both training runs completed and are persisted in PostgreSQL.
+- The comparison row is persisted and its stored payload matches the API response.
+- Both model artifact checksums were verified against the saved files.
+- `student_mastery_emitted=false`; model metrics and training completion did not update BKT.
+- `classroom_release_ready=false` and `approved_for_classroom_use=false`.
+- Camera was not required.
+
+### Downloadable run artifacts
+
+The GitHub Actions run contains two private-repository artifacts:
+- `lubna-real-t05-t07-t08-acceptance-evidence` (redacted evidence JSON).
+- `lubna-real-t07-api-models` (the two `classifier.joblib` files; no raw images or source archives).
+
+Download them from the [Actions run](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019). The artifacts follow the repository's Actions retention policy; they are not a permanent production model registry.
+
+## 6. Remaining approvals and scope
+
+The technical real-data API acceptance gate is **PASS**. The following are separate rollout/release decisions and must not be inferred from that result:
+
+1. Review and merge PR #39, which adds the reproducible acceptance workflow, the compatible isolated CV runtime, and its runner/documentation.
+2. Complete T05 attribution, asset-rights and classroom-use approval. The dataset remains a candidate and all classroom approval flags remain false.
+3. Provision a permanent private model-artifact location for deployment. The CI artifacts are evidence and short-lived handoff files, not production hosting.
+4. Complete independent T13/T15 skill-mapping approval. CV metrics remain separate from learner mastery.
+5. Complete T18's exact-main post-merge QA and team sign-off.
+
