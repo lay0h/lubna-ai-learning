@@ -127,10 +127,23 @@ def run_training(token: str, catalog: dict, counts: dict[str, int], selection_mo
     if digest != result.get("model_sha256"):
         raise RuntimeError(f"Model artifact checksum mismatch for run {run_id}.")
 
+    actual_counts = result.get("training_class_counts")
+    if actual_counts != counts:
+        raise RuntimeError(
+            f"Actual training class counts differ from the requested intervention: {actual_counts}"
+        )
+    if result.get("selection_mode") != selection_mode:
+        raise RuntimeError("The API training result reports an unexpected selection mode.")
+    expected_training_hash = hashlib.sha256(
+        "\n".join(sorted(selected)).encode()
+    ).hexdigest()
+    if result.get("split_hashes", {}).get("training_selected") != expected_training_hash:
+        raise RuntimeError("The recorded training selection fingerprint does not match the selected assets.")
+
     return result, {
         "run_id": run_id,
         "selection_mode": selection_mode,
-        "training_class_counts": counts,
+        "training_class_counts": actual_counts,
         "selected_asset_ids": selected,
         "selected_asset_ids_sha256": hashlib.sha256("\n".join(sorted(selected)).encode()).hexdigest(),
         "model_id": result.get("model_id"),
@@ -198,8 +211,11 @@ def main() -> None:
     )
     if v1["run_id"] == v2["run_id"]:
         raise RuntimeError("V1 and V2 must have distinct API run IDs.")
-    if v1["split_hashes"] != v2["split_hashes"]:
-        raise RuntimeError("V1 and V2 evaluation fingerprints do not match.")
+    for split in ("validation", "test"):
+        if v1["split_hashes"].get(split) != v2["split_hashes"].get(split):
+            raise RuntimeError(f"V1 and V2 {split} evaluation fingerprints do not match.")
+    if v1["split_hashes"].get("training_selected") == v2["split_hashes"].get("training_selected"):
+        raise RuntimeError("V1 and V2 must use different selected training assets.")
     if v1["evaluation_config"] != v2["evaluation_config"]:
         raise RuntimeError("V1 and V2 evaluation configurations do not match.")
 
@@ -220,6 +236,8 @@ def main() -> None:
     comparison_id = comparison["comparison_id"]
     if comparison.get("comparable") is not True:
         raise RuntimeError(f"T08 rejected the API-created runs: {comparison.get('comparison_reasons')}")
+    if comparison.get("training_data_change", {}).get("changed") is not True:
+        raise RuntimeError("T08 did not record the intended training-data intervention.")
     if comparison.get("student_mastery_emitted") is not False:
         raise RuntimeError("T08 comparison unexpectedly emitted student mastery evidence.")
 
