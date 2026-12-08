@@ -29,9 +29,9 @@ The acceptance is isolated and synthetic. It does not approve classroom release,
 | Train / validation / test | 2,324 / 498 / 498 |
 | Classroom release | `false` |
 | Classroom approval | `false` |
-| Usage-rights status | `REVIEW_REQUIRED` |
+| Per-asset usage-rights status | `SOURCE_LICENSE_DECLARED` in `licensing_manifest.csv` (3,320 assets) |
 
-The completed Colab notebook records all 3,320 image checks passing with zero missing images and zero SHA-256 mismatches. The candidate approval flags remain unchanged.
+The completed Colab notebook records all 3,320 image checks passing with zero missing images and zero SHA-256 mismatches. Each selected asset inherits its pinned source's published license, license URL, attribution, and obligations in the dedicated licensing manifest. Per-asset classroom-use eligibility is true under those terms; the top-level `classroom_release_ready` remains false as a separate product rollout gate.
 
 The older 91.6 MB prepared-data archive was excluded from this acceptance: its manifest contains 3,469 records and SHA-256 `36bd10e93228bf8aaa8c4a4d0181965494e6198ed8255bbd2161b4da7b9f1c79`, which does not match the authoritative 3,320-record candidate. It was not used for the reported V1/V2 experiment.
 
@@ -205,7 +205,7 @@ The real authenticated API acceptance gate has passed. The remaining work is sep
 1. Review and merge PR #39. The T05/T07 checks and real-data acceptance workflow run again on the merged `main` commit.
 2. Provision persistent private storage for the prepared T05 workspace and model artifacts in the deployment environment. The CI run used an isolated runner path; its Actions artifacts expire after 30 days.
 3. Keep the TensorFlow/MobileNetV2 runtime and its pretrained backbone weights available in the deployed environment. The uploaded `classifier.joblib` files are the scaler/classifier artifacts, not a standalone bundle of the MobileNetV2 backbone.
-4. Complete T05 source attribution, licensing, hosting and classroom-release approval. Keep both classroom approval flags false until the owners approve them.
+4. Preserve the source-specific attribution and license obligations recorded in `licensing_manifest.csv`. The separate top-level `classroom_release_ready` flag remains false until private hosting and product rollout acceptance pass; it is not a missing image-rights permission.
 5. Run a separate signed-in student UI smoke for the internal image-preview panel. The API acceptance intentionally left the internal preview switch disabled; this is not a blocker for the authenticated API training/comparison gate.
 6. Obtain the T13/T15 owner’s final skill/rubric mapping approval. Model metrics and training completion remain separate from student mastery evidence.
 7. Complete the remaining T18 manual QA and cross-track sign-offs.
@@ -220,6 +220,6 @@ The successful CI run rebuilt the authoritative workspace from the notebook's pi
 - No model accuracy, Macro F1, or training completion is learner mastery evidence.
 - Camera participation is not required.
 - No raw images, secrets, student data, or model binaries are committed.
-- T05 remains a technical candidate pending attribution, licensing, and classroom-release review.
+- T05 source-license eligibility is resolved from the pinned dataset publishers' declarations and mapped per asset. The overall product remains a technical candidate pending private hosting, integrated classroom acceptance, and T18 rollout checks.
 
 **Acceptance status:** authenticated real-data API acceptance **PASS** on GitHub Actions run #48121924543; classroom-release and production-deployment approvals remain separate.
