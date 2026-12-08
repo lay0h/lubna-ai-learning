@@ -21,6 +21,7 @@ from app.database.models import (
     Classroom,
     ClassroomMembership,
     EnrollmentCode,
+    PREVIEW_SCHOOL_SLUG,
     School,
     StudentProfile,
 )
@@ -164,12 +165,16 @@ def register_student(
     name, username_key = username_parts(data.username)
     password = password_value(data.password.get_secret_value())
     runtime = settings.runtime_url()
+    database = runtime.database or ""
     demo_policy = (
         local_demo
         and settings.local_demo_passwords
+        and (
+            (settings.full_journey_preview and database.startswith("lubna_preview_"))
+            or (not settings.full_journey_preview and database.startswith("lubna_dev_"))
+        )
         and slug == "synthetic"
         and runtime.host in {"127.0.0.1", "::1"}
-        and (runtime.database or "").startswith("lubna_dev_")
         and not runtime.query
     )
     strong = password is not None and (
@@ -198,6 +203,11 @@ def register_student(
     school = _school(db, slug)
     if school is None:
         raise _invalid_code()
+    preview_mode = bool(db.info.get("full_journey_preview"))
+    if school.preview_only != preview_mode or (
+        preview_mode and slug != PREVIEW_SCHOOL_SLUG
+    ):
+        raise _invalid_code()
 
     match = db.execute(
         select(Classroom, EnrollmentCode.id)
@@ -216,6 +226,7 @@ def register_student(
             EnrollmentCode.revoked_at.is_(None),
             EnrollmentCode.expires_at > now,
             EnrollmentCode.created_at <= now,
+            EnrollmentCode.preview_only.is_(preview_mode),
         )
         .with_for_update(read=True, of=(Classroom, EnrollmentCode))
     ).first()
@@ -292,7 +303,13 @@ def sign_in(
         username_key = None
     school = _school(db, slug)
     account = None
-    if school is not None and username_key is not None:
+    preview_mode = bool(db.info.get("full_journey_preview"))
+    preview_identity_allowed = (
+        school is not None
+        and school.preview_only == preview_mode
+        and (not preview_mode or (slug == PREVIEW_SCHOOL_SLUG and data.role == "student"))
+    )
+    if school is not None and username_key is not None and preview_identity_allowed:
         account = db.scalar(
             select(Account)
             .options(undefer(Account.password_hash))
@@ -343,7 +360,7 @@ def authenticate(
         )
         if record is None:
             raise invalid_session()
-    result = db.execute(
+    query = (
         select(AuthSession, ClassroomMembership, Account, Classroom)
         .join(School, School.id == AuthSession.school_id)
         .join(
@@ -380,7 +397,17 @@ def authenticate(
         .with_for_update(
             read=True, of=(AuthSession, School, ClassroomMembership, Account, Classroom)
         )
-    ).first()
+    )
+    if db.info.get("full_journey_preview"):
+        query = query.where(
+            School.slug == PREVIEW_SCHOOL_SLUG,
+            School.preview_only.is_(True),
+            Account.role == "student",
+            ClassroomMembership.role == "student",
+        )
+    else:
+        query = query.where(School.preview_only.is_(False))
+    result = db.execute(query).first()
     if result is None:
         raise invalid_session()
     principal = Principal(*result)

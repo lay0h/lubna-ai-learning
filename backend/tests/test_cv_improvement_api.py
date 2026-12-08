@@ -6,7 +6,8 @@ from sqlalchemy.orm import Session
 
 from app.database.cv_training import CVTrainingRun
 from app.database.models import School
-from test_access_api import authorization, client_for, database, path, sign_in
+from test_access_api import authorization, client_for, path
+from test_cv_api import cv_preview, preview_database, sign_in
 
 def _persist_runs(engine, school, membership_id, classroom_id):
     with Session(engine) as db, db.begin():
@@ -22,6 +23,10 @@ def _persist_runs(engine, school, membership_id, classroom_id):
               "preprocessing": {"image_size": [224, 224]},
               "training_class_counts": {"cat": 10, "dog": 10},
               "test_evaluated": True, "test_split_sha256": "b" * 64,
+              "evaluation_config": {
+                  "protocol": "t05-fixed-splits-v1", "metric_names": ["accuracy", "macro_f1"],
+                  "test_is_held_out": True,
+              },
               "metrics": {"test": {"accuracy": 0.8, "macro_f1": 0.78}}},
         )
         first = CVTrainingRun(id=uuid4(), selection_mode="balanced",
@@ -34,11 +39,10 @@ def _persist_runs(engine, school, membership_id, classroom_id):
         db.add_all([first, second, third])
         return first.id, second.id, third.id
 
-def test_comparison_is_authenticated_scoped_and_persisted(database):
-    settings, engine, alpha, beta, _ = database
-    settings = settings.model_copy(update={"cv_student_enabled": True})
+def test_comparison_is_authenticated_scoped_and_persisted(cv_preview):
+    settings, engine, alpha, beta = cv_preview
     async def scenario():
-        async with client_for(settings) as client:
+        async with client_for(settings, "http://127.0.0.1") as client:
             alpha_session = await sign_in(client, alpha, "student")
             beta_session = await sign_in(client, beta, "student")
             v1, v2, v3 = _persist_runs(engine, alpha, alpha_session["membership_id"], alpha_session["classroom"]["id"])

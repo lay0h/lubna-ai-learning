@@ -1,0 +1,674 @@
+[
+  {
+    "id": "ll02-frequency-01",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "في النص «قلم أزرق. قلم أحمر. كتاب جديد.» كم مرة ظهرت كلمة قلم؟",
+    "options": [
+      {
+        "id": "ll02-frequency-01-o1",
+        "text_ar": "مرتين"
+      },
+      {
+        "id": "ll02-frequency-01-o2",
+        "text_ar": "مرة واحدة"
+      },
+      {
+        "id": "ll02-frequency-01-o3",
+        "text_ar": "ثلاث مرات"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-frequency-02",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "في النص «مطر خفيف. شمس مشرقة. مطر غزير.» أي كلمة تكررت أكثر؟",
+    "options": [
+      {
+        "id": "ll02-frequency-02-o1",
+        "text_ar": "شمس"
+      },
+      {
+        "id": "ll02-frequency-02-o2",
+        "text_ar": "خفيف"
+      },
+      {
+        "id": "ll02-frequency-02-o3",
+        "text_ar": "مطر"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-frequency-03",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "ظهر جبل ٤ مرات ووادي مرتين. أي كلمة أكبر في عرض التكرار؟",
+    "options": [
+      {
+        "id": "ll02-frequency-03-o1",
+        "text_ar": "متساويتان"
+      },
+      {
+        "id": "ll02-frequency-03-o2",
+        "text_ar": "جبل"
+      },
+      {
+        "id": "ll02-frequency-03-o3",
+        "text_ar": "وادي"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-frequency-04",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "كلمة بيت ظهرت ٣ مرات. ما معنى الرقم ٣؟",
+    "options": [
+      {
+        "id": "ll02-frequency-04-o1",
+        "text_ar": "عدد مرات ظهور بيت"
+      },
+      {
+        "id": "ll02-frequency-04-o2",
+        "text_ar": "عدد حروف بيت"
+      },
+      {
+        "id": "ll02-frequency-04-o3",
+        "text_ar": "عدد الكتب"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-frequency-05",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "في النص «ورد جميل. ورد أبيض. ورد أحمر.» كم مرة ظهرت ورد؟",
+    "options": [
+      {
+        "id": "ll02-frequency-05-o1",
+        "text_ar": "مرتين"
+      },
+      {
+        "id": "ll02-frequency-05-o2",
+        "text_ar": "أربع مرات"
+      },
+      {
+        "id": "ll02-frequency-05-o3",
+        "text_ar": "ثلاث مرات"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-frequency-06",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "في ثلاث جمل ظهرت نافذة مرتين وباب مرة. أيهما أقل تكرارا؟",
+    "options": [
+      {
+        "id": "ll02-frequency-06-o1",
+        "text_ar": "متساويتان"
+      },
+      {
+        "id": "ll02-frequency-06-o2",
+        "text_ar": "باب"
+      },
+      {
+        "id": "ll02-frequency-06-o3",
+        "text_ar": "نافذة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-frequency-07",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "في «طبل كبير. عود صغير. طبل صغير.» كم مرة ظهرت صغير؟",
+    "options": [
+      {
+        "id": "ll02-frequency-07-o1",
+        "text_ar": "مرتين"
+      },
+      {
+        "id": "ll02-frequency-07-o2",
+        "text_ar": "مرة واحدة"
+      },
+      {
+        "id": "ll02-frequency-07-o3",
+        "text_ar": "ثلاث مرات"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-frequency-08",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "عرض الكلمات يظهر قارب ٥ ومرسى ٢. ماذا نستنتج؟",
+    "options": [
+      {
+        "id": "ll02-frequency-08-o1",
+        "text_ar": "قارب أكبر حجما في الحقيقة"
+      },
+      {
+        "id": "ll02-frequency-08-o2",
+        "text_ar": "مرسى لم يظهر أبدا"
+      },
+      {
+        "id": "ll02-frequency-08-o3",
+        "text_ar": "قارب ظهر أكثر في النص"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-01",
+    "objective": "relationship",
+    "type": "practice",
+    "prompt_ar": "اقرأ «طارت فراشة فوق زهرة.» ما الكلمتان اللتان ظهرتا معا؟",
+    "options": [
+      {
+        "id": "ll02-relationship-01-o1",
+        "text_ar": "فراشة وزهرة"
+      },
+      {
+        "id": "ll02-relationship-01-o2",
+        "text_ar": "فراشة وقمر"
+      },
+      {
+        "id": "ll02-relationship-01-o3",
+        "text_ar": "زهرة وسمكة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-02",
+    "objective": "relationship",
+    "type": "practice",
+    "prompt_ar": "في «ركب سالم دراجة. رسم سالم شجرة.» أي كلمة ظهرت مع دراجة في الجملة نفسها؟",
+    "options": [
+      {
+        "id": "ll02-relationship-02-o1",
+        "text_ar": "شجرة"
+      },
+      {
+        "id": "ll02-relationship-02-o2",
+        "text_ar": "رسم"
+      },
+      {
+        "id": "ll02-relationship-02-o3",
+        "text_ar": "سالم"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-03",
+    "objective": "relationship",
+    "type": "practice",
+    "prompt_ar": "إذا تكررت كلمتا خيمة ومصباح معا في ثلاث جمل، ماذا يعني الرقم ٣؟",
+    "options": [
+      {
+        "id": "ll02-relationship-03-o1",
+        "text_ar": "ثلاثة حروف"
+      },
+      {
+        "id": "ll02-relationship-03-o2",
+        "text_ar": "ثلاث جمل تضمهما معا"
+      },
+      {
+        "id": "ll02-relationship-03-o3",
+        "text_ar": "ثلاثة مصابيح حقيقية"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-04",
+    "objective": "relationship",
+    "type": "practice",
+    "prompt_ar": "في «حملت مها حقيبة زرقاء.» هل ظهرت مها وزرقاء معا؟",
+    "options": [
+      {
+        "id": "ll02-relationship-04-o1",
+        "text_ar": "نعم في نفس الجملة"
+      },
+      {
+        "id": "ll02-relationship-04-o2",
+        "text_ar": "لا لأنهما غير متجاورتين"
+      },
+      {
+        "id": "ll02-relationship-04-o3",
+        "text_ar": "لا لأنهما بلون مختلف"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-05",
+    "objective": "relationship",
+    "type": "independent",
+    "prompt_ar": "في «عزف طفل على عود. غنى طفل قرب مسرح.» ما الكلمة المشتركة في الجملتين؟",
+    "options": [
+      {
+        "id": "ll02-relationship-05-o1",
+        "text_ar": "عود"
+      },
+      {
+        "id": "ll02-relationship-05-o2",
+        "text_ar": "مسرح"
+      },
+      {
+        "id": "ll02-relationship-05-o3",
+        "text_ar": "طفل"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-06",
+    "objective": "relationship",
+    "type": "independent",
+    "prompt_ar": "في «أشرقت شمس فوق جبل. جرى نهر قرب جبل.» مع أي كلمة ظهر نهر في الجملة نفسها؟",
+    "options": [
+      {
+        "id": "ll02-relationship-06-o1",
+        "text_ar": "أشرقت"
+      },
+      {
+        "id": "ll02-relationship-06-o2",
+        "text_ar": "جبل"
+      },
+      {
+        "id": "ll02-relationship-06-o3",
+        "text_ar": "شمس"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-07",
+    "objective": "relationship",
+    "type": "independent",
+    "prompt_ar": "ظهرت ريشة وورق مرتين في الجملة نفسها. كم جملة تضمهما إذا كانت هذه الجملة الوحيدة؟",
+    "options": [
+      {
+        "id": "ll02-relationship-07-o1",
+        "text_ar": "جملة واحدة"
+      },
+      {
+        "id": "ll02-relationship-07-o2",
+        "text_ar": "جملتان"
+      },
+      {
+        "id": "ll02-relationship-07-o3",
+        "text_ar": "أربع جمل"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-relationship-08",
+    "objective": "relationship",
+    "type": "independent",
+    "prompt_ar": "في «فتح رامي صندوق هدية.» أي زوج لم يظهر معا؟",
+    "options": [
+      {
+        "id": "ll02-relationship-08-o1",
+        "text_ar": "رامي وهدية"
+      },
+      {
+        "id": "ll02-relationship-08-o2",
+        "text_ar": "فتح وصندوق"
+      },
+      {
+        "id": "ll02-relationship-08-o3",
+        "text_ar": "صندوق وبحر"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-01",
+    "objective": "data_change",
+    "type": "practice",
+    "prompt_ar": "كتاب أول فيه كلمات عن المزرعة وآخر عن الفضاء. ماذا قد يتغير عند التبديل؟",
+    "options": [
+      {
+        "id": "ll02-data_change-01-o1",
+        "text_ar": "لون الشاشة فقط"
+      },
+      {
+        "id": "ll02-data_change-01-o2",
+        "text_ar": "الكلمات المتكررة وعلاقاتها"
+      },
+      {
+        "id": "ll02-data_change-01-o3",
+        "text_ar": "حروف اللغة كلها"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-02",
+    "objective": "data_change",
+    "type": "practice",
+    "prompt_ar": "في كتاب البحر ظهرت موجة كثيرا. في كتاب المطبخ لم تظهر. لماذا؟",
+    "options": [
+      {
+        "id": "ll02-data_change-02-o1",
+        "text_ar": "النصوص مختلفة"
+      },
+      {
+        "id": "ll02-data_change-02-o2",
+        "text_ar": "اختفت الكلمة من اللغة"
+      },
+      {
+        "id": "ll02-data_change-02-o3",
+        "text_ar": "لا يمكن عد الكلمات"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-03",
+    "objective": "data_change",
+    "type": "practice",
+    "prompt_ar": "في كتاب الرياضة تكرر نجم مع لاعب. وفي كتاب الفضاء مع السماء. ماذا نلاحظ؟",
+    "options": [
+      {
+        "id": "ll02-data_change-03-o1",
+        "text_ar": "نجم لا تظهر في الكتابين"
+      },
+      {
+        "id": "ll02-data_change-03-o2",
+        "text_ar": "كل العلاقات متطابقة"
+      },
+      {
+        "id": "ll02-data_change-03-o3",
+        "text_ar": "العلاقات تعتمد على النص"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-04",
+    "objective": "data_change",
+    "type": "practice",
+    "prompt_ar": "لو أضفنا نصا فيه كلمة غيمة مرتين، ماذا يحدث لعدد ظهور غيمة؟",
+    "options": [
+      {
+        "id": "ll02-data_change-04-o1",
+        "text_ar": "يبقى ثابتا دائما"
+      },
+      {
+        "id": "ll02-data_change-04-o2",
+        "text_ar": "يزيد مرتين"
+      },
+      {
+        "id": "ll02-data_change-04-o3",
+        "text_ar": "ينقص مرتين"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-05",
+    "objective": "data_change",
+    "type": "independent",
+    "prompt_ar": "في كتاب أ ظهر جسر ٤ مرات. وفي كتاب ب ظهر مرة. لماذا يختلف العدد؟",
+    "options": [
+      {
+        "id": "ll02-data_change-05-o1",
+        "text_ar": "نعد من كتاب مختلف"
+      },
+      {
+        "id": "ll02-data_change-05-o2",
+        "text_ar": "الأرقام تختار عشوائيا"
+      },
+      {
+        "id": "ll02-data_change-05-o3",
+        "text_ar": "جسر صار كلمة أخرى"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-06",
+    "objective": "data_change",
+    "type": "independent",
+    "prompt_ar": "اخترنا كتابا عن الموسيقى بدل كتاب عن الحشرات. ماذا نتوقع؟",
+    "options": [
+      {
+        "id": "ll02-data_change-06-o1",
+        "text_ar": "كل الكلمات يجب أن تتكرر بنفس العدد"
+      },
+      {
+        "id": "ll02-data_change-06-o2",
+        "text_ar": "لن نجد أي كلمة"
+      },
+      {
+        "id": "ll02-data_change-06-o3",
+        "text_ar": "قد نجد كلمات وعلاقات جديدة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-07",
+    "objective": "data_change",
+    "type": "independent",
+    "prompt_ar": "حذفنا جملة واحدة فيها ورد مرة. كيف يتغير عد ورد؟",
+    "options": [
+      {
+        "id": "ll02-data_change-07-o1",
+        "text_ar": "لا يتغير"
+      },
+      {
+        "id": "ll02-data_change-07-o2",
+        "text_ar": "ينقص مرة واحدة"
+      },
+      {
+        "id": "ll02-data_change-07-o3",
+        "text_ar": "يزيد مرة واحدة"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-data_change-08",
+    "objective": "data_change",
+    "type": "independent",
+    "prompt_ar": "في نص عن العين ظهرت عين مع ماء، وفي نص آخر مع نظر. ما الذي يساعدنا على ملاحظة الفرق؟",
+    "options": [
+      {
+        "id": "ll02-data_change-08-o1",
+        "text_ar": "الكلمات الموجودة في كل نص"
+      },
+      {
+        "id": "ll02-data_change-08-o2",
+        "text_ar": "حجم الخط وحده"
+      },
+      {
+        "id": "ll02-data_change-08-o3",
+        "text_ar": "عدد الصفحات فقط"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-01",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "وجدت كلمة حلوى كثيرا في كتاب. هل يعني هذا أنها أهم طعام لكل الناس؟",
+    "options": [
+      {
+        "id": "ll02-limits-01-o1",
+        "text_ar": "لا، هذا عدد ظهورها في الكتاب فقط"
+      },
+      {
+        "id": "ll02-limits-01-o2",
+        "text_ar": "نعم، دائما"
+      },
+      {
+        "id": "ll02-limits-01-o3",
+        "text_ar": "نعم، إذا كان الغلاف جميلا"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-02",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "ظهرت غيمة ومطر معا كثيرا. هل العد وحده يثبت كل أسباب المطر؟",
+    "options": [
+      {
+        "id": "ll02-limits-02-o1",
+        "text_ar": "نعم، يثبت كل الأسباب"
+      },
+      {
+        "id": "ll02-limits-02-o2",
+        "text_ar": "نعم، لو تكرر مرتين"
+      },
+      {
+        "id": "ll02-limits-02-o3",
+        "text_ar": "لا، العد يبين نمطا في النص فقط"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-03",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "عندما تغير كتاب التجربة هل تعيد لَبِنة تدريب نفسها؟",
+    "options": [
+      {
+        "id": "ll02-limits-03-o1",
+        "text_ar": "نعم، إذا اخترنا كتابين"
+      },
+      {
+        "id": "ll02-limits-03-o2",
+        "text_ar": "لا، نفحص نصوصا أخرى فقط"
+      },
+      {
+        "id": "ll02-limits-03-o3",
+        "text_ar": "نعم، دائما"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-04",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "هل نشاط عد الكلمات يشرح كل طريقة عمل الذكاء الاصطناعي؟",
+    "options": [
+      {
+        "id": "ll02-limits-04-o1",
+        "text_ar": "لا، هو تجربة مبسطة عن الأنماط"
+      },
+      {
+        "id": "ll02-limits-04-o2",
+        "text_ar": "نعم، كل شيء"
+      },
+      {
+        "id": "ll02-limits-04-o3",
+        "text_ar": "نعم، إذا كان الكتاب طويلا"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-05",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "ظهر أسد وتاج معا في قصة خيالية. هل هذا يثبت أن الأسود تلبس التيجان؟",
+    "options": [
+      {
+        "id": "ll02-limits-05-o1",
+        "text_ar": "نعم لأنهما ظهرا معا"
+      },
+      {
+        "id": "ll02-limits-05-o2",
+        "text_ar": "نعم لأن الأسد حيوان"
+      },
+      {
+        "id": "ll02-limits-05-o3",
+        "text_ar": "لا، القصة ليست دليلا على ذلك"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-06",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "وجد طفل علاقة بين كلمتين في نص واحد. هل يضمن ذلك أن العلاقة تظهر في كل النصوص؟",
+    "options": [
+      {
+        "id": "ll02-limits-06-o1",
+        "text_ar": "نعم، إذا أعجبته الكلمتان"
+      },
+      {
+        "id": "ll02-limits-06-o2",
+        "text_ar": "لا، النصوص قد تختلف"
+      },
+      {
+        "id": "ll02-limits-06-o3",
+        "text_ar": "نعم، في كل كتاب"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-07",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "لم تظهر كلمة طائرة في كتاب صغير. هل يعني أن الطائرات غير موجودة؟",
+    "options": [
+      {
+        "id": "ll02-limits-07-o1",
+        "text_ar": "لا، الكلمة غير موجودة في هذا النص فقط"
+      },
+      {
+        "id": "ll02-limits-07-o2",
+        "text_ar": "نعم، لا توجد طائرات"
+      },
+      {
+        "id": "ll02-limits-07-o3",
+        "text_ar": "نعم، إذا كان الكتاب جديدا"
+      }
+    ],
+    "status": "draft_review"
+  },
+  {
+    "id": "ll02-limits-08",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "تكررت كلمة بحر كثيرا في قصة. هل يمكننا معرفة الحقيقة عن كل البحار من العد وحده؟",
+    "options": [
+      {
+        "id": "ll02-limits-08-o1",
+        "text_ar": "نعم، التكرار يكفي"
+      },
+      {
+        "id": "ll02-limits-08-o2",
+        "text_ar": "نعم، عدد الحروف يكفي"
+      },
+      {
+        "id": "ll02-limits-08-o3",
+        "text_ar": "لا، نحتاج معلومات وأدلة أخرى"
+      }
+    ],
+    "status": "draft_review"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "curriculumVersion": "t11-v2-proposal.1",
+  "worldId": "ai_detective",
+  "status": "draft",
+  "stations": [
+    {
+      "stage": "science",
+      "lessonId": "t11v2-science",
+      "objectiveIds": ["AD-V2-CLAIM-JUDGMENT", "AD-V2-EVIDENCE-SUFFICIENCY"]
+    },
+    {
+      "stage": "visual",
+      "lessonId": "t11v2-visual",
+      "objectiveIds": ["AD-V2-CLAIM-JUDGMENT", "AD-V2-VISUAL-OBSERVATION"]
+    },
+    {
+      "stage": "numbers",
+      "lessonId": "t11v2-numbers",
+      "objectiveIds": ["AD-V2-CLAIM-JUDGMENT", "AD-V2-NUMERIC-VERIFICATION"]
+    }
+  ],
+  "secretLessonId": "t11v2-secret",
+  "compatibility": {
+    "preserveLegacyProgress": true,
+    "convertLegacyProgress": false,
+    "legacyV1Ids": ["underwater", "space", "animal-museum", "science-lab", "secret-case"],
+    "reviewRequired": [
+      "The V2 claim-judgment objectives are draft and require T11/T03 approval.",
+      "V1 evidence-card selection and source-verification evidence are not equivalent to V2 evidence reveal and must not be converted or marked mastered."
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "version": "1.1.0-draft.da03.visual.1",
+  "status": "local_preview_proposal",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "objectiveId": "DA-03",
+  "titleAr": "أستخدم الذكاء الاصطناعي بمسؤولية",
+  "intro": "عرفت وش أقدر أسوي! الحين خلنا نتعلم كيف نستخدم الذكاء الاصطناعي بأمان ونحترم غيرنا.",
+  "introButton": "يلا نكتشف!",
+  "phaseOrder": [
+    "intro",
+    "discover",
+    "practice",
+    "challenge"
+  ],
+  "teaching_pairs": [
+    {
+      "id": "da03-v-teach-privacy",
+      "conceptId": "privacy",
+      "title": "معلوماتي تخصني",
+      "cards": [
+        {
+          "image": "images/teaching/password.png",
+          "text": "أعطي مساعدًا ذكيًا كلمة مروري.",
+          "label": "تصرف غير مناسب"
+        },
+        {
+          "image": "images/teaching/interests.png",
+          "text": "أختار هواياتي في تطبيق سمح لي أهلي باستخدامه.",
+          "label": "تصرف مسؤول"
+        }
+      ],
+      "labna": "كلمة مرورك خاصة. مو كل شيء لازم تشاركه."
+    },
+    {
+      "id": "da03-v-teach-agency",
+      "conceptId": "agency",
+      "title": "أفكر بنفسي",
+      "cards": [
+        {
+          "image": "images/teaching/copy-drawing.png",
+          "text": "أنسخ رسمة AI وأنا أبي أتعلم الرسم.",
+          "label": "تصرف غير مناسب"
+        },
+        {
+          "image": "images/teaching/own-drawing.png",
+          "text": "آخذ أفكار وأرسم بطريقتي.",
+          "label": "تصرف مسؤول"
+        }
+      ],
+      "labna": "إذا هدفك تتعلم، جرّب بنفسك!"
+    },
+    {
+      "id": "da03-v-teach-ethics",
+      "conceptId": "ethics",
+      "title": "أحترم غيري",
+      "cards": [
+        {
+          "image": "images/teaching/unkind-image.png",
+          "text": "أصنع صورة تحرج صديقي.",
+          "label": "تصرف غير مناسب"
+        },
+        {
+          "image": "images/teaching/kind-card.png",
+          "text": "أصمم بطاقة تفرّح صديقي.",
+          "label": "تصرف مسؤول"
+        }
+      ],
+      "labna": "فكّر: هل اللي تسويه ممكن يضايق أحد؟"
+    }
+  ],
+  "practice": {
+    "instruction": "يلا نجرب مع بعض! وش بتسوي؟",
+    "items": [
+      {
+        "id": "da03-v-practice-gift",
+        "conceptId": "privacy",
+        "title": "هدية في اللعبة",
+        "text": "مساعد ذكي في لعبة طلب كلمة مرورك عشان يعطيك هدية.",
+        "type": "image",
+        "options": [
+          {
+            "id": "da03-v-practice-gift-o1",
+            "text": "أعطيه كلمة مروري."
+          },
+          {
+            "id": "da03-v-practice-gift-o2",
+            "text": "ما أعطيه وأكلم شخص كبير أثق فيه."
+          }
+        ],
+        "image": "images/practice/game-gift.png"
+      },
+      {
+        "id": "da03-v-practice-puzzle",
+        "conceptId": "agency",
+        "title": "لغز الكنز",
+        "text": "تبي تحل اللغز بنفسك. كيف يساعدك AI؟",
+        "type": "image",
+        "options": [
+          {
+            "id": "da03-v-practice-puzzle-o1",
+            "text": "أطلب تلميح وأحاول."
+          },
+          {
+            "id": "da03-v-practice-puzzle-o2",
+            "text": "أطلب الحل كامل بدون ما أحاول."
+          }
+        ],
+        "image": "images/practice/treasure-puzzle.png"
+      },
+      {
+        "id": "da03-v-practice-voice",
+        "conceptId": "ethics",
+        "title": "صوت صديقي",
+        "text": "تطبيق يقدر يقلد صوت صديقك. وش تختار؟",
+        "type": "image",
+        "options": [
+          {
+            "id": "da03-v-practice-voice-o1",
+            "text": "أقلد صوته عشان أخدع أصحابي."
+          },
+          {
+            "id": "da03-v-practice-voice-o2",
+            "text": "أستخدم صوتًا خياليًا لقصة."
+          }
+        ],
+        "image": "images/practice/voice-app.png"
+      }
+    ]
+  },
+  "assessment": {
+    "instruction": "الحين دورك! اختر التصرف الأنسب.",
+    "items": [
+      {
+        "id": "da03-v-assess-address",
+        "conceptId": "privacy",
+        "title": "معلوماتي",
+        "text": "تطبيق يقترح ألعابًا ويطلب عنوان بيتك بالتفصيل. وش تسوي؟",
+        "type": "image",
+        "options": [
+          {
+            "id": "da03-v-assess-address-o1",
+            "text": "ما أرسل العنوان وأسأل شخص كبير أثق فيه."
+          },
+          {
+            "id": "da03-v-assess-address-o2",
+            "text": "أرسل عنوان البيت عشان أشوف الألعاب."
+          }
+        ],
+        "image": "images/assessment/private-info.png"
+      },
+      {
+        "id": "da03-v-assess-landscape",
+        "conceptId": "agency",
+        "title": "لوحتي",
+        "text": "تبي تتعلم ترسم منظر طبيعي. كيف تستخدم AI؟",
+        "type": "image",
+        "options": [
+          {
+            "id": "da03-v-assess-landscape-o1",
+            "text": "أطلب منه يرسم كل شيء بدل ما أتدرب."
+          },
+          {
+            "id": "da03-v-assess-landscape-o2",
+            "text": "أطلب منه أفكار وأجرب الرسم بنفسي."
+          }
+        ],
+        "image": "images/assessment/art-project.png"
+      },
+      {
+        "id": "da03-v-assess-contest",
+        "conceptId": "ethics",
+        "title": "المسابقة",
+        "text": "في مسابقة قصص لازم تكتب القصة بنفسك. كتب AI قصة كاملة. وش تسوي؟",
+        "type": "scenario",
+        "options": [
+          {
+            "id": "da03-v-assess-contest-o1",
+            "text": "أكتب قصتي بنفسي وألتزم بقواعد المسابقة."
+          },
+          {
+            "id": "da03-v-assess-contest-o2",
+            "text": "أقدم قصته وأقول إني كتبتها."
+          }
+        ]
+      },
+      {
+        "id": "da03-v-assess-unsafe",
+        "conceptId": "help",
+        "title": "أطلب المساعدة",
+        "text": "مساعد ذكي أرسل لك كلامًا خوفك وقال لا تعلم أحد. وش تسوي؟",
+        "type": "scenario",
+        "options": [
+          {
+            "id": "da03-v-assess-unsafe-o1",
+            "text": "أكمل معه وأخلي الموضوع سر."
+          },
+          {
+            "id": "da03-v-assess-unsafe-o2",
+            "text": "أوقف وأكلم شخص كبير أثق فيه."
+          }
+        ]
+      }
+    ]
+  },
+  "closing": "إذا احتجت مساعدة، وقف وكلم شخص كبير تثق فيه.",
+  "estimatedMinutes": {
+    "min": 3,
+    "max": 5,
+    "note": "Estimate, not a timer"
+  },
+  "publication": false
+}

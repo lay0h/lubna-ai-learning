@@ -1,0 +1,313 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "authorized_activity_only_not_tutor",
+  "shuffleOptionsOnFirstStart": true,
+  "interestPersonalization": false,
+  "items": [
+    {
+      "id": "da02-f-01",
+      "promptAr": "برنامج في دار البريد فحص رسائل كثيرة بسرعة. هل يكفي هذا عشان نقول إنه أفضل من الإنسان في كل مهمة؟",
+      "options": [
+        {
+          "id": "opt-91de4aa5a089",
+          "textAr": "نعم، السرعة تقيس كل القدرات"
+        },
+        {
+          "id": "opt-7a00ef0b1946",
+          "textAr": "نعم، ما عاد نحتاج البشر"
+        },
+        {
+          "id": "opt-c64eb69a8557",
+          "textAr": "لا، نقارن قدرته في هالمهمة بس"
+        }
+      ],
+      "conceptIds": [
+        "capability"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-02",
+      "promptAr": "في بطاقة تهنئة رقمية، قال البرنامج «أنا سعيد». وش تثبت العبارة وحدها؟",
+      "options": [
+        {
+          "id": "opt-bd4f1a3b874b",
+          "textAr": "أن البرنامج عرض عبارة سعيدة"
+        },
+        {
+          "id": "opt-3907c7682edc",
+          "textAr": "أنه يعرف شعوري بدون ما أقول"
+        },
+        {
+          "id": "opt-bd0316d36497",
+          "textAr": "أنه عاش شعور السعادة"
+        }
+      ],
+      "conceptIds": [
+        "emotion"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-03",
+      "promptAr": "تعلم طفل ربط حذائه من أخوه. وتعلم برنامج من بيانات وقت التدريب. وش الفرق؟",
+      "options": [
+        {
+          "id": "opt-4a2e403158ad",
+          "textAr": "البرنامج ربط حذاء بنفسه"
+        },
+        {
+          "id": "opt-4e954bc10cf9",
+          "textAr": "طرق التعلم مختلفة"
+        },
+        {
+          "id": "opt-420fe0b6d33a",
+          "textAr": "الاثنين يستخدمون نفس طريقة التدريب"
+        }
+      ],
+      "conceptIds": [
+        "learn"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-04",
+      "promptAr": "قال برنامج إن الكلمة في بطاقة هي «جبل»، لكن البطاقة قدامك مكتوب فيها «جمل». وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-4329a7bdbab1",
+          "textAr": "أقرأ البطاقة وأراجع الجواب"
+        },
+        {
+          "id": "opt-cafdf32c664b",
+          "textAr": "أكرر الجواب بدون ما أشوف البطاقة"
+        },
+        {
+          "id": "opt-9fd912da1c87",
+          "textAr": "أصدق البرنامج لأنه AI"
+        }
+      ],
+      "conceptIds": [
+        "error"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-05",
+      "promptAr": "اقترح برنامج وقتًا لنشاط الصف، لكن المعلم يعرف أنه يتعارض مع الحصة. من يختار الوقت المناسب؟",
+      "options": [
+        {
+          "id": "opt-b0301f354bd1",
+          "textAr": "المعلم يراجع الجدول ويختار"
+        },
+        {
+          "id": "opt-7d4b53fc8d49",
+          "textAr": "نتبع الوقت حتى لو يتعارض"
+        },
+        {
+          "id": "opt-2aa0eb03db9d",
+          "textAr": "البرنامج يلغي الحصة وحده"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-06",
+      "promptAr": "عرفت لَبِنة أنك اخترت لونًا لشخصيتك. هل يكفي هذا لتعرف لون ملابسك الآن؟",
+      "options": [
+        {
+          "id": "opt-c222874e577d",
+          "textAr": "نعم، تعرف كل شيء حولي"
+        },
+        {
+          "id": "opt-9cfbb4dccaed",
+          "textAr": "لا، اختيار لون الشخصية ما يكشف لون ملابسي"
+        },
+        {
+          "id": "opt-3c22b7202111",
+          "textAr": "نعم، اللونين لازم يكونون نفس الشيء"
+        }
+      ],
+      "conceptIds": [
+        "context"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-07",
+      "promptAr": "برنامج ينجح في ترتيب صور، لكننا ما اختبرناه في شرح مسألة. وش نقدر نقول؟",
+      "options": [
+        {
+          "id": "opt-a94d1c39ed51",
+          "textAr": "نعرف أنه ممتاز في شرح أي مسألة"
+        },
+        {
+          "id": "opt-aaadbf62ac57",
+          "textAr": "نعرف أداءه في ترتيب الصور فقط"
+        },
+        {
+          "id": "opt-335211f71ca9",
+          "textAr": "نعرف أنه سيئ في كل شيء ثاني"
+        }
+      ],
+      "conceptIds": [
+        "capability"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-08",
+      "promptAr": "ظهرت دمعة على وجه لَبِنة في حركة داخل قصة. وش المعنى الأقرب؟",
+      "options": [
+        {
+          "id": "opt-22aba1a6bdd9",
+          "textAr": "هي حزينة وتحتاج مني أكمل"
+        },
+        {
+          "id": "opt-a304ab15ca3d",
+          "textAr": "تعرض حركة تناسب القصة، وليست دليلًا على الحزن"
+        },
+        {
+          "id": "opt-6f942cac61a1",
+          "textAr": "هي تعرف حزن كل الطلاب"
+        }
+      ],
+      "conceptIds": [
+        "emotion"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-09",
+      "promptAr": "سألت البرنامج عن معنى كلمة، ثم كتبت الكلمة بشكل مختلف فتغير الرد. هل هذا يثبت أنه أعاد التدريب؟",
+      "options": [
+        {
+          "id": "opt-36595ba8a2a6",
+          "textAr": "لا، ممكن تغير المدخل فقط"
+        },
+        {
+          "id": "opt-ac57f8c53fbf",
+          "textAr": "نعم، كل رد مختلف يعني تدريبًا جديدًا"
+        },
+        {
+          "id": "opt-e36c75edaaa5",
+          "textAr": "نعم، لأنه تعلم مثل الإنسان"
+        }
+      ],
+      "conceptIds": [
+        "learn"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-10",
+      "promptAr": "قالت شاشة AI إن صندوقًا فيه عشر قطع. عدّ المشرف القطع فوجد تسعًا. وش نستنتج؟",
+      "options": [
+        {
+          "id": "opt-e6aeab385deb",
+          "textAr": "العد لازم يكون غلط لأن الشاشة واثقة"
+        },
+        {
+          "id": "opt-a614c121c87f",
+          "textAr": "التقدير قد يكون غلط ونراجعه"
+        },
+        {
+          "id": "opt-280072477998",
+          "textAr": "ما نقدر نراجع أي برنامج"
+        }
+      ],
+      "conceptIds": [
+        "error"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-11",
+      "promptAr": "أعطاك برنامج فكرة لبطاقة شكر. وش أفضل استخدام للفكرة؟",
+      "options": [
+        {
+          "id": "opt-91c4de6fe48e",
+          "textAr": "أترك كتابة البطاقة للبرنامج دائمًا"
+        },
+        {
+          "id": "opt-9194ae2417a8",
+          "textAr": "أنسخها حتى لو ما تناسبني"
+        },
+        {
+          "id": "opt-d33da509ce51",
+          "textAr": "أختار منها وأكتب البطاقة بأسلوبي"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-f-12",
+      "promptAr": "قلت للَبِنة إنك تبي هدية، وما قلت لمين. وش أفضل رد منها؟",
+      "options": [
+        {
+          "id": "opt-cf10fac7ec9c",
+          "textAr": "تسأل عن نوع الهدية أو تعطي اقتراحًا عامًا"
+        },
+        {
+          "id": "opt-80a58a2b3028",
+          "textAr": "تقول إنها تعرف الشخص من أفكارك"
+        },
+        {
+          "id": "opt-2676da87a6d4",
+          "textAr": "تقول إنها تعرف كل هداياك السابقة"
+        }
+      ],
+      "conceptIds": [
+        "context"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

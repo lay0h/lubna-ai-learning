@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ll01-m01",
+    "objective_id": "text_parts",
+    "hypothesis_ar": "كل نموذج يفصل الكلمات عند المسافات فقط",
+    "practice_hint_ar": "خلنا نقارن تجربة الكلمات بتجربة أجزاء النص؛ ممكن يطلع عدد مختلف.",
+    "policy": "one answer is a signal only; corroborate across distinct tasks before recommending support"
+  },
+  {
+    "id": "ll01-m02",
+    "objective_id": "subwords",
+    "hypothesis_ar": "كل وحدة كلمة كاملة",
+    "practice_hint_ar": "جرّب كلمة طويلة وشوف التقسيم الفعلي.",
+    "policy": "one answer is a signal only; corroborate across distinct tasks before recommending support"
+  },
+  {
+    "id": "ll01-m03",
+    "objective_id": "subwords",
+    "hypothesis_ar": "كل كلمة لها نفس التقسيم في جميع النماذج",
+    "practice_hint_ar": "لكل مجزئ طريقة ومفردات؛ نقدر نقارن أداتين إذا كانت متاحة.",
+    "policy": "one answer is a signal only; corroborate across distinct tasks before recommending support"
+  },
+  {
+    "id": "ll01-m04",
+    "objective_id": "representation",
+    "hypothesis_ar": "رقم الوحدة يحدد معناها أو أهميتها",
+    "practice_hint_ar": "الرقم مثل معرف للقطعة، مو تقييم لها.",
+    "policy": "one answer is a signal only; corroborate across distinct tasks before recommending support"
+  },
+  {
+    "id": "ll01-m05",
+    "objective_id": "order",
+    "hypothesis_ar": "تبديل الترتيب لا يغير المعنى أبدا",
+    "practice_hint_ar": "بدّل الشيئين في جملة فوق أو خلف، ولاحظ الفرق.",
+    "policy": "one answer is a signal only; corroborate across distinct tasks before recommending support"
+  },
+  {
+    "id": "ll01-m06",
+    "objective_id": "representation",
+    "hypothesis_ar": "تقسيم النص وحده يعني فهمه مثل الإنسان",
+    "practice_hint_ar": "التقسيم خطوة تجهيز، وبعدها النموذج يعالج الوحدات بطرق أخرى.",
+    "policy": "one answer is a signal only; corroborate across distinct tasks before recommending support"
+  }
+]

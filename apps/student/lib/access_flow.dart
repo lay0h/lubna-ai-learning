@@ -259,6 +259,12 @@ class AccessFlow {
     _screen = AccessScreen.activity;
   }
 
+  Future<void> completeInterests({bool skip = false}) async {
+    if (loading || screen != AccessScreen.interests) return;
+    if (skip) _draft!.interests.clear();
+    await _saveProfile(onboarding: true);
+  }
+
   void selectActivity(String value) => _draft!.preferredActivity = value;
 
   Future<void> finishOnboarding({bool skip = false}) async {

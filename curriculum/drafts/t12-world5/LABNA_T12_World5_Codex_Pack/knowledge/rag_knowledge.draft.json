@@ -1,0 +1,428 @@
+{
+  "schema_version": "1.0",
+  "content_version": "t12-v2-proposal.1",
+  "world": "prompt_lab",
+  "language": "ar",
+  "grade": 4,
+  "age_range": [
+    9,
+    12
+  ],
+  "review_status": "draft",
+  "chunks": [
+    {
+      "id": "PL-K01",
+      "world": "prompt_lab",
+      "station": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "title": "الهدف والقيود",
+      "explanation_ar": "الطلب الواضح يوضح المطلوب والقيود المهمة.",
+      "alternate_example_ar": "لو تبي وجبة بدون طبخ، قل إنك تبيها بدون طبخ.",
+      "keywords_ar": [
+        "الهدف والقيود",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K02",
+      "world": "prompt_lab",
+      "station": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "title": "الجمهور",
+      "explanation_ar": "نحدد لمن الشرح عشان تناسب الكلمات مستوى القارئ.",
+      "alternate_example_ar": "اشرح المغناطيس لطفل بدل شرح متخصص.",
+      "keywords_ar": [
+        "الجمهور",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K03",
+      "world": "prompt_lab",
+      "station": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "title": "تحديد الموضوع",
+      "explanation_ar": "الموضوع والعدد يوجهان الرد.",
+      "alternate_example_ar": "اطلب اسمين لنادٍ للقراءة.",
+      "keywords_ar": [
+        "تحديد الموضوع",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K04",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "title": "العمر والجمهور",
+      "explanation_ar": "عمر القارئ يساعد في اختيار كلمات مناسبة.",
+      "alternate_example_ar": "اطلب شرح الفصول لطفل في السادسة.",
+      "keywords_ar": [
+        "العمر والجمهور",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K05",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "title": "كمية المخرجات",
+      "explanation_ar": "العدد يساعد على ضبط حجم الرد.",
+      "alternate_example_ar": "اطلب فكرتين لوجبة خفيفة.",
+      "keywords_ar": [
+        "كمية المخرجات",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K06",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "title": "موضوع الطلب",
+      "explanation_ar": "حدد الشيء الذي تريد التعلم عنه.",
+      "alternate_example_ar": "اطلب حقائق عن الأشجار بدل حقائق عامة.",
+      "keywords_ar": [
+        "موضوع الطلب",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K07",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "title": "شكل الرد",
+      "explanation_ar": "تحديد الشكل يساعد على استخدام النتيجة.",
+      "alternate_example_ar": "اطلب قائمة مشتريات بدل فقرة طويلة.",
+      "keywords_ar": [
+        "شكل الرد",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K08",
+      "world": "prompt_lab",
+      "station": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "title": "تركيب الطلب",
+      "explanation_ar": "اجمع تفاصيل المهمة مع عدد مناسب وجمهور وشكل.",
+      "alternate_example_ar": "اطلب أربع أفكار لفطور في قائمة.",
+      "keywords_ar": [
+        "تركيب الطلب",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K09",
+      "world": "prompt_lab",
+      "station": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "title": "ترابط أجزاء الطلب",
+      "explanation_ar": "الفعل والموضوع والشكل لازم يتفقون.",
+      "alternate_example_ar": "اطلب قصة عن دراجة في جملتين لا قائمة قطع غيار.",
+      "keywords_ar": [
+        "ترابط أجزاء الطلب",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K10",
+      "world": "prompt_lab",
+      "station": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "title": "الوضوح واللغة",
+      "explanation_ar": "تحديد مستوى اللغة يجعل الشرح أقرب للقارئ.",
+      "alternate_example_ar": "اطلب شرح الكهرباء بكلمات بسيطة.",
+      "keywords_ar": [
+        "الوضوح واللغة",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K11",
+      "world": "prompt_lab",
+      "station": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "title": "الكتابة المستقلة",
+      "explanation_ar": "الطلب الجيد يعبر عن الهدف بالكلمات التي تناسبك.",
+      "alternate_example_ar": "اطلب قصة قصيرة عن عصفور لصديق صغير.",
+      "keywords_ar": [
+        "الكتابة المستقلة",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K12",
+      "world": "prompt_lab",
+      "station": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "title": "قيود المهمة",
+      "explanation_ar": "التفاصيل مثل سهولة النشاط والمواد المتاحة تساعد في ملاءمة الرد.",
+      "alternate_example_ar": "اطلب نشاطًا ورقيًا بدون أدوات حادة.",
+      "keywords_ar": [
+        "قيود المهمة",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K13",
+      "world": "prompt_lab",
+      "station": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "title": "تبسيط الشرح",
+      "explanation_ar": "اطلب أسلوبًا يناسب مستوى الفهم.",
+      "alternate_example_ar": "اشرح كيف تعمل المروحة بكلمات يومية.",
+      "keywords_ar": [
+        "تبسيط الشرح",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K14",
+      "world": "prompt_lab",
+      "station": "refine-compare",
+      "objective_id": "PL-V2-REVISE",
+      "title": "التحسين والمراجعة",
+      "explanation_ar": "قارن الطلب والرد قبل وبعد التعديل، واسأل هل صار الرد أقرب للهدف.",
+      "alternate_example_ar": "حسّن طلب وصف لعبة لصديق أصغر منك، ثم قارن الشرحين.",
+      "keywords_ar": [
+        "التحسين والمراجعة",
+        "طلب",
+        "نتيجة"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional example; educator review pending"
+    },
+    {
+      "id": "PL-K15",
+      "world": "prompt_lab",
+      "station": "world_general",
+      "objective_id": "PL-V2-COMPARE",
+      "title": "وضوح الطلب وليس طوله",
+      "explanation_ar": "الطلب الطويل ليس أفضل دائمًا. التفاصيل المفيدة والمناسبة للهدف هي المهمة.",
+      "alternate_example_ar": "اطلب جملتين عن هواية بدل فقرة مليئة بتفاصيل ما تحتاجها.",
+      "keywords_ar": [
+        "وضوح الطلب وليس طوله",
+        "ذكاء اصطناعي"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional content; educator review pending"
+    },
+    {
+      "id": "PL-K16",
+      "world": "prompt_lab",
+      "station": "world_general",
+      "objective_id": "PL-V2-VERIFY",
+      "title": "الطلب ليس ضمانًا للصحة",
+      "explanation_ar": "قد يعطي المساعد ردًا واضحًا ومناسبًا لكنه يحتوي على خطأ. راجع الحقائق مع مصدر موثوق.",
+      "alternate_example_ar": "تحقق من عدد أيام الشهر حتى لو كانت الإجابة مرتبة.",
+      "keywords_ar": [
+        "الطلب ليس ضمانًا للصحة",
+        "ذكاء اصطناعي"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional content; educator review pending"
+    },
+    {
+      "id": "PL-K17",
+      "world": "prompt_lab",
+      "station": "world_general",
+      "objective_id": "PL-V2-AGENCY",
+      "title": "الإنسان يقود الرحلة",
+      "explanation_ar": "الذكاء الاصطناعي يساعدك، وأنت تختار وتسأل وتتحقق وتقرر.",
+      "alternate_example_ar": "إذا اقترح المساعد خطة، اختر منها ما يناسبك بعد مراجعتها.",
+      "keywords_ar": [
+        "الإنسان يقود الرحلة",
+        "ذكاء اصطناعي"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional content; educator review pending"
+    },
+    {
+      "id": "PL-K18",
+      "world": "prompt_lab",
+      "station": "world_general",
+      "objective_id": "PL-V2-AGENCY",
+      "title": "حماية المعلومات الشخصية",
+      "explanation_ar": "لا تكتب عنوان بيتك أو رقم هاتفك أو كلمة مرورك للمساعد. إذا احتجت مساعدة، اسأل شخصًا بالغًا تثق به.",
+      "alternate_example_ar": "قل مدرستي بدل كتابة بيانات تحدد مكانك.",
+      "keywords_ar": [
+        "حماية المعلومات الشخصية",
+        "ذكاء اصطناعي"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional content; educator review pending"
+    },
+    {
+      "id": "PL-K19",
+      "world": "prompt_lab",
+      "station": "world_general",
+      "objective_id": "PL-V2-VERIFY",
+      "title": "المحاكاة التعليمية",
+      "explanation_ar": "الردود في هذا المختبر أمثلة كتبها الفريق لتوضيح أثر التفاصيل. الذكاء الاصطناعي الحقيقي قد يرد بطرق مختلفة.",
+      "alternate_example_ar": "مثل تجربة تدريبية توضح فكرة واحدة ولا تتوقع كل الحالات.",
+      "keywords_ar": [
+        "المحاكاة التعليمية",
+        "ذكاء اصطناعي"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional content; educator review pending"
+    },
+    {
+      "id": "PL-K20",
+      "world": "prompt_lab",
+      "station": "world_general",
+      "objective_id": "PL-V2-WRITE",
+      "title": "طلب التوضيح",
+      "explanation_ar": "لو ما عرفت كيف تبدأ، فكر في الهدف ثم اسأل سؤالًا محددًا. وإذا كانت الإجابة غامضة اطلب شرحًا أو مثالًا.",
+      "alternate_example_ar": "قل وضح لي معنى الكلمة بمثال من الحياة اليومية.",
+      "keywords_ar": [
+        "طلب التوضيح",
+        "ذكاء اصطناعي"
+      ],
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "source_refs": [],
+      "source_status": "authored instructional content; educator review pending"
+    }
+  ]
+}

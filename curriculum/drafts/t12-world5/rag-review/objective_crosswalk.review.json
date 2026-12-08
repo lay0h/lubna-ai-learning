@@ -1,0 +1,161 @@
+{
+  "version": "1.1.0-draft.t12v2.1",
+  "reviewStatus": "draft_pending_educator_review",
+  "worldId": "prompt_lab",
+  "upstreamLessonIdsPreserved": [
+    "different-prompts",
+    "add-context",
+    "create-prompt",
+    "prompt-coach",
+    "refine-compare"
+  ],
+  "activityIdsPreserved": {
+    "different-prompts": "prompt-lab.different-prompts",
+    "add-context": "prompt-lab.add-context",
+    "create-prompt": "prompt-lab.create-prompt",
+    "prompt-coach": "prompt-lab.prompt-coach",
+    "refine-compare": "prompt-lab.refine-compare"
+  },
+  "itemIds": [
+    {
+      "itemId": "PL01-gift",
+      "lessonId": "different-prompts",
+      "activityId": "prompt-lab.different-prompts",
+      "objectiveId": "PL-V2-COMPARE",
+      "type": "compare"
+    },
+    {
+      "itemId": "PL01-volcano",
+      "lessonId": "different-prompts",
+      "activityId": "prompt-lab.different-prompts",
+      "objectiveId": "PL-V2-COMPARE",
+      "type": "compare"
+    },
+    {
+      "itemId": "PL01-team-name",
+      "lessonId": "different-prompts",
+      "activityId": "prompt-lab.different-prompts",
+      "objectiveId": "PL-V2-COMPARE",
+      "type": "compare"
+    },
+    {
+      "itemId": "PL02-rabbit",
+      "lessonId": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "objectiveId": "PL-V2-CONTEXT",
+      "type": "missing_context"
+    },
+    {
+      "itemId": "PL02-games-count",
+      "lessonId": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "objectiveId": "PL-V2-CONTEXT",
+      "type": "missing_context"
+    },
+    {
+      "itemId": "PL02-animal-topic",
+      "lessonId": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "objectiveId": "PL-V2-CONTEXT",
+      "type": "missing_context"
+    },
+    {
+      "itemId": "PL02-study-format",
+      "lessonId": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "objectiveId": "PL-V2-CONTEXT",
+      "type": "missing_context"
+    },
+    {
+      "itemId": "PL03-party",
+      "lessonId": "create-prompt",
+      "activityId": "prompt-lab.create-prompt",
+      "objectiveId": "PL-V2-BUILD",
+      "type": "build_prompt"
+    },
+    {
+      "itemId": "PL03-story",
+      "lessonId": "create-prompt",
+      "activityId": "prompt-lab.create-prompt",
+      "objectiveId": "PL-V2-BUILD",
+      "type": "build_prompt"
+    },
+    {
+      "itemId": "PL03-space",
+      "lessonId": "create-prompt",
+      "activityId": "prompt-lab.create-prompt",
+      "objectiveId": "PL-V2-BUILD",
+      "type": "build_prompt"
+    },
+    {
+      "itemId": "PL04-bedtime-write",
+      "lessonId": "prompt-coach",
+      "activityId": "prompt-lab.prompt-coach",
+      "objectiveId": "PL-V2-WRITE",
+      "type": "write_prompt"
+    },
+    {
+      "itemId": "PL04-science-write",
+      "lessonId": "prompt-coach",
+      "activityId": "prompt-lab.prompt-coach",
+      "objectiveId": "PL-V2-WRITE",
+      "type": "write_prompt"
+    },
+    {
+      "itemId": "PL04-explain-write",
+      "lessonId": "prompt-coach",
+      "activityId": "prompt-lab.prompt-coach",
+      "objectiveId": "PL-V2-WRITE",
+      "type": "write_prompt"
+    },
+    {
+      "itemId": "PL05-rain-revise",
+      "lessonId": "refine-compare",
+      "activityId": "prompt-lab.refine-compare",
+      "objectiveId": "PL-V2-REVISE",
+      "type": "revise_prompt"
+    }
+  ],
+  "objectiveLinks": [
+    {
+      "id": "PL-V2-COMPARE",
+      "upstreamObjectiveId": "PL-01",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "PL-V2-CONTEXT",
+      "upstreamObjectiveId": "PL-01",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "PL-V2-BUILD",
+      "upstreamObjectiveId": "PL-01",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "PL-V2-WRITE",
+      "upstreamObjectiveId": "PL-01",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "PL-V2-REVISE",
+      "upstreamObjectiveId": "PL-02",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "PL-V2-VERIFY",
+      "upstreamObjectiveId": "PL-02",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "PL-V2-AGENCY",
+      "upstreamObjectiveId": null,
+      "reviewStatus": "draft"
+    }
+  ],
+  "notes": [
+    "No historical release was changed.",
+    "Item IDs are scoped to this proposal release and do not rewrite earlier attempts.",
+    "PL-01 / PL-02 links remain proposals pending team review."
+  ]
+}

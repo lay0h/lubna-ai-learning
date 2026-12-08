@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: labna-demo
+    runtime: python
+    plan: free
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: bash backend/scripts/render-build.sh
+    startCommand: bash backend/scripts/render-start.sh
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.13.18'
+      - key: NODE_VERSION
+        value: '24.22.0'
+      - key: LUBNA_HOSTED_DEMO_SCHOOL_SLUG
+        sync: false
+      - key: LUBNA_DATABASE_URL
+        sync: false
+      - key: LUBNA_T01_SECRET_KEY
+        sync: false

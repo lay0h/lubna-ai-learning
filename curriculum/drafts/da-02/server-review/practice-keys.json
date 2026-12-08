@@ -1,0 +1,1915 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "forbiddenInTutor": true,
+  "items": [
+    {
+      "itemId": "da02-p-art-01",
+      "correctOptionId": "opt-dbeba8203105",
+      "explanationAr": "نورة هي اللي عاشت لحظة الفرح. النجوم على الشاشة تعبير، مو شعور.",
+      "hintAr": "فكّر في مين عاش التجربة.",
+      "incorrectFeedbackAr": "فكّر في مين عاش التجربة. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-02365802e435",
+        "opt-0486ff076f75"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-art-02",
+      "correctOptionId": "opt-ee4120e01ce5",
+      "explanationAr": "البرنامج تعلّم من صور كثيرة وقت التدريب. سالم رسم من خياله وتجربته.",
+      "hintAr": "مين شاف الأمثلة وقت تجهيز البرنامج؟",
+      "incorrectFeedbackAr": "مين شاف الأمثلة وقت تجهيز البرنامج؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-820073568ec0",
+        "opt-cf24b68d33eb"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-art-03",
+      "correctOptionId": "opt-27e247d9ca0e",
+      "explanationAr": "المعلمة والتطبيق قدّما اقتراحًا. نقدر نختار الأنسب.",
+      "hintAr": "لاحظ الاقتراحين.",
+      "incorrectFeedbackAr": "لاحظ الاقتراحين. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-74185011fd5d",
+        "opt-e9ec5df8f5ab"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-art-04",
+      "correctOptionId": "opt-7b3119062bcc",
+      "explanationAr": "البرنامج ممكن يخطئ في وصف الصورة. نقدر نقارن كلامه بالصورة.",
+      "hintAr": "ارجع للصورة نفسها.",
+      "incorrectFeedbackAr": "ارجع للصورة نفسها. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-28a143611a96",
+        "opt-b89973e0f9c7"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-art-05",
+      "correctOptionId": "opt-255180e3fa05",
+      "explanationAr": "أنت صاحب اللوحة. الاقتراح يساعدك، والاختيار لك.",
+      "hintAr": "مين يعرف الفكرة اللي تبي تعبر عنها؟",
+      "incorrectFeedbackAr": "مين يعرف الفكرة اللي تبي تعبر عنها؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-c13998a574d5",
+        "opt-4ca263a703d0"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-art-06",
+      "correctOptionId": "opt-793c8c2530c6",
+      "explanationAr": "المثال الجديد قد يكون جزءًا من التنويع. ما نقدر نستنتج اهتمامًا جديدًا بدون دليل.",
+      "hintAr": "فرّق بين المثال المعروض والمعلومة اللي اخترتها.",
+      "incorrectFeedbackAr": "فرّق بين المثال المعروض والمعلومة اللي اخترتها. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-662cccc08513",
+        "opt-a246d49f55f0"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-science-01",
+      "correctOptionId": "opt-d49c48e85af0",
+      "explanationAr": "فهد لمس الأدوات وشاف التجربة بنفسه. البرنامج تعامل مع الوصف اللي وصله.",
+      "hintAr": "مين كان موجود عند الكوب؟",
+      "incorrectFeedbackAr": "مين كان موجود عند الكوب؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6612e9a70c4d",
+        "opt-62313bd72aad"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-science-02",
+      "correctOptionId": "opt-dd797958531f",
+      "explanationAr": "البرنامج فحص التسجيلات بالحاسوب. المعلمة كانت تتابع تجربة وحدة، ولها دور مختلف.",
+      "hintAr": "شوف وش وصل لكل طرف.",
+      "incorrectFeedbackAr": "شوف وش وصل لكل طرف. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d440bbf055bc",
+        "opt-382af875d82f"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-science-03",
+      "correctOptionId": "opt-43c61a87b888",
+      "explanationAr": "زيد والبرنامج توقعوا غلط. التوقع مو ضمان.",
+      "hintAr": "قارن التوقعين بالوقت الحقيقي.",
+      "incorrectFeedbackAr": "قارن التوقعين بالوقت الحقيقي. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d93cd8483ed7",
+        "opt-358c28b2ebf5"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-science-04",
+      "correctOptionId": "opt-50aad5978e35",
+      "explanationAr": "تغير الوجه طريقة تواصل. ما يدل على شعور داخلي مثل الإنسان.",
+      "hintAr": "هل حركة الوجه وحدها تكفي؟",
+      "incorrectFeedbackAr": "هل حركة الوجه وحدها تكفي؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-0b8a49fea603",
+        "opt-17f1518196fa"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ]
+    },
+    {
+      "itemId": "da02-p-science-05",
+      "correctOptionId": "opt-8eeb8dd7a923",
+      "explanationAr": "إذا ما وصلها القياس أو معلومة موثوقة، ما تعرف درجة الحرارة الفعلية من نفسها.",
+      "hintAr": "هل وصلها الرقم؟",
+      "incorrectFeedbackAr": "هل وصلها الرقم؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6cdef42d2893",
+        "opt-32a8212a847c"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-science-06",
+      "correctOptionId": "opt-3d7640403ec7",
+      "explanationAr": "القرار يعتمد على أدوات الصف وسلامة الطلاب، مو ترتيب اقتراحات البرنامج.",
+      "hintAr": "قارن الاقتراح بالظروف الفعلية.",
+      "incorrectFeedbackAr": "قارن الاقتراح بالظروف الفعلية. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-30b3aafc8bec",
+        "opt-06776154d9ae"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-nature-01",
+      "correctOptionId": "opt-5ae3747d1d39",
+      "explanationAr": "ريم عاشت تجربة رعاية النبتة وفرحت. كلمة مبروك من التطبيق ما تعني أنه يشعر.",
+      "hintAr": "مين اعتنى بالنبتة وعاش اللحظة؟",
+      "incorrectFeedbackAr": "مين اعتنى بالنبتة وعاش اللحظة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-92e05981485b",
+        "opt-ad4671d13535"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-nature-02",
+      "correctOptionId": "opt-24a4b12b8d52",
+      "explanationAr": "البرنامج تعلّم من الصور وقت التدريب. جود تعلّمت من جدتها.",
+      "hintAr": "قارن صور التدريب وزيارة جود مع جدتها.",
+      "incorrectFeedbackAr": "قارن صور التدريب وزيارة جود مع جدتها. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3ab6a453ae0e",
+        "opt-af35c26dd809"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-nature-03",
+      "correctOptionId": "opt-0656ab6519a9",
+      "explanationAr": "الاثنين قدما اقتراحًا، وقد تختلف أسباب كل اقتراح.",
+      "hintAr": "في المشهد اقتراحان.",
+      "incorrectFeedbackAr": "في المشهد اقتراحان. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9688f8e54858",
+        "opt-9e669854c546"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-nature-04",
+      "correctOptionId": "opt-f9ab21c20276",
+      "explanationAr": "وصف التطبيق ممكن يخطئ. دليل موثوق يساعدك تعرف النوع.",
+      "hintAr": "وين نلقى دليلًا غير كلام التطبيق؟",
+      "incorrectFeedbackAr": "وين نلقى دليلًا غير كلام التطبيق؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d04b84d00906",
+        "opt-505f4c5cb7a5"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-nature-05",
+      "correctOptionId": "opt-2fe08c0a3645",
+      "explanationAr": "البرنامج يقترح، والإنسان يراجع حال النبتة ويتصرف بناءً عليها.",
+      "hintAr": "هل الاقتراح يعرف كل ظروف النبتة الآن؟",
+      "incorrectFeedbackAr": "هل الاقتراح يعرف كل ظروف النبتة الآن؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3d2e969a365e",
+        "opt-a5aa27613330"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-nature-06",
+      "correctOptionId": "opt-18a42495dcb2",
+      "explanationAr": "ممكن يطابق الاقتراح الواقع بالصدفة. التطابق وحده ما يثبت أنها كانت تعرف الاسم.",
+      "hintAr": "هل الاقتراح دليل على مصدر المعلومة؟",
+      "incorrectFeedbackAr": "هل الاقتراح دليل على مصدر المعلومة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-dfe8167df102",
+        "opt-a3011f1f90a9"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-space-01",
+      "correctOptionId": "opt-4a235dcf953c",
+      "explanationAr": "الطلاب والمعلم هم اللي اتخذوا القرار. البرنامج ساعد باقتراح.",
+      "hintAr": "مين وافق على الخطة؟",
+      "incorrectFeedbackAr": "مين وافق على الخطة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-872711aebfc2",
+        "opt-6ab10e38edd1"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-space-02",
+      "correctOptionId": "opt-6613ce97c937",
+      "explanationAr": "البرنامج راجع مجموعة الصور. هذا يوضح قدرته في مهمة معينة فقط.",
+      "hintAr": "مين عنده مجموعة الصور؟",
+      "incorrectFeedbackAr": "مين عنده مجموعة الصور؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-f5af1776ea8f",
+        "opt-ffa8dee89b93"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-space-03",
+      "correctOptionId": "opt-ab17ac5ea31c",
+      "explanationAr": "الاثنين غلطوا في هالموقف. نراجع كل إجابة بدل ما نحكم من صاحبها.",
+      "hintAr": "لاحظ البطاقتين.",
+      "incorrectFeedbackAr": "لاحظ البطاقتين. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-c72be4fbbd64",
+        "opt-151fe6610674"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-space-04",
+      "correctOptionId": "opt-79cb82bc94b3",
+      "explanationAr": "العبارة الحماسية ما تثبت شعورًا داخليًا. تجربتك أنت حقيقية.",
+      "hintAr": "هل قالت كلامًا أم عاشت التجربة؟",
+      "incorrectFeedbackAr": "هل قالت كلامًا أم عاشت التجربة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-167e93fd9922",
+        "opt-8e48d8c11db2"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ]
+    },
+    {
+      "itemId": "da02-p-space-05",
+      "correctOptionId": "opt-9eed5a0af8c6",
+      "explanationAr": "الإنسان يتعلم من مصادر وتجارب متنوعة؛ البرنامج يتعلم بطريقة حاسوبية مختلفة.",
+      "hintAr": "قارن طريقة حصول كل واحد على المعرفة.",
+      "incorrectFeedbackAr": "قارن طريقة حصول كل واحد على المعرفة. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-01315288aefc",
+        "opt-05859761bde0"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ]
+    },
+    {
+      "itemId": "da02-p-space-06",
+      "correctOptionId": "opt-44b210055d6b",
+      "explanationAr": "الاقتراح الصحيح بالصدفة لا يثبت معرفة التفضيل. نحتاج نعرف وش المعلومات التي وصلت لها.",
+      "hintAr": "هل اختيار الفضاء يحدد كوكبًا واحدًا؟",
+      "incorrectFeedbackAr": "هل اختيار الفضاء يحدد كوكبًا واحدًا؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3a47fdf2370f",
+        "opt-28db6921f229"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-robot-01",
+      "correctOptionId": "opt-c3dab18a21bc",
+      "explanationAr": "خالد شعر بالحزن. وجه الروبوت إشارة مبرمجة للخطأ.",
+      "hintAr": "شوف مين عاش الموقف.",
+      "incorrectFeedbackAr": "شوف مين عاش الموقف. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6f5946dc2882",
+        "opt-73247d66a7a8"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-robot-02",
+      "correctOptionId": "opt-642e89b2ca11",
+      "explanationAr": "البرنامج تعلّم من صور القطع. هند تعلّمت من اللعب والتجربة.",
+      "hintAr": "شوف الفرق بين اللعب وصور التدريب.",
+      "incorrectFeedbackAr": "شوف الفرق بين اللعب وصور التدريب. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-112e1b4683b5",
+        "opt-138f0a7d9cad"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-robot-03",
+      "correctOptionId": "opt-b021b39908cb",
+      "explanationAr": "المهندس والبرنامج قدما تصميمًا. التصميم المقترح يحتاج مراجعة.",
+      "hintAr": "لاحظ الورقتين.",
+      "incorrectFeedbackAr": "لاحظ الورقتين. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-21e6728c554e",
+        "opt-4d4d4418cacf"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-robot-04",
+      "correctOptionId": "opt-a15ee8aa9766",
+      "explanationAr": "استخدام الذكاء الاصطناعي لا يضمن النجاح في كل محاولة.",
+      "hintAr": "وش شفنا في الرمية؟",
+      "incorrectFeedbackAr": "وش شفنا في الرمية؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-13c8a5c88143",
+        "opt-883f9f3f0da3"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-robot-05",
+      "correctOptionId": "opt-9950da11855f",
+      "explanationAr": "الإعداد المحفوظ يوضح سبب اللون. ما يدل على قراءة أفكار أو معرفة كل شيء عنك.",
+      "hintAr": "وش غيرت في الإعدادات؟",
+      "incorrectFeedbackAr": "وش غيرت في الإعدادات؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-fe6e89cb7687",
+        "opt-56424cf1877b"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-robot-06",
+      "correctOptionId": "opt-80cb04eb06cf",
+      "explanationAr": "الظروف تغيرت. الإنسان المسؤول يراجع اقتراح المسار قبل التشغيل.",
+      "hintAr": "قارن المكان قبل دخول الناس وبعده.",
+      "incorrectFeedbackAr": "قارن المكان قبل دخول الناس وبعده. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b22746c650c1",
+        "opt-1f665231b11b"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-stories-01",
+      "correctOptionId": "opt-8dcee64e4191",
+      "explanationAr": "مها عاشت شعورها. البرنامج قدر ينتج جملة حزينة، وليس شعورًا مثلها.",
+      "hintAr": "الكلام الحزين مو نفس الشعور.",
+      "incorrectFeedbackAr": "الكلام الحزين مو نفس الشعور. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-32d9d1a8efeb",
+        "opt-c3b28d9e664d"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-stories-02",
+      "correctOptionId": "opt-b449e6734e3c",
+      "explanationAr": "البرنامج تدرب على نصوص كثيرة. راشد تعلّم من شرح أبوه.",
+      "hintAr": "مين استخدم النصوص وقت التدريب؟",
+      "incorrectFeedbackAr": "مين استخدم النصوص وقت التدريب؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b71a676074b5",
+        "opt-2dc133751355"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-stories-03",
+      "correctOptionId": "opt-e0640da385ab",
+      "explanationAr": "الاثنين قدما نصًا. الإنسان يكتب من أفكاره وتجاربه، والبرنامج يولد نصًا.",
+      "hintAr": "فيه بدايتان للقصة.",
+      "incorrectFeedbackAr": "فيه بدايتان للقصة. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b178a20aebd5",
+        "opt-2b19d78c6460"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-stories-04",
+      "correctOptionId": "opt-ebb8d3488ce7",
+      "explanationAr": "البرنامج ممكن يذكر اسمًا غلط. الكتاب هنا دليل على اسم البطل.",
+      "hintAr": "وين مكتوب اسم البطل؟",
+      "incorrectFeedbackAr": "وين مكتوب اسم البطل؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-2f8a6f293f3a",
+        "opt-ec60c226d5da"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-stories-05",
+      "correctOptionId": "opt-412127cbf7d8",
+      "explanationAr": "أنت الكاتب، والاقتراح مجرد مساعدة. تقدر تختار وتغيّر.",
+      "hintAr": "مين صاحب القصة؟",
+      "incorrectFeedbackAr": "مين صاحب القصة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6018b6dfce24",
+        "opt-c5a534700b95"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-stories-06",
+      "correctOptionId": "opt-dad4e0003e38",
+      "explanationAr": "الرد ممكن يتغير بسبب المعلومة الجديدة دون إعادة تدريب. لا نستنتج تغير التدريب من الرد وحده.",
+      "hintAr": "وش تغير: المعلومة أو طريقة التدريب؟",
+      "incorrectFeedbackAr": "وش تغير: المعلومة أو طريقة التدريب؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-dbe360199f7b",
+        "opt-fc33b920e851"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ]
+    },
+    {
+      "itemId": "da02-p-sports-01",
+      "correctOptionId": "opt-339dc953973d",
+      "explanationAr": "علي شعر بالفرح. حركة الاحتفال في التطبيق ما تعني أنه فرح.",
+      "hintAr": "مين شارك في لحظة الفوز؟",
+      "incorrectFeedbackAr": "مين شارك في لحظة الفوز؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-fff064c405d7",
+        "opt-dd66239ba59b"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-sports-02",
+      "correctOptionId": "opt-630f58db0512",
+      "explanationAr": "البرنامج فحص مجموعة اللقطات بالحاسوب. ما يعني أنه يعرف كل شيء عن المباراة.",
+      "hintAr": "لاحظ دور المدرب ودور البرنامج.",
+      "incorrectFeedbackAr": "لاحظ دور المدرب ودور البرنامج. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-117b8f838a1c",
+        "opt-c5b6c986969a"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-sports-03",
+      "correctOptionId": "opt-7ca1f991c608",
+      "explanationAr": "سارة والبرنامج تعلموا بطرق مختلفة. التعلم مو نفس العملية عند الاثنين.",
+      "hintAr": "لاحظ المدربة والتسجيلات.",
+      "incorrectFeedbackAr": "لاحظ المدربة والتسجيلات. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4ac0ff6868eb",
+        "opt-1a1d7051f3f8"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-sports-04",
+      "correctOptionId": "opt-8349e64db78d",
+      "explanationAr": "التوقع تقدير، مو وعد بالنتيجة. نتيجة المباراة هي الدليل.",
+      "hintAr": "قارن التوقع بالنتيجة.",
+      "incorrectFeedbackAr": "قارن التوقع بالنتيجة. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-ed20ac5a2d0e",
+        "opt-217d629ad087"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-sports-05",
+      "correctOptionId": "opt-80895f3a2ebd",
+      "explanationAr": "اختيار الرياضة يبين اهتمامًا عامًا. اسم الفريق يحتاج معلومة إضافية.",
+      "hintAr": "هل شاركت اسم الفريق؟",
+      "incorrectFeedbackAr": "هل شاركت اسم الفريق؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5688d03b4361",
+        "opt-aca280072dc3"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-sports-06",
+      "correctOptionId": "opt-e6737281d8c5",
+      "explanationAr": "البيانات مفيدة لكنها قد لا تشمل ظروف اليوم. الإنسان يراجعها ويتحمل مسؤولية القرار.",
+      "hintAr": "أي معلومة جديدة قد تغير الاختيار؟",
+      "incorrectFeedbackAr": "أي معلومة جديدة قد تغير الاختيار؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-721b34268e79",
+        "opt-99daf2eed919"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-puzzles-01",
+      "correctOptionId": "opt-8293916493ba",
+      "explanationAr": "الطفل هو اللي اختار. البرنامج قدّم اقتراحًا فقط.",
+      "hintAr": "مين اختار الطريق الأخير؟",
+      "incorrectFeedbackAr": "مين اختار الطريق الأخير؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-7f2f5b967039",
+        "opt-98ab586dec37"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-puzzles-02",
+      "correctOptionId": "opt-5c3353d2cfdd",
+      "explanationAr": "البرنامج تعلّم من أمثلة التدريب. ليان تعلّمت من صديقتها.",
+      "hintAr": "مين تعلم من أمثلة رقمية وقت التدريب؟",
+      "incorrectFeedbackAr": "مين تعلم من أمثلة رقمية وقت التدريب؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9d37575631b2",
+        "opt-87591fa5a527"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-puzzles-03",
+      "correctOptionId": "opt-dc741ef7cdfd",
+      "explanationAr": "الاثنين اختاروا قطعة ما تناسب. نقدر نفحص الشكل بأنفسنا.",
+      "hintAr": "هل ركبت أي قطعة؟",
+      "incorrectFeedbackAr": "هل ركبت أي قطعة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-36f5ddd62872",
+        "opt-030387c7f757"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-puzzles-04",
+      "correctOptionId": "opt-626859611c60",
+      "explanationAr": "البرنامج يستطيع إنتاج عبارة حماسية. العبارة وحدها ما تثبت مشاعر مثل الإنسان.",
+      "hintAr": "وش شفت فعلًا: عبارة أو شعور؟",
+      "incorrectFeedbackAr": "وش شفت فعلًا: عبارة أو شعور؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-98419c1bdf37",
+        "opt-c09f04718d50"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ]
+    },
+    {
+      "itemId": "da02-p-puzzles-05",
+      "correctOptionId": "opt-0d568f98aa6a",
+      "explanationAr": "نتيجة مهمة واحدة ما تخبرنا عن كل القدرات. الإنسان يتعلم ويختار ويعيش تجارب مختلفة.",
+      "hintAr": "كم مهمة قسنا هنا؟",
+      "incorrectFeedbackAr": "كم مهمة قسنا هنا؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-036005364b22",
+        "opt-35b794ee150d"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ]
+    },
+    {
+      "itemId": "da02-p-puzzles-06",
+      "correctOptionId": "opt-ec883ec14936",
+      "explanationAr": "قد ينجح الحل رغم نقص المعلومة. نوضح القاعدة ونتحقق من الحل الجديد بدل افتراض المعرفة.",
+      "hintAr": "هل نجاح واحد يثبت معرفة قاعدة ما قلتها؟",
+      "incorrectFeedbackAr": "هل نجاح واحد يثبت معرفة قاعدة ما قلتها؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-7ca57211f347",
+        "opt-ea71eab85800"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-school-01",
+      "correctOptionId": "opt-23e1956c0a12",
+      "explanationAr": "دانة عاشت اليوم بنفسها. البرنامج استخدم الكلام اللي وصله.",
+      "hintAr": "مين كان هناك فعلًا؟",
+      "incorrectFeedbackAr": "مين كان هناك فعلًا؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-465cf99fda27",
+        "opt-2b8041b5df33"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-school-02",
+      "correctOptionId": "opt-815f568aa8f8",
+      "explanationAr": "البرنامج حلل التسجيلات بالحاسوب. المعلم يقدر يراجع اللي يحتاجه منها.",
+      "hintAr": "لاحظ التسجيلات اللي وصلت لكل طرف.",
+      "incorrectFeedbackAr": "لاحظ التسجيلات اللي وصلت لكل طرف. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5913daa3aa30",
+        "opt-600645b13859"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-school-03",
+      "correctOptionId": "opt-ad7be5ec39f0",
+      "explanationAr": "الاثنين ممكن يغلطون. نراجع الجواب نفسه.",
+      "hintAr": "فيه جوابان غلط.",
+      "incorrectFeedbackAr": "فيه جوابان غلط. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3433cda5e5a2",
+        "opt-58a1331ab806"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-school-04",
+      "correctOptionId": "opt-61fc5e1391b7",
+      "explanationAr": "الإنسان يتعلم بالشرح والتجربة. كثير من البرامج تتعلم من بيانات التدريب.",
+      "hintAr": "مين عاش درس الصف؟",
+      "incorrectFeedbackAr": "مين عاش درس الصف؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9f6ecf9e6ebf",
+        "opt-ffad1271a335"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-school-05",
+      "correctOptionId": "opt-f045217482c0",
+      "explanationAr": "لَبِنة تحتاج معلومات عن السؤال. التخمين مو معرفة أكيدة.",
+      "hintAr": "هل أرسلت السؤال؟",
+      "incorrectFeedbackAr": "هل أرسلت السؤال؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-eaffea7913ec",
+        "opt-60a7e117a0cb"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-school-06",
+      "correctOptionId": "opt-0933fa65472d",
+      "explanationAr": "نستخدم المعلومات الأحدث ونراجع ما يصلح من الاقتراح. التغيير لا يجعل كل المساعدة سيئة.",
+      "hintAr": "وش تغير من معلومات الخطة؟",
+      "incorrectFeedbackAr": "وش تغير من معلومات الخطة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-7b9542620d4d",
+        "opt-ff64e3ebe6e5"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-home-01",
+      "correctOptionId": "opt-f8d5c75090a2",
+      "explanationAr": "الطفلة جربت بنفسها. البرنامج تعامل مع معلومات عن العمل.",
+      "hintAr": "مين استخدم يديه؟",
+      "incorrectFeedbackAr": "مين استخدم يديه؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-10da3d4669af",
+        "opt-9a88b0cef05c"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-home-02",
+      "correctOptionId": "opt-8364331779fb",
+      "explanationAr": "البرنامج حوّل الصوت إلى كتابة. الأب قرأ الكلام الناتج.",
+      "hintAr": "مين أنتج الكلمات ومين قرأها؟",
+      "incorrectFeedbackAr": "مين أنتج الكلمات ومين قرأها؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-43bb433c1f1e",
+        "opt-c5cb9c8d3827"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-home-03",
+      "correctOptionId": "opt-75a2aa8e7449",
+      "explanationAr": "الاثنين استخدموا كلامًا لطيفًا، لكن الكلام ما يعني أن لَبِنة تشعر مثل أختك.",
+      "hintAr": "السؤال عن الكلام، مو الشعور.",
+      "incorrectFeedbackAr": "السؤال عن الكلام، مو الشعور. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-4660c29449f0",
+        "opt-1e1d37b73ec6"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-home-04",
+      "correctOptionId": "opt-e4f4b76bbe3c",
+      "explanationAr": "البرنامج ممكن يعطي وصفًا غلط أو قديمًا. المكان اللي شفته دليل.",
+      "hintAr": "وين العلبة فعلًا؟",
+      "incorrectFeedbackAr": "وين العلبة فعلًا؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-746a9eccacde",
+        "opt-184d87d830ac"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-home-05",
+      "correctOptionId": "opt-9fd39a7326f6",
+      "explanationAr": "الأشخاص يراعون احتياجات بعضهم. البرنامج يقدم مساعدة لا يملك القرار.",
+      "hintAr": "مين يستخدم المكان معك؟",
+      "incorrectFeedbackAr": "مين يستخدم المكان معك؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-cbf10dd48785",
+        "opt-cdd83dc06574"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-home-06",
+      "correctOptionId": "opt-9ebecde6de57",
+      "explanationAr": "نقدر نفصل الاقتراح المفيد عن معلومة غير مؤكدة. وصف الحجم لا يكشف لون الغرفة.",
+      "hintAr": "أي جزء اقتراح، وأي جزء يحتاج دليلًا؟",
+      "incorrectFeedbackAr": "أي جزء اقتراح، وأي جزء يحتاج دليلًا؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-3e64ab6b8bed",
+        "opt-c6c71a9d6f2b"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-shopping-01",
+      "correctOptionId": "opt-aa0d13e83231",
+      "explanationAr": "الطفل عاش لحظة تقديم الهدية. القلب في التطبيق رمز فقط.",
+      "hintAr": "مين قدم الهدية؟",
+      "incorrectFeedbackAr": "مين قدم الهدية؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-a07e5c10f244",
+        "opt-e79cb25da3dc"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-shopping-02",
+      "correctOptionId": "opt-2bebf7f29995",
+      "explanationAr": "البرنامج تعلّم من صور الفواكه. هدى تعلّمت وهي تتجول في السوق.",
+      "hintAr": "مين كان يتدرب على الصور؟",
+      "incorrectFeedbackAr": "مين كان يتدرب على الصور؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-1f75954d7f11",
+        "opt-9aa13cceffbc"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-shopping-03",
+      "correctOptionId": "opt-f134abda4df2",
+      "explanationAr": "الاثنين قدموا أفكارًا. اختيار الهدية يعتمد على اللي يناسب الشخص.",
+      "hintAr": "لاحظ الاقتراحين.",
+      "incorrectFeedbackAr": "لاحظ الاقتراحين. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-04ffef6c8c43",
+        "opt-b75fd3419c35"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-shopping-04",
+      "correctOptionId": "opt-e976f26bda60",
+      "explanationAr": "المعلومة في التطبيق قد تكون قديمة أو خاطئة. التحقق من المتوفر مهم.",
+      "hintAr": "مين يقدر يفحص الرف؟",
+      "incorrectFeedbackAr": "مين يقدر يفحص الرف؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-16a4f0db3941",
+        "opt-01ab8fbceb42"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-shopping-05",
+      "correctOptionId": "opt-0b647f3a84f4",
+      "explanationAr": "اختيار مثال السوق معلومة محدودة. ما يكشف وش اشتريت أمس.",
+      "hintAr": "وش وصلها من معلومات؟",
+      "incorrectFeedbackAr": "وش وصلها من معلومات؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d4777ad273ed",
+        "opt-b2bdafbb1f12"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-shopping-06",
+      "correctOptionId": "opt-275de5790a1e",
+      "explanationAr": "البرنامج يقترح، والبشر يقررون حسب ميزانيتهم وظروفهم.",
+      "hintAr": "مين وضع الميزانية؟",
+      "incorrectFeedbackAr": "مين وضع الميزانية؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-be239c4d68cf",
+        "opt-d92e0387fdf0"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-library-01",
+      "correctOptionId": "opt-50bb6e05eb9c",
+      "explanationAr": "المعلم اختار بعد مراجعة الاقتراحات. البرنامج ساعد فقط.",
+      "hintAr": "مين وضع الكتاب في خطة الدرس؟",
+      "incorrectFeedbackAr": "مين وضع الكتاب في خطة الدرس؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-c28745768188",
+        "opt-0efcb64a3e2a"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-library-02",
+      "correctOptionId": "opt-b5af2f99a46a",
+      "explanationAr": "البرنامج كتب الملخصات بالحاسوب. الطالب يقرأ ويراجع اللي يحتاجه.",
+      "hintAr": "مين كتب ومين قرأ؟",
+      "incorrectFeedbackAr": "مين كتب ومين قرأ؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-15e143df6d99",
+        "opt-713fa4cbcea6"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-library-03",
+      "correctOptionId": "opt-32d7ed7ec1ae",
+      "explanationAr": "الإنسان والبرنامج ممكن يغلطون في الأسماء. نراجع غلاف الكتاب.",
+      "hintAr": "لاحظ الاسمين.",
+      "incorrectFeedbackAr": "لاحظ الاسمين. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5613b2a13e46",
+        "opt-c87deda1d29b"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-library-04",
+      "correctOptionId": "opt-2e74bcecc5ee",
+      "explanationAr": "عبارة الحب من البرنامج ليست دليلًا على أنه عاش شعور الحب مثل الإنسان.",
+      "hintAr": "هل كتب كلامًا أم عاش شعورًا؟",
+      "incorrectFeedbackAr": "هل كتب كلامًا أم عاش شعورًا؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-e492ea60ae70",
+        "opt-c567840c65fa"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-library-05",
+      "correctOptionId": "opt-f27b5b1ce41b",
+      "explanationAr": "الرد على سؤال لا يعني أن تدريب البرنامج تغير. قد يستخدم طريقته الحالية.",
+      "hintAr": "الرد الجديد مو بالضرورة تدريب جديد.",
+      "incorrectFeedbackAr": "الرد الجديد مو بالضرورة تدريب جديد. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-6d41ab61a8ee",
+        "opt-5f07c9c6effe"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-library-06",
+      "correctOptionId": "opt-b60daa3f11f1",
+      "explanationAr": "عنوان الكتاب لا يكفي لمعرفة مكان توقفك. تحتاج معلومة إضافية.",
+      "hintAr": "هل شاركت رقم الصفحة؟",
+      "incorrectFeedbackAr": "هل شاركت رقم الصفحة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-835104c24e5c",
+        "opt-25dd04390ba7"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-travel-01",
+      "correctOptionId": "opt-e0e2adcf2faa",
+      "explanationAr": "الطفل عاش شعور الاشتياق. الرسالة من التطبيق تعبير مكتوب.",
+      "hintAr": "مين ابتعد عن أهله؟",
+      "incorrectFeedbackAr": "مين ابتعد عن أهله؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-18113021e8ea",
+        "opt-574b21ae80b3"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-travel-02",
+      "correctOptionId": "opt-e527b279d817",
+      "explanationAr": "البرنامج طلع اقتراحات من البيانات. والوالد يراجعها قبل الاختيار.",
+      "hintAr": "مين قدم الاقتراحات للوالد؟",
+      "incorrectFeedbackAr": "مين قدم الاقتراحات للوالد؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b79a84320add",
+        "opt-26da1f2f0d0d"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-travel-03",
+      "correctOptionId": "opt-2f380da03da5",
+      "explanationAr": "العائلة والبرنامج اكتسبوا طرقًا مختلفة. الإنسان عاش الرحلة والبرنامج تدرب على أمثلة.",
+      "hintAr": "قارن الرحلات والأمثلة.",
+      "incorrectFeedbackAr": "قارن الرحلات والأمثلة. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-057dedf3d62d",
+        "opt-a0d43a4e19d2"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-travel-04",
+      "correctOptionId": "opt-e078420741d9",
+      "explanationAr": "التقدير قد يختلف عن الواقع، خصوصًا إذا تغيرت الظروف.",
+      "hintAr": "قارن الموعد بالوصول الفعلي.",
+      "incorrectFeedbackAr": "قارن الموعد بالوصول الفعلي. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-cfc7cb65771b",
+        "opt-3d212b0896ba"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-travel-05",
+      "correctOptionId": "opt-e6bf1a28c377",
+      "explanationAr": "المعلومة المتاحة هي وجود رحلة فقط. ما تكفي لمعرفة وجهتها.",
+      "hintAr": "وش قلت عن الرحلة؟",
+      "incorrectFeedbackAr": "وش قلت عن الرحلة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-98df93a3e344",
+        "opt-047560afa16a"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-travel-06",
+      "correctOptionId": "opt-01379ba53c8c",
+      "explanationAr": "اقتراح التطبيق قابل للمراجعة. الأهل يختارون بناءً على المعلومات والظروف.",
+      "hintAr": "هل تغيّرت حالة المكان؟",
+      "incorrectFeedbackAr": "هل تغيّرت حالة المكان؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-7523a6cd1990",
+        "opt-565305cffe9c"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-food-01",
+      "correctOptionId": "opt-9dd45afd6589",
+      "explanationAr": "الطفل تذوق الأكلة بنفسه. البرنامج تعامل مع الوصفة.",
+      "hintAr": "مين أكل الأكلة؟",
+      "incorrectFeedbackAr": "مين أكل الأكلة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-b9938f97eb27",
+        "opt-b2b62c512af4"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-food-02",
+      "correctOptionId": "opt-4539bf05ac75",
+      "explanationAr": "البرنامج تعلّم من صور التدريب. الطفلة تعلّمت بالتجربة مع جدتها.",
+      "hintAr": "مين تدرب على الصور ومين جرب بنفسه؟",
+      "incorrectFeedbackAr": "مين تدرب على الصور ومين جرب بنفسه؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-dd8451b371ac",
+        "opt-e957c0247a58"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-food-03",
+      "correctOptionId": "opt-8501b957bd20",
+      "explanationAr": "الاثنين قدموا أفكارًا. الأسرة تختار ما يناسبها.",
+      "hintAr": "فيه خياران.",
+      "incorrectFeedbackAr": "فيه خياران. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d60f9ab3d7c6",
+        "opt-016779eb2591"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-food-04",
+      "correctOptionId": "opt-1a246a4d4f78",
+      "explanationAr": "البرنامج ممكن يعطي وصفًا غلط. المكان اللي شفته بنفسك دليل.",
+      "hintAr": "وين الكوب فعلًا؟",
+      "incorrectFeedbackAr": "شوف المكان اللي قدامك. وين الكوب فعلًا؟",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-ee91b6534fb4",
+        "opt-be10c29b6d68"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-food-05",
+      "correctOptionId": "opt-1db613ee8ba3",
+      "explanationAr": "الاقتراح يمكن يكون مفيدًا، لكنه مو دليل على معرفة مكونات بيتك.",
+      "hintAr": "هل شاركت قائمة المكونات؟",
+      "incorrectFeedbackAr": "هل شاركت قائمة المكونات؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-acd72a3e6735",
+        "opt-6551ff57be86"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-food-06",
+      "correctOptionId": "opt-b81f97b456b7",
+      "explanationAr": "نقدر نستفيد من الاقتراح ونعدله لين يناسب ظروفنا. القرار للأسرة.",
+      "hintAr": "وش المعلومة اللي ما كانت عند البرنامج؟",
+      "incorrectFeedbackAr": "شوف المكونات الموجودة. هل لازم نلتزم بالاقتراح مثل ما هو؟",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-ac7585158d1f",
+        "opt-bb94e066211d"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-community-01",
+      "correctOptionId": "opt-cb5599c45ceb",
+      "explanationAr": "المنظمون هم أصحاب القرار. البرنامج ساعد بالأفكار.",
+      "hintAr": "مين سأل السكان ووافق على الفكرة؟",
+      "incorrectFeedbackAr": "مين سأل السكان ووافق على الفكرة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-c47bd829545b",
+        "opt-97a6a5442a8a"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-community-02",
+      "correctOptionId": "opt-6b7307ef9d6a",
+      "explanationAr": "البرنامج جمع موضوعات الرسائل. والمتطوع يقدر يراجعها حسب الحاجة.",
+      "hintAr": "لاحظ وش يسوي كل طرف.",
+      "incorrectFeedbackAr": "لاحظ وش يسوي كل طرف. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-d4e212df0635",
+        "opt-162ff7717b1a"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-community-03",
+      "correctOptionId": "opt-95f315ac2e32",
+      "explanationAr": "الاثنين ممكن يغلطون. نراجع جدول الفعالية.",
+      "hintAr": "قارن المواعيد بالجدول.",
+      "incorrectFeedbackAr": "قارن المواعيد بالجدول. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-5e27a28225fa",
+        "opt-58dfab2854fc"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-community-04",
+      "correctOptionId": "opt-7e41742e9a80",
+      "explanationAr": "الكلمات المشجعة ممكن يولدها البرنامج. الشعور الإنساني شيء مختلف.",
+      "hintAr": "هل العبارة تكفي لإثبات الشعور؟",
+      "incorrectFeedbackAr": "هل العبارة تكفي لإثبات الشعور؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9aff90ef1e4f",
+        "opt-4f7d28ac4552"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-community-05",
+      "correctOptionId": "opt-3823454450c0",
+      "explanationAr": "المتطوع تعلم من شرح وتجربة. البرنامج اكتسب طريقة من البيانات.",
+      "hintAr": "قارن الخبرة بالبيانات.",
+      "incorrectFeedbackAr": "قارن الخبرة بالبيانات. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-725da4d8fe30",
+        "opt-462a774883e6"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-community-06",
+      "correctOptionId": "opt-7f6e4ca9de4d",
+      "explanationAr": "اختيارك داخل التطبيق شيء، وحضور فعالية في الواقع شيء آخر. تحتاج دليلًا متاحًا ومسموحًا.",
+      "hintAr": "هل وصلها خبر حضورك؟",
+      "incorrectFeedbackAr": "هل وصلها خبر حضورك؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-ba89f899f6d8",
+        "opt-5e4fb74a8dc8"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-games-01",
+      "correctOptionId": "opt-b9c35063db19",
+      "explanationAr": "الطفل عاش الفرحة. التصفيق من البرنامج إشارة تشجيع.",
+      "hintAr": "مين بنى المدينة وشعر بالإنجاز؟",
+      "incorrectFeedbackAr": "مين بنى المدينة وشعر بالإنجاز؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-324d737563f0",
+        "opt-764721551656"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "answerCategory": "human"
+    },
+    {
+      "itemId": "da02-p-daily-games-02",
+      "correctOptionId": "opt-3d012fd02bb5",
+      "explanationAr": "البرنامج تعلّم من أمثلة الجولات. الطفلة تعلّمت وهي تلعب مع صديقتها.",
+      "hintAr": "مين تعلّم من اللعب ومين من أمثلة التدريب؟",
+      "incorrectFeedbackAr": "مين تعلّم من اللعب ومين من أمثلة التدريب؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-f3a228c6cb1b",
+        "opt-3b567e693c7a"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "answerCategory": "ai"
+    },
+    {
+      "itemId": "da02-p-daily-games-03",
+      "correctOptionId": "opt-d76ec007c458",
+      "explanationAr": "الاثنين أعطوا خططًا. نقدر نجرب ونراجع أيها يناسب اللعبة.",
+      "hintAr": "لاحظ الخطتين.",
+      "incorrectFeedbackAr": "لاحظ الخطتين. جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-2daf8e8a6f66",
+        "opt-63ae8a07ad5c"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "answerCategory": "both"
+    },
+    {
+      "itemId": "da02-p-daily-games-04",
+      "correctOptionId": "opt-a8ce59b24d1b",
+      "explanationAr": "وصف البرنامج قد يكون غلط. فحص الجسر يبين حالته.",
+      "hintAr": "وش تشوف في الجسر؟",
+      "incorrectFeedbackAr": "وش تشوف في الجسر؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-c5808ee34507",
+        "opt-5712fc98aef8"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-games-05",
+      "correctOptionId": "opt-f82950fab320",
+      "explanationAr": "الاقتراح للمساعدة. الفريق يتعاون ويختار.",
+      "hintAr": "مين يلعب معك؟",
+      "incorrectFeedbackAr": "مين يلعب معك؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-201451f2b695",
+        "opt-90d920a81e3f"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ]
+    },
+    {
+      "itemId": "da02-p-daily-games-06",
+      "correctOptionId": "opt-99ec6a40e161",
+      "explanationAr": "الطلب وحده ما يحدد اللعبة. سؤال بسيط يساعدها تفهم المقصود.",
+      "hintAr": "هل عرفت اسم اللعبة؟",
+      "incorrectFeedbackAr": "هل عرفت اسم اللعبة؟ جرّب مرة ثانية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "wrongOptionIds": [
+        "opt-9ed671adf978",
+        "opt-2e61ade7f4b6"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ]
+    }
+  ]
+}

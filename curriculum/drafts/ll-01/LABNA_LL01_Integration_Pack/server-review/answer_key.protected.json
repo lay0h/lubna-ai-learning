@@ -1,0 +1,98 @@
+{
+  "ll01-p-01": {
+    "correct_option_id": "ll01-p-01-o3",
+    "rationale_ar": "نفصل الكلمات عند المسافات في هذه التجربة."
+  },
+  "ll01-p-02": {
+    "correct_option_id": "ll01-p-02-o1",
+    "rationale_ar": "التجربة الأولى تفصل عند المسافات."
+  },
+  "ll01-p-03": {
+    "correct_option_id": "ll01-p-03-o1",
+    "rationale_ar": "المسافة تفصل الكلمات في مثالنا البسيط."
+  },
+  "ll01-p-04": {
+    "correct_option_id": "ll01-p-04-o3",
+    "rationale_ar": "الوحدة قد تكون جزءا من كلمة."
+  },
+  "ll01-p-05": {
+    "correct_option_id": "ll01-p-05-o1",
+    "rationale_ar": "الرموز قد تكون وحدات أيضا."
+  },
+  "ll01-p-06": {
+    "correct_option_id": "ll01-p-06-o2",
+    "rationale_ar": "التقسيم يعتمد على المجزئ ومفرداته."
+  },
+  "ll01-p-07": {
+    "correct_option_id": "ll01-p-07-o3",
+    "rationale_ar": "العلاقة بين الشيئين تتأثر بترتيبهما."
+  },
+  "ll01-p-08": {
+    "correct_option_id": "ll01-p-08-o1",
+    "rationale_ar": "تبادل الشيئين يغير العلاقة."
+  },
+  "ll01-p-09": {
+    "correct_option_id": "ll01-p-09-o2",
+    "rationale_ar": "قد تنتج جملة صحيحة بمعنى مختلف أو قريب."
+  },
+  "ll01-p-10": {
+    "correct_option_id": "ll01-p-10-o1",
+    "rationale_ar": "الرقم يعرّف الوحدة في المفردات."
+  },
+  "ll01-p-11": {
+    "correct_option_id": "ll01-p-11-o1",
+    "rationale_ar": "معالجة المعنى تتطلب أكثر من التقسيم."
+  },
+  "ll01-p-12": {
+    "correct_option_id": "ll01-p-12-o3",
+    "rationale_ar": "المجزئ لا يولد إجابات بمفرده."
+  },
+  "ll01-a-01": {
+    "correct_option_id": "ll01-a-01-o1",
+    "rationale_ar": "أربع مجموعات مفصولة بمسافات."
+  },
+  "ll01-a-02": {
+    "correct_option_id": "ll01-a-02-o2",
+    "rationale_ar": "كل كلمة منفصلة في تجربة المسافات."
+  },
+  "ll01-a-03": {
+    "correct_option_id": "ll01-a-03-o1",
+    "rationale_ar": "خمس كلمات."
+  },
+  "ll01-a-04": {
+    "correct_option_id": "ll01-a-04-o3",
+    "rationale_ar": "الجملة الأولى كلمتان."
+  },
+  "ll01-a-05": {
+    "correct_option_id": "ll01-a-05-o3",
+    "rationale_ar": "الوحدات قد تكون أجزاء من الكلمات."
+  },
+  "ll01-a-06": {
+    "correct_option_id": "ll01-a-06-o2",
+    "rationale_ar": "المجزئ قد يشمل الرموز."
+  },
+  "ll01-a-07": {
+    "correct_option_id": "ll01-a-07-o1",
+    "rationale_ar": "التقسيم ليس موحدا لكل النماذج."
+  },
+  "ll01-a-08": {
+    "correct_option_id": "ll01-a-08-o1",
+    "rationale_ar": "نفس النص قد ينتج وحدات مختلفة."
+  },
+  "ll01-a-09": {
+    "correct_option_id": "ll01-a-09-o2",
+    "rationale_ar": "تبادل ترتيب الشيئين يغير العلاقة."
+  },
+  "ll01-a-10": {
+    "correct_option_id": "ll01-a-10-o2",
+    "rationale_ar": "تبادل ترتيب الشيئين يغير المعنى."
+  },
+  "ll01-a-11": {
+    "correct_option_id": "ll01-a-11-o2",
+    "rationale_ar": "الجملة الجديدة: الطاولة فوق المصباح."
+  },
+  "ll01-a-12": {
+    "correct_option_id": "ll01-a-12-o3",
+    "rationale_ar": "ترتيب الكلمات يحدد العلاقة."
+  }
+}

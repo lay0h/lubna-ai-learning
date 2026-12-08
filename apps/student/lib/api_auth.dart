@@ -86,12 +86,26 @@ class ApiAuth implements AuthGateway {
     Map<String, dynamic>? body,
   }) => _request(method, 'learning/$path', body: body);
 
-  /// T07 CV endpoints share the same authenticated school session as learning.
+  Future<Map<String, dynamic>> teacherRequest(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) => _request(method, 'teacher/$path', body: body);
+
   Future<Map<String, dynamic>> cvRequest(
     String method,
     String path, {
     Map<String, dynamic>? body,
-  }) => _request(method, 'cv/$path', body: body);
+  }) => _request(
+    method,
+    'cv/$path',
+    body: body,
+    serviceErrors: const {
+      'CV_STORAGE_NOT_CONFIGURED',
+      'CV_DATASET_UNAVAILABLE',
+      'CV_SERVICE_UNAVAILABLE',
+    },
+  );
 
   Future<T> _onDevice<T>(Future<T> Function() action) async {
     try {
@@ -108,6 +122,7 @@ class ApiAuth implements AuthGateway {
     String path, {
     Map<String, dynamic>? body,
     int? version,
+    Set<String> serviceErrors = const {},
   }) async {
     final base = _base();
     final uri = base.replace(
@@ -137,9 +152,15 @@ class ApiAuth implements AuthGateway {
           .then(http.Response.fromStream)
           .timeout(const Duration(seconds: 15));
       if (response.statusCode == 204) return {};
-      if (response.statusCode >= 500) throw const AuthConnectionException();
+      if (response.statusCode >= 500 && serviceErrors.isEmpty) {
+        throw const AuthConnectionException();
+      }
       final decoded = jsonDecode(utf8.decode(response.bodyBytes));
       if (decoded is! Map<String, dynamic>) {
+        throw const AuthConnectionException();
+      }
+      if (response.statusCode >= 500 &&
+          !serviceErrors.contains(decoded['code'])) {
         throw const AuthConnectionException();
       }
       if (response.statusCode >= 200 && response.statusCode < 300) {

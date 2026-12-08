@@ -1,0 +1,11 @@
+﻿# LL-03 local context review
+
+Open http://127.0.0.1:8774/ with the existing synthetic student and select **عالم سر الكلام → سر المعنى**. The station uses the existing `context` ID under T09 and opens after LL-02 completion. LL-04 and LL-05 remain pending. Enable the existing local language student flow on loopback, with the same synthetic database and build setup documented for [LL-01](LL01_LOCAL_INTEGRATION.md).
+
+The five authored steps use the shared customized avatar, the same library artwork as LL-02, and curated examples. The opening reads the exact pinned space and sports sentences from the library. Both source IDs and original wording were verified. Clues use sentence-offset identifiers. Authored multiword clues count as a single selectable span. Other selections receive a neutral reflection prompt. One optional hint is tracked per displayed example. Predictions precede a context switch. The clarification step reveals two authored possibilities and uses no free-form response.
+
+The shared T03 transaction path reuses the existing tables and records scene, card, example, source IDs, choices, hints and evidence time with stable versions and idempotent events. Independent questions are shuffled, individually served and scored only on the server. The local four-question round has no mastery or reward effect. No migration is needed beyond the existing private progress field from revision 0006_t03.
+
+The [extracted pack](../curriculum/drafts/ll-03/LABNA_LL03_Integration_Pack/) contains eight curated pairs, twelve RAG drafts, six misconception drafts, sixteen independent items and sixteen optional practice items. The standalone HTML served as a reference for the interactions. The app uses deterministic mappings without an LLM or live retrieval. Optional bank items, RAG indexing, alternate clues, distractors, and independence remain subject to educator and T15 review.
+
+The package validator passed. The exact LL-02 text links, all authored clue offsets and versioned access checks passed. Nine targeted PostgreSQL tests covered LL-01, LL-02, LL-03 and prior learning routes. Both builds were run locally. For the browser replay, set `LABNA_LANGUAGE_FIXTURE` to a synthetic student with LL-02 complete and run `node context-student-test.mjs` from `apps/student/hybrid`.

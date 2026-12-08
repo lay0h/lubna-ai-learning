@@ -1,0 +1,40 @@
+{
+  "id": "LL-02",
+  "track": "T09",
+  "version": "1.0.0-draft.ll02.library.1",
+  "title_ar": "سر الكلمات",
+  "steps": [
+    {
+      "id": "library",
+      "title": "مكتبة لَبِنة",
+      "dialogue": "وش ودّك نتعلّم اليوم؟ اختر كتاب من مكتبتي وخلنا نكتشف أسرار الكلمات!",
+      "action": "Choose any book from two responsive shelves; optional recommendations only."
+    },
+    {
+      "id": "frequency",
+      "title": "الكلمات المتكررة",
+      "dialogue": "شوف! فيه كلمات تكررت كثير. اضغط على كلمة وخلنا نلقاها في الكتاب.",
+      "action": "Actual counts, selectable chips, matching sentences and exact form."
+    },
+    {
+      "id": "relationships",
+      "title": "كلمات تجي مع بعض",
+      "dialogue": "اضغط على كلمة، وخلنا نشوف وش الكلمات اللي ظهرت معها في نفس الجملة!",
+      "action": "Select word; show three highest counted neighbors with evidence sentences."
+    },
+    {
+      "id": "compare",
+      "title": "غيّر الكتاب",
+      "dialogue": "خلنا نفتح كتاب ثاني. تتوقع الكلمات اللي تجي مع بعض بتتغير؟",
+      "action": "Predict first then compare shared word in two books; guided نجم space/sports example available even if chosen book lacks common words."
+    },
+    {
+      "id": "skill",
+      "title": "افتح المهارة",
+      "dialogue": "الحين اكتشفنا سر الكلمات! جاهز لتحدي صغير؟",
+      "action": "Four independent unseen questions: frequency, relationship, data change, limits."
+    }
+  ],
+  "closing": "أحسنت! اكتشفت كيف تساعدنا النصوص نلاحظ أنماط الكلمات.",
+  "bridge": "هذا مثال بسيط يوضح كيف يتعلم الذكاء الاصطناعي من النصوص. اختيار كتاب هنا يغيّر النصوص اللي نفحصها، مو طريقة عمل لَبِنة."
+}

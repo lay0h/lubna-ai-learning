@@ -1,0 +1,630 @@
+{
+  "status": "draft_not_enabled",
+  "selection_proposal": "Use original three-question finish by default; after approval draw one independent item per objective, excluding exposed or overlapping families. Formative bank optional for support. Do not mix with original assessment until cross-bank review.",
+  "items": [
+    {
+      "id": "vi01-f-01",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "pixel_mosaic",
+      "objective_id": "digital_image",
+      "prompt_ar": "كبّرت صورة قطة وظهرت مربعات صغيرة. وش نسميها؟",
+      "options": [
+        {
+          "id": "vi01-f-01-o1",
+          "text_ar": "كاميرات"
+        },
+        {
+          "id": "vi01-f-01-o2",
+          "text_ar": "أزرار"
+        },
+        {
+          "id": "vi01-f-01-o3",
+          "text_ar": "بكسلات"
+        },
+        {
+          "id": "vi01-f-01-o4",
+          "text_ar": "ملفات صوت"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-02",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "pixel_position",
+      "objective_id": "digital_image",
+      "prompt_ar": "تبي تعرف لون جزء صغير جدًا من صورة. وش تختار؟",
+      "options": [
+        {
+          "id": "vi01-f-02-o1",
+          "text_ar": "اسم الصورة"
+        },
+        {
+          "id": "vi01-f-02-o2",
+          "text_ar": "صوت الجهاز"
+        },
+        {
+          "id": "vi01-f-02-o3",
+          "text_ar": "حجم الشاشة"
+        },
+        {
+          "id": "vi01-f-02-o4",
+          "text_ar": "بكسل من هذا الجزء"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-03",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "image_numeric",
+      "objective_id": "digital_image",
+      "prompt_ar": "تبي تعرف كيف يخزن الحاسوب ألوان الصورة. وش تفحص؟",
+      "options": [
+        {
+          "id": "vi01-f-03-o1",
+          "text_ar": "قيم الألوان الرقمية"
+        },
+        {
+          "id": "vi01-f-03-o2",
+          "text_ar": "اسم صاحب الصورة"
+        },
+        {
+          "id": "vi01-f-03-o3",
+          "text_ar": "وقت فتح التطبيق"
+        },
+        {
+          "id": "vi01-f-03-o4",
+          "text_ar": "صوت الصورة"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-04",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "pixel_same_zoom",
+      "objective_id": "digital_image",
+      "prompt_ar": "كبرت عرض صورة من ١× إلى ٤× بدون تغيير المصدر. وش صار لقيم البكسل الأصلي؟",
+      "options": [
+        {
+          "id": "vi01-f-04-o1",
+          "text_ar": "تغيرت حسب حجم الشاشة"
+        },
+        {
+          "id": "vi01-f-04-o2",
+          "text_ar": "اختفت"
+        },
+        {
+          "id": "vi01-f-04-o3",
+          "text_ar": "بقيت نفسها"
+        },
+        {
+          "id": "vi01-f-04-o4",
+          "text_ar": "صارت كلها صفر"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-05",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "yellow_light",
+      "objective_id": "rgb",
+      "prompt_ar": "في مختبر الضوء، وش تخلط عشان يظهر الأصفر؟",
+      "options": [
+        {
+          "id": "vi01-f-05-o1",
+          "text_ar": "الأحمر والأخضر"
+        },
+        {
+          "id": "vi01-f-05-o2",
+          "text_ar": "الأخضر والأزرق"
+        },
+        {
+          "id": "vi01-f-05-o3",
+          "text_ar": "الأزرق فقط"
+        },
+        {
+          "id": "vi01-f-05-o4",
+          "text_ar": "الأحمر والأزرق"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-06",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "cyan_light",
+      "objective_id": "rgb",
+      "prompt_ar": "وش تخلط من الضوء عشان يظهر السماوي؟",
+      "options": [
+        {
+          "id": "vi01-f-06-o1",
+          "text_ar": "الأحمر فقط"
+        },
+        {
+          "id": "vi01-f-06-o2",
+          "text_ar": "الأحمر والأخضر"
+        },
+        {
+          "id": "vi01-f-06-o3",
+          "text_ar": "الأخضر والأزرق"
+        },
+        {
+          "id": "vi01-f-06-o4",
+          "text_ar": "الأحمر والأزرق"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-07",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "channels_low",
+      "objective_id": "rgb",
+      "prompt_ar": "خفضت قنوات الضوء الثلاث إلى صفر. وش تتوقع؟",
+      "options": [
+        {
+          "id": "vi01-f-07-o1",
+          "text_ar": "أبيض"
+        },
+        {
+          "id": "vi01-f-07-o2",
+          "text_ar": "أزرق"
+        },
+        {
+          "id": "vi01-f-07-o3",
+          "text_ar": "أصفر"
+        },
+        {
+          "id": "vi01-f-07-o4",
+          "text_ar": "أسود"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-08",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "rgb_three",
+      "objective_id": "rgb",
+      "prompt_ar": "كم قيمة لون نستخدم لكل بكسل RGB في تجربتنا؟",
+      "options": [
+        {
+          "id": "vi01-f-08-o1",
+          "text_ar": "عشر"
+        },
+        {
+          "id": "vi01-f-08-o2",
+          "text_ar": "اثنتان"
+        },
+        {
+          "id": "vi01-f-08-o3",
+          "text_ar": "واحدة دائمًا"
+        },
+        {
+          "id": "vi01-f-08-o4",
+          "text_ar": "ثلاث"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-09",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "count_square",
+      "objective_id": "resolution",
+      "prompt_ar": "صورة صغيرة عرضها ٤ وارتفاعها ٤ بكسلات. كم بكسل فيها؟",
+      "options": [
+        {
+          "id": "vi01-f-09-o1",
+          "text_ar": "١٦"
+        },
+        {
+          "id": "vi01-f-09-o2",
+          "text_ar": "١٢"
+        },
+        {
+          "id": "vi01-f-09-o3",
+          "text_ar": "٨"
+        },
+        {
+          "id": "vi01-f-09-o4",
+          "text_ar": "٤"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-10",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "resolution_guess",
+      "objective_id": "resolution",
+      "prompt_ar": "ما قدرت تعرف الشيء من نسخة ٤×٤. عندك الأصل، وش تجرب؟",
+      "options": [
+        {
+          "id": "vi01-f-10-o1",
+          "text_ar": "تغيير اسم الملف"
+        },
+        {
+          "id": "vi01-f-10-o2",
+          "text_ar": "تغيير صوت الجهاز"
+        },
+        {
+          "id": "vi01-f-10-o3",
+          "text_ar": "نسخة بدقة أعلى من الأصل"
+        },
+        {
+          "id": "vi01-f-10-o4",
+          "text_ar": "خفض البكسلات أكثر"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-11",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "zoom_small",
+      "objective_id": "resolution",
+      "prompt_ar": "كبرت عرض نسخة صغيرة فقط. هل ترجع التفاصيل اللي ضاعت تلقائيًا؟",
+      "options": [
+        {
+          "id": "vi01-f-11-o1",
+          "text_ar": "نعم دائمًا"
+        },
+        {
+          "id": "vi01-f-11-o2",
+          "text_ar": "فقط إذا أغلقت الشاشة"
+        },
+        {
+          "id": "vi01-f-11-o3",
+          "text_ar": "فقط إذا غيرت اسمها"
+        },
+        {
+          "id": "vi01-f-11-o4",
+          "text_ar": "لا"
+        }
+      ]
+    },
+    {
+      "id": "vi01-f-12",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "formative",
+      "family_id": "same_origin",
+      "objective_id": "resolution",
+      "prompt_ar": "تبغى تقارن أثر الدقة. أي مقارنة أفضل؟",
+      "options": [
+        {
+          "id": "vi01-f-12-o1",
+          "text_ar": "نسختان من الصورة الأصلية نفسها"
+        },
+        {
+          "id": "vi01-f-12-o2",
+          "text_ar": "صورتان بأسماء مختلفة"
+        },
+        {
+          "id": "vi01-f-12-o3",
+          "text_ar": "صورتان مختلفتان تمامًا"
+        },
+        {
+          "id": "vi01-f-12-o4",
+          "text_ar": "صورتان لهما الصوت نفسه"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-01",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "digital_tiles",
+      "objective_id": "digital_image",
+      "prompt_ar": "في لعبة تصميم، كل خانة في شبكة الصورة تمثل لونًا واحدًا في العرض المكبر. الخانة تمثل وش؟",
+      "options": [
+        {
+          "id": "vi01-i-01-o1",
+          "text_ar": "بكسل"
+        },
+        {
+          "id": "vi01-i-01-o2",
+          "text_ar": "ملف كامل"
+        },
+        {
+          "id": "vi01-i-01-o3",
+          "text_ar": "فيديو"
+        },
+        {
+          "id": "vi01-i-01-o4",
+          "text_ar": "عدسة"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-02",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "machine_input",
+      "objective_id": "digital_image",
+      "prompt_ar": "برنامج رؤية يستقبل صورة وردة. وش المعلومات اللي تدخل له من الصورة الرقمية؟",
+      "options": [
+        {
+          "id": "vi01-i-02-o1",
+          "text_ar": "قيم رقمية تمثل الصورة"
+        },
+        {
+          "id": "vi01-i-02-o2",
+          "text_ar": "رائحة الوردة"
+        },
+        {
+          "id": "vi01-i-02-o3",
+          "text_ar": "أفكار المصور"
+        },
+        {
+          "id": "vi01-i-02-o4",
+          "text_ar": "صوت المصور"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-03",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "position_identification",
+      "objective_id": "digital_image",
+      "prompt_ar": "بغيت تشير لبكسل محدد داخل صورة مجهر. وش يكفي لتحديد مكانه في الشبكة؟",
+      "options": [
+        {
+          "id": "vi01-i-03-o1",
+          "text_ar": "رقم الصف والعمود"
+        },
+        {
+          "id": "vi01-i-03-o2",
+          "text_ar": "اسم اللون فقط"
+        },
+        {
+          "id": "vi01-i-03-o3",
+          "text_ar": "اسم الجهاز"
+        },
+        {
+          "id": "vi01-i-03-o4",
+          "text_ar": "عنوان الدرس"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-04",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "shape_recognition",
+      "objective_id": "digital_image",
+      "prompt_ar": "نموذج سمّى صورة «كرة». وش يوضح هذا؟",
+      "options": [
+        {
+          "id": "vi01-i-04-o1",
+          "text_ar": "صار عنده عين بشرية"
+        },
+        {
+          "id": "vi01-i-04-o2",
+          "text_ar": "قدر يتعرف على نمط من بيانات الصورة"
+        },
+        {
+          "id": "vi01-i-04-o3",
+          "text_ar": "صار كل بكسل كرة كاملة"
+        },
+        {
+          "id": "vi01-i-04-o4",
+          "text_ar": "شمّ رائحة الكرة"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-05",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "magenta_lamp",
+      "objective_id": "rgb",
+      "prompt_ar": "في محاكاة مصباح RGB، الأحمر والأزرق بأعلى قيمة والأخضر صفر. وش اللون؟",
+      "options": [
+        {
+          "id": "vi01-i-05-o1",
+          "text_ar": "أبيض"
+        },
+        {
+          "id": "vi01-i-05-o2",
+          "text_ar": "أخضر"
+        },
+        {
+          "id": "vi01-i-05-o3",
+          "text_ar": "أرجواني"
+        },
+        {
+          "id": "vi01-i-05-o4",
+          "text_ar": "أصفر"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-06",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "white_lamp",
+      "objective_id": "rgb",
+      "prompt_ar": "في شاشة RGB، القنوات الثلاث على أعلى قيمة. وش اللون؟",
+      "options": [
+        {
+          "id": "vi01-i-06-o1",
+          "text_ar": "سماوي"
+        },
+        {
+          "id": "vi01-i-06-o2",
+          "text_ar": "أبيض"
+        },
+        {
+          "id": "vi01-i-06-o3",
+          "text_ar": "أحمر"
+        },
+        {
+          "id": "vi01-i-06-o4",
+          "text_ar": "أسود"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-07",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "channel_bound",
+      "objective_id": "rgb",
+      "prompt_ar": "في صورتنا RGB ذات ٨ بت لكل قناة، أي قيمة ممكنة لقناة الأحمر؟",
+      "options": [
+        {
+          "id": "vi01-i-07-o1",
+          "text_ar": "−١٠"
+        },
+        {
+          "id": "vi01-i-07-o2",
+          "text_ar": "٣٠٠"
+        },
+        {
+          "id": "vi01-i-07-o3",
+          "text_ar": "٥٠٠"
+        },
+        {
+          "id": "vi01-i-07-o4",
+          "text_ar": "١٢٠"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-08",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "channel_change",
+      "objective_id": "rgb",
+      "prompt_ar": "لون بكسل له قيم أحمر وأخضر وأزرق. لو غيرنا قيمة الأخضر فقط، وش ممكن يصير؟",
+      "options": [
+        {
+          "id": "vi01-i-08-o1",
+          "text_ar": "يتغير لون البكسل"
+        },
+        {
+          "id": "vi01-i-08-o2",
+          "text_ar": "يزيد عدد البكسلات"
+        },
+        {
+          "id": "vi01-i-08-o3",
+          "text_ar": "يتحول الملف لصوت"
+        },
+        {
+          "id": "vi01-i-08-o4",
+          "text_ar": "يتغير اسم الملف فقط"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-09",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "count_rectangle",
+      "objective_id": "resolution",
+      "prompt_ar": "صورة لعبة عرضها ٦ بكسلات وارتفاعها ٣ بكسلات. كم بكسل فيها؟",
+      "options": [
+        {
+          "id": "vi01-i-09-o1",
+          "text_ar": "٦"
+        },
+        {
+          "id": "vi01-i-09-o2",
+          "text_ar": "٩"
+        },
+        {
+          "id": "vi01-i-09-o3",
+          "text_ar": "٣٦"
+        },
+        {
+          "id": "vi01-i-09-o4",
+          "text_ar": "١٨"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-10",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "compare_sizes",
+      "objective_id": "resolution",
+      "prompt_ar": "أي نسخة من الأصل نفسه فيها بكسلات أكثر؟",
+      "options": [
+        {
+          "id": "vi01-i-10-o1",
+          "text_ar": "٤ × ٤"
+        },
+        {
+          "id": "vi01-i-10-o2",
+          "text_ar": "١٦ × ١٦"
+        },
+        {
+          "id": "vi01-i-10-o3",
+          "text_ar": "٢ × ٢"
+        },
+        {
+          "id": "vi01-i-10-o4",
+          "text_ar": "٨ × ٨"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-11",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "blur_source",
+      "objective_id": "resolution",
+      "prompt_ar": "عندك صورة ضبابية ورفعت عدد بكسلات ملفها بالتكبير. هل هذا يضمن تفاصيل واضحة جديدة؟",
+      "options": [
+        {
+          "id": "vi01-i-11-o1",
+          "text_ar": "نعم إذا تغير اسم الملف"
+        },
+        {
+          "id": "vi01-i-11-o2",
+          "text_ar": "لا، التفاصيل الأصلية قد تكون مفقودة"
+        },
+        {
+          "id": "vi01-i-11-o3",
+          "text_ar": "نعم دائمًا"
+        },
+        {
+          "id": "vi01-i-11-o4",
+          "text_ar": "نعم إذا كان حجم الشاشة كبيرًا"
+        }
+      ]
+    },
+    {
+      "id": "vi01-i-12",
+      "version": "1.0.0-draft.vi01.integration.1",
+      "mode": "independent",
+      "family_id": "fixed_source",
+      "objective_id": "resolution",
+      "prompt_ar": "طالبة تقارن نسختين من صورة قلعة واحدة، ٨×٨ و٣٢×٣٢. ليه ثبتت الصورة الأصلية؟",
+      "options": [
+        {
+          "id": "vi01-i-12-o1",
+          "text_ar": "عشان تزيل كل الألوان"
+        },
+        {
+          "id": "vi01-i-12-o2",
+          "text_ar": "عشان تدرس أثر الدقة بدون تغيير الموضوع"
+        },
+        {
+          "id": "vi01-i-12-o3",
+          "text_ar": "عشان تغير لون القلعة"
+        },
+        {
+          "id": "vi01-i-12-o4",
+          "text_ar": "عشان يختلف الموضوع"
+        }
+      ]
+    }
+  ]
+}

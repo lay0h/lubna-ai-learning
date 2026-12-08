@@ -1,0 +1,17 @@
+{
+  "observed_on": "2026-12-05",
+  "os": "Windows x64",
+  "cpu": "13th Gen Intel Core i7-1360P",
+  "physical_cores": 12,
+  "logical_processors": 16,
+  "installed_ram_bytes": 16890716160,
+  "initial_free_ram_kib": 2102548,
+  "later_preflight_free_ram_kib": 2539916,
+  "later_preflight_free_virtual_kib": 6942388,
+  "gpu": "Intel Iris Xe integrated",
+  "adapter_reported_bytes": 1073741824,
+  "discrete_vram_confirmed": false,
+  "free_disk_bytes": 45014073344,
+  "inference": "llama.cpp CPU, 4 threads, 2048 context, 128 logical batch, 64 microbatch, one slot, zero GPU layers",
+  "note": "Free memory is a snapshot. AdapterRAM for an integrated GPU is not a dedicated VRAM budget."
+}

@@ -1,0 +1,56 @@
+{
+  "status": "passed_static_checks_only",
+  "images": {
+    "images/teaching/password.png": [
+      502,
+      502
+    ],
+    "images/teaching/interests.png": [
+      502,
+      502
+    ],
+    "images/teaching/copy-drawing.png": [
+      502,
+      502
+    ],
+    "images/teaching/own-drawing.png": [
+      502,
+      502
+    ],
+    "images/teaching/unkind-image.png": [
+      502,
+      502
+    ],
+    "images/teaching/kind-card.png": [
+      502,
+      502
+    ],
+    "images/practice/game-gift.png": [
+      490,
+      192
+    ],
+    "images/practice/treasure-puzzle.png": [
+      469,
+      237
+    ],
+    "images/practice/voice-app.png": [
+      478,
+      191
+    ],
+    "images/assessment/private-info.png": [
+      218,
+      116
+    ],
+    "images/assessment/art-project.png": [
+      294,
+      79
+    ]
+  },
+  "teaching_pairs": 3,
+  "practice_items": 3,
+  "assessment_items": 4,
+  "assessment_image_items": 2,
+  "assessment_scenario_items": 2,
+  "key_alignment": true,
+  "runtime_tested": false
+}

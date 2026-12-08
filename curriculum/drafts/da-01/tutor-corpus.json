@@ -1,0 +1,328 @@
+[
+  {
+    "id": "DA-01-k-ai",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "الذكاء الاصطناعي",
+    "text": "يستدل نظام حاسوبي من المدخلات على كيفية إنتاج تصنيف أو تقدير أو توصية أو محتوى يخدم هدفًا.\nأعطِ البرنامج صورة، وممكن يحاول يعرف وش فيها. هذي واحدة من الأشياء اللي يساعدنا فيها الذكاء الاصطناعي.\nقد يستعمل نموذجًا متعلمًا أو تمثيلًا للمعرفة واستدلالًا رمزيًا. المظهر والسرعة وحدهما لا يكفيان للحكم.\nاطلب تتبع الدليل عن آلية محددة وتقبل «لا توجد معلومات كافية».",
+    "sourceIds": [
+      "oecd",
+      "day-ai"
+    ],
+    "conceptIds": [
+      "ai",
+      "ml",
+      "input-output"
+    ]
+  },
+  {
+    "id": "DA-01-k-ml",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "الذكاء الاصطناعي وتعلم الآلة",
+    "text": "تعلم الآلة مجموعة طرائق تستخرج من البيانات نموذجًا يُستخدم على مدخلات أخرى. وهو طريق لبناء كثير من أنظمة الذكاء الاصطناعي.\nبعض أدوات الذكاء الاصطناعي تتعلّم من أمثلة كثيرة. وبعضها يوصل للجواب من معلومات وربطها الناس ببعض.\nليس كل ذكاء اصطناعي قائمًا على تعلم الآلة، وليس كل استخدام لكلمة تعلم دليلًا على تدريب نموذج.\nفرّق بين القاعدة البسيطة والاستدلال من معرفة ممثلة، وبين مرحلة صنع النموذج واستخدامه.",
+    "sourceIds": [
+      "oecd",
+      "oecd-memo",
+      "google-ml"
+    ],
+    "conceptIds": [
+      "ml",
+      "ai",
+      "data",
+      "training"
+    ]
+  },
+  {
+    "id": "DA-01-k-programming",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "البرمجة التقليدية",
+    "text": "قد يكتب المطور خطوات حسابية أو شروطًا محددة مسبقًا فينفذها البرنامج على المدخلات.\nنقدر نكتب للجهاز خطوات يمشي عليها. مثل: اجمع الرقمين، وبعدين اكتب المجموع.\nكثير من تطبيقات الذكاء الاصطناعي تتضمن أيضًا برمجة تقليدية. وجود شرط أو قاعدة داخلها لا يحسم تصنيف النظام كله.\nاطلب تحديد الخطوة التي كتبها المطور والتركيز على وظيفة واحدة في كل مرة.",
+    "sourceIds": [
+      "oecd-memo",
+      "google-ml"
+    ],
+    "conceptIds": [
+      "programming",
+      "automation",
+      "ai"
+    ]
+  },
+  {
+    "id": "DA-01-k-automation",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "الأتمتة",
+    "text": "الأتمتة تنفيذ مهمة أو سلسلة خطوات دون تدخل الإنسان في كل مرة. وقد تستخدم أو تستغني عن الذكاء الاصطناعي.\nإذا ضبطنا جهاز يشتغل كل يوم في وقت معين، يقدر يبدأ لحاله. هذي اسمها الأتمتة. ما تعني إنه يستخدم الذكاء الاصطناعي.\nالحساس والجدول والمؤقت أدوات أتمتة. قد تُضاف إليها وظيفة مستقلة تستخدم نموذجًا.\nاطلب مقارنة تنفيذ شرط معروف مع استنتاج يتغير بحسب خصائص المدخل.",
+    "sourceIds": [
+      "oecd",
+      "oecd-memo"
+    ],
+    "conceptIds": [
+      "automation",
+      "programming",
+      "robots"
+    ]
+  },
+  {
+    "id": "DA-01-k-data",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "البيانات وأمثلة التدريب",
+    "text": "تُمثّل البيانات ملاحظات قابلة للمعالجة. وفي التعلم بإشراف ترتبط عينات تدريب كثيرة بالإجابة المعروفة للمهمة.\nالصور والأصوات والأرقام اللي نعطيها للبرنامج اسمها بيانات. في بعض طرق التعلّم، نعطيه المثال ونقول له وش جوابه عشان يتعلّم منه.\nهناك طرق تدريب بلا تسميات، وقد لا تمثل العينة ظروف الاستخدام الجديدة. كثرة البيانات وحدها لا تضمن الجودة.\nاستخدم بيانات مصطنعة، واسأل ما الحالات التي غابت من الأمثلة.",
+    "sourceIds": [
+      "google-ml",
+      "day-ai"
+    ],
+    "conceptIds": [
+      "data",
+      "ml",
+      "training",
+      "limitations"
+    ]
+  },
+  {
+    "id": "DA-01-k-patterns",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "التعرف على الأنماط",
+    "text": "قد يستخدم النظام خصائص مترابطة ليستدل على نمط متكرر. النمط المفيد قد يستمر رغم تغير موضع العنصر أو بعض تفاصيله.\nالنمط شي نلاحظه يتكرر. ممكن تشوف نفس ترتيب الأشكال حتى لو تغيّرت ألوانها.\nالتشابه قد يكون مضللًا، وقد يختار النموذج إشارة غير مناسبة من التدريب.\nبدّل تفصيلًا من المظهر واسأل أي دليل ظل مفيدًا.",
+    "sourceIds": [
+      "google-ml",
+      "day-ai"
+    ],
+    "conceptIds": [
+      "patterns",
+      "data",
+      "classification"
+    ]
+  },
+  {
+    "id": "DA-01-k-classification",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "التصنيف",
+    "text": "التصنيف تعيين مدخل لفئة من فئات محتملة. وقد ينفذ بتعلم آلي أو بجدول أو بشرط صريح.\nالتصنيف يعني نحط كل شي في مجموعة. مثل: هذه صورة حيوان، وهذه صورة بيت. المهم كيف عرف البرنامج المجموعة.\nالتصنيف نشاط عام لا يثبت أن المصنف يستخدم الذكاء الاصطناعي. نموذج التصنيف يمكن أن يخطئ.\nاسأل كيف اختيرت الفئة قبل أن تسأل عن اسمها.",
+    "sourceIds": [
+      "google-ml",
+      "oecd"
+    ],
+    "conceptIds": [
+      "classification",
+      "patterns",
+      "prediction"
+    ]
+  },
+  {
+    "id": "DA-01-k-prediction",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "التنبؤ والتقدير",
+    "text": "التنبؤ استنتاج مخرج مجهول من المدخلات، وقد يكون فئة أو عددًا أو احتمالًا. قد يتعلق بالحاضر أو المستقبل.\nأحيانًا الأداة تحاول تخمّن جواب ما نعرفه لسه. نقارن تخمينها باللي يصير فعلًا.\nالاحتمال ليس ضمانًا، وقراءة قيمة مسجلة أو حساب نتيجة معروفة بقانون لا تعني وجود نموذج تعلم.\nاعرض فرق التقدير والقياس الفعلي، ودع الطالب يقارن الخطأ.",
+    "sourceIds": [
+      "google-ml",
+      "oecd"
+    ],
+    "conceptIds": [
+      "prediction",
+      "classification",
+      "limitations"
+    ]
+  },
+  {
+    "id": "DA-01-k-recommendations",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "التوصيات",
+    "text": "ترتب بعض الأنظمة بدائل وفق ملاءمتها المتوقعة لهدف أو سياق. ويمكن أيضًا ترتيب بدائل بالقواعد أو باختيار محرر.\nالتوصية يعني اقتراح. الأداة ممكن تقول لك: «جرّب هذا». هذا ما يعني إنها تعرف وش في بالك.\nالتوصية ليست قراءة للأفكار. سجل الاستخدام قد يكون ناقصًا، وقد تكون القائمة مجرد ترتيب ثابت.\nقارن ترتيبًا بسبب الملاءمة بقائمة أبجدية واسأل من يختار البديل النهائي.",
+    "sourceIds": [
+      "oecd",
+      "google-ml"
+    ],
+    "conceptIds": [
+      "recommendations",
+      "prediction",
+      "limitations"
+    ]
+  },
+  {
+    "id": "DA-01-k-input-output",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "المدخلات والمخرجات",
+    "text": "المدخل ما يتلقاه النظام من السجل أو الحساس أو المستخدم. والمخرج ما ينتجه، مثل حركة أو تصنيف أو عرض قيمة.\nوش عطينا الجهاز؟ هذا اسمه المُدخل. وش عطانا بالمقابل؟ هذا اسمه المُخرج.\nقد يتشابه المخرج بين آليتين مختلفتين، وقد تكون القراءة نفسها مجرد نقل للمدخل.\nارسم مسارًا من ثلاث خانات للمدخل والمعالجة والمخرج.",
+    "sourceIds": [
+      "oecd",
+      "oecd-memo"
+    ],
+    "conceptIds": [
+      "input-output",
+      "programming",
+      "ai"
+    ]
+  },
+  {
+    "id": "DA-01-k-robots",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "الروبوت والذكاء الاصطناعي",
+    "text": "الروبوت جهاز مادي يؤدي أفعالًا. بعض الروبوتات تستخدم الذكاء الاصطناعي في وظائف محددة وبعضها ينفذ إجراءات ثابتة. وقد يعمل الذكاء الاصطناعي في برنامج صرف.\nالروبوت جسم يقدر يتحرّك. بعض الروبوتات تتبع خطوات جاهزة. وبعض أدوات الذكاء الاصطناعي تشتغل في تطبيق من غير جسم روبوت.\nالهيئة البشرية والحركة والكلام علامات غير كافية. قيّم كل وظيفة بحسب آليتها.\nفكك وظيفة الإدراك عن حركة المحركات.",
+    "sourceIds": [
+      "oecd",
+      "oecd-memo"
+    ],
+    "conceptIds": [
+      "robots",
+      "ai",
+      "automation"
+    ]
+  },
+  {
+    "id": "DA-01-k-similar-devices",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "أجهزة متشابهة بآليات مختلفة",
+    "text": "قد تنفذ واجهات متشابهة المعالجة بطرق مختلفة. تحديد التقنية يتطلب دليلًا عن الوظيفة المحددة وكيفية حساب المخرجات.\nجهازين ممكن يكون لهم نفس الشكل ويسوّون شي قريب. عشان نعرف الفرق، نسأل كيف يختار كل جهاز جوابه.\nلا تعمم وصف سيناريو تعليمي على كل الأجهزة من النوع نفسه. عند نقص الآلية احتفظ بعدم اليقين.\nغيّر وصف الآلية مع ثبات الصورة واطلب تعديل الحكم عند توفر الدليل.",
+    "sourceIds": [
+      "oecd",
+      "oecd-memo"
+    ],
+    "conceptIds": [
+      "similar-devices",
+      "input-output",
+      "robots"
+    ]
+  },
+  {
+    "id": "DA-01-k-limitations",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "حدود الذكاء الاصطناعي",
+    "text": "تعتمد صلاحية المخرجات على المهمة والبيانات والظروف. قد يخطئ النموذج عند تغير البيئة أو غياب حالات مشابهة من بيانات التدريب.\nإذا شاف البرنامج شي جديد عليه، ممكن يغلط. حتى لو كان جوابه واثق، نقدر نشيك عليه.\nالثقة في أسلوب الكلام لا تثبت صحة المعلومة. تحقّق عندما تكون النتيجة مهمة أو غير مؤكدة.\nاعرض نتيجة خاطئة واطلب وسيلة تحقق قابلة للملاحظة.",
+    "sourceIds": [
+      "oecd",
+      "day-ai",
+      "google-ml"
+    ],
+    "conceptIds": [
+      "limitations",
+      "data",
+      "prediction"
+    ]
+  },
+  {
+    "id": "DA-01-k-training",
+    "scope": {
+      "contentVersion": "1.1.0-draft.da01.3",
+      "worldId": "discover_ai",
+      "lessonId": "ai-around-me",
+      "objectiveId": "DA-01",
+      "activityId": "discover-ai.ai-around-me"
+    },
+    "visibility": "draft-review-only",
+    "status": "draft",
+    "title": "التدريب والاستدلال",
+    "text": "يغيّر التدريب معاملات النموذج باستخدام البيانات. ويطبق الاستدلال معاملات النموذج على مدخل معين لإنتاج نتيجة.\nوقت التدريب، البرنامج يغيّر طريقة تعلّمه من الأمثلة. بعدين يستخدم الطريقة اللي تعلّمها عشان يجاوب. جواب جديد ما يعني إنه تعلّم من جديد.\nبعض الأنظمة تحدث نماذجها عبر عملية موثقة. لا يعني إدخال بيانات جديدة أو تبدل الناتج أن التدريب حدث.\nفرّق على خط زمني بين تحديث النموذج وحصوله على سؤال جديد.",
+    "sourceIds": [
+      "google-ml",
+      "oecd-memo"
+    ],
+    "conceptIds": [
+      "training",
+      "ml",
+      "data"
+    ]
+  }
+]

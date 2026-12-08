@@ -1,0 +1,66 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "selfReportRouting": {
+    "ready": "formative_check",
+    "explain": "tutor_support_then_formative",
+    "question": "tutor_question_then_formative"
+  },
+  "formativeCheck": {
+    "initialCountProposed": 2,
+    "masteryCredit": false,
+    "reassessment": "unused question after support; require corroborating reasoning; neutral support on uncertainty"
+  },
+  "misconceptions": {
+    "minDistinctItemsWithSupportingReasoning": 2,
+    "singleWrong": "weak signal only",
+    "conflictingEvidence": "remain provisional",
+    "realDisclosure": "safeguarding, not quiz or mastery evidence; interrupt normal flow per approved policy"
+  },
+  "storySelection": {
+    "size": 6,
+    "perCoreConcept": 2,
+    "maxInterestMatches": 3,
+    "graded": false,
+    "preferUnseen": true
+  },
+  "practiceSelection": {
+    "size": 8,
+    "perConcept": 2,
+    "maxInterestMatches": 4,
+    "preferUnseen": true,
+    "difficultyPreference": "soft; actual teacher bounds authoritative; fail closed if impossible",
+    "resume": "pin version, story IDs, practice IDs, option order server-side"
+  },
+  "tutorRequestAllowlist": [
+    "objectiveId",
+    "conceptIds",
+    "approvedKnowledgeIds",
+    "remediationGoalAr",
+    "teachingPhase",
+    "verifiedInterestLabelArOptional",
+    "studentQuestionSanitized",
+    "difficultyBand"
+  ],
+  "tutorForbidden": [
+    "activeItemPrompt",
+    "activeOptions",
+    "answerKeys",
+    "rubric",
+    "studentId",
+    "rawProfile",
+    "privateDetails",
+    "cameraData",
+    "voiceRecording",
+    "unrelatedHistory"
+  ],
+  "tutorOutput": "grounded short explanation and optional safe fictional example; no diagnosis, grading, unlocking or collection of personal details",
+  "assessmentMode": "neutral navigation only in mastery; support between formative items; do not retrieve active answer equivalents",
+  "safeguarding": "if a real concern is disclosed, pause the quiz; neutral supportive response, trusted adult guidance and approved school safeguarding route; never request details or promise secrecy; no automatic contact without policy",
+  "noRuntimeIntegration": true
+}

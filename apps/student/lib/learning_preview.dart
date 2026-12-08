@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'avatar.dart';
 import 'device_preview.dart';
+import 'entry_mascot.dart';
 import 'learning/learning_experience.dart';
 import 'learning/learning_gateway.dart';
 
@@ -35,13 +35,16 @@ class _LearningPreview extends StatelessWidget {
     home: LearningExperience(
       request: previewWorlds,
       initialWorld: Uri.base.queryParameters['world'],
-      avatar: const AvatarView(
+      avatar: EntryMascot(
+        region: const Rect.fromLTWH(0, 0, 1, 1),
         config: {
           'body': '#ffffff',
           'light': '#ffc9a0',
           'eye': '#a6e1ce',
           'visor': '#252039',
           'accessories': ['flower'],
+          'scene': 'steady',
+          'reducedMotion': MediaQuery.disableAnimationsOf(context),
         },
       ),
       onExit: _noop,

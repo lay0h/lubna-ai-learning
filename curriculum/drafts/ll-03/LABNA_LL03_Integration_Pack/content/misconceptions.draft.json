@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ll03-m-one_meaning",
+    "signal_ar": "كل كلمة لها معنى واحد",
+    "objective": "meaning",
+    "hint_ar": "قارن كلمة في جملتين مختلفتين.",
+    "status": "educator_review",
+    "policy": "Corroborate across independent observations; not a diagnosis."
+  },
+  {
+    "id": "ll03-m-nearest_word",
+    "signal_ar": "الدليل لازم يكون بجانب الكلمة",
+    "objective": "clue",
+    "hint_ar": "اقرأ بداية الجملة ونهايتها.",
+    "status": "educator_review",
+    "policy": "Corroborate across independent observations; not a diagnosis."
+  },
+  {
+    "id": "ll03-m-frequency_decides",
+    "signal_ar": "الأكثر تكرارًا هو المعنى الصحيح دائمًا",
+    "objective": "meaning",
+    "hint_ar": "اقرأ الجملة كاملة قبل اختيار المعنى.",
+    "status": "educator_review",
+    "policy": "Corroborate across independent observations; not a diagnosis."
+  },
+  {
+    "id": "ll03-m-context_irrelevant",
+    "signal_ar": "تغيير الكلام لا يغير المعنى",
+    "objective": "change",
+    "hint_ar": "جرّب تبديل الجملة ولاحظ المقصود.",
+    "status": "educator_review",
+    "policy": "Corroborate across independent observations; not a diagnosis."
+  },
+  {
+    "id": "ll03-m-always_guess",
+    "signal_ar": "لازم أختار معنى حتى لو الكلام ناقص",
+    "objective": "clarify",
+    "hint_ar": "وش سؤال ممكن يساعدك تعرف المقصود؟",
+    "status": "educator_review",
+    "policy": "Corroborate across independent observations; not a diagnosis."
+  },
+  {
+    "id": "ll03-m-retraining",
+    "signal_ar": "كل جملة جديدة تعيد تدريب لَبِنة",
+    "objective": "change",
+    "hint_ar": "إحنا نغيّر المثال اللي نجرّبه فقط.",
+    "status": "educator_review",
+    "policy": "Corroborate across independent observations; not a diagnosis."
+  }
+]

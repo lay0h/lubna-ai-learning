@@ -1,0 +1,426 @@
+{
+  "version": "t11-v2-proposal.1",
+  "worldId": "ai_detective",
+  "language": "ar",
+  "grade": 4,
+  "ageRange": [
+    9,
+    12
+  ],
+  "reviewStatus": "draft_pending_educator_review",
+  "sourceMapping": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json",
+  "runtimeMapping": "mapping.v2.json",
+  "mappings": [
+    {
+      "scenarioId": "SC01",
+      "t03ItemId": "SC01",
+      "station": "science",
+      "t03LessonId": "t11v2-science",
+      "objectiveIdsProposal": [
+        "AD-V2-SCI"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K01"
+      ],
+      "misconceptionIds": [
+        "AD-M01"
+      ],
+      "formativeHintAr": "وش الصفة اللي تذكرها بطاقة المعلومات؟ وهل لها علاقة بالمجموعة؟",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/0/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "SC02",
+      "t03ItemId": "SC02",
+      "station": "science",
+      "t03LessonId": "t11v2-science",
+      "objectiveIdsProposal": [
+        "AD-V2-SCI"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K02"
+      ],
+      "misconceptionIds": [
+        "AD-M02"
+      ],
+      "formativeHintAr": "تتبّع اتجاه الأسهم: من وين يبدأ الضوء؟",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/1/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "SC03",
+      "t03ItemId": "SC03",
+      "station": "science",
+      "t03LessonId": "t11v2-science",
+      "objectiveIdsProposal": [
+        "AD-V2-EVID"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K03"
+      ],
+      "misconceptionIds": [
+        "AD-M03"
+      ],
+      "formativeHintAr": "انتبه لكلمة كل. هل الدليل يصف حالة مختلفة؟",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/2/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "SC04",
+      "t03ItemId": "SC04",
+      "station": "science",
+      "t03LessonId": "t11v2-science",
+      "objectiveIdsProposal": [
+        "AD-V2-SCI"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K04"
+      ],
+      "misconceptionIds": [
+        "AD-M04"
+      ],
+      "formativeHintAr": "اقرأ البطاقة وحدد هل تتكلم عن النوع أو المسافة أو الاثنين.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/3/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "SC05",
+      "t03ItemId": "SC05",
+      "station": "science",
+      "t03LessonId": "t11v2-science",
+      "objectiveIdsProposal": [
+        "AD-V2-SCI"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K05"
+      ],
+      "misconceptionIds": [
+        "AD-M05"
+      ],
+      "formativeHintAr": "شوف وحدة الحرارة والظروف المكتوبة في الدليل.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/4/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "SC06",
+      "t03ItemId": "SC06",
+      "station": "science",
+      "t03LessonId": "t11v2-science",
+      "objectiveIdsProposal": [
+        "AD-V2-UNC"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-EVIDENCE-SUFFICIENCY"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K06"
+      ],
+      "misconceptionIds": [
+        "AD-M06"
+      ],
+      "formativeHintAr": "هل الدليل يتكلم عن الموعد نفسه؟",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/5/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "VI01",
+      "t03ItemId": "VI01",
+      "station": "visual",
+      "t03LessonId": "t11v2-visual",
+      "objectiveIdsProposal": [
+        "AD-V2-VIS"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K07"
+      ],
+      "misconceptionIds": [
+        "AD-M07"
+      ],
+      "formativeHintAr": "افتح الدليل ولاحظ حدود الرسم وأجزاءه.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/6/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "VI02",
+      "t03ItemId": "VI02",
+      "station": "visual",
+      "t03LessonId": "t11v2-visual",
+      "objectiveIdsProposal": [
+        "AD-V2-VIS"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K08"
+      ],
+      "misconceptionIds": [
+        "AD-M08"
+      ],
+      "formativeHintAr": "ركز على جسم الشيء المقصود، لا الأشياء حوله.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/7/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "VI03",
+      "t03ItemId": "VI03",
+      "station": "visual",
+      "t03LessonId": "t11v2-visual",
+      "objectiveIdsProposal": [
+        "AD-V2-VIS"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K09"
+      ],
+      "misconceptionIds": [
+        "AD-M09"
+      ],
+      "formativeHintAr": "حدد الشيئين المقصودين ثم قارن موضعهما.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/8/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "VI04",
+      "t03ItemId": "VI04",
+      "station": "visual",
+      "t03LessonId": "t11v2-visual",
+      "objectiveIdsProposal": [
+        "AD-V2-OBS"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K10"
+      ],
+      "misconceptionIds": [
+        "AD-M10"
+      ],
+      "formativeHintAr": "مرّر نظرك على أجزاء الدليل كلها.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/9/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "VI05",
+      "t03ItemId": "VI05",
+      "station": "visual",
+      "t03LessonId": "t11v2-visual",
+      "objectiveIdsProposal": [
+        "AD-V2-OBS"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K11"
+      ],
+      "misconceptionIds": [
+        "AD-M11"
+      ],
+      "formativeHintAr": "تأكد هل الدليل يعرض المكان المقصود كاملًا.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/10/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "VI06",
+      "t03ItemId": "VI06",
+      "station": "visual",
+      "t03LessonId": "t11v2-visual",
+      "objectiveIdsProposal": [
+        "AD-V2-VIS"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-VISUAL-OBSERVATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K12"
+      ],
+      "misconceptionIds": [
+        "AD-M12"
+      ],
+      "formativeHintAr": "قارن الوصف بتفاصيل الرسمة بدون افتراض أنه خطأ.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/11/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "NU01",
+      "t03ItemId": "NU01",
+      "station": "numbers",
+      "t03LessonId": "t11v2-numbers",
+      "objectiveIdsProposal": [
+        "AD-V2-NUM"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-NUMERIC-VERIFICATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K13"
+      ],
+      "misconceptionIds": [
+        "AD-M13"
+      ],
+      "formativeHintAr": "عد المجموعات ثم عد العناصر داخل كل مجموعة.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/12/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "NU02",
+      "t03ItemId": "NU02",
+      "station": "numbers",
+      "t03LessonId": "t11v2-numbers",
+      "objectiveIdsProposal": [
+        "AD-V2-NUM"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-NUMERIC-VERIFICATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K14"
+      ],
+      "misconceptionIds": [
+        "AD-M14"
+      ],
+      "formativeHintAr": "ابدأ من صف واحد ثم انتقل للصف التالي.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/13/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "NU03",
+      "t03ItemId": "NU03",
+      "station": "numbers",
+      "t03LessonId": "t11v2-numbers",
+      "objectiveIdsProposal": [
+        "AD-V2-NUM"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-NUMERIC-VERIFICATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K15"
+      ],
+      "misconceptionIds": [
+        "AD-M15"
+      ],
+      "formativeHintAr": "أزل العدد المطلوب فقط ثم عد الباقي.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/14/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "NU04",
+      "t03ItemId": "NU04",
+      "station": "numbers",
+      "t03LessonId": "t11v2-numbers",
+      "objectiveIdsProposal": [
+        "AD-V2-NUM"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-NUMERIC-VERIFICATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K16"
+      ],
+      "misconceptionIds": [
+        "AD-M16"
+      ],
+      "formativeHintAr": "حدد موقع العددين على الخط وشوف اتجاه الزيادة.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/15/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "NU05",
+      "t03ItemId": "NU05",
+      "station": "numbers",
+      "t03LessonId": "t11v2-numbers",
+      "objectiveIdsProposal": [
+        "AD-V2-NUM"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-NUMERIC-VERIFICATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K17"
+      ],
+      "misconceptionIds": [
+        "AD-M17"
+      ],
+      "formativeHintAr": "حدد العقرب الطويل والقصير ثم اقرأهما.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/16/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    },
+    {
+      "scenarioId": "NU06",
+      "t03ItemId": "NU06",
+      "station": "numbers",
+      "t03LessonId": "t11v2-numbers",
+      "objectiveIdsProposal": [
+        "AD-V2-NUM"
+      ],
+      "runtimeObjectiveCandidates": [
+        "AD-V2-CLAIM-JUDGMENT",
+        "AD-V2-NUMERIC-VERIFICATION"
+      ],
+      "knowledgeChunkIds": [
+        "AD-K18"
+      ],
+      "misconceptionIds": [
+        "AD-M18"
+      ],
+      "formativeHintAr": "وزع بالتناوب، ثم تأكد أن المجموعات متساوية وكل العناصر موزعة.",
+      "hintSourcePointer": "LABNA_T11_World4_RAG_Pack/scenario_mapping.review.json#/mappings/17/formative_hint_ar",
+      "hintRetrievalAllowed": false,
+      "mappingStatus": "item_id_match_objective_crosswalk_pending_review"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "forbiddenInTutor": true,
+  "items": [
+    {
+      "itemId": "da02-f-01",
+      "correctOptionId": "opt-c64eb69a8557",
+      "explanationAr": "نجاح مهمة واحدة لا يعني النجاح في كل المهام.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "سرعة مهمة وحدة ما تقيس كل القدرات."
+    },
+    {
+      "itemId": "da02-f-02",
+      "correctOptionId": "opt-bd4f1a3b874b",
+      "explanationAr": "التعبير الظاهر لا يثبت شعورًا داخليًا.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "فرّق بين الكلام والشعور."
+    },
+    {
+      "itemId": "da02-f-03",
+      "correctOptionId": "opt-4e954bc10cf9",
+      "explanationAr": "البشر يتعلمون من الخبرة والشرح؛ النماذج تتدرب حاسوبيًا.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "قارن طريقة التعلم، مو النتيجة."
+    },
+    {
+      "itemId": "da02-f-04",
+      "correctOptionId": "opt-4329a7bdbab1",
+      "explanationAr": "البطاقة دليل مستقل يمكن الرجوع له.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "ابحث عن دليل قدامك."
+    },
+    {
+      "itemId": "da02-f-05",
+      "correctOptionId": "opt-b0301f354bd1",
+      "explanationAr": "المعلم مسؤول عن وقت النشاط ويراعي جدول الصف.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "مين يعرف جدول الحصص؟"
+    },
+    {
+      "itemId": "da02-f-06",
+      "correctOptionId": "opt-9cfbb4dccaed",
+      "explanationAr": "المعلومة المتاحة لا تكشف تفصيلًا آخر غير مشارك.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "وش المعلومة اللي وصلت؟"
+    },
+    {
+      "itemId": "da02-f-07",
+      "correctOptionId": "opt-aaadbf62ac57",
+      "explanationAr": "لا يمكن تعميم نتيجة اختبار على مهام غير مختبرة.",
+      "possibleMisconceptionIds": [
+        "da02-m01"
+      ],
+      "knowledgeIds": [
+        "da02-k01",
+        "da02-k02"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "وش المهمة اللي اختبرناها فعلًا؟"
+    },
+    {
+      "itemId": "da02-f-08",
+      "correctOptionId": "opt-a304ab15ca3d",
+      "explanationAr": "التعبير المتحرك ليس دليلًا على شعور، ولا يلزم الطفل بالبقاء.",
+      "possibleMisconceptionIds": [
+        "da02-m02"
+      ],
+      "knowledgeIds": [
+        "da02-k03",
+        "da02-k04",
+        "da02-k05"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "هل الحركة تساوي الشعور؟"
+    },
+    {
+      "itemId": "da02-f-09",
+      "correctOptionId": "opt-36595ba8a2a6",
+      "explanationAr": "تغير المدخل قد يغير المخرج مع ثبات النموذج.",
+      "possibleMisconceptionIds": [
+        "da02-m03"
+      ],
+      "knowledgeIds": [
+        "da02-k06",
+        "da02-k07"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "وش الشيء اللي تغير في السؤال؟"
+    },
+    {
+      "itemId": "da02-f-10",
+      "correctOptionId": "opt-a614c121c87f",
+      "explanationAr": "الملاحظة المستقلة تساعد في التحقق من التقدير.",
+      "possibleMisconceptionIds": [
+        "da02-m04"
+      ],
+      "knowledgeIds": [
+        "da02-k08",
+        "da02-k09"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "قارن الرقم بالعد الحقيقي."
+    },
+    {
+      "itemId": "da02-f-11",
+      "correctOptionId": "opt-d33da509ce51",
+      "explanationAr": "البرنامج أداة مساعدة والطفل يشارك بالتفكير والاختيار.",
+      "possibleMisconceptionIds": [
+        "da02-m05"
+      ],
+      "knowledgeIds": [
+        "da02-k10",
+        "da02-k11"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "مين صاحب البطاقة؟"
+    },
+    {
+      "itemId": "da02-f-12",
+      "correctOptionId": "opt-cf10fac7ec9c",
+      "explanationAr": "المعلومة الناقصة لا يمكن اعتبارها معروفة. لا حاجة لاسم أو بيانات شخصية.",
+      "possibleMisconceptionIds": [
+        "da02-m06"
+      ],
+      "knowledgeIds": [
+        "da02-k12",
+        "da02-k13",
+        "da02-k14"
+      ],
+      "evidenceStrength": "weak_requires_independent_reasoning",
+      "hintAr": "هل الشخص المقصود واضح؟"
+    }
+  ]
+}

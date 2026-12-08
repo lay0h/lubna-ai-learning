@@ -2,11 +2,11 @@
 import 'package:flutter/material.dart';
 
 enum WorldTheme {
-  town('town', Color(0xffbba8f0), Color(0xff3e296f)),
-  vision('vision', Color(0xff8edcf2), Color(0xff17485a)),
-  library('library', Color(0xff8cdcca), Color(0xff224841)),
-  detective('detective', Color(0xffffc291), Color(0xff65351e)),
-  studio('studio', Color(0xffe0abe2), Color(0xff653b70));
+  town('town', Color(0xff7fe0cf), Color(0xff24304f)),
+  vision('vision', Color(0xffa9e4ff), Color(0xff24304f)),
+  library('library', Color(0xffd1c4ff), Color(0xff24304f)),
+  detective('detective', Color(0xffffc6ae), Color(0xff24304f)),
+  studio('studio', Color(0xffffe27a), Color(0xff24304f));
 
   const WorldTheme(this.assetKey, this.glow, this.ink);
   final String assetKey;
@@ -32,9 +32,9 @@ class RoadmapBackdrop extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       gradient: LinearGradient(
-        begin: Alignment.topRight,
-        end: Alignment.bottomLeft,
-        colors: [world.glow, world.horizon, const Color(0xfff8f2ff)],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [world.glow, world.horizon, const Color(0xffd6f5e6)],
       ),
     ),
   );

@@ -1,0 +1,27 @@
+{
+  "version": "t11-v2-proposal.1",
+  "reviewStatus": "draft_pending_educator_review",
+  "sourceScenarioContentSha256": "5ef8da2860e1048b64697c09b07e7dc6aa96ce0449992cb056cae74f4a3999fa",
+  "counts": {
+    "scenarios": 18,
+    "knowledgeChunks": 24,
+    "misconceptions": 18,
+    "objectives": 7,
+    "scenarioMappings": 18
+  },
+  "checksPassed": [
+    "source version and hash match integrated T11 V2 proposal",
+    "all 18 scenario IDs match actual T03 item IDs exactly once",
+    "all scenario stage, knowledge, misconception and objective references resolve",
+    "all 24 knowledge chunks are projected with per-station scope",
+    "T04 corpus allowlist excludes claim, verdict, answer, correctness, feedback, hint, rubric and assessment item text",
+    "RAG contexts exclude active activities and independent assessments",
+    "runtime indexing remains disabled"
+  ],
+  "pending": [
+    "educator review of Arabic, age fit, objective coverage and scientific wording",
+    "educator approval of all sources and correction of mismatched inherited references",
+    "T03/T11/T15 approval of objective crosswalk and any assessment interpretation",
+    "T04 approval of a safe post-activity retrieval gate before any indexing"
+  ]
+}

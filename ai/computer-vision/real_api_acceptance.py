@@ -15,10 +15,11 @@ import sys
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,13 +27,14 @@ BACKEND = ROOT / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 
-from app.database.connection import create_session_factory
+from app.config import LOOPBACK_HOSTS, TEAM_TESTING_DATABASE_PREFIX, TEAM_TESTING_SCHOOL_SLUG
+from app.database.connection import create_session_factory, verify_team_testing_runtime
 from app.database.cv_comparisons import CVRunComparison
-from app.database.cv_training import CVTrainingRun
+from app.database.cv_training import CVTrainingRun, bind_cv_membership
 from app.services.cv_dataset import DATASET_ID, DATASET_VERSION, DatasetRegistry
 
 BASE_URL = os.environ.get("LUBNA_CV_ACCEPTANCE_BASE_URL", "http://127.0.0.1:8765")
-SCHOOL_SLUG = os.environ.get("LUBNA_CV_ACCEPTANCE_SCHOOL", "synthetic")
+SCHOOL_SLUG = TEAM_TESTING_SCHOOL_SLUG
 STUDENT_PASSWORD = os.environ["LUBNA_CV_TEST_STUDENT_PASSWORD"]
 DATASET_ROOT = Path(os.environ["LUBNA_CV_DATASET_ROOT"]).resolve()
 MODEL_ROOT = Path(os.environ["LUBNA_CV_MODEL_DIR"]).resolve()
@@ -158,6 +160,17 @@ def run_training(token: str, catalog: dict, counts: dict[str, int], selection_mo
 
 
 def main() -> None:
+    api = urlsplit(BASE_URL)
+    database_url = make_url(os.environ["LUBNA_DATABASE_URL"]).set(drivername="postgresql+psycopg")
+    if (
+        api.scheme not in {"http", "https"}
+        or api.hostname not in LOOPBACK_HOSTS
+        or api.username or api.password or api.path or api.query or api.fragment
+        or database_url.host not in LOOPBACK_HOSTS
+        or not (database_url.database or "").startswith(TEAM_TESTING_DATABASE_PREFIX)
+        or database_url.query
+    ):
+        raise RuntimeError("Use separate synthetic team-testing resources on loopback.")
     if not DATASET_ROOT.is_dir():
         raise RuntimeError(f"T05 workspace does not exist: {DATASET_ROOT}")
     if MODEL_ROOT == DATASET_ROOT or MODEL_ROOT in DATASET_ROOT.parents or DATASET_ROOT in MODEL_ROOT.parents:
@@ -173,7 +186,7 @@ def main() -> None:
         raise RuntimeError("T05 dataset identity does not match the pinned T07 contract.")
     if any(
         row.get("usage_rights_status") != "SOURCE_LICENSE_DECLARED"
-        or str(row.get("approved_for_classroom_use", "")).lower() != "true"
+        or str(row.get("source_license_allows_classroom_use", "")).lower() != "true"
         for row in registry.rows
     ):
         raise RuntimeError("T05 per-asset source-license manifest is incomplete or unapproved.")
@@ -188,6 +201,7 @@ def main() -> None:
         payload={"role": "student", "username": "student", "password": STUDENT_PASSWORD},
     )
     token = session["session_token"]
+    membership_id = UUID(session["membership_id"])
     if session.get("role") != "student":
         raise RuntimeError("Synthetic API session is not a student session.")
 
@@ -245,19 +259,13 @@ def main() -> None:
     if comparison.get("student_mastery_emitted") is not False:
         raise RuntimeError("T08 comparison unexpectedly emitted student mastery evidence.")
 
-    database_url = make_url(os.environ["LUBNA_DATABASE_URL"]).set(drivername="postgresql+psycopg")
     engine = create_engine(database_url, hide_parameters=True)
     session_factory = create_session_factory(engine)
     try:
-        with engine.connect() as connection:
-            role_flags = connection.execute(
-                text("SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user")
-            ).one()
-            if role_flags.rolsuper or role_flags.rolbypassrls:
-                raise RuntimeError("Persistence verification must use a non-superuser, non-BYPASSRLS database role.")
-        with session_factory() as db:
-            # CV tables enforce school-level RLS through this transaction-local scope.
-            db.info["school_slug"] = SCHOOL_SLUG
+        verify_team_testing_runtime(engine)
+        with session_factory() as db, db.begin():
+            db.info.update(school_slug=SCHOOL_SLUG, team_testing=True)
+            bind_cv_membership(db, membership_id)
             persisted = db.get(CVRunComparison, UUID(comparison_id))
             if persisted is None:
                 raise RuntimeError("T08 API returned a Comparison ID but no PostgreSQL row exists.")
@@ -277,14 +285,17 @@ def main() -> None:
             }
             if persisted.comparison != api_comparison_payload:
                 raise RuntimeError("The persisted comparison payload differs from the API response.")
-        with session_factory() as db:
-            # Prove that the same non-privileged runtime role cannot read the row
-            # after the transaction-local school scope is changed.
-            db.info["school_slug"] = "unrelated-school-scope"
-            if db.get(CVRunComparison, UUID(comparison_id)) is not None:
-                raise RuntimeError("Cross-school RLS check exposed a comparison row.")
-            if db.get(CVTrainingRun, UUID(v1["run_id"])) is not None:
-                raise RuntimeError("Cross-school RLS check exposed a training run.")
+        for slug, member in (
+            ("unrelated-school-scope", membership_id),
+            (SCHOOL_SLUG, uuid4()),
+        ):
+            with session_factory() as db, db.begin():
+                db.info.update(school_slug=slug, team_testing=True)
+                bind_cv_membership(db, member)
+                if db.get(CVRunComparison, UUID(comparison_id)) is not None:
+                    raise RuntimeError("Out-of-scope RLS check exposed a comparison row.")
+                if db.get(CVTrainingRun, UUID(v1["run_id"])) is not None:
+                    raise RuntimeError("Out-of-scope RLS check exposed a training run.")
     finally:
         engine.dispose()
 

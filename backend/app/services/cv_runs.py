@@ -7,10 +7,9 @@ from datetime import UTC, datetime
 from threading import Event, Lock
 from uuid import UUID
 
-from sqlalchemy import select
-
-from app.config import Settings
-from app.database.cv_training import CVTrainingRun
+from app.config import TEAM_TESTING_SCHOOL_SLUG, Settings
+from app.database.cv_training import CVTrainingRun, bind_cv_membership
+from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.services.cv_dataset import DatasetContractError, DatasetRegistry
 from app.services.cv_model import (
     CVRuntimeUnavailable,
@@ -28,6 +27,11 @@ class CVTrainingManager:
     def __init__(self, session_factory, settings: Settings):
         self._session_factory = session_factory
         self._settings = settings
+        self._scope = {
+            "school_slug": TEAM_TESTING_SCHOOL_SLUG if settings.team_testing else PREVIEW_SCHOOL_SLUG,
+            "preview_mode": settings.full_journey_preview,
+            "team_testing": settings.team_testing,
+        }
         self._executor = ThreadPoolExecutor(
             max_workers=1, thread_name_prefix="lubna-t07-cv"
         )
@@ -35,7 +39,7 @@ class CVTrainingManager:
         self._lock = Lock()
         self._closed = False
 
-    def submit(self, run_id: UUID, school_slug: str) -> None:
+    def submit(self, run_id: UUID, membership_id: UUID) -> None:
         with self._lock:
             if self._closed:
                 raise RuntimeError("T07 training worker is shutting down.")
@@ -46,7 +50,7 @@ class CVTrainingManager:
             event = Event()
             self._events[run_id] = event
         try:
-            self._executor.submit(self._execute, run_id, school_slug, event)
+            self._executor.submit(self._execute, run_id, membership_id, event)
         except Exception:
             with self._lock:
                 self._events.pop(run_id, None)
@@ -72,11 +76,12 @@ class CVTrainingManager:
         self._executor.shutdown(wait=True, cancel_futures=True)
 
     def _progress(
-        self, run_id: UUID, school_slug: str, stage: str, progress: int
+        self, run_id: UUID, membership_id: UUID, stage: str, progress: int
     ) -> None:
         with self._session_factory() as db:
-            db.info["school_slug"] = school_slug
+            db.info.update(self._scope)
             with db.begin():
+                bind_cv_membership(db, membership_id)
                 row = db.get(CVTrainingRun, run_id)
                 if row is None or row.status != "running":
                     return
@@ -87,15 +92,16 @@ class CVTrainingManager:
     def _finish(
         self,
         run_id: UUID,
-        school_slug: str,
+        membership_id: UUID,
         *,
         status: str,
         error: dict | None = None,
         result: dict | None = None,
     ) -> None:
         with self._session_factory() as db:
-            db.info["school_slug"] = school_slug
+            db.info.update(self._scope)
             with db.begin():
+                bind_cv_membership(db, membership_id)
                 row = db.get(CVTrainingRun, run_id)
                 if row is None:
                     return
@@ -113,11 +119,12 @@ class CVTrainingManager:
                     row.artifact_path = result["artifact_path"]
                     row.progress = 100
 
-    def _execute(self, run_id: UUID, school_slug: str, cancel_event: Event) -> None:
+    def _execute(self, run_id: UUID, membership_id: UUID, cancel_event: Event) -> None:
         try:
             with self._session_factory() as db:
-                db.info["school_slug"] = school_slug
+                db.info.update(self._scope)
                 with db.begin():
+                    bind_cv_membership(db, membership_id)
                     row = db.get(CVTrainingRun, run_id)
                     if row is None or row.status != "queued":
                         return
@@ -140,8 +147,13 @@ class CVTrainingManager:
                         "selection_mode": row.selection_mode,
                     }
 
-            if self._settings.cv_dataset_root is None or self._settings.cv_model_dir is None:
-                raise DatasetContractError("T07 private dataset/model storage is not configured.")
+            if (
+                self._settings.cv_dataset_root is None
+                or self._settings.cv_model_dir is None
+            ):
+                raise DatasetContractError(
+                    "T07 private dataset/model storage is not configured."
+                )
             registry = DatasetRegistry(self._settings.cv_dataset_root)
             selection = registry.validate_selection(**selection_request)
             result = train_cv_model(
@@ -152,44 +164,44 @@ class CVTrainingManager:
                 cancel_event=cancel_event,
                 budget_seconds=self._settings.cv_runtime_budget_seconds,
                 report=lambda stage, progress: self._progress(
-                    run_id, school_slug, stage, progress
+                    run_id, membership_id, stage, progress
                 ),
             )
-            self._finish(run_id, school_slug, status="completed", result=result)
+            self._finish(run_id, membership_id, status="completed", result=result)
         except CVTrainingCancelled:
             self._finish(
                 run_id,
-                school_slug,
+                membership_id,
                 status="cancelled",
                 error={"code": "TRAINING_CANCELLED"},
             )
         except CVTrainingTimeout:
             self._finish(
                 run_id,
-                school_slug,
+                membership_id,
                 status="failed",
                 error={"code": "RUNTIME_BUDGET_EXCEEDED"},
             )
         except DatasetContractError:
             self._finish(
                 run_id,
-                school_slug,
+                membership_id,
                 status="failed",
                 error={"code": "DATASET_INVALID"},
             )
         except CVRuntimeUnavailable:
             self._finish(
                 run_id,
-                school_slug,
+                membership_id,
                 status="failed",
                 error={"code": "MODEL_RUNTIME_UNAVAILABLE"},
             )
-        except Exception as exc:
+        except Exception:  # noqa: BLE001
             self._finish(
                 run_id,
-                school_slug,
+                membership_id,
                 status="failed",
-                error={"code": "TRAINING_FAILED", "type": type(exc).__name__},
+                error={"code": "TRAINING_FAILED"},
             )
         finally:
             with self._lock:

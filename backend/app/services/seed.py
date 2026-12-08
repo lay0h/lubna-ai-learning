@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.database.connection import create_database_engine
 from app.database.models import (
+    PREVIEW_SCHOOL_SLUG,
     Account,
     Classroom,
     ClassroomMembership,
@@ -36,7 +37,8 @@ def create_demo_school(db: Session, key: bytes, slug: str) -> DemoSchool:
     if db.scalar(select(School.id).where(School.slug == slug)) is not None:
         raise ValueError("The synthetic school already exists.")
 
-    school = School(slug=slug, display_name="Synthetic school")
+    preview_only = slug == PREVIEW_SCHOOL_SLUG
+    school = School(slug=slug, display_name="Synthetic school", preview_only=preview_only)
     db.add(school)
     db.flush()
     first = Classroom(school_id=school.id, display_name="Synthetic classroom A")
@@ -89,6 +91,7 @@ def create_demo_school(db: Session, key: bytes, slug: str) -> DemoSchool:
                 code_digest=enrollment_digest(key, school.id, code),
                 created_at=now,
                 expires_at=now + timedelta(hours=24),
+                preview_only=preview_only,
             ),
             StudentProfile(school_id=school.id, student_id=student.id),
         ]
@@ -104,7 +107,7 @@ def main() -> None:
     if (
         url.host not in {"127.0.0.1", "::1"}
         or url.query
-        or not (url.database or "").startswith(("lubna_dev_", "lubna_test_"))
+        or not (url.database or "").startswith(("lubna_dev_", "lubna_test_", "lubna_preview_"))
     ):
         raise SystemExit(
             "Seed only a disposable loopback database named lubna_dev_… or lubna_test_…."

@@ -1,0 +1,4 @@
+PASS: 8 pairs, 16 sentence/clue mappings, 32 questions, 96 option IDs, 4 items per objective/type, 12 knowledge entries, 6 misconceptions; no protected question IDs in standalone preview.
+PASS: exact two LL-02 source sentence IDs verified at generation.
+PASS: JS syntax and mocked-DOM interaction checks.
+NOT RUN: browser visual test (Chromium executable unavailable); actual LABNA integration and educator review pending.

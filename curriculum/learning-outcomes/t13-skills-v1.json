@@ -3,7 +3,7 @@
   "referenceRelease": "1.0.0",
   "skills": [
     {
-      "id": "DA-01",
+      "id": "DA-01", "titleAr":"أمثلة من حولنا",
       "labId": "discover_ai",
       "title": "Recognize everyday AI examples",
       "formativeTask": "Explain why a familiar app uses AI.",
@@ -11,7 +11,7 @@
       "t03": {"lesson": "ai-around-me", "activity": "discover-ai.ai-around-me", "kind": "independent", "difficulty": 1}
     },
     {
-      "id": "VI-02",
+      "id": "VI-02", "titleAr":"الألوان والبكسل",
       "labId": "visual_intelligence",
       "title": "Explain how RGB values affect pixel colors",
       "formativeTask": "Mix RGB channels to match a target with allowed hints.",
@@ -19,23 +19,23 @@
       "t03": {"lesson": "how-ai-sees", "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab", "kind": "formative", "difficulty": 1}
     },
     {
-      "id": "t13-class-balance",
+      "id": "t13-class-balance", "titleAr":"توازن الصور",
       "labId": "visual_intelligence",
       "title": "Explain how class imbalance can affect a classifier",
       "formativeTask": "Compare the number of examples in an imbalanced image dataset.",
       "independentTask": "Choose the better-balanced fresh dataset and identify the underrepresented class.",
       "status": "synthetic demo; curriculum code and assessment producer pending"
     },
-    {"id":"t13-label-quality","labId":"visual_intelligence","title":"Evaluate image labels","formativeTask":"Review image labels with feedback.","independentTask":"Find a mislabeled image in a new dataset.","status":"proposed"},
-    {"id":"t13-prediction-errors","labId":"visual_intelligence","title":"Interpret classification errors","formativeTask":"Read a worked example of a missed class.","independentTask":"Identify which class produced the most errors in new results.","status":"proposed"},
-    {"id":"t13-word-pattern","labId":"language_lab","title":"Recognize Arabic word patterns","formativeTask":"Group related examples with feedback.","independentTask":"Select the new word following the given pattern.","status":"proposed"},
-    {"id":"t13-word-context","labId":"language_lab","title":"Infer meaning from context","formativeTask":"Contrast two meanings in worked sentences.","independentTask":"Select the meaning supported by a new sentence.","status":"proposed"},
-    {"id":"t13-word-prediction","labId":"language_lab","title":"Explain next-word predictions","formativeTask":"Compare two worked model predictions.","independentTask":"Select the likely next word and the relevant contextual clue.","status":"proposed"},
-    {"id":"t13-relevant-evidence","labId":"ai_detective","title":"Select relevant evidence","formativeTask":"Sort worked examples of relevant and irrelevant sources.","independentTask":"Select the source that addresses a new claim.","status":"proposed"},
-    {"id":"t13-claim-status","labId":"ai_detective","title":"Classify claims by evidence","formativeTask":"Compare supported, unsupported, and contradicted examples.","independentTask":"Classify a new claim against provided evidence.","status":"proposed"},
-    {"id":"t13-prompt-context","labId":"prompt_lab","title":"Identify missing context","formativeTask":"Review a vague prompt with feedback.","independentTask":"Identify the missing constraint in a new prompt.","status":"proposed"},
-    {"id":"t13-prompt-improvement","labId":"prompt_lab","title":"Improve a prompt for a goal","formativeTask":"Revise a practice prompt using a worked rubric.","independentTask":"Select a revision that meets a new goal and constraint.","status":"proposed"},
-    {"id":"t13-human-responsibility","labId":"discover_ai","title":"Distinguish AI assistance from human responsibility","formativeTask":"Discuss a case with an AI suggestion and a human decision.","independentTask":"Identify who should verify and decide in a new case.","status":"proposed"},
-    {"id":"t13-responsible-use","labId":"discover_ai","title":"Choose a responsible way to verify AI output","formativeTask":"Review how to verify an example answer.","independentTask":"Select a verification step for a new scenario.","status":"proposed"}
+    {"id":"t13-label-quality", "titleAr":"تسميات الصور","labId":"visual_intelligence","title":"Evaluate image labels","formativeTask":"Review image labels with feedback.","independentTask":"Find a mislabeled image in a new dataset.","status":"proposed"},
+    {"id":"t13-prediction-errors", "titleAr":"أخطاء التوقع","labId":"visual_intelligence","title":"Interpret classification errors","formativeTask":"Read a worked example of a missed class.","independentTask":"Identify which class produced the most errors in new results.","status":"proposed"},
+    {"id":"t13-word-pattern", "titleAr":"أنماط الكلمات","labId":"language_lab","title":"Recognize Arabic word patterns","formativeTask":"Group related examples with feedback.","independentTask":"Select the new word following the given pattern.","status":"proposed"},
+    {"id":"t13-word-context", "titleAr":"معنى الكلمة","labId":"language_lab","title":"Infer meaning from context","formativeTask":"Contrast two meanings in worked sentences.","independentTask":"Select the meaning supported by a new sentence.","status":"proposed"},
+    {"id":"t13-word-prediction", "titleAr":"توقع الكلمة التالية","labId":"language_lab","title":"Explain next-word predictions","formativeTask":"Compare two worked model predictions.","independentTask":"Select the likely next word and the relevant contextual clue.","status":"proposed"},
+    {"id":"t13-relevant-evidence", "titleAr":"الدليل المناسب","labId":"ai_detective","title":"Select relevant evidence","formativeTask":"Sort worked examples of relevant and irrelevant sources.","independentTask":"Select the source that addresses a new claim.","status":"proposed"},
+    {"id":"t13-claim-status", "titleAr":"التحقق من ادعاء","labId":"ai_detective","title":"Classify claims by evidence","formativeTask":"Compare supported, unsupported, and contradicted examples.","independentTask":"Classify a new claim against provided evidence.","status":"proposed"},
+    {"id":"t13-prompt-context", "titleAr":"السياق الناقص","labId":"prompt_lab","title":"Identify missing context","formativeTask":"Review a vague prompt with feedback.","independentTask":"Identify the missing constraint in a new prompt.","status":"proposed"},
+    {"id":"t13-prompt-improvement", "titleAr":"تحسين الطلب","labId":"prompt_lab","title":"Improve a prompt for a goal","formativeTask":"Revise a practice prompt using a worked rubric.","independentTask":"Select a revision that meets a new goal and constraint.","status":"proposed"},
+    {"id":"t13-human-responsibility", "titleAr":"من يتخذ القرار؟","labId":"discover_ai","title":"Distinguish AI assistance from human responsibility","formativeTask":"Discuss a case with an AI suggestion and a human decision.","independentTask":"Identify who should verify and decide in a new case.","status":"proposed"},
+    {"id":"t13-responsible-use", "titleAr":"استخدام مسؤول","labId":"discover_ai","title":"Choose a responsible way to verify AI output","formativeTask":"Review how to verify an example answer.","independentTask":"Select a verification step for a new scenario.","status":"proposed"}
   ]
 }

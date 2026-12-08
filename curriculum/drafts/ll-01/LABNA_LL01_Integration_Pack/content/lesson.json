@@ -1,0 +1,54 @@
+{
+  "id": "LL-01",
+  "task": "T09",
+  "version": "1.0.0-draft.ll01.1",
+  "title_ar": "كيف أقرأ كلامك؟",
+  "status": "draft_for_review",
+  "scenes": [
+    {
+      "id": "ll01-s01",
+      "title_ar": "خلنا نتكلم!",
+      "companion_ar": "ودّك تعرف كيف أقدر أتكلم معك وأرد على كلامك؟ خلني أوريك وش يصير داخل نموذج اللغة!",
+      "activity": "intro",
+      "instruction_ar": "تجربة قصيرة: اختر جملة من اهتمامك."
+    },
+    {
+      "id": "ll01-s02",
+      "title_ar": "اكتشف أجزاء الجملة",
+      "companion_ar": "خلنا نفصل كلامنا إلى كلمات. اضغط على قسّم الجملة وشوف وش يصير!",
+      "activity": "word_split",
+      "instruction_ar": "اختر جملة، ثم اعرض الكلمات وعددها."
+    },
+    {
+      "id": "ll01-s03",
+      "title_ar": "حتى الكلمات لها أجزاء!",
+      "companion_ar": "نموذج اللغة أحيانا يقسم الكلمة إلى أجزاء أصغر. خلنا نجرب ونشوف الأجزاء وأرقامها!",
+      "activity": "tokenizer_demo",
+      "instruction_ar": "اعرض ناتج tokenizer فعلي، مع اسم الأداة وأرقام الوحدات عند الطلب."
+    },
+    {
+      "id": "ll01-s04",
+      "title_ar": "رتّب الكلمات",
+      "companion_ar": "حتى ترتيب الكلام ممكن يغير المعنى! جرّب تركب جملتين من نفس الكلمات.",
+      "activity": "word_order",
+      "instruction_ar": "كوّن جملتين صحيحتين، ثم قارن مين فعل الشيء في كل جملة."
+    },
+    {
+      "id": "ll01-s05",
+      "title_ar": "افتح المهارة",
+      "companion_ar": "الحين خلصنا تجربة أجزاء الكلام! عندي لك ثلاثة تحديات قصيرة.",
+      "activity": "independent_check",
+      "instruction_ar": "ثلاثة أسئلة جديدة؛ بدون تلميحات أو كشف الإجابات أثناء التقييم."
+    }
+  ],
+  "check_plan": {
+    "items_per_attempt": 3,
+    "strands": [
+      "text_parts",
+      "subwords",
+      "order"
+    ],
+    "representation": "formative support only until T15 approves coverage"
+  },
+  "closing_ar": "أحسنت! اكتشفنا كيف يتعامل نموذج اللغة مع أجزاء الكلام. المرة الجاية بنبحث عن أسرار الكلمات."
+}

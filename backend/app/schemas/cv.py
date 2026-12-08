@@ -17,6 +17,7 @@ class CreateCVRun(BaseModel):
     category_id: Literal["animals", "fruits", "sports-balls"]
     selected_asset_ids: Annotated[list[AssetId], Field(min_length=2, max_length=40)]
     selection_mode: Literal["balanced", "class_balance_experiment"] = "balanced"
+    operation_id: UUID | None = None
 
 
 class CVRunView(BaseModel):

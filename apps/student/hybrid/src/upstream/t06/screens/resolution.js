@@ -1,10 +1,10 @@
 // Screen 4 — Resolution Challenge: the same picture at 4, 8, 16, 32, 64 pixels wide, each made from the original.
-import { downsampleBox, pixelCount } from '../pixel-lab.js';
-import { el } from './common.js';
+import { downsampleBox, gradeItem, pixelCount, recordAttempt } from '../pixel-lab.js';
+import { choiceOptions, el, feedbackLine, guide, nextId } from './common.js';
 
-export function createResolutionExplorer({ levels, source }) {
+function resolutionControls({ levels, source, initialSize, keepFocus = false }) {
   const versions = levels.map((s) => downsampleBox(source.image, s)); // every level from the original
-  let index = 0;
+  let index = Math.max(0, levels.indexOf(initialSize));
 
   const view = el('canvas', { class: 'res-view', role: 'img' });
   const label = el('p', { class: 'res-label', 'aria-live': 'polite' });
@@ -27,8 +27,13 @@ export function createResolutionExplorer({ levels, source }) {
     label.textContent = `${v.width} × ${v.height} = ${n.toLocaleString('en')} بكسلًا`;
     view.setAttribute('aria-label', `صورة مصغّرة بدقّة ${v.width} × ${v.height}`);
     [...dots.children].forEach((d, i) => d.classList.toggle('on', i <= index));
-    less.setAttribute('aria-disabled', String(index === 0));
-    more.setAttribute('aria-disabled', String(index === levels.length - 1));
+    if (keepFocus) {
+      less.setAttribute('aria-disabled', String(index === 0));
+      more.setAttribute('aria-disabled', String(index === levels.length - 1));
+    } else {
+      less.disabled = index === 0;
+      more.disabled = index === levels.length - 1;
+    }
   }
 
   const more = el('button', {
@@ -40,13 +45,73 @@ export function createResolutionExplorer({ levels, source }) {
     onclick: () => { index = Math.max(0, index - 1); draw(); },
   });
 
+  const observer = new ResizeObserver(draw);
+  observer.observe(view);
+  draw();
+  return {
+    view, label, dots, more, less, draw,
+    get size() { return levels[index]; },
+    cleanup: () => observer.disconnect(),
+  };
+}
+
+export function createResolutionExplorer({ levels, source }) {
+  const { view, label, dots, more, less, cleanup } = resolutionControls({ levels, source, keepFocus: true });
   const controls = el('div', { class: 'seg-group' }, [more, less]);
   const node = el('div', { class: 'resolution-explorer', role: 'group', 'aria-label': 'جرّب دقّة الصورة' }, [
     el('p', { text: 'زِد البكسلات لترى كيف تظهر التفاصيل في الصورة نفسها.' }),
     view, label, dots, controls,
   ]);
-  const observer = new ResizeObserver(draw);
-  observer.observe(view);
-  draw();
-  return { node, dispose: () => observer.disconnect() };
+  return { node, cleanup };
+}
+
+export function createResolutionScreen({ lesson, screen, source, evidence, emit, adapter }) {
+  const { levels, item, explain } = lesson.resolution;
+  const controls = resolutionControls({ levels, source, initialSize: adapter?.resolution });
+  const { view, label, dots, more, less, draw, cleanup } = controls;
+
+  const qId = nextId('res');
+  const options = choiceOptions(item.options, qId);
+  const fb = feedbackLine();
+  const explainBox = el('p', { class: 'note', text: explain, hidden: !evidence.practice[item.id]?.correct });
+  const check = el('button', {
+    type: 'button', class: 'primary', text: 'تحقّق من تخميني',
+    onclick: async () => {
+      const choice = options.get();
+      if (!choice) { fb.show('info', 'اختر إجابة أولًا.'); return; }
+      const size = controls.size;
+      check.disabled = true;
+      let res;
+      try { res = adapter ? await adapter.answer(item.id, choice, size) : gradeItem(item, choice); }
+      catch (error) { fb.show('try', error.message); return; }
+      finally { check.disabled = false; }
+      if (res.reason === 'no-answer') { fb.show('info', 'اختر إجابة أولًا.'); return; }
+      const prev = evidence.practice[item.id];
+      const firstCorrect = res.correct && !prev?.correct;
+      evidence.practice[item.id] = recordAttempt(prev, {
+        ...res, extra: firstCorrect ? { correctAtSize: size } : {},
+      });
+      fb.show(res.correct ? 'ok' : 'try', adapter ? res.feedback : res.correct ? item.feedback.correct : item.feedback.incorrect);
+      if (res.correct) explainBox.hidden = false;
+      emit();
+    },
+  });
+
+  return {
+    node: el('div', { class: 'screen-body' }, [
+      guide(screen.dialogue),
+      el('div', { class: 'res' }, [
+        el('div', { class: 'res-col' }, [view, label, dots, el('div', { class: 'actions' }, [more, less])]),
+        el('section', { class: 'question res-q' }, [
+          el('h3', { id: qId, text: item.prompt }),
+          options.node,
+          el('div', { class: 'actions' }, [check]),
+          fb.node,
+          explainBox,
+        ]),
+      ]),
+    ]),
+    onShow: draw,
+    cleanup,
+  };
 }

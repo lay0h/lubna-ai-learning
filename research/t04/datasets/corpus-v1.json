@@ -1,0 +1,76 @@
+[
+  {
+    "id": "discovery-objective",
+    "lab": "discovery",
+    "objective_id": "DA-01",
+    "version": "labna-approved-projection-v1",
+    "release": "1.0.0",
+    "source": "curriculum/grade-4/release-1.0.0.json",
+    "pointers": [
+      "/lessons/ai-around-me/objective"
+    ],
+    "text": "يتعرّف على استخدامات مألوفة للذكاء الاصطناعي في حياته اليومية."
+  },
+  {
+    "id": "discovery-note",
+    "lab": "discovery",
+    "objective_id": "DA-01",
+    "version": "labna-approved-projection-v1",
+    "release": "1.0.0",
+    "source": "curriculum/grade-4/release-1.0.0.json",
+    "pointers": [
+      "/lessons/ai-around-me/note"
+    ],
+    "text": "هذه أمثلة على خدمات قد تستخدم الذكاء الاصطناعي، وقد تختلف التقنية المستخدمة من منتج إلى آخر."
+  },
+  {
+    "id": "discovery-intro",
+    "lab": "discovery",
+    "objective_id": "DA-01",
+    "version": "labna-approved-projection-v1",
+    "release": "1.0.0",
+    "source": "curriculum/grade-4/release-1.0.0.json",
+    "pointers": [
+      "/lessons/ai-around-me/scenes/0/dialogue",
+      "/lessons/ai-around-me/scenes/0/prompt"
+    ],
+    "text": "مرحباً أيها المستكشف! هل تعلم أن الذكاء الاصطناعي قد يكون موجوداً في بعض التطبيقات التي تستخدمها؟ هيا نكتشف أين يمكن أن نجده!\nهل سبق أن استخدمت تطبيقاً اقترح عليك مقطع فيديو، أو ساعدك في اختيار طريق، أو أجاب عن سؤال صوتي؟"
+  },
+  {
+    "id": "vision-objective",
+    "lab": "vision",
+    "objective_id": "VI-02",
+    "version": "labna-approved-projection-v1",
+    "release": "1.0.0",
+    "source": "curriculum/grade-4/release-1.0.0.json",
+    "pointers": [
+      "/lessons/how-ai-sees/objective"
+    ],
+    "text": "يغيّر قيم الأحمر والأخضر والأزرق (RGB) ويفسّر تغيّر اللون بخلط الضوء."
+  },
+  {
+    "id": "vision-note",
+    "lab": "vision",
+    "objective_id": "VI-02",
+    "version": "labna-approved-projection-v1",
+    "release": "1.0.0",
+    "source": "curriculum/grade-4/release-1.0.0.json",
+    "pointers": [
+      "/lessons/how-ai-sees/note"
+    ],
+    "text": "نحن نخلط ضوءًا وليس ألوانًا مائية: الأحمر والأخضر معًا يعطيان أصفر على الشاشة!"
+  },
+  {
+    "id": "vision-intro",
+    "lab": "vision",
+    "objective_id": "VI-02",
+    "version": "labna-approved-projection-v1",
+    "release": "1.0.0",
+    "source": "curriculum/grade-4/release-1.0.0.json",
+    "pointers": [
+      "/lessons/how-ai-sees/scenes/0/dialogue",
+      "/lessons/how-ai-sees/scenes/0/prompt"
+    ],
+    "text": "كل بكسل فيه ثلاثة أضواء صغيرة: أحمر وأخضر وأزرق. كل ضوء من 0 (مطفأ) إلى 255 (أقوى ما يمكن).\nاختر لونًا هدفًا، ثم حرّك المزلاجات حتى يطابقه لونك."
+  }
+]

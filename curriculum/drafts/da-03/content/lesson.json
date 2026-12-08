@@ -1,0 +1,102 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "titleAr": "أستخدم الذكاء الاصطناعي بمسؤولية",
+  "audience": {
+    "minAge": 9,
+    "maxAge": 12,
+    "language": "ar-SA"
+  },
+  "prerequisiteObjectiveIds": [
+    "DA-01",
+    "DA-02"
+  ],
+  "legacyObjectiveAr": "يختار تصرفًا مسؤولًا وآمنًا عند استخدام أدوات الذكاء الاصطناعي.",
+  "proposedExpandedOutcomes": [
+    {
+      "conceptId": "privacy",
+      "textAr": "مو كل شيء لازم أقوله"
+    },
+    {
+      "conceptId": "agency",
+      "textAr": "أنا أفكر بنفسي"
+    },
+    {
+      "conceptId": "ethics",
+      "textAr": "اختياري له أثر"
+    },
+    {
+      "conceptId": "help",
+      "textAr": "مو لازم أتصرف لحالي"
+    }
+  ],
+  "openingAr": "عرفنا وش هو الذكاء الاصطناعي، وش الفرق بيني وبينك. الحين خلنا نتعلم كيف نستخدمه بطريقة تحمينا وتحترم غيرنا.",
+  "phaseOrder": [
+    "learn",
+    "support-closing",
+    "self-check",
+    "formative",
+    "adaptive-support-if-needed",
+    "personalized-practice",
+    "mastery"
+  ],
+  "storyBankSize": 24,
+  "storyPlanSize": 6,
+  "storyIds": [
+    "da03-story-privacy-01",
+    "da03-story-privacy-02",
+    "da03-story-privacy-03",
+    "da03-story-privacy-04",
+    "da03-story-privacy-05",
+    "da03-story-privacy-06",
+    "da03-story-privacy-07",
+    "da03-story-privacy-08",
+    "da03-story-agency-01",
+    "da03-story-agency-02",
+    "da03-story-agency-03",
+    "da03-story-agency-04",
+    "da03-story-agency-05",
+    "da03-story-agency-06",
+    "da03-story-agency-07",
+    "da03-story-agency-08",
+    "da03-story-ethics-01",
+    "da03-story-ethics-02",
+    "da03-story-ethics-03",
+    "da03-story-ethics-04",
+    "da03-story-ethics-05",
+    "da03-story-ethics-06",
+    "da03-story-ethics-07",
+    "da03-story-ethics-08"
+  ],
+  "selfCheckOptions": [
+    {
+      "id": "ready",
+      "textAr": "فهمت، خليني أجرب!"
+    },
+    {
+      "id": "explain",
+      "textAr": "اشرح لي أكثر"
+    },
+    {
+      "id": "question",
+      "textAr": "عندي سؤال"
+    }
+  ],
+  "selfCheckMasteryCredit": false,
+  "practicePlanSize": 8,
+  "masteryPlanSize": 8,
+  "estimatedMinutes": {
+    "learn": 4,
+    "formativeAndSupport": 2,
+    "practice": 5,
+    "mastery": 4,
+    "note": "Estimate only; no forced timing. Extra support may extend."
+  },
+  "closingAr": "قبل تستخدم الذكاء الاصطناعي اسأل نفسك: هل هذي المعلومة خاصة؟ هل أنا أفكر بنفسي؟ هل اختياري ممكن يؤذي أحد؟ وإذا احتجت، اطلب مساعدة كبير تثق فيه.",
+  "crossWorldBridgeAr": "التحقق من صحة المعلومات بالتفصيل لعالم المحقق الذكي؛ التحيز والبيانات لعالم الرؤية؛ تحسين الطلبات لعالم الأوامر. هنا فقط التصرف المسؤول والسلامة.",
+  "publication": false
+}

@@ -1,0 +1,57 @@
+.t11-v2 {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 58rem);
+  margin-inline: auto;
+  padding: clamp(.75rem, 3vw, 1.5rem);
+  color: #2e2146;
+  line-height: 1.65;
+}
+.t11-v2 > button { min-height: 46px; }
+.t11-progress-copy { display: flex; justify-content: space-between; gap: .6rem; font-size: .9rem; }
+.t11-prepared { margin: -.45rem 0 .65rem; color: #70677d; text-align: end; font-size: .83rem; }
+.t11-evidence { display: grid; justify-items: center; gap: .6rem; padding: clamp(.6rem, 2vw, 1rem); background: #fffdfc; border: 1px solid #e4ddeb; border-radius: 1.25rem; box-shadow: 0 8px 24px #30204310; }
+.t11-evidence-image { display: block; width: min(100%, 36rem); max-height: min(46vh, 25rem); object-fit: contain; border-radius: .9rem; }
+.t11-evidence-copy { max-width: 42rem; margin: 0; font-size: clamp(.97rem, 2.2vw, 1.12rem); text-align: center; }
+.t11-reveal { display: block; margin: .8rem auto; min-width: min(100%, 18rem); }
+.t11-choices { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin: .8rem auto; padding: 0; border: 0; }
+.t11-choices legend { width: 100%; margin-block-end: .2rem; text-align: center; font-weight: 700; }
+.t11-choice { min-height: 48px; padding: .65rem 1.1rem; border: 1px solid #d8cde4; border-radius: 1.2rem; color: #342747; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.t11-choice:hover:not(:disabled) { background: #f7f2fb; }
+.t11-choice[aria-pressed="true"] { outline: 2px solid #78659a; outline-offset: 2px; }
+.t11-choice:focus-visible, .t11-v2 :is(button):focus-visible { outline: 3px solid #7052a4; outline-offset: 3px; }
+.t11-v2 fieldset:disabled .t11-choice { cursor: default; opacity: .82; }
+.t11-smallprint, .t11-finish-note { color: #6b6277; text-align: center; font-size: .88rem; }
+.t11-error { padding: .6rem .85rem; border-radius: .9rem; color: #672c36; background: #fff0f0; }
+.t11-tool { width: min(100%, 44rem); padding: .45rem; text-align: center; }
+.t11-tool p { margin: .2rem 0 .6rem; }
+.t11-tokens { display: grid; gap: clamp(5px, 2vw, 12px); width: fit-content; max-width: 100%; margin-inline: auto; }
+.t11-tokens.five { grid-template-columns: repeat(5, minmax(38px, 52px)); }
+.t11-tokens.four { grid-template-columns: repeat(4, minmax(42px, 62px)); }
+.t11-tokens button { aspect-ratio: 1; min-width: 42px; border: 1px solid #d3c3e1; border-radius: .85rem; background: #f4eff9; color: #49375e; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+.t11-tokens button.marked { background: #e7efe6; border-color: #9fb39f; }
+.t11-tokens button:disabled { opacity: .55; }
+.t11-tool-count { font-weight: 700; }
+.t11-ruler { display: block; width: min(100%, 35rem); margin-inline: auto; }
+.t11-clock { width: min(100%, 14rem); }
+.t11-clock svg { display: block; width: 100%; }
+.t11-baskets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.t11-baskets button { display: grid; align-content: center; justify-items: center; gap: .35rem; min-height: 82px; padding: .4rem; border: 1px solid #d7cbe4; border-radius: 1rem; background: #fbf8fd; color: inherit; font: inherit; cursor: pointer; }
+.t11-baskets button span { min-height: 1.5rem; font-size: clamp(1rem, 4vw, 1.55rem); overflow-wrap: anywhere; }
+.t11-baskets button:disabled { opacity: .7; }
+.t11-reset { min-height: 44px; margin-block-start: .6rem; }
+.t11-result { display: grid; justify-items: center; gap: .25rem; width: min(100%, 26rem); margin: 1rem auto; padding: 1rem; border: 1px solid #e4ddeb; border-radius: 1.2rem; background: #fff; }
+.t11-result strong { font-size: 1.7rem; }
+.t11-secret-envelope { display: grid; place-items: center; width: clamp(7rem, 28vw, 11rem); aspect-ratio: 1.2; margin: .5rem auto 1rem; border-radius: 1.2rem; color: #6d5689; background: linear-gradient(145deg, #fff, #efe6fa); box-shadow: 0 12px 30px #49386620; font-size: 4rem; }
+.t11-v2 > .primary { display: block; margin: .8rem auto; }
+.t11-secret-messages > .primary { display: block; margin: 1rem auto; }
+@media (min-width: 760px) {
+  .t11-v2 { padding: 1.4rem 2rem; }
+  .t11-evidence { min-height: 13rem; }
+}
+@media (max-width: 420px) {
+  .t11-baskets button { font-size: .84rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t11-v2 *, .t11-v2 *::before, .t11-v2 *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

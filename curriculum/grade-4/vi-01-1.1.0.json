@@ -1,0 +1,333 @@
+{
+  "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab",
+  "adapter": "rgb",
+  "objectiveId": "VI-02",
+  "objective": "يغيّر قيم الأحمر والأخضر والأزرق (RGB) ويفسّر تغيّر اللون بخلط الضوء.",
+  "title": "كيف يرى الذكاء الاصطناعي الصور؟",
+  "note": "نحن نخلط ضوءًا وليس ألوانًا مائية: الأحمر والأخضر معًا يعطيان أصفر على الشاشة!",
+  "instructions": "اختر لونًا هدفًا، ثم حرّك المزلاجات حتى يطابقه لونك.",
+  "tolerance": 5,
+  "items": [
+    {
+      "id": "mix-yellow",
+      "prompt": "أصفر",
+      "target": [
+        255,
+        255,
+        0
+      ],
+      "hint": "الأصفر يأتي من ضوأين معًا. جرّب الأحمر والأخضر.",
+      "detail": "الهدف: أحمر 255، أخضر 255، أزرق 0.",
+      "success": "أحسنت! أحمر + أخضر = أصفر.",
+      "scene": "colour-lab",
+      "objectiveId": "VI-02"
+    },
+    {
+      "id": "mix-cyan",
+      "prompt": "سماوي",
+      "target": [
+        0,
+        255,
+        255
+      ],
+      "hint": "السماوي يأتي من ضوأين معًا. جرّب الأخضر والأزرق.",
+      "detail": "الهدف: أحمر 0، أخضر 255، أزرق 255.",
+      "success": "رائع! أخضر + أزرق = سماوي.",
+      "scene": "colour-lab",
+      "objectiveId": "VI-02"
+    },
+    {
+      "id": "mix-white",
+      "prompt": "أبيض",
+      "target": [
+        255,
+        255,
+        255
+      ],
+      "hint": "ماذا يحدث لو شغّلنا كل الأضواء؟",
+      "detail": "الهدف: أحمر 255، أخضر 255، أزرق 255.",
+      "success": "ممتاز! كل الأضواء بأقوى قوة = أبيض.",
+      "scene": "colour-lab",
+      "objectiveId": "VI-02"
+    },
+    {
+      "id": "through-eyes-warmup",
+      "prompt": "برأيك، كيف يحفظ الحاسوب هذه الصورة؟ (سؤال للتفكير، ليس عليه درجة)",
+      "options": [
+        {
+          "id": "numbers",
+          "text": "أرقام"
+        },
+        {
+          "id": "words",
+          "text": "كلمات"
+        },
+        {
+          "id": "drawing",
+          "text": "رسمة صغيرة"
+        }
+      ],
+      "response": "فكرة جيدة! لنكتشف معًا. الحاسوب يحفظ لكل مربع صغير ثلاثة أرقام.",
+      "scene": "through-eyes"
+    },
+    {
+      "id": "resolution-guess",
+      "type": "choice",
+      "objectiveId": "VI-03",
+      "prompt": "ما هذه الصورة؟",
+      "options": [
+        {
+          "id": "rocket",
+          "text": "صاروخ"
+        },
+        {
+          "id": "pencil",
+          "text": "قلم رصاص"
+        },
+        {
+          "id": "tree",
+          "text": "شجرة"
+        },
+        {
+          "id": "fish",
+          "text": "سمكة"
+        }
+      ],
+      "hints": [],
+      "feedback": {
+        "correct": "صحيح، إنه صاروخ! كلما زادت البكسلات ظهرت تفاصيل أكثر.",
+        "incorrect": "ليس بعد. جرّب أن تزيد البكسلات لترى تفاصيل أكثر."
+      },
+      "scene": "resolution",
+      "answer": "rocket",
+      "success": "صحيح، إنه صاروخ! كلما زادت البكسلات ظهرت تفاصيل أكثر.",
+      "incorrect": "ليس بعد. جرّب أن تزيد البكسلات لترى تفاصيل أكثر."
+    },
+    {
+      "id": "q-pixel",
+      "type": "choice",
+      "objectiveId": "VI-01",
+      "prompt": "ما البكسل؟",
+      "options": [
+        {
+          "id": "square",
+          "text": "أصغر مربع لون في الصورة الرقمية"
+        },
+        {
+          "id": "camera",
+          "text": "نوع من الكاميرات"
+        },
+        {
+          "id": "app",
+          "text": "برنامج للرسم"
+        },
+        {
+          "id": "letter",
+          "text": "حرف داخل كلمة"
+        }
+      ],
+      "hints": [
+        "تذكّر ما رأيته عندما كبّرت صورة الصاروخ."
+      ],
+      "feedback": {
+        "correct": "صحيح! الصورة مكوّنة من بكسلات كثيرة.",
+        "incorrect": "ليس تمامًا. ارجع إلى شاشة «اكتشف البكسل» وكبّر الصورة."
+      },
+      "scene": "skill-unlocked",
+      "answer": "square",
+      "success": "صحيح! الصورة مكوّنة من بكسلات كثيرة.",
+      "incorrect": "ليس تمامًا. ارجع إلى شاشة «اكتشف البكسل» وكبّر الصورة."
+    },
+    {
+      "id": "q-rgb",
+      "type": "choice",
+      "objectiveId": "VI-02",
+      "prompt": "بكسل قيمه: أحمر 0، أخضر 0، أزرق 0. ما لونه؟",
+      "options": [
+        {
+          "id": "white",
+          "text": "أبيض"
+        },
+        {
+          "id": "black",
+          "text": "أسود"
+        },
+        {
+          "id": "gray",
+          "text": "رمادي"
+        },
+        {
+          "id": "red",
+          "text": "أحمر"
+        }
+      ],
+      "hints": [
+        "الرقم 0 يعني أن الضوء مطفأ."
+      ],
+      "feedback": {
+        "correct": "صحيح! كل الأضواء مطفأة = أسود.",
+        "incorrect": "فكّر: ماذا يحدث إذا أطفأنا كل الأضواء؟"
+      },
+      "scene": "skill-unlocked",
+      "answer": "black",
+      "success": "صحيح! كل الأضواء مطفأة = أسود.",
+      "incorrect": "فكّر: ماذا يحدث إذا أطفأنا كل الأضواء؟"
+    },
+    {
+      "id": "q-detail",
+      "type": "choice",
+      "objectiveId": "VI-03",
+      "prompt": "صورتان للشيء نفسه: الأولى 4 × 4 والثانية 32 × 32. أيهما فيها تفاصيل أكثر؟",
+      "options": [
+        {
+          "id": "big",
+          "text": "صورة 32 × 32، لأن فيها 1024 بكسلًا"
+        },
+        {
+          "id": "small",
+          "text": "صورة 4 × 4، لأن بكسلاتها أكبر"
+        },
+        {
+          "id": "same",
+          "text": "متساويتان، لأنهما للشيء نفسه"
+        },
+        {
+          "id": "dark",
+          "text": "صورة 32 × 32، لأن ألوانها أغمق"
+        }
+      ],
+      "hints": [
+        "تذكّر تحدّي الدقّة: متى عرفت أنه صاروخ؟"
+      ],
+      "feedback": {
+        "correct": "صحيح! بكسلات أكثر = تفاصيل أكثر.",
+        "incorrect": "ليس تمامًا. ما الذي جعل الصاروخ أوضح في تحدّي الدقّة؟"
+      },
+      "scene": "skill-unlocked",
+      "answer": "big",
+      "success": "صحيح! بكسلات أكثر = تفاصيل أكثر.",
+      "incorrect": "ليس تمامًا. ما الذي جعل الصاروخ أوضح في تحدّي الدقّة؟"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "through-eyes",
+      "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab",
+      "optional": true
+    },
+    {
+      "id": "pixel-discovery",
+      "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab",
+      "optional": true
+    },
+    {
+      "id": "colour-lab",
+      "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab",
+      "optional": true
+    },
+    {
+      "id": "resolution",
+      "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab",
+      "optional": true
+    },
+    {
+      "id": "skill-unlocked",
+      "activity": "visual-intelligence.g4.l01-how-ai-sees.colour-lab",
+      "optional": true
+    }
+  ],
+  "vi": {
+    "activityId": "visual-intelligence.g4.l01-how-ai-sees",
+    "version": "1.0.0",
+    "title": "كيف يرى الذكاء الاصطناعي الصور؟",
+    "objectives": [
+      {
+        "id": "VI-01",
+        "text": "يوضّح أن الصورة الرقمية مكوّنة من بكسلات."
+      },
+      {
+        "id": "VI-02",
+        "text": "يغيّر قيم الأحمر والأخضر والأزرق (RGB) ويفسّر تغيّر اللون بخلط الضوء."
+      },
+      {
+        "id": "VI-03",
+        "text": "يربط عدد البكسلات بكمية التفاصيل في الصورة."
+      }
+    ],
+    "image": {
+      "id": "placeholder-rocket",
+      "alt": "صاروخ أبيض وأحمر ينطلق في سماء ليلية"
+    },
+    "screens": [
+      {
+        "id": "through-eyes",
+        "title": "بعيون الذكاء الاصطناعي",
+        "dialogue": [],
+        "message": "أنت تشوف الصورة، بس تتوقع كيف يقرأها الحاسوب؟"
+      },
+      {
+        "id": "pixel-discovery",
+        "title": "اكتشف البكسل",
+        "dialogue": [],
+        "message": "كبّر الصورة واضغط على أحد البكسلات. وش الأرقام اللي تشوفها؟"
+      },
+      {
+        "id": "colour-lab",
+        "title": "مختبر الألوان",
+        "dialogue": [
+          "في صورتنا ثلاث قيم لكل بكسل، أحمر وأخضر وأزرق. كل قيمة من 0 إلى 255.",
+          "اختر لونًا هدفًا، ثم حرّك المزلاجات حتى يطابقه لونك."
+        ],
+        "message": "خلنا نخلط ثلاثة ألوان من الضوء ونصنع لونًا جديدًا!"
+      },
+      {
+        "id": "resolution",
+        "title": "تحدّي الدقّة",
+        "dialogue": [
+          "هذه صورة مصغّرة جدًا. هل تعرف ما هي؟",
+          "إن لم تعرف، اضغط «زِد البكسلات» وخمّن مرة أخرى."
+        ],
+        "message": "تتوقع تعرف وش الصورة؟ جرّب تخمّن قبل ما تزيد البكسلات."
+      },
+      {
+        "id": "skill-unlocked",
+        "title": "افتح المهارة",
+        "dialogue": [
+          "أجب عن الأسئلة الثلاثة لتفتح مهارة <b>رؤية البكسل</b>. يمكنك المحاولة أكثر من مرة."
+        ],
+        "message": "الحين دورك! جاوب عن ثلاث أسئلة وورّني وش تعلمت."
+      }
+    ],
+    "throughEyes": {
+      "block": {
+        "x": 58,
+        "y": 47,
+        "w": 3,
+        "h": 3
+      }
+    },
+    "pixelDiscovery": {
+      "zoomLevels": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "resolution": {
+      "levels": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "explain": "كلما زاد عدد البكسلات، استطاع الحاسوب (ونحن أيضًا) رؤية تفاصيل أكثر."
+    },
+    "assessment": {
+      "rubricVersion": "vi-l01-rubric-1",
+      "skillId": "pixel_vision",
+      "rewardName": "نظارة رؤية البكسل"
+    }
+  }
+}

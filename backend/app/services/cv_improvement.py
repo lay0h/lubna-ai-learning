@@ -3,6 +3,7 @@
 Model metrics are technical outcomes only. This module never creates learner
 mastery evidence; T15 remains the server-graded evidence producer.
 """
+
 from __future__ import annotations
 
 import math
@@ -23,7 +24,11 @@ class CVComparisonError(ValueError):
 
 def _metric(result: dict[str, Any], split: str, name: str) -> float | None:
     value = result.get("metrics", {}).get(split, {}).get(name)
-    if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 1:
+    if (
+        type(value) not in (int, float)
+        or not math.isfinite(value)
+        or not 0 <= value <= 1
+    ):
         return None
     return float(value)
 
@@ -51,7 +56,10 @@ def compare_run_records(
         not isinstance(before_counts, dict)
         or not isinstance(after_counts, dict)
         or set(before_counts) != set(after_counts)
-        or any(type(value) is not int or value < 1 for value in (*before_counts.values(), *after_counts.values()))
+        or any(
+            type(value) is not int or value < 1
+            for value in (*before_counts.values(), *after_counts.values())
+        )
     ):
         reasons.append("training_class_counts_missing_or_invalid")
     elif change_type == "class_balance":
@@ -59,7 +67,9 @@ def compare_run_records(
         after_balanced = len(set(after_counts.values())) == 1
         if before_counts == after_counts or before_balanced == after_balanced:
             reasons.append("class_balance_distribution_not_changed")
-        if getattr(v1, "selection_mode", "balanced") == getattr(v2, "selection_mode", "balanced"):
+        if getattr(v1, "selection_mode", "balanced") == getattr(
+            v2, "selection_mode", "balanced"
+        ):
             reasons.append("class_balance_selection_mode_not_changed")
     elif before_counts != after_counts:
         reasons.append("class_distribution_changed_for_data_quality_comparison")
@@ -78,9 +88,17 @@ def compare_run_records(
     for split in ("validation", "test"):
         left_hash = left_hashes.get(split)
         right_hash = right_hashes.get(split)
-        if not isinstance(left_hash, str) or len(left_hash) != 64 or any(ch not in "0123456789abcdef" for ch in left_hash):
+        if (
+            not isinstance(left_hash, str)
+            or len(left_hash) != 64
+            or any(ch not in "0123456789abcdef" for ch in left_hash)
+        ):
             reasons.append(f"v1_{split}_fingerprint_missing_or_invalid")
-        if not isinstance(right_hash, str) or len(right_hash) != 64 or any(ch not in "0123456789abcdef" for ch in right_hash):
+        if (
+            not isinstance(right_hash, str)
+            or len(right_hash) != 64
+            or any(ch not in "0123456789abcdef" for ch in right_hash)
+        ):
             reasons.append(f"v2_{split}_fingerprint_missing_or_invalid")
         if left_hash != right_hash:
             reasons.append(f"{split}_split_mismatch")
@@ -147,7 +165,11 @@ def compare_run_records(
                 "v1": left,
                 "v2": right,
                 "delta": delta,
-                "status": "higher" if delta > 0 else "lower" if delta < 0 else "unchanged",
+                "status": "higher"
+                if delta > 0
+                else "lower"
+                if delta < 0
+                else "unchanged",
             }
 
     before_ids = set(v1.selected_asset_ids or [])

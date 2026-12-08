@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "lesson": "T06 / VI-01",
+  "purpose": "Educational image pack only; not a classifier training dataset",
+  "source_size": [
+    128,
+    128
+  ],
+  "interest_mapping_note": "Proposed aliases from onboarding interest labels. Resolve to actual canonical IDs before integration; do not change onboarding schema.",
+  "default_interest_key": "space",
+  "interests": {
+    "art_design": {
+      "label_ar": "الرسم والتصميم",
+      "exploration_asset_id": "paint_palette",
+      "challenge_asset_id": "pencil"
+    },
+    "science_experiments": {
+      "label_ar": "العلوم والتجارب",
+      "exploration_asset_id": "flask",
+      "challenge_asset_id": "microscope"
+    },
+    "animals_nature": {
+      "label_ar": "الحيوانات والطبيعة",
+      "exploration_asset_id": "cat",
+      "challenge_asset_id": "butterfly"
+    },
+    "space": {
+      "label_ar": "الفضاء",
+      "exploration_asset_id": "rocket",
+      "challenge_asset_id": "ringed_planet"
+    },
+    "robotics": {
+      "label_ar": "الروبوتات",
+      "exploration_asset_id": "wheeled_robot",
+      "challenge_asset_id": "robot_arm"
+    },
+    "stories": {
+      "label_ar": "القصص",
+      "exploration_asset_id": "open_book",
+      "challenge_asset_id": "castle"
+    },
+    "sports": {
+      "label_ar": "الرياضة",
+      "exploration_asset_id": "soccer_ball",
+      "challenge_asset_id": "basketball"
+    },
+    "puzzles": {
+      "label_ar": "الألغاز",
+      "exploration_asset_id": "puzzle_piece",
+      "challenge_asset_id": "color_cube"
+    }
+  },
+  "assets": [
+    {
+      "id": "paint_palette",
+      "label_ar": "لوحة ألوان",
+      "interest_key_proposed": "art_design",
+      "role": "exploration",
+      "path": "images/paint_palette.png",
+      "master_path": "masters/paint_palette.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "9826a03c82467032f8983ac656151c6d72941ed4edc0b4a4b2dd6358bf61b2e1",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "pencil",
+      "label_ar": "قلم رصاص",
+      "interest_key_proposed": "art_design",
+      "role": "resolution_challenge",
+      "path": "images/pencil.png",
+      "master_path": "masters/pencil.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "7b2ebc4a3ae9a1f1f212be10a2cc9360afdc4fd4a442d8a7069ec6a0091c7390",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/pencil_4.png",
+        "8": "resolution/pencil_8.png",
+        "16": "resolution/pencil_16.png",
+        "32": "resolution/pencil_32.png",
+        "64": "resolution/pencil_64.png"
+      }
+    },
+    {
+      "id": "flask",
+      "label_ar": "دورق مختبر",
+      "interest_key_proposed": "science_experiments",
+      "role": "exploration",
+      "path": "images/flask.png",
+      "master_path": "masters/flask.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "3461368b595639ad2f854e4cde19160b2abe33538daddcb7ce4538f6bd96a006",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "microscope",
+      "label_ar": "مجهر",
+      "interest_key_proposed": "science_experiments",
+      "role": "resolution_challenge",
+      "path": "images/microscope.png",
+      "master_path": "masters/microscope.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "052045c20bf27a987cf5f5f063443111de2f3ac107266d0c1a3fce28638ff886",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/microscope_4.png",
+        "8": "resolution/microscope_8.png",
+        "16": "resolution/microscope_16.png",
+        "32": "resolution/microscope_32.png",
+        "64": "resolution/microscope_64.png"
+      }
+    },
+    {
+      "id": "cat",
+      "label_ar": "قطة",
+      "interest_key_proposed": "animals_nature",
+      "role": "exploration",
+      "path": "images/cat.png",
+      "master_path": "masters/cat.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "b5601b8aa9f01d2b9ee8d7e3bdf5628af9392e70f5163fc9cd26ff2d01d54adb",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "butterfly",
+      "label_ar": "فراشة",
+      "interest_key_proposed": "animals_nature",
+      "role": "resolution_challenge",
+      "path": "images/butterfly.png",
+      "master_path": "masters/butterfly.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "85a4522b3796c0c0598b6ff637e415bfe481aa922103a4075a4e1b4e7ac0e6d8",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/butterfly_4.png",
+        "8": "resolution/butterfly_8.png",
+        "16": "resolution/butterfly_16.png",
+        "32": "resolution/butterfly_32.png",
+        "64": "resolution/butterfly_64.png"
+      }
+    },
+    {
+      "id": "rocket",
+      "label_ar": "صاروخ",
+      "interest_key_proposed": "space",
+      "role": "exploration",
+      "path": "images/rocket.png",
+      "master_path": "masters/rocket.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "63b32c7920feda31769a3538e84473465ef4413d9c829bac500e5faa53b9c10f",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "ringed_planet",
+      "label_ar": "كوكب بحلقات",
+      "interest_key_proposed": "space",
+      "role": "resolution_challenge",
+      "path": "images/ringed_planet.png",
+      "master_path": "masters/ringed_planet.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "763e6c8d22ac06844ea1298c2e1d05b64b03cb144b4c63912ef247449af7de27",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/ringed_planet_4.png",
+        "8": "resolution/ringed_planet_8.png",
+        "16": "resolution/ringed_planet_16.png",
+        "32": "resolution/ringed_planet_32.png",
+        "64": "resolution/ringed_planet_64.png"
+      }
+    },
+    {
+      "id": "wheeled_robot",
+      "label_ar": "روبوت بعجلات",
+      "interest_key_proposed": "robotics",
+      "role": "exploration",
+      "path": "images/wheeled_robot.png",
+      "master_path": "masters/wheeled_robot.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "8d84962cc26adae581799032fd09d94df9a7b4187772c8c18d3231c86341de7c",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "robot_arm",
+      "label_ar": "ذراع روبوتية",
+      "interest_key_proposed": "robotics",
+      "role": "resolution_challenge",
+      "path": "images/robot_arm.png",
+      "master_path": "masters/robot_arm.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "24a3d6cce2e9dab347a88df9c0d368fd7f3578082d8215513b2b1d761ea4a9e0",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/robot_arm_4.png",
+        "8": "resolution/robot_arm_8.png",
+        "16": "resolution/robot_arm_16.png",
+        "32": "resolution/robot_arm_32.png",
+        "64": "resolution/robot_arm_64.png"
+      }
+    },
+    {
+      "id": "open_book",
+      "label_ar": "كتاب مفتوح",
+      "interest_key_proposed": "stories",
+      "role": "exploration",
+      "path": "images/open_book.png",
+      "master_path": "masters/open_book.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "fe6f7a3cb0375a52b3210f12c00d559b48378453a4ba5b5a9130cccfdeaf961c",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "castle",
+      "label_ar": "قلعة",
+      "interest_key_proposed": "stories",
+      "role": "resolution_challenge",
+      "path": "images/castle.png",
+      "master_path": "masters/castle.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "fd5fe2a673bda17dac4bb8bf680ac29d3cbea6949a91aa01559cbafb7e1d0658",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/castle_4.png",
+        "8": "resolution/castle_8.png",
+        "16": "resolution/castle_16.png",
+        "32": "resolution/castle_32.png",
+        "64": "resolution/castle_64.png"
+      }
+    },
+    {
+      "id": "soccer_ball",
+      "label_ar": "كرة قدم",
+      "interest_key_proposed": "sports",
+      "role": "exploration",
+      "path": "images/soccer_ball.png",
+      "master_path": "masters/soccer_ball.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "e64e696520873928bc297f353270c4042cbe4b8d96afba2aaac4f60dd85361c8",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "basketball",
+      "label_ar": "كرة سلة",
+      "interest_key_proposed": "sports",
+      "role": "resolution_challenge",
+      "path": "images/basketball.png",
+      "master_path": "masters/basketball.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "797b46466e36aee465801a2e0876031af9a475fb2ee4ec4d12a61538c25e70ec",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/basketball_4.png",
+        "8": "resolution/basketball_8.png",
+        "16": "resolution/basketball_16.png",
+        "32": "resolution/basketball_32.png",
+        "64": "resolution/basketball_64.png"
+      }
+    },
+    {
+      "id": "puzzle_piece",
+      "label_ar": "قطعة أحجية",
+      "interest_key_proposed": "puzzles",
+      "role": "exploration",
+      "path": "images/puzzle_piece.png",
+      "master_path": "masters/puzzle_piece.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "cc43201246200ce11f2711b5988eb717e1813dcd0f8212af251f3200e481ef0d",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release"
+    },
+    {
+      "id": "color_cube",
+      "label_ar": "مكعب ألوان",
+      "interest_key_proposed": "puzzles",
+      "role": "resolution_challenge",
+      "path": "images/color_cube.png",
+      "master_path": "masters/color_cube.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGB",
+      "sha256": "c539b76f531e40e5f5e496e1d8f09296c06a9b9efee943075ae21cc919af1d9d",
+      "source": "AI-generated educational illustration, OpenAI image generation; cropped from contact sheet",
+      "usage": "lesson01_educational_only",
+      "rights_review": "team_review_before_public_release",
+      "resolution_paths": {
+        "4": "resolution/color_cube_4.png",
+        "8": "resolution/color_cube_8.png",
+        "16": "resolution/color_cube_16.png",
+        "32": "resolution/color_cube_32.png",
+        "64": "resolution/color_cube_64.png"
+      }
+    }
+  ]
+}

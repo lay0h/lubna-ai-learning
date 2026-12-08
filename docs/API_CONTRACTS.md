@@ -41,3 +41,7 @@ to curriculum content.
 T15's student-scoped challenge, attempt, hint, and reflection endpoints are documented in [T15 micro-challenges](T15_MICRO_CHALLENGES.md#api-and-provenance). The adaptive read endpoint consumes trusted T15 evidence in addition to supported T03 evidence. Teacher access and curriculum approval remain separate.
 
 A V2-generated challenge has `template_version: "2"`. A bank fallback retains its original template version and sets the existing `fallback` flag. The assignment ID, rubric contract, answer submission and T13 scope are backward compatible. See the [T15 generation evaluation guide](T15_GENERATION_EVALUATION.md).
+
+## Integrated journey and teacher decisions
+
+The [team-testing guide](TEAM_TESTING.md) covers the five-world student flow, authoritative world approvals and the research modes. The [teacher dashboard contract](T16_TEACHER_DASHBOARD.md) describes classroom-scoped operations. The [Render setup](RENDER_DEPLOYMENT.md) documents the HTTPS synthetic school scope and publication gates.

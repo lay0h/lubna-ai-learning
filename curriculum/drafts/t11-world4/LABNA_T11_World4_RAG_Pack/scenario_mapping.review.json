@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "content_version": "t11-v2-proposal.1",
+  "world": "ai_detective",
+  "language": "ar",
+  "grade": 4,
+  "age_range": [
+    9,
+    12
+  ],
+  "review_status": "draft",
+  "mappings": [
+    {
+      "scenario_id": "SC01",
+      "station": "science",
+      "objective_ids": [
+        "AD-V2-SCI"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K01"
+      ],
+      "misconception_ids": [
+        "AD-M01"
+      ],
+      "formative_hint_ar": "وش الصفة اللي تذكرها بطاقة المعلومات؟ وهل لها علاقة بالمجموعة؟"
+    },
+    {
+      "scenario_id": "SC02",
+      "station": "science",
+      "objective_ids": [
+        "AD-V2-SCI"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K02"
+      ],
+      "misconception_ids": [
+        "AD-M02"
+      ],
+      "formative_hint_ar": "تتبّع اتجاه الأسهم: من وين يبدأ الضوء؟"
+    },
+    {
+      "scenario_id": "SC03",
+      "station": "science",
+      "objective_ids": [
+        "AD-V2-EVID"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K03"
+      ],
+      "misconception_ids": [
+        "AD-M03"
+      ],
+      "formative_hint_ar": "انتبه لكلمة كل. هل الدليل يصف حالة مختلفة؟"
+    },
+    {
+      "scenario_id": "SC04",
+      "station": "science",
+      "objective_ids": [
+        "AD-V2-SCI"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K04"
+      ],
+      "misconception_ids": [
+        "AD-M04"
+      ],
+      "formative_hint_ar": "اقرأ البطاقة وحدد هل تتكلم عن النوع أو المسافة أو الاثنين."
+    },
+    {
+      "scenario_id": "SC05",
+      "station": "science",
+      "objective_ids": [
+        "AD-V2-SCI"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K05"
+      ],
+      "misconception_ids": [
+        "AD-M05"
+      ],
+      "formative_hint_ar": "شوف وحدة الحرارة والظروف المكتوبة في الدليل."
+    },
+    {
+      "scenario_id": "SC06",
+      "station": "science",
+      "objective_ids": [
+        "AD-V2-UNC"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K06"
+      ],
+      "misconception_ids": [
+        "AD-M06"
+      ],
+      "formative_hint_ar": "هل الدليل يتكلم عن الموعد نفسه؟"
+    },
+    {
+      "scenario_id": "VI01",
+      "station": "visual",
+      "objective_ids": [
+        "AD-V2-VIS"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K07"
+      ],
+      "misconception_ids": [
+        "AD-M07"
+      ],
+      "formative_hint_ar": "افتح الدليل ولاحظ حدود الرسم وأجزاءه."
+    },
+    {
+      "scenario_id": "VI02",
+      "station": "visual",
+      "objective_ids": [
+        "AD-V2-VIS"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K08"
+      ],
+      "misconception_ids": [
+        "AD-M08"
+      ],
+      "formative_hint_ar": "ركز على جسم الشيء المقصود، لا الأشياء حوله."
+    },
+    {
+      "scenario_id": "VI03",
+      "station": "visual",
+      "objective_ids": [
+        "AD-V2-VIS"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K09"
+      ],
+      "misconception_ids": [
+        "AD-M09"
+      ],
+      "formative_hint_ar": "حدد الشيئين المقصودين ثم قارن موضعهما."
+    },
+    {
+      "scenario_id": "VI04",
+      "station": "visual",
+      "objective_ids": [
+        "AD-V2-OBS"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K10"
+      ],
+      "misconception_ids": [
+        "AD-M10"
+      ],
+      "formative_hint_ar": "مرّر نظرك على أجزاء الدليل كلها."
+    },
+    {
+      "scenario_id": "VI05",
+      "station": "visual",
+      "objective_ids": [
+        "AD-V2-OBS"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K11"
+      ],
+      "misconception_ids": [
+        "AD-M11"
+      ],
+      "formative_hint_ar": "تأكد هل الدليل يعرض المكان المقصود كاملًا."
+    },
+    {
+      "scenario_id": "VI06",
+      "station": "visual",
+      "objective_ids": [
+        "AD-V2-VIS"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K12"
+      ],
+      "misconception_ids": [
+        "AD-M12"
+      ],
+      "formative_hint_ar": "قارن الوصف بتفاصيل الرسمة بدون افتراض أنه خطأ."
+    },
+    {
+      "scenario_id": "NU01",
+      "station": "numbers",
+      "objective_ids": [
+        "AD-V2-NUM"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K13"
+      ],
+      "misconception_ids": [
+        "AD-M13"
+      ],
+      "formative_hint_ar": "عد المجموعات ثم عد العناصر داخل كل مجموعة."
+    },
+    {
+      "scenario_id": "NU02",
+      "station": "numbers",
+      "objective_ids": [
+        "AD-V2-NUM"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K14"
+      ],
+      "misconception_ids": [
+        "AD-M14"
+      ],
+      "formative_hint_ar": "ابدأ من صف واحد ثم انتقل للصف التالي."
+    },
+    {
+      "scenario_id": "NU03",
+      "station": "numbers",
+      "objective_ids": [
+        "AD-V2-NUM"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K15"
+      ],
+      "misconception_ids": [
+        "AD-M15"
+      ],
+      "formative_hint_ar": "أزل العدد المطلوب فقط ثم عد الباقي."
+    },
+    {
+      "scenario_id": "NU04",
+      "station": "numbers",
+      "objective_ids": [
+        "AD-V2-NUM"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K16"
+      ],
+      "misconception_ids": [
+        "AD-M16"
+      ],
+      "formative_hint_ar": "حدد موقع العددين على الخط وشوف اتجاه الزيادة."
+    },
+    {
+      "scenario_id": "NU05",
+      "station": "numbers",
+      "objective_ids": [
+        "AD-V2-NUM"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K17"
+      ],
+      "misconception_ids": [
+        "AD-M17"
+      ],
+      "formative_hint_ar": "حدد العقرب الطويل والقصير ثم اقرأهما."
+    },
+    {
+      "scenario_id": "NU06",
+      "station": "numbers",
+      "objective_ids": [
+        "AD-V2-NUM"
+      ],
+      "knowledge_chunk_ids": [
+        "AD-K18"
+      ],
+      "misconception_ids": [
+        "AD-M18"
+      ],
+      "formative_hint_ar": "وزع بالتناوب، ثم تأكد أن المجموعات متساوية وكل العناصر موزعة."
+    }
+  ]
+}

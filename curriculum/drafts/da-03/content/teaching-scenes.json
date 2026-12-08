@@ -1,0 +1,917 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "storyBankSize": 24,
+  "planSize": 6,
+  "interestMatchMax": 3,
+  "selection": "2 stories per privacy, agency, ethics; no more than 3 matching any interest; all branches educational and ungraded",
+  "scenes": [
+    {
+      "id": "da03-story-privacy-01",
+      "titleAr": "خلفية الصورة",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [],
+      "setupAr": "ريم تبي تحول صورة لعبتها إلى رسم. على الطاولة ظرف فيه عنوان البيت.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-01-a",
+          "choiceAr": "ترفع الصورة كاملة",
+          "possibleOutcomeAr": "قد يظهر العنوان للتطبيق رغم أنه ما يحتاجه."
+        },
+        {
+          "id": "da03-story-privacy-01-b",
+          "choiceAr": "تقص الجزء اللي فيه الظرف",
+          "possibleOutcomeAr": "يبقى شكل اللعبة واضحًا بدون العنوان."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-01-b",
+      "closingAr": "مو كل شيء في الصورة لازم نرسله. أرسلي بس اللي تحتاجينه.",
+      "castAr": "ريم، لَبِنة",
+      "propsAr": "طاولة، لعبة، ظرف بلا بيانات، إطار قص",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-privacy-02",
+      "titleAr": "صورة عائلية",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "setupAr": "نورة تبي تحول صورة أختها إلى شخصية كرتونية. أختها ما تدري.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-02-b",
+          "choiceAr": "تستخدم شخصية خيالية أو تستأذن مع كبير",
+          "possibleOutcomeAr": "تقدر تجرب الفكرة بدون كشف صورة أحد."
+        },
+        {
+          "id": "da03-story-privacy-02-a",
+          "choiceAr": "ترفع الصورة مباشرة",
+          "possibleOutcomeAr": "قد تشارك صورة أختها بدون إذنها."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-02-b",
+      "closingAr": "صورة غيرك تخصه بعد. وإذا ما عندك إذن، استخدمي شخصية خيالية.",
+      "castAr": "نورة، لَبِنة",
+      "propsAr": "جهاز، صورتان رمزيتان",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-privacy-03",
+      "titleAr": "مفتاح اللعبة",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "setupAr": "وصلت فهد رسالة من مساعد لعبة تعده بمفتاح كنز مقابل كلمة مروره.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-03-a",
+          "choiceAr": "يكتب كلمة المرور",
+          "possibleOutcomeAr": "قد يصل شخص آخر لحسابه."
+        },
+        {
+          "id": "da03-story-privacy-03-b",
+          "choiceAr": "يغلق الرسالة ويخبر أبوه",
+          "possibleOutcomeAr": "تبقى كلمة المرور خاصة ويقدر أبوه يساعده."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-03-b",
+      "closingAr": "كلمة المرور مثل مفتاح حسابك. لا ترسلها في المحادثة.",
+      "castAr": "فهد، أب، لَبِنة",
+      "propsAr": "جهاز، رمز مفتاح، صندوق كنز",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-privacy-04",
+      "titleAr": "بطاقة الهوايات",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [],
+      "setupAr": "لَبِنة تسأل طفلًا في نشاط المدرسة المعتمد عن هوايته، مع خيار تخطي.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-04-b",
+          "choiceAr": "يكتب عنوان البيت عشان يعرفه البرنامج أكثر",
+          "possibleOutcomeAr": "العنوان يكشف معلومة ما يحتاجها النشاط."
+        },
+        {
+          "id": "da03-story-privacy-04-a",
+          "choiceAr": "يختار هواية عامة إذا حاب",
+          "possibleOutcomeAr": "يمكن تخصيص الأمثلة بدون تفاصيل خاصة."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-04-a",
+      "closingAr": "يكفيني أعرف الهواية إذا ودك تقولها. وتقدر تتخطى السؤال.",
+      "castAr": "طفل، لَبِنة",
+      "propsAr": "بطاقات هوايات، زر تخطي",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-privacy-05",
+      "titleAr": "لقطة الفريق",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [
+        "sports"
+      ],
+      "setupAr": "مازن صوّر الكرة عند المرمى، وظهر وجه لاعب ما استأذنه.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-05-a",
+          "choiceAr": "يشارك المقطع مع تطبيق تحليل اللعب",
+          "possibleOutcomeAr": "قد يشارك صورة اللاعب دون علمه."
+        },
+        {
+          "id": "da03-story-privacy-05-b",
+          "choiceAr": "يستخدم لقطة للكرة فقط بعد موافقة مناسبة",
+          "possibleOutcomeAr": "يقدر يتعلم عن حركة الكرة ويحفظ خصوصية اللاعب."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-05-b",
+      "closingAr": "انتبه لمين يظهر في الصورة، مو بس وش كنت تقصد تصور.",
+      "castAr": "مازن، لاعب، لَبِنة",
+      "propsAr": "كرة، إطار تصوير",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-privacy-06",
+      "titleAr": "مكان القطة",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [
+        "nature"
+      ],
+      "setupAr": "سارة تبحث عن أسماء قطط. التطبيق يطلب موقع بيتها الدقيق.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-06-b",
+          "choiceAr": "ترفض الموقع وتطلب من أمها تراجع الطلب",
+          "possibleOutcomeAr": "تقدر تسأل عن الأسماء بدون مشاركة المكان."
+        },
+        {
+          "id": "da03-story-privacy-06-a",
+          "choiceAr": "تعطيه موقعها",
+          "possibleOutcomeAr": "قد تشارك موقعًا ما له حاجة في السؤال."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-06-b",
+      "closingAr": "نحتاج الاسم أو الفكرة، مو مكان بيتك.",
+      "castAr": "سارة، أم، لَبِنة",
+      "propsAr": "قطة لعبة، جهاز، رمز موقع",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-privacy-07",
+      "titleAr": "رسالة الصوت",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [],
+      "setupAr": "عمر يجهز صوتًا لشخصية خيالية، وفي التسجيل كلام خاص لأهله بالخلفية.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-07-a",
+          "choiceAr": "يرسل التسجيل مثل ما هو",
+          "possibleOutcomeAr": "قد يصل كلام أهله للتطبيق."
+        },
+        {
+          "id": "da03-story-privacy-07-b",
+          "choiceAr": "يسجل جملة خيالية في مكان هادئ وبإذن مناسب",
+          "possibleOutcomeAr": "يوصل صوت النشاط فقط."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-07-b",
+      "closingAr": "حتى الصوت ممكن يحمل معلومات عن ناس غيرك.",
+      "castAr": "عمر، لَبِنة",
+      "propsAr": "ميكروفون، سماعة، فقاعة صوت",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-privacy-08",
+      "titleAr": "خيار التخطي",
+      "conceptIds": [
+        "privacy"
+      ],
+      "interestTags": [],
+      "setupAr": "هدى تستخدم تطبيقًا تعليميًا مع معلمتها. التطبيق يسأل عن تفاصيل إضافية ما تحتاجها.",
+      "branches": [
+        {
+          "id": "da03-story-privacy-08-b",
+          "choiceAr": "تتخطى الأسئلة وتسأل معلمتها إذا لزم",
+          "possibleOutcomeAr": "تقدر تكمل التعلم بدون تفاصيل زائدة."
+        },
+        {
+          "id": "da03-story-privacy-08-a",
+          "choiceAr": "تجاوب عن كل شيء حتى لو مو مرتاحة",
+          "possibleOutcomeAr": "قد تشارك أكثر مما تحتاجه."
+        }
+      ],
+      "recommendedBranchId": "da03-story-privacy-08-b",
+      "closingAr": "مو لازم تجاوب عن كل سؤال. عادي تقول ما أبي أشارك.",
+      "castAr": "هدى، معلمة، لَبِنة",
+      "propsAr": "جهاز، زر تخطي",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03",
+        "da03-k04",
+        "da03-k05"
+      ]
+    },
+    {
+      "id": "da03-story-agency-01",
+      "titleAr": "الهدية",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [],
+      "setupAr": "ليان تبي تكتب بطاقة لجدتها. أعطاها الذكاء الاصطناعي كلامًا جاهزًا ما يشبه أسلوبها.",
+      "branches": [
+        {
+          "id": "da03-story-agency-01-a",
+          "choiceAr": "تضيف كلامًا من عندها",
+          "possibleOutcomeAr": "تصير البطاقة أقرب لكلامها وفكرتها."
+        },
+        {
+          "id": "da03-story-agency-01-b",
+          "choiceAr": "تنسخ الرسالة بدون ما تقرأها",
+          "possibleOutcomeAr": "قد ترسل كلامًا ما يعبر عنها."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-01-a",
+      "closingAr": "أفكار البرنامج تساعدك، بس صوتك أنت مهم.",
+      "castAr": "ليان، لَبِنة",
+      "propsAr": "بطاقة، قلم، وردة ورقية",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-agency-02",
+      "titleAr": "آخر صفحة",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "setupAr": "عبدالله يكتب قصة عن سفينة. اقترح الذكاء الاصطناعي نهاية ما أعجبته.",
+      "branches": [
+        {
+          "id": "da03-story-agency-02-b",
+          "choiceAr": "يقبل النهاية لأنه الذكاء الاصطناعي اختارها",
+          "possibleOutcomeAr": "قد تصير القصة مختلفة عن اللي كان يبيه."
+        },
+        {
+          "id": "da03-story-agency-02-a",
+          "choiceAr": "يختار نهاية من خياله",
+          "possibleOutcomeAr": "تبقى القصة من اختياره."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-02-a",
+      "closingAr": "أنت الكاتب. تقدر تختار وتعدل وتضيف.",
+      "castAr": "عبدالله، لَبِنة",
+      "propsAr": "كتاب، سفينة ورقية",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-agency-03",
+      "titleAr": "صندوق الألغاز",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [
+        "puzzles"
+      ],
+      "setupAr": "هند تحاول تفتح صندوقًا في لعبة ألغاز. قدامها حل كامل وتلميح صغير.",
+      "branches": [
+        {
+          "id": "da03-story-agency-03-a",
+          "choiceAr": "تجرب التلميح",
+          "possibleOutcomeAr": "تقدر تكتشف الخطوة بنفسها."
+        },
+        {
+          "id": "da03-story-agency-03-b",
+          "choiceAr": "تخلي البرنامج يحل اللغز كاملًا",
+          "possibleOutcomeAr": "قد يفوتها جزء من متعة حل اللغز."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-03-a",
+      "closingAr": "إذا هدفك تتعلم، جربي مساعدة صغيرة أول.",
+      "castAr": "هند، لَبِنة",
+      "propsAr": "صندوق، قطع لغز",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-agency-04",
+      "titleAr": "رقصة الروبوت",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [
+        "robot"
+      ],
+      "setupAr": "خالد يبرمج لعبة روبوت بحركات بسيطة. الذكاء الاصطناعي أعطاه حركة، وهو عنده فكرة ثانية.",
+      "branches": [
+        {
+          "id": "da03-story-agency-04-b",
+          "choiceAr": "يلغي فكرته ويكرر الاقتراح بدون تجربة",
+          "possibleOutcomeAr": "قد يفوته اكتشاف حركة مختلفة."
+        },
+        {
+          "id": "da03-story-agency-04-a",
+          "choiceAr": "يجرب فكرته الآمنة حسب قواعد اللعبة",
+          "possibleOutcomeAr": "يشوف نتيجة اختياره ويتعلم منها."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-04-a",
+      "closingAr": "خلنا نجرب فكرتك. الاقتراح مو أمر لازم.",
+      "castAr": "خالد، لَبِنة",
+      "propsAr": "روبوت لعبة، أسهم حركة",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-agency-05",
+      "titleAr": "لون الغرفة",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [],
+      "setupAr": "جود تختار لونًا للوحة في غرفتها. الذكاء الاصطناعي يقترح الأصفر وهي تحب الأخضر.",
+      "branches": [
+        {
+          "id": "da03-story-agency-05-a",
+          "choiceAr": "تختار اللي يناسبها مع أهلها",
+          "possibleOutcomeAr": "القرار يناسب ذوقها واتفاق الأسرة."
+        },
+        {
+          "id": "da03-story-agency-05-b",
+          "choiceAr": "تختار الأصفر غصب لأنها تحسب البرنامج أعرف بذوقها",
+          "possibleOutcomeAr": "قد تختار شيء ما يعجبها."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-05-a",
+      "closingAr": "البرنامج يقترح، لكن ما يختار ذوقك بدالك.",
+      "castAr": "جود، لَبِنة",
+      "propsAr": "لوحة، بطاقات ألوان",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-agency-06",
+      "titleAr": "تجربة الظل",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [
+        "science"
+      ],
+      "setupAr": "سعود يتعلم كيف يتغير الظل، والبرنامج أعطاه توقعًا جاهزًا.",
+      "branches": [
+        {
+          "id": "da03-story-agency-06-b",
+          "choiceAr": "يكتفي بنسخ التوقع",
+          "possibleOutcomeAr": "قد يفوته فهم السبب من الملاحظة."
+        },
+        {
+          "id": "da03-story-agency-06-a",
+          "choiceAr": "يشوف الظل بنفسه في تجربة آمنة",
+          "possibleOutcomeAr": "يقدر يشرح وش لاحظ بنفسه."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-06-a",
+      "closingAr": "جرب وشوف. الجواب مو بديل عن تجربتك.",
+      "castAr": "سعود، لَبِنة",
+      "propsAr": "مصباح آمن، مكعب، ظل",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-agency-07",
+      "titleAr": "رحلة العائلة",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [],
+      "setupAr": "مساعد اقترح نشاطًا للرحلة، لكن أفراد العائلة عندهم اختيارات ثانية.",
+      "branches": [
+        {
+          "id": "da03-story-agency-07-a",
+          "choiceAr": "يناقش معهم ويعدل الاقتراح",
+          "possibleOutcomeAr": "يقدرون يتفقون على نشاط يناسبهم."
+        },
+        {
+          "id": "da03-story-agency-07-b",
+          "choiceAr": "يقول لهم لازم نمشي على كلام الذكاء الاصطناعي",
+          "possibleOutcomeAr": "قد يهمل رغبات الناس اللي معه."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-07-a",
+      "closingAr": "الاقتراح بداية للنقاش، مو نهاية القرار.",
+      "castAr": "طفل، قريب، لَبِنة",
+      "propsAr": "خريطة عامة، بطاقات نشاط",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-agency-08",
+      "titleAr": "كعكة من أفكاري",
+      "conceptIds": [
+        "agency"
+      ],
+      "interestTags": [],
+      "setupAr": "دانا تخطط تزيين كعكة مع أمها. الذكاء الاصطناعي عرض شكلًا جاهزًا.",
+      "branches": [
+        {
+          "id": "da03-story-agency-08-b",
+          "choiceAr": "تنسخ كل التفاصيل رغم أنها تبي شكلًا آخر",
+          "possibleOutcomeAr": "قد تفوتها فرصة الإبداع."
+        },
+        {
+          "id": "da03-story-agency-08-a",
+          "choiceAr": "تضيف فكرتها وتختار مع أمها",
+          "possibleOutcomeAr": "يطلع تصميم يناسب فكرتها."
+        }
+      ],
+      "recommendedBranchId": "da03-story-agency-08-a",
+      "closingAr": "استفيدي من الفكرة، وخلي لك لمستك الخاصة.",
+      "castAr": "دانا، أم، لَبِنة",
+      "propsAr": "كعكة لعبة، أشكال زينة",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-01",
+      "titleAr": "مزحة في المجموعة",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [],
+      "setupAr": "بدر يقدر يصنع صورة مزيفة لصديقه عشان يضحكون في المجموعة.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-01-a",
+          "choiceAr": "يصنع صورة لشخصية خيالية بدل صديقه",
+          "possibleOutcomeAr": "تكون المزحة بدون إيذاء شخص حقيقي."
+        },
+        {
+          "id": "da03-story-ethics-01-b",
+          "choiceAr": "يرسل صورة تحرج صديقه",
+          "possibleOutcomeAr": "قد ينحرج صديقه وتنتشر الصورة أكثر."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-01-a",
+      "closingAr": "نقدر نضحك بدون ما نجرح أحد.",
+      "castAr": "بدر، لَبِنة",
+      "propsAr": "جهاز، بطاقة شخصية خيالية، لا تعرض صورة مؤذية",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-02",
+      "titleAr": "صوت الراوي",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [
+        "stories"
+      ],
+      "setupAr": "مها تبي تعمل قصة صوتية. التطبيق يستطيع تقليد صوت شخص تعرفه.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-02-b",
+          "choiceAr": "تنسب كلامًا جديدًا لشخص حقيقي بدون إذنه",
+          "possibleOutcomeAr": "قد يصدق المستمع أن الشخص قال الكلام."
+        },
+        {
+          "id": "da03-story-ethics-02-a",
+          "choiceAr": "تستخدم صوتًا خياليًا مسموحًا وتوضح مصدره",
+          "possibleOutcomeAr": "تقدر تكمل القصة بدون خداع."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-02-a",
+      "closingAr": "صوت الناس مو لعبة. لا ننسب لهم كلامًا ما قالوه.",
+      "castAr": "مها، لَبِنة",
+      "propsAr": "ميكروفون رمزي، دمية",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-03",
+      "titleAr": "لوحة المسابقة",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [
+        "art"
+      ],
+      "setupAr": "في معرض رسم، القاعدة تقول إن العمل من يد الطالب، والأفكار المساعدة مسموحة.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-03-a",
+          "choiceAr": "يستخدم فكرة ويرسم بنفسه ويذكر المساعدة حسب القاعدة",
+          "possibleOutcomeAr": "يشارك بصدق ويحترم نفس قواعد الآخرين."
+        },
+        {
+          "id": "da03-story-ethics-03-b",
+          "choiceAr": "يقدم لوحة مولدة ويقول إنه رسمها",
+          "possibleOutcomeAr": "قد يأخذ فرصة غير عادلة ويصعب شرح عمله."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-03-a",
+      "closingAr": "اتبع القواعد وقل بصدق وش سويت.",
+      "castAr": "طفل، مشرفة، لَبِنة",
+      "propsAr": "لوحة وقلم وبطاقة قواعد",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-04",
+      "titleAr": "خبر من المريخ",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [
+        "space"
+      ],
+      "setupAr": "علي صنع صورة لبيت خيالي على المريخ ويريد عرضها لأخوه.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-04-b",
+          "choiceAr": "يقول إنها صورة حقيقية من رحلة فضائية",
+          "possibleOutcomeAr": "قد يعتقد أخوه أنها حقيقة."
+        },
+        {
+          "id": "da03-story-ethics-04-a",
+          "choiceAr": "يقول هذه صورة من خيالي بمساعدة الذكاء الاصطناعي",
+          "possibleOutcomeAr": "يفهم أخوه أنها خيال ويستمتع بالقصة."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-04-a",
+      "closingAr": "الخيال جميل. بس قل للناس إنه خيال.",
+      "castAr": "علي، أخ، لَبِنة",
+      "propsAr": "صورة بيت فضائي خيالية",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-05",
+      "titleAr": "كلام وقت الزعل",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [],
+      "setupAr": "زعلت لمى من صديقتها وطلبت فكرة لرسالة. ظهر كلام قاسٍ.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-05-a",
+          "choiceAr": "تعدل الرسالة وتقول وش ضايقها باحترام",
+          "possibleOutcomeAr": "تقدر تعبر عن زعلها بدون إهانة."
+        },
+        {
+          "id": "da03-story-ethics-05-b",
+          "choiceAr": "ترسل الكلام الجارح مباشرة",
+          "possibleOutcomeAr": "قد تزيد المشكلة بينهما."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-05-a",
+      "closingAr": "قبل ترسلين، فكري كيف ممكن يحس اللي بيقرأ.",
+      "castAr": "لمى، لَبِنة",
+      "propsAr": "فقاعة رسالة محايدة، زر تعديل",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-06",
+      "titleAr": "عمل الفريق",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [],
+      "setupAr": "ثلاثة أطفال صنعوا فكرة لعبة بمساعدة الذكاء الاصطناعي. واحد منهم بيعرضها.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-06-b",
+          "choiceAr": "ينسب الفكرة كلها لنفسه",
+          "possibleOutcomeAr": "قد يحس زملاؤه أن جهدهم ما انحسب."
+        },
+        {
+          "id": "da03-story-ethics-06-a",
+          "choiceAr": "يذكر شغل كل واحد ومساعدة الأداة حسب القواعد",
+          "possibleOutcomeAr": "يحفظ حق زملائه ويكون صادقًا."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-06-a",
+      "closingAr": "كل واحد شارك له حق في ذكر شغله.",
+      "castAr": "طفلان وممثل ثالث اختياري، لَبِنة",
+      "propsAr": "بطاقات فكرة، لعبة بسيطة",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-07",
+      "titleAr": "رسمة صديقتي",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [],
+      "setupAr": "صديقة يارا قالت لها لا ترفعين رسمتي لأي تطبيق. يارا تبي تجرب تأثيرًا جديدًا.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-07-a",
+          "choiceAr": "تستخدم رسمة من عندها",
+          "possibleOutcomeAr": "تجرب التأثير وتحترم رغبة صديقتها."
+        },
+        {
+          "id": "da03-story-ethics-07-b",
+          "choiceAr": "ترفع رسمة صديقتها بدون علمها",
+          "possibleOutcomeAr": "قد تفقد صديقتها الثقة فيها."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-07-a",
+      "closingAr": "إذا صاحب الشيء قال لا، نحترم اختياره.",
+      "castAr": "يارا، لَبِنة",
+      "propsAr": "رسمتان، جهاز",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    },
+    {
+      "id": "da03-story-ethics-08",
+      "titleAr": "الكلام باسم غيري",
+      "conceptIds": [
+        "ethics"
+      ],
+      "interestTags": [],
+      "setupAr": "وصلت راشد فكرة يصنع إعلانًا كأنه من صاحب محل يعرفه، مع أن صاحب المحل ما طلبه.",
+      "branches": [
+        {
+          "id": "da03-story-ethics-08-b",
+          "choiceAr": "ينشر الإعلان على أنه من صاحب المحل",
+          "possibleOutcomeAr": "قد يصدق الناس أنه إعلان رسمي."
+        },
+        {
+          "id": "da03-story-ethics-08-a",
+          "choiceAr": "يكتب إعلانًا خياليًا واضحًا بدون اسم الشخص",
+          "possibleOutcomeAr": "يقدر يتدرب على التصميم بدون تضليل."
+        }
+      ],
+      "recommendedBranchId": "da03-story-ethics-08-a",
+      "closingAr": "لا نستخدم اسم أحد عشان نخلّي الناس يصدقون شيء ما قاله.",
+      "castAr": "راشد، لَبِنة",
+      "propsAr": "ملصق خيالي، بطاقة تعريف",
+      "stagingAr": "مشهد ثابت. اعرض الموقف ثم بطاقتي اختيار. بعد الاختيار مثّل النتيجة المحتملة، ثم اعرض البديل وقل جملة لَبِنة.",
+      "durationSecondsEstimate": 35,
+      "graded": false,
+      "hypothetical": true,
+      "accessibilityAr": "النص مكتوب؛ يمكن إيقاف الحركة وتخطي الصوت؛ لا يلزم تمثيل فعلي أو تصوير الطفل.",
+      "reviewStatus": "draft_pending_educator_review",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10",
+        "da03-k11"
+      ]
+    }
+  ],
+  "supportClosingAr": "إذا شيء ضايقك أو طلب منك تخليه سر، تقدر توقف وتكلم شخص كبير تثق فيه. وإذا ما ساعدك، كلم كبير ثاني."
+}

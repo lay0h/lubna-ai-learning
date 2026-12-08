@@ -99,7 +99,7 @@ try {
   await mascot.waitFor();
   assert(await mascot.evaluate(canvas => new Promise(resolve => {
     const check = setInterval(() => {
-      if (canvas.ownerDocument.defaultView.modelReady) { clearInterval(check); resolve(true); }
+      if (canvas.ownerDocument.documentElement.dataset.model === 'ready') { clearInterval(check); resolve(true); }
     }, 80);
     setTimeout(() => { clearInterval(check); resolve(false); }, 10000);
   })), 'The customized avatar shader should compile in the unified journey');

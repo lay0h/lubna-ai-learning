@@ -106,8 +106,7 @@ class EvidenceSnapshot(BaseModel):
     unmapped_event_count: int = 0
 
 
-def _read_ledger(db: Session, student: Principal):
-    member = student.membership
+def _read_ledger(db: Session, member):
     progress = (
         select(
             LessonProgress.id,
@@ -124,9 +123,7 @@ def _read_ledger(db: Session, student: Principal):
             LessonProgress.school_id == member.school_id,
             LessonProgress.classroom_id == member.classroom_id,
             LessonProgress.membership_id == member.id,
-            # The preview migration reserves this slug and ties it to its flag.
-            # The slug also works on the original T03 schema before that flag.
-            School.slug != "synthetic-preview",
+            School.preview_only.is_(False),
         )
         .cte("scoped_progress")
     )
@@ -327,4 +324,20 @@ def read_student_evidence(db: Session, student: Principal) -> EvidenceSnapshot:
         raise AccessError(
             404, "PREVIEW_UNAVAILABLE", "Adaptive evidence is unavailable in preview."
         )
-    return _project(_read_ledger(db, student), str(student.membership.id))
+    return _project(_read_ledger(db, student.membership), str(student.membership.id))
+
+
+def read_classroom_student_evidence(db: Session, teacher: Principal, member) -> EvidenceSnapshot:
+    """Read the same evidence for an active learner in a teacher's selected class."""
+    room = teacher.membership
+    if (
+        teacher.account.role != "teacher"
+        or room.role != "teacher"
+        or member.role != "student"
+        or member.ended_at is not None
+        or member.school_id != room.school_id
+        or member.classroom_id != room.classroom_id
+        or db.info.get("preview_mode")
+    ):
+        raise AccessError(403, "ACCESS_DENIED", "Student evidence is unavailable.")
+    return _project(_read_ledger(db, member), str(member.id))

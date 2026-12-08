@@ -173,7 +173,7 @@ def test_runner_caps_paid_calls_and_emits_reproducible_reports(tmp_path, monkeyp
         main(["--version", version, *targets])
     main(["--compare", *targets])
     summary = {
-        v: json.loads((tmp_path / f"{v}.json").read_text()) for v in ("v1", "v2")
+        v: json.loads((tmp_path / f"{v}.json").read_text(encoding="utf-8")) for v in ("v1", "v2")
     }
     assert summary["v1"]["summary"]["genuine_novelty_rate"] == 0
     assert summary["v2"]["summary"]["genuine_novelty_rate"] == 1

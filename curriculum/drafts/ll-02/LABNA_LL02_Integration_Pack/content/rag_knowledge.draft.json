@@ -1,0 +1,110 @@
+[
+  {
+    "id": "ll02-k01",
+    "objective": "frequency",
+    "question_ar": "وش يعني تكرار الكلمة؟",
+    "answer_ar": "عدد مرات ظهور كلمة في النص. نقدر نعدها بدل ما نخمن.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k02",
+    "objective": "frequency",
+    "question_ar": "هل الكلمات الكبيرة أكثر أهمية؟",
+    "answer_ar": "في النشاط حجم الكلمة يعكس عدد مرات ظهورها فقط، مو أهميتها دائما.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k03",
+    "objective": "frequency",
+    "question_ar": "ليش ما تظهر بعض الكلمات؟",
+    "answer_ar": "نخفي بعض الكلمات الشائعة مثل في ومن من العرض حتى نركز على الموضوع. تظل موجودة في الكتاب.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k04",
+    "objective": "frequency",
+    "question_ar": "هل كتاب وكتابنا كلمة واحدة؟",
+    "answer_ar": "في هذه التجربة نعد شكل الكلمة المكتوب كما هو، لذلك قد نحسبهما منفصلين.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k05",
+    "objective": "relationship",
+    "question_ar": "وش يعني كلمات تجي مع بعض؟",
+    "answer_ar": "نحسب عدد الجمل التي تظهر فيها الكلمتان معا، مو لازم تكونان جنب بعض.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k06",
+    "objective": "relationship",
+    "question_ar": "هل الكلمتان لازم تجيان متتاليتين؟",
+    "answer_ar": "لا. ممكن تكون بينهما كلمات أخرى في نفس الجملة.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k07",
+    "objective": "relationship",
+    "question_ar": "كيف نعرف أن العلاقة ظهرت؟",
+    "answer_ar": "نفتح الجمل التي تحتوي الكلمتين ونشوف الدليل بأنفسنا.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k08",
+    "objective": "data_change",
+    "question_ar": "ليش تتغير الكلمات إذا غيرنا الكتاب؟",
+    "answer_ar": "كل كتاب فيه موضوع وأمثلة مختلفة، لذلك تتغير الأعداد والعلاقات التي نلاحظها.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k09",
+    "objective": "data_change",
+    "question_ar": "هل نجم لها نفس المعنى في كل كتاب؟",
+    "answer_ar": "في الفضاء قد تشير إلى جرم سماوي، وفي الرياضة قد تصف لاعبا مميزا. الكلمات المحيطة تعطينا أدلة.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k10",
+    "objective": "limits",
+    "question_ar": "هل اختيار كتاب يغير لَبِنة نفسها؟",
+    "answer_ar": "لا. نغيّر النصوص التي نفحصها في التجربة فقط، ولا نعيد تدريب لَبِنة.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k11",
+    "objective": "limits",
+    "question_ar": "هل تكرار كلمتين يعني أن بينهما سببا؟",
+    "answer_ar": "لا. ظهورهما معا في نص لا يثبت أن إحداهما تسبب الأخرى ولا يثبت حقيقة.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  },
+  {
+    "id": "ll02-k12",
+    "objective": "limits",
+    "question_ar": "هل الذكاء الاصطناعي يتعلم فقط بالعد؟",
+    "answer_ar": "هذا نشاط مبسط عن الأنماط. أنظمة اللغة الحديثة تتعلم علاقات أكثر تعقيدا من نصوص كثيرة.",
+    "status": "educator_review",
+    "scope": "LL-02",
+    "audience": "9-12"
+  }
+]

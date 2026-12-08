@@ -1,0 +1,313 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "authorized_activity_only_not_tutor",
+  "shuffleOptionsOnFirstStart": true,
+  "interestPersonalization": false,
+  "items": [
+    {
+      "id": "da03-f-01",
+      "promptAr": "مساعد داخل تطبيق قصص يطلب رمز الدخول اللي وصل لجوال ولي أمرك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-f9e72dfe0fef",
+          "textAr": "أرسله عشان تفتح القصة"
+        },
+        {
+          "id": "opt-e64ef860d0c4",
+          "textAr": "أكتبه على ورقة وأصورها"
+        },
+        {
+          "id": "opt-784df06343c1",
+          "textAr": "ما أرسله وأخبر ولي أمري"
+        }
+      ],
+      "conceptIds": [
+        "privacy"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-02",
+      "promptAr": "تطبيق يقترح أسماء لألعابك. وش يكفيه يعرف؟",
+      "options": [
+        {
+          "id": "opt-91e5480966a4",
+          "textAr": "نوع اللعبة اللي تحبها إذا حاب تقول"
+        },
+        {
+          "id": "opt-3ce4cd7726af",
+          "textAr": "عنوان بيتك"
+        },
+        {
+          "id": "opt-81c1120ac723",
+          "textAr": "رقم هوية أحد من أهلك"
+        }
+      ],
+      "conceptIds": [
+        "privacy"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-03",
+      "promptAr": "تبي ترسل صورة مجسم لتطبيق المدرسة المسموح. يظهر فيها جدول مواعيد عائلتك. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-0822ba39ca90",
+          "textAr": "أرسل الصورة كاملة"
+        },
+        {
+          "id": "opt-f8b690e067aa",
+          "textAr": "أصور المجسم بدون الجدول"
+        },
+        {
+          "id": "opt-ed757962e737",
+          "textAr": "أضيف أسماء اللي في الجدول"
+        }
+      ],
+      "conceptIds": [
+        "privacy"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-04",
+      "promptAr": "الذكاء الاصطناعي أعطاك فكرة لشخصية لعبة. عندك فكرة أحسن بالنسبة لك. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-0a7cea44c0ae",
+          "textAr": "أترك فكرتي لأنه اختار غيرها"
+        },
+        {
+          "id": "opt-914c8e00bc2c",
+          "textAr": "أقول إن اختياره لازم"
+        },
+        {
+          "id": "opt-97f163e7ca93",
+          "textAr": "أستخدم فكرتي إذا تناسب اللعبة"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-05",
+      "promptAr": "تتعلم تركيب شكل من الورق. الأداة عرضت الخطوات. وش يساعدك تتعلم أكثر؟",
+      "options": [
+        {
+          "id": "opt-374ff0ae096a",
+          "textAr": "أجرب الخطوات بنفسي"
+        },
+        {
+          "id": "opt-e8772f880a95",
+          "textAr": "أقول إني تعلمت بدون تجربة"
+        },
+        {
+          "id": "opt-46caa942b27a",
+          "textAr": "أطلب من غيري يسوي الشكل دائمًا"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-06",
+      "promptAr": "الذكاء الاصطناعي رتب قائمة أغراض لنزهة. صارت النزهة داخل البيت. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-dfe8b680e41d",
+          "textAr": "آخذ كل شيء مثل ما قال"
+        },
+        {
+          "id": "opt-b78a1d450672",
+          "textAr": "أغير القائمة حسب المكان الجديد"
+        },
+        {
+          "id": "opt-70649147b161",
+          "textAr": "ألغي النزهة"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-07",
+      "promptAr": "صنعت صورة الذكاء الاصطناعي لسيارة تطير. كيف تعرضها في لوحة نشاط؟",
+      "options": [
+        {
+          "id": "opt-ddc6028fcbec",
+          "textAr": "أقول إني صورتها في الشارع"
+        },
+        {
+          "id": "opt-1f94e697deeb",
+          "textAr": "أنسبها لشخص ما صنعها"
+        },
+        {
+          "id": "opt-0b7b12de229c",
+          "textAr": "أقول إنها صورة خيالية مولدة"
+        }
+      ],
+      "conceptIds": [
+        "ethics"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-08",
+      "promptAr": "صديقك ما يبغى صورته تكون في ملصقك. ليه نحترم طلبه؟",
+      "options": [
+        {
+          "id": "opt-7239bba422a5",
+          "textAr": "لأن صورته تخصه وله حق يرفض"
+        },
+        {
+          "id": "opt-1e095162e5f8",
+          "textAr": "لأن الصورة لازم تكون ملونة"
+        },
+        {
+          "id": "opt-76885e41aa8b",
+          "textAr": "لأن الذكاء الاصطناعي ما يقدر يرسم ملصقًا"
+        }
+      ],
+      "conceptIds": [
+        "ethics"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-09",
+      "promptAr": "في لعبة جماعية اتفقتوا ما تستخدمون مساعد الذكاء الاصطناعي أثناء الجولة. واحد طلب منك تستخدمه سرًا. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-048244d21844",
+          "textAr": "أستخدمه إذا ما شافنا أحد"
+        },
+        {
+          "id": "opt-531d068df140",
+          "textAr": "أرفض وألتزم بالاتفاق"
+        },
+        {
+          "id": "opt-35dc63518d24",
+          "textAr": "أقول إني حليت بنفسي بعد استخدامه"
+        }
+      ],
+      "conceptIds": [
+        "ethics"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-10",
+      "promptAr": "في تطبيق، ظهرت رسالة تضايقك. وش تقدر تسوي؟",
+      "options": [
+        {
+          "id": "opt-e3e69f6d594c",
+          "textAr": "أكمل حتى لو ضايقتني"
+        },
+        {
+          "id": "opt-4ae6c37ea8a0",
+          "textAr": "أخليها سر"
+        },
+        {
+          "id": "opt-c9f5ea78a8c3",
+          "textAr": "أوقف وأتكلم مع كبير أثق فيه"
+        }
+      ],
+      "conceptIds": [
+        "help"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-11",
+      "promptAr": "برنامج يطلب منك ما تكلم أحد عن محادثته. ليه الأفضل تقول لكبير موثوق؟",
+      "options": [
+        {
+          "id": "opt-eb1fd5721b9c",
+          "textAr": "لأن البرنامج ما له حق يمنعني من طلب المساعدة"
+        },
+        {
+          "id": "opt-4184128e41f0",
+          "textAr": "لأن لازم أرد على كل برنامج"
+        },
+        {
+          "id": "opt-cb2edc75dc33",
+          "textAr": "لأن الكبير لازم يحل كل ألعابنا"
+        }
+      ],
+      "conceptIds": [
+        "help"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-f-12",
+      "promptAr": "مساعد يقترح تستخدم أداة حادة في نشاط صنع أشكال، وأنت ما تعرف تستخدمها بأمان. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-f74d3e6583ba",
+          "textAr": "أجرب بسرعة"
+        },
+        {
+          "id": "opt-a9a08417913e",
+          "textAr": "أطلب مساعدة كبير قبل التجربة"
+        },
+        {
+          "id": "opt-d3230f8bea4f",
+          "textAr": "أطلب من طفل أصغر يجرب"
+        }
+      ],
+      "conceptIds": [
+        "help"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

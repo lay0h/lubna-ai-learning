@@ -19,7 +19,6 @@ from app.services.access_errors import AccessError
 from app.services.adaptive_learning import (
     MODEL_VERSION,
     POLICY_VERSION,
-    DifficultyBounds,
     recommend,
 )
 from app.services.micro_challenges import (
@@ -29,7 +28,13 @@ from app.services.micro_challenges import (
     provider_for,
     reflection_category,
 )
-from app.services.micro_evidence import assignment_scope
+from app.services.micro_evidence import (
+    assignment_scope,
+    bind_student_assessment,
+    classroom_bounds,
+    learning_event,
+    preferred_theme,
+)
 from app.services.micro_generation_v2 import MockV2Provider, generate
 
 router = APIRouter(
@@ -124,11 +129,9 @@ def view(db, assignment):
     }
 
 
-def profile(db, student, skill_id, settings, interest=None):
-    state = skill_state(db, student, T15_SKILLS[skill_id])
-    bounds = settings.adaptive_classroom_bounds.get(
-        student.membership.classroom_id, DifficultyBounds()
-    )
+def profile(db, student, skill_id, settings, interest=None, *, pending=()):
+    state = skill_state(db, student, T15_SKILLS[skill_id], pending=pending)
+    bounds = classroom_bounds(db, student.membership, settings, available=True)
     return state, recommend(state, bounds, interest=interest)
 
 
@@ -144,6 +147,7 @@ def serve(
     settings = request.app.state.settings
     with db.begin():
         student = principal(db, school_slug, token)
+        bind_student_assessment(db, student)
         member = student.membership
         skill = T15_SKILLS.get(skill_id)
         if skill is None:
@@ -164,7 +168,8 @@ def serve(
         elif data.after is not None:
             raise not_found()
 
-        state, instruction = profile(db, student, skill_id, settings, data.interest)
+        interest = preferred_theme(db, student, data.interest)
+        state, instruction = profile(db, student, skill_id, settings, interest)
         guided = instruction.action in {"alternative_explanation", "guided_practice"}
         role = (
             "guided"
@@ -179,7 +184,7 @@ def serve(
                 )
             )
         )
-        theme = data.interest or (
+        theme = interest or (
             current.content["theme"] if current is not None else None
         )
         blueprint = Blueprint(skill_id, skill["labId"], role, instruction.difficulty)
@@ -246,7 +251,9 @@ def current_challenge(
     skill_id: str, school_slug: SchoolSlug, token: SessionToken, db: Database
 ):
     with db.begin():
-        member = principal(db, school_slug, token).membership
+        student = principal(db, school_slug, token)
+        bind_student_assessment(db, student)
+        member = student.membership
         assignment = latest(db, member, skill_id)
         if assignment is None:
             raise not_found()
@@ -304,6 +311,7 @@ def attempt(
 ):
     with db.begin():
         student = principal(db, school_slug, token)
+        bind_student_assessment(db, student)
         answers = {
             key: sorted(value) if isinstance(value, list) else value
             for key, value in data.answers.items()
@@ -339,13 +347,23 @@ def attempt(
             "feedback": assignment.scoring["explanation"],
             "rubric_version": assignment.content["rubric_version"],
         }
-        row = persist(db, assignment, data.event, "attempt", answers, accepted)
+        row = MicroEvent(
+            school_id=assignment.school_id,
+            membership_id=assignment.membership_id,
+            assignment_id=assignment.id,
+            event_id=data.event,
+            kind="attempt",
+            request=answers,
+            outcome=accepted,
+            created_at=datetime.now(UTC),
+        )
         state, suggested = profile(
             db,
             student,
             assignment.skill_id,
             request.app.state.settings,
             assignment.content["theme"],
+            pending=(learning_event(assignment, row),),
         )
         result = {
             **accepted,
@@ -358,6 +376,7 @@ def attempt(
             suggested.excluded_challenge_ids
         )
         row.outcome = result
+        db.add(row)
         return result
 
 
@@ -370,7 +389,9 @@ def hint(
     db: Database,
 ):
     with db.begin():
-        member = principal(db, school_slug, token).membership
+        student = principal(db, school_slug, token)
+        bind_student_assessment(db, student)
+        member = student.membership
         assignment, replay = begin_event(
             db, member, challenge_id, data.event, "hint", {}
         )
@@ -403,7 +424,9 @@ def reflection(
     request: Request,
 ):
     with db.begin():
-        member = principal(db, school_slug, token).membership
+        student = principal(db, school_slug, token)
+        bind_student_assessment(db, student)
+        member = student.membership
         # The digest is for replay detection only. Neither the text nor the digest
         # is sent to the LLM, and this event never enters the evidence projection.
         digest = hmac.new(

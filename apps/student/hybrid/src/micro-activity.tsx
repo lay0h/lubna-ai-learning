@@ -1,4 +1,6 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
+import { CompanionMessage } from './companion-message';
+import './micro-activity.css';
 
 export const microSkills: Readonly<Record<string, ReadonlyArray<readonly [string, string]>>> = {
   discover_ai: [
@@ -40,10 +42,11 @@ type Mission = {
 };
 type Serve = Mission | { status: 'no_fresh_assessment' };
 
-export function MicroActivity({ skill, send, cue }: {
+export function MicroActivity({ skill, send, cue, avatar }: {
   skill: string;
   send: <T>(command: MicroCommand) => Promise<T>;
   cue: (value: 'challenge' | 'encourage' | 'celebrate') => void;
+  avatar?: ReactNode;
 }) {
   const [mission, setMission] = useState<Mission>();
   const [answers, setAnswers] = useState<Answers>({});
@@ -102,7 +105,7 @@ export function MicroActivity({ skill, send, cue }: {
       : typeof answer === 'string' && answer.length > 0;
   });
   const levels = ['اكتشف', 'طبّق', 'تحقّق'];
-  return <section className="micro-mission question" dir="rtl" role="region" aria-labelledby="micro-title" aria-busy={busy}>
+  return <section className="micro-mission question" dir="rtl" aria-labelledby="micro-title" aria-busy={busy}>
     <h2 ref={heading} tabIndex={-1} id="micro-title">مهمّة مع لُبنى</h2>
     {!mission && !exhausted && <>
       <p>ألغاز قصيرة تساعدك تجرّب فكرة وتكتشف الدليل.</p>
@@ -121,22 +124,14 @@ export function MicroActivity({ skill, send, cue }: {
     </>}
     {mission && task && <>
       <p className="micro-level">{levels[task.difficulty - 1]} · {task.mode === 'guided' ? 'تدريب مع لُبنى' : 'جرّب بنفسك'}</p>
-      <p>{mission.instruction.message_ar}</p>
+      {avatar ? <CompanionMessage scene={mission.id} message={mission.instruction.message_ar} avatar={avatar} />
+        : <p>{mission.instruction.message_ar}</p>}
       {mission.instruction.explanation && <p className="micro-clue">{mission.instruction.explanation}</p>}
       <p>{task.story}</p>
       <p id="micro-scenario"><strong>{task.instructions}</strong></p>
       {task.illustrative && <p className="micro-note">بيانات توضيحية للمهمّة</p>}
-      {mission.fallback && <p className="micro-note">هذه مهمّة من بنك لُبنى المعتمد.</p>}
-      {(!graded || editing) && <form aria-describedby="micro-scenario" onSubmit={event => {
-        event.preventDefault();
-        if (complete) void run(async () => {
-          const outcome = await send<Outcome>({ action: 'micro-attempt', challenge: mission.id, answers });
-          setMission({ ...mission, last_attempt: outcome });
-          setEditing(false);
-          cue(outcome.correct ? 'celebrate' : 'encourage');
-          heading.current?.focus();
-        });
-      }}>
+      {mission.fallback && <p className="micro-note">هذه مهمّة من بنك لَبِنة.</p>}
+      {(!graded || editing) && <div className="micro-response" role="group" aria-describedby="micro-scenario">
         {task.parts.map(part => <fieldset key={part.id} disabled={busy}>
           <legend>{part.label}</legend>
           {part.type === 'number' && <label className="micro-option">اكتب العدد
@@ -157,8 +152,14 @@ export function MicroActivity({ skill, send, cue }: {
             </label>;
           })}
         </fieldset>)}
-        <button type="submit" className="primary" disabled={!complete || busy}>تحقّق من اختياري</button>
-      </form>}
+        <button type="button" className="primary" disabled={!complete || busy} onClick={() => void run(async () => {
+          const outcome = await send<Outcome>({ action: 'micro-attempt', challenge: mission.id, answers });
+          setMission({ ...mission, last_attempt: outcome });
+          setEditing(false);
+          cue(outcome.correct ? 'celebrate' : 'encourage');
+          heading.current?.focus();
+        })}>تحقّق من اختياري</button>
+      </div>}
       {task.hint_available && !mission.hint && !graded &&
         <button type="button" className="secondary" disabled={busy} onClick={() => void run(async () => {
           const result = await send<{ hint: string }>({ action: 'micro-hint', challenge: mission.id });

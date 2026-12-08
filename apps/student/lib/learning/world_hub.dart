@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../entry_theme.dart';
 import 'learning_gateway.dart';
 import 'world_theme.dart';
 
@@ -90,14 +91,9 @@ class _WorldHubState extends State<WorldHub>
       final focused = destination ?? widget.focused;
       Offset point(Offset fraction) =>
           Offset(fraction.dx * width, fraction.dy * height);
-      return DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topRight,
-            end: Alignment.bottomLeft,
-            colors: [Color(0xffcad8ff), Color(0xffe0dcf9), Color(0xffb9c9f1)],
-          ),
-        ),
+      return EntryBackdrop(
+        palette: const EntryTheme(false),
+        scene: EntryScene.map,
         child: SingleChildScrollView(
           child: Center(
             child: SizedBox(
@@ -123,7 +119,9 @@ class _WorldHubState extends State<WorldHub>
                         number: index + 1,
                         reduced: reduced,
                         imageSize: visual,
-                        onTap: () => open(index),
+                        onTap: world['access'] != null && world['access'] != 'open'
+                            ? null
+                            : () => open(index),
                       ),
                     ),
                   AnimatedBuilder(
@@ -189,7 +187,7 @@ class _WorldStop extends StatelessWidget {
   final bool active, reduced;
   final int number;
   final double imageSize;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +198,13 @@ class _WorldStop extends StatelessWidget {
           (n) => ['available', 'current', 'completed'].contains(n['state']),
         )
         .length;
-    final state = world['state'] == 'locked'
+    final lockLabel = switch (world['access']) {
+      'pending' => 'بانتظار موافقة المعلم',
+      'rejected' => 'لم يوافق المعلم',
+      'unavailable' => 'الموافقة غير متاحة الآن',
+      _ => null,
+    };
+    final state = lockLabel ?? (world['state'] == 'locked'
         ? 'مقفل'
         : completed == nodes.length
         ? 'مكتمل'
@@ -210,13 +214,13 @@ class _WorldStop extends StatelessWidget {
         ? '$completed من $count'
         : nodes.any((n) => n['state'] == 'current')
         ? 'قيد التقدّم'
-        : 'متاح';
+        : 'متاح');
     final theme = WorldTheme.forId(world['id'] as String);
     final duration = reduced
         ? Duration.zero
         : const Duration(milliseconds: 290);
     final badge = switch (state) {
-      'مقفل' => Icons.lock_rounded,
+      _ when world['state'] == 'locked' => Icons.lock_rounded,
       'مكتمل' => Icons.check_rounded,
       'قيد التقدّم' => Icons.flag_rounded,
       _ => null,
@@ -226,6 +230,7 @@ class _WorldStop extends StatelessWidget {
       child: Semantics(
         label: "${world['title']}، $state",
         button: true,
+        enabled: onTap != null,
         selected: active,
         onTap: onTap,
         child: ExcludeSemantics(
@@ -340,6 +345,7 @@ class _WorldStop extends StatelessWidget {
                             ),
                             Text(
                               state,
+                              textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: Color(0xff514872),
                                 fontSize: 11,
@@ -391,7 +397,7 @@ class _HubRoute extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0x389181c8)
+        ..color = const Color(0x389ccfe0)
         ..strokeWidth = 18
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round,
@@ -399,7 +405,7 @@ class _HubRoute extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0xfff6efff)
+        ..color = Colors.white
         ..strokeWidth = 10
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round,
@@ -407,7 +413,7 @@ class _HubRoute extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0xffbcafff)
+        ..color = const Color(0xffffd23f)
         ..strokeWidth = 2
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round,

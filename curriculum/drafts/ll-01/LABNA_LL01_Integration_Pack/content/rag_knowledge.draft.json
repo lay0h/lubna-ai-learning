@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ll01-k01",
+    "scope": "LL-01",
+    "objective_id": "text_parts",
+    "title_ar": "النص",
+    "knowledge_ar": "النص هو حروف وكلمات وعلامات، مثل الجملة التي تكتبها أو تقرؤها. يحتاج الكمبيوتر إلى طريقة لتمثيل هذا النص ومعالجته.",
+    "sample_question_ar": "وش يعني نص؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k02",
+    "scope": "LL-01",
+    "objective_id": "text_parts",
+    "title_ar": "الكلمات والمسافات",
+    "knowledge_ar": "في تجربتنا الأولى نفصل الجملة عند المسافات لعرض كلماتها. هذه طريقة تعليمية بسيطة، وليست بالضرورة طريقة تقسيم نموذج اللغة.",
+    "sample_question_ar": "هل كل نموذج يقسم عند المسافة؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k03",
+    "scope": "LL-01",
+    "objective_id": "subwords",
+    "title_ar": "وحدات النص",
+    "knowledge_ar": "يقسم مجزئ النص كلامنا إلى وحدات تسمى tokens. قد تكون كلمة أو جزءا منها أو علامة، حسب المجزئ.",
+    "sample_question_ar": "وش يعني توكن؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k04",
+    "scope": "LL-01",
+    "objective_id": "subwords",
+    "title_ar": "أجزاء الكلمة",
+    "knowledge_ar": "قد تظهر كلمة كاملة كوحدة واحدة، أو تتجزأ إلى عدة وحدات. لا توجد قاعدة واحدة لجميع النماذج، ولا يلزم أن تطابق الأجزاء قواعد الصرف العربية.",
+    "sample_question_ar": "ليش انقسمت الكلمة؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k05",
+    "scope": "LL-01",
+    "objective_id": "subwords",
+    "title_ar": "اختلاف المجزئات",
+    "knowledge_ar": "قد تقسم أداتان الجملة نفسها بطريقتين مختلفتين؛ لكل أداة مفرداتها وقواعدها. اعتمد على نتيجة الأداة الفعلية في المختبر.",
+    "sample_question_ar": "ليش طلعت أجزاء مختلفة؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k06",
+    "scope": "LL-01",
+    "objective_id": "subwords",
+    "title_ar": "الرموز والمسافات",
+    "knowledge_ar": "علامات الترقيم والمسافات قد تؤثر في التقسيم. بعض الأدوات تمثل المسافة بعلامة خاصة، وبعضها يستخدم وحدات أخرى.",
+    "sample_question_ar": "وش هذي العلامة جنب الكلمة؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k07",
+    "scope": "LL-01",
+    "objective_id": "representation",
+    "title_ar": "أرقام الوحدات",
+    "knowledge_ar": "كل وحدة في مفردات المجزئ لها رقم يعرّفها. الرقم ليس درجة أو معنى أو احتمال، وقد يختلف بين الأدوات.",
+    "sample_question_ar": "ليش كل جزء له رقم؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k08",
+    "scope": "LL-01",
+    "objective_id": "representation",
+    "title_ar": "التمثيل داخل النموذج",
+    "knowledge_ar": "تستخدم نماذج اللغة أرقام الوحدات لتحويلها إلى تمثيلات عددية يمكن معالجتها. رقم الوحدة وحده ليس كل المعلومات التي يستعملها النموذج.",
+    "sample_question_ar": "هل الرقم يعني الكلمة نفسها؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k09",
+    "scope": "LL-01",
+    "objective_id": "order",
+    "title_ar": "ترتيب الكلمات",
+    "knowledge_ar": "قد تتغير دلالة الجملة إذا بدّلنا ترتيب الكلمات. مثال: الكتاب فوق الدفتر، والدفتر فوق الكتاب.",
+    "sample_question_ar": "هل ترتيب الكلمات مهم؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k10",
+    "scope": "LL-01",
+    "objective_id": "order",
+    "title_ar": "أكثر من جملة صحيحة",
+    "knowledge_ar": "قد توجد أكثر من طريقة صحيحة لقول فكرة في العربية. تبديل الترتيب لا يجعل كل جملة خاطئة؛ أحيانا يغير المعنى وأحيانا لا يغيره كثيرا.",
+    "sample_question_ar": "هل فيه ترتيب واحد صحيح؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k11",
+    "scope": "LL-01",
+    "objective_id": "representation",
+    "title_ar": "التقسيم ليس الفهم",
+    "knowledge_ar": "تقسيم النص خطوة لمعالجته، وليس دليلا على أن النموذج يفهم أو يشعر مثل الإنسان. نموذج اللغة يستخدم أنماطا تعلمها وعمليات حسابية.",
+    "sample_question_ar": "هل التقسيم يعني أنه فهمني؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  },
+  {
+    "id": "ll01-k12",
+    "scope": "LL-01",
+    "objective_id": "text_parts",
+    "title_ar": "المختبر والنموذج",
+    "knowledge_ar": "تقسيم الكلمات في البداية تجربة مبسطة. في تجربة الوحدات نستخدم مجزئا فعليا ونذكر اسمه. المجزئ التعليمي الصغير ليس نموذج لغة يجيب عن الأسئلة.",
+    "sample_question_ar": "هل هذا هو النموذج اللي يكلمني؟",
+    "approval": "pending",
+    "allowed_modes": [
+      "teaching",
+      "practice"
+    ],
+    "source": "team-authored explanatory draft; educator review required"
+  }
+]

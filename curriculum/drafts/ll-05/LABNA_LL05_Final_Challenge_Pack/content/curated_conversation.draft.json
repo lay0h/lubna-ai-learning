@@ -1,0 +1,41 @@
+{
+  "mode": "curated_demo_not_live_chat",
+  "items": [
+    {
+      "id": "birds",
+      "question_ar": "كيف تطير الطيور؟",
+      "answer_ar": "تستخدم معظم الطيور أجنحتها لتوليد قوة ترفعها في الهواء، وتساعدها عضلاتها وريشها على الطيران.",
+      "status": "educator_review_required"
+    },
+    {
+      "id": "moon",
+      "question_ar": "ليش القمر يضيء؟",
+      "answer_ar": "القمر لا يصنع ضوءه بنفسه؛ نراه مضيئًا لأنه يعكس ضوء الشمس.",
+      "status": "educator_review_required"
+    },
+    {
+      "id": "fish",
+      "question_ar": "كيف تتنفس الأسماك؟",
+      "answer_ar": "تتنفس معظم الأسماك باستخدام الخياشيم التي تساعدها على أخذ الأكسجين المذاب في الماء.",
+      "status": "educator_review_required"
+    },
+    {
+      "id": "rain",
+      "question_ar": "كيف ينزل المطر؟",
+      "answer_ar": "عندما تتجمع قطرات الماء في السحب وتكبر بما يكفي، تسقط على الأرض على شكل مطر.",
+      "status": "educator_review_required"
+    },
+    {
+      "id": "plants",
+      "question_ar": "كيف تنمو النباتات؟",
+      "answer_ar": "تحتاج معظم النباتات إلى ضوء وماء وهواء وعناصر غذائية لكي تنمو.",
+      "status": "educator_review_required"
+    },
+    {
+      "id": "shadows",
+      "question_ar": "كيف يتكوّن الظل؟",
+      "answer_ar": "يتكوّن الظل عندما يحجب جسم الضوء عن مكان يقع خلفه.",
+      "status": "educator_review_required"
+    }
+  ]
+}

@@ -26,6 +26,7 @@ export const nextId = (p) => `${p}-${++uid}`;
 
 /** Lubna's speech bubble (placeholder until the T04 companion component exists). */
 export function guide(lines, embedded = false) {
+  if (!lines.length) return el('div', { class: 'guide', hidden: true });
   return el('div', { class: 'guide' }, [
     !embedded && el('div', { class: 'guide-avatar', 'aria-hidden': 'true', text: 'ل' }),
     el('div', { class: 'guide-bubble' }, [

@@ -1,0 +1,18 @@
+﻿.pixel-lab.vision-lesson {
+  --accent: #56358e;
+  --accent-soft: #f1eaff;
+  --paper: #fffaf5;
+  --line: #dfd4ef;
+  border-radius: 28px;
+  max-width: 920px;
+  padding: clamp(12px, 4vw, 30px);
+}
+.vision-lesson .guide:empty { display: none; }
+.vision-lesson .res-label { direction: ltr; unicode-bidi: isolate; }
+.language-lesson .language-interaction { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 1rem; }
+.language-lesson .language-tiles { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin-block: .8rem; }
+.language-lesson .language-tiles li:not(:has(button)) { background: var(--accent-soft); padding: .4rem .65rem; border-radius: 10px; }
+.language-lesson .language-tiles [aria-pressed="true"] { color: white; background: var(--accent); }
+.language-lesson .language-text { font-weight: 700; font-size: 1.3rem; }
+.language-lesson .language-choice { display: flex; align-items: center; gap: .55rem; min-height: 46px; }
+.language-lesson fieldset { border: 0; padding: 0; }

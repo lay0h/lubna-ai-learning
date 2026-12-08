@@ -162,7 +162,7 @@ async function run(fixture) {
     await until(() => present('خلّها على ذوقك!', false), 40);
     stage = 'live WebGL avatar';
     await until(() => evaluate(`[...document.querySelectorAll('iframe')]
-      .some(frame => frame.contentWindow?.modelReady === true)`), 35);
+      .some(frame => frame.contentDocument?.documentElement?.dataset.model === 'ready')`), 35);
     console.log('Flutter restored the browser session and loaded the live WebGL avatar.');
     stage = 'browser cookie revocation';
     assert.equal(await evaluate(`fetch(${JSON.stringify('/v1/schools/' + school + '/auth/session')}, {

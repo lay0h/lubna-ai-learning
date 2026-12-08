@@ -23,10 +23,19 @@ Widget testApp([
 );
 
 Future<void> tapText(WidgetTester tester, String text) async {
+  if (text == 'أنا طالب' || text == 'أنا معلم') {
+    await showRoles(tester);
+  }
   final target = find.text(text);
   await tester.ensureVisible(target);
   await tester.tap(target);
   await tester.pumpAndSettle();
+}
+
+Future<void> showRoles(WidgetTester tester) async {
+  if (find.text('يلّا نبدأ!').evaluate().isNotEmpty) {
+    await tapText(tester, 'يلّا نبدأ!');
+  }
 }
 
 Future<void> signInStudent(WidgetTester tester, String username) async {
@@ -200,8 +209,8 @@ void main() {
     MediaQueryData screen(String label) =>
         MediaQuery.of(tester.element(find.text(label)));
 
-    expect(screen('أنا طالب').size, const Size(1024, 1366));
-    expect(screen('أنا طالب').orientation, Orientation.portrait);
+    expect(screen('يلّا نبدأ!').size, const Size(1024, 1366));
+    expect(screen('يلّا نبدأ!').orientation, Orientation.portrait);
     await tapText(tester, 'أنا طالب');
     await tester.enterText(find.byType(TextField).first, 'demo learner');
 
@@ -224,8 +233,16 @@ void main() {
     await tester.pumpWidget(testApp((config) => avatar = config));
     await tester.pumpAndSettle();
 
-    expect(avatar['scene'], 'welcome');
+    expect(avatar['scene'], 'welcome-peek');
+    expect(find.text('تعال نكتشف الذكاء الاصطناعي سوا!'), findsOneWidget);
+    expect(find.text('اختر كيف تبدأ رحلتك؟'), findsNothing);
+    await showRoles(tester);
+    expect(avatar['scene'], 'steady');
     expect(find.text('اختر كيف تبدأ رحلتك؟'), findsOneWidget);
+    await back(tester);
+    expect(find.text('يلّا نبدأ!'), findsOneWidget);
+    expect(avatar['scene'], 'steady');
+    await showRoles(tester);
     expect(find.textContaining('نسخة تجريبية'), findsNothing);
     final student = find.text('أنا طالب');
     await tester.ensureVisible(student);
@@ -253,7 +270,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(avatar['reducedMotion'], true);
     expect(avatar['fly'], false);
+    expect(avatar['scene'], 'steady');
 
+    await showRoles(tester);
     final teacher = find.text('أنا معلم');
     await tester.ensureVisible(teacher);
     await tester.tap(teacher);
@@ -271,6 +290,7 @@ void main() {
     await tester.pumpWidget(testApp((config) => avatar = config));
     await tester.pumpAndSettle();
 
+    await showRoles(tester);
     final student = find.text('أنا طالب');
     expect(Directionality.of(tester.element(student)), TextDirection.rtl);
     expect(
@@ -300,19 +320,19 @@ void main() {
     expect(tester.getRect(find.byKey(avatarKey)).top, greaterThanOrEqualTo(0));
     await tapText(tester, 'هلال');
     await tapText(tester, 'زهرة');
-    await tapText(tester, 'لون الأجزاء الثانوية');
+    await tapText(tester, 'الجسم من تحت');
     final mint = find.byTooltip('نعناعي');
     await tester.ensureVisible(mint);
     await tester.tap(mint);
     await tester.pumpAndSettle();
     expect(avatar['eye'], '#a6e1ce');
-    await tapText(tester, 'لون الشاشة');
+    await tapText(tester, 'البتلات');
     final navy = find.byTooltip('أزرق ليلي');
     await tester.ensureVisible(navy);
     await tester.tap(navy);
     await tester.pumpAndSettle();
     expect(avatar['visor'], '#233951');
-    await tapText(tester, 'لون الجسم');
+    await tapText(tester, 'الجسم من فوق');
     await tester.ensureVisible(lavender);
     await tester.tap(lavender);
     await tester.pumpAndSettle();
@@ -369,6 +389,7 @@ void main() {
     await tester.pumpWidget(testApp());
     await tester.pumpAndSettle();
 
+    await showRoles(tester);
     final student = find.text('أنا طالب');
     expect(
       tester.getTopLeft(find.byKey(avatarKey)).dx,
@@ -400,6 +421,59 @@ void main() {
     expect(find.text('خلّها على ذوقك!'), findsOneWidget);
     expect(find.text('يلا يا demo learner!'), findsNothing);
   });
+
+  testWidgets(
+    'flower customization keeps the chosen look on the interest step',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      var avatar = <String, dynamic>{};
+      await tester.pumpWidget(
+        LubnaApp(
+          initialRole: AccessRole.student,
+          auth: MockAuth(connect: () async {}),
+          avatarBuilder: (config) {
+            avatar = config;
+            return const SizedBox.expand();
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), 'student');
+      await tester.enterText(fields.at(1), MockAuth.demoPassword);
+      await tapText(tester, 'تسجيل الدخول');
+      expect(avatar['style'], 'flower');
+
+      for (final (area, swatch) in [
+        ('الذهبي', 'سماوي لامع'),
+        ('الجسم من فوق', 'وردي'),
+        ('الجسم من تحت', 'بنفسجي ناعم'),
+        ('البتلات', 'تركواز'),
+      ]) {
+        await tapText(tester, area);
+        final color = find.byTooltip(swatch);
+        await tester.ensureVisible(color);
+        await tester.tap(color);
+        await tester.pumpAndSettle();
+      }
+      for (final item in ['نظارة', 'ربطة', 'زهرة', 'نجمة']) {
+        await tapText(tester, item);
+      }
+      expect(
+        find.textContaining('يمكنك اختيار ٣ إكسسوارات فقط'),
+        findsOneWidget,
+      );
+      await tapText(tester, 'التالي');
+      expect(find.text('وش تحب؟'), findsOneWidget);
+      expect(avatar['style'], 'flower');
+      expect(avatar['light'], '#80bafb');
+      expect(avatar['body'], '#f3b7c8');
+      expect(avatar['eye'], '#9775d1');
+      expect(avatar['visor'], '#53bdb0');
+      expect(avatar['accessories'], ['glasses', 'bowtie', 'flower']);
+    },
+  );
 
   testWidgets('back stays within onboarding or returns to clean sign-in', (
     tester,

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "frequency",
+    "description_ar": "يعد الكلمات ويفسر تكرارها"
+  },
+  {
+    "id": "relationship",
+    "description_ar": "يفسر ظهور كلمتين في الجملة نفسها"
+  },
+  {
+    "id": "data_change",
+    "description_ar": "يقارن الأنماط عند تغيير النص"
+  },
+  {
+    "id": "limits",
+    "description_ar": "يميز تجربة الأنماط عن الحقيقة أو التدريب"
+  }
+]

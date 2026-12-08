@@ -71,13 +71,18 @@ try {
       iframe.contentWindow.postMessage(JSON.stringify({
         channel, version: 1, type: 'init',
         value: { worlds: [{ id: 'visual_intelligence', title: 'عالم الرؤية', lessons: [] }],
-          initialWorld: 'visual_intelligence', config: {}, avatar: '', reduced: true },
+          microAvailable: true, config: {}, avatar: '', reduced: true },
       }), '*', [bridge.port2]);
     }
     iframe.addEventListener('load', attach);
     iframe.src = url;
   }, origin.href);
   const shell = page.frameLocator('iframe');
+  const openChallenges = async () => {
+    await shell.getByRole('button', { name: 'تحديات إضافية' }).click();
+    await shell.getByLabel('اختر فكرة').selectOption('t13-class-balance');
+  };
+  await openChallenges();
   let region = shell.getByRole('region', { name: 'مهمّة مع لُبنى' });
   assert.equal(await region.getAttribute('dir'), 'rtl');
   await region.getByRole('button', { name: 'تدرّب أولًا' }).click();
@@ -85,7 +90,7 @@ try {
   await region.getByRole('alert').getByText('تعذّر الاتصال. حاول مرة أخرى.').waitFor();
   await region.getByRole('button', { name: 'تدرّب أولًا' }).click();
   await region.getByText('ساعد لُبنى تكتشف الدليل!').waitFor();
-  await region.getByText('هذه مهمّة من بنك لُبنى المعتمد.').waitFor();
+  await region.getByText('هذه مهمّة من بنك لَبِنة.').waitFor();
   await region.getByRole('button', { name: 'أحتاج تلميحًا' }).click();
   await region.getByRole('status').getByText('عد الصور في كل فئة.').waitFor();
   await region.getByRole('radio', { name: 'صور متوازنة', exact: true }).press('Space');
@@ -93,6 +98,7 @@ try {
   await region.getByText('العدد متساوٍ.').waitFor();
   // Remounting the shell restores the persisted host response.
   await page.locator('iframe').evaluate((iframe, url) => { iframe.src = url + '?resume=1'; }, origin.href);
+  await openChallenges();
   region = shell.getByRole('region', { name: 'مهمّة مع لُبنى' });
   await region.getByRole('button', { name: 'افتح المهمة' }).click();
   await region.getByText('العدد متساوٍ.').waitFor();

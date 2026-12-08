@@ -1,0 +1,35 @@
+{
+  "version": "ar-nextword-v1",
+  "source_version": "ll02.draft.1",
+  "source_sha256": "d13268acac043b91f30f1b3831947082530c21d9c2a9d93f3882d9ec642e9e9c",
+  "seeds": {
+    "space": "نجم",
+    "animals": "أرنب",
+    "ocean": "سمكة",
+    "robots": "روبوت",
+    "sports": "نجم",
+    "friends": "صديق",
+    "adventure": "خريطة",
+    "nature": "بذرة",
+    "food": "تفاح",
+    "inventions": "الفريق"
+  },
+  "method": "empirical conditional counts of exact surface-word sequences within individual sentences; one or two preceding words; include sentence-end marker; no smoothing, no implicit backoff, no cross-sentence transitions; no stopword filtering; strip nonletter runs and use NFC; no stemming",
+  "zero_matches": "show no examples; choose another start or explicitly switch to one-word mode",
+  "generation": "child chooses candidate, append, recompute from last 1 or 2 words, stop on END or after 8 appended words; never assert truth or grammaticality",
+  "comparison": {
+    "books": [
+      "space",
+      "sports"
+    ],
+    "history": "نجم",
+    "order": 1
+  },
+  "context_demo": {
+    "book": "sports",
+    "history": "سجل نجم",
+    "order": 2
+  },
+  "privacy": "curated choices only; no free-text, no LLM",
+  "probability": "relative frequency within selected text, not real-world likelihood or actual LABNA prediction"
+}

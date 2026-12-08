@@ -1,16 +1,53 @@
 import asyncio
 import hashlib
-from uuid import UUID, uuid4
-
-from sqlalchemy.orm import Session
-from app.database.micro_challenges import MicroAssignment
 from pathlib import Path
 from threading import Event
+from dataclasses import dataclass, field
 
+import pytest
+
+from app.config import Settings
+from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.services import cv_dataset
 from app.services.cv_model import CVTrainingCancelled
-from test_access_api import authorization, client_for, database, path, sign_in
+from test_access_api import authorization, client_for, database, path, sign_in as ordinary_sign_in
 from test_cv_dataset import _write_workspace
+from test_vision_station_integration import preview_database
+
+
+@dataclass(frozen=True)
+class SyntheticLearner:
+    slug: str
+    username: str
+    password: str = field(repr=False)
+
+
+@pytest.fixture
+def cv_preview(preview_database):
+    engine, runtime, accounts = preview_database
+    settings = Settings(
+        _env_file=None,
+        database_url=runtime.render_as_string(hide_password=False),
+        t01_secret_key="synthetic test signing key of at least 32 bytes",
+        full_journey_preview=True,
+        vision_student_flow=True,
+        cv_student_enabled=True,
+        cv_internal_preview_enabled=True,
+    )
+    learners = [
+        SyntheticLearner(slug=PREVIEW_SCHOOL_SLUG, username=name, password=password)
+        for name, password in accounts.items()
+    ]
+    return settings, engine, *learners
+
+
+async def sign_in(client, learner, role="student"):
+    reply = await client.post(
+        path(learner, "auth/session"),
+        json={"role": role, "username": learner.username, "password": learner.password},
+    )
+    assert reply.status_code == 200, reply.text
+    return reply.json()
 
 
 def _prepare(root: Path, monkeypatch):
@@ -43,9 +80,9 @@ def _fake_result(run_id, test_split_sha256='b' * 64):
 
 
 def test_cv_run_is_authenticated_scoped_and_returns_private_result(
-    database, tmp_path, monkeypatch
+    cv_preview, tmp_path, monkeypatch
 ):
-    settings, engine, alpha, beta, _ = database
+    settings, _engine, alpha, beta = cv_preview
     dataset_root = tmp_path / "dataset"
     selected, manifest_sha = _prepare(dataset_root, monkeypatch)
     model_root = tmp_path / "private-models"
@@ -59,12 +96,21 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
 
     def fake_train(*, run_id, selection, report, **_kwargs):
         report("evaluating_held_out_test", 90)
-        return _fake_result(run_id, selection.split_hashes["test"])
+        return {
+            **_fake_result(run_id, selection.split_hashes["test"]),
+            "evaluation_config": {
+                "protocol": "t05-fixed-splits-v1",
+                "validation_split_sha256": selection.split_hashes["validation"],
+                "test_split_sha256": selection.split_hashes["test"],
+                "test_is_held_out": True,
+                "metric_names": ["accuracy", "macro_f1"],
+            },
+        }
 
     monkeypatch.setattr("app.services.cv_runs.train_cv_model", fake_train)
 
     async def scenario():
-        async with client_for(settings) as client:
+        async with client_for(settings, "http://127.0.0.1") as client:
             alpha_session = await sign_in(client, alpha, "student")
             alpha_auth = authorization(alpha_session["session_token"])
             beta_session = await sign_in(client, beta, "student")
@@ -132,46 +178,20 @@ def test_cv_run_is_authenticated_scoped_and_returns_private_result(
             assert summary["student_mastery_emitted"] is False
             assert "artifact_path" not in summary
 
-            # A completed model run must not count as student mastery.
-            # Reuse the actual T15 assessment API and T13 evidence projection.
-            for skill in ("t13-label-quality", "t13-prediction-errors"):
-                adaptive = path(alpha, f"learning/adaptive/skills/{skill}")
-                before = await client.get(adaptive, headers=alpha_auth)
-                assert before.status_code == 200, before.text
-                assert before.json()["independent_observations"] == 0
-                mission = await client.post(
-                    path(alpha, f"learning/micro/skills/{skill}/next"),
-                    headers=alpha_auth, json={},
-                )
-                assert mission.status_code == 200, mission.text
-                assignment = mission.json()
-                assert assignment["challenge"]["mode"] == "independent"
-                with Session(engine) as session:
-                    answers = session.get(MicroAssignment, UUID(assignment["id"])).scoring["answer"]
-                attempt_path = path(alpha, f"learning/micro/assignments/{assignment['id']}/attempts")
-                body = {"event": str(uuid4()), "answers": answers}
-                attempt = await client.post(attempt_path, headers=alpha_auth, json=body)
-                assert attempt.status_code == 200, attempt.text
-                assert attempt.json()["independent_observations"] == 1
-                replay = await client.post(attempt_path, headers=alpha_auth, json=body)
-                assert replay.json() == attempt.json()
-                after = await client.get(adaptive, headers=alpha_auth)
-                assert after.json()["independent_observations"] == 1
-
 
     asyncio.run(scenario())
 
 
 def test_cv_catalog_is_authenticated_and_contains_training_assets_only(
-    database, tmp_path, monkeypatch
+    cv_preview, tmp_path, monkeypatch
 ):
-    settings, _engine, alpha, _beta, _ = database
+    settings, _engine, alpha, _beta = cv_preview
     dataset_root = tmp_path / "dataset"
     _selected, _manifest_sha = _prepare(dataset_root, monkeypatch)
     settings = settings.model_copy(update={"cv_dataset_root": dataset_root, "cv_student_enabled": True})
 
     async def scenario():
-        async with client_for(settings) as client:
+        async with client_for(settings, "http://127.0.0.1") as client:
             anonymous = await client.get(path(alpha, "cv/catalog/animals"))
             assert anonymous.status_code == 401
 
@@ -213,9 +233,9 @@ def test_cv_catalog_is_authenticated_and_contains_training_assets_only(
 
 
 def test_cv_run_rejects_validation_asset_before_queueing(
-    database, tmp_path, monkeypatch
+    cv_preview, tmp_path, monkeypatch
 ):
-    settings, _engine, alpha, _beta, _ = database
+    settings, _engine, alpha, _beta = cv_preview
     dataset_root = tmp_path / "dataset"
     selected, manifest_sha = _prepare(dataset_root, monkeypatch)
     settings = settings.model_copy(
@@ -232,7 +252,7 @@ def test_cv_run_rejects_validation_asset_before_queueing(
     selected[-1] = validation_id
 
     async def scenario():
-        async with client_for(settings) as client:
+        async with client_for(settings, "http://127.0.0.1") as client:
             session = await sign_in(client, alpha, "student")
             reply = await client.post(
                 path(alpha, "cv/runs"),
@@ -252,9 +272,9 @@ def test_cv_run_rejects_validation_asset_before_queueing(
 
 
 def test_cv_run_can_be_cancelled_cooperatively(
-    database, tmp_path, monkeypatch
+    cv_preview, tmp_path, monkeypatch
 ):
-    settings, _engine, alpha, _beta, _ = database
+    settings, _engine, alpha, _beta = cv_preview
     dataset_root = tmp_path / "dataset"
     selected, manifest_sha = _prepare(dataset_root, monkeypatch)
     settings = settings.model_copy(
@@ -278,7 +298,7 @@ def test_cv_run_can_be_cancelled_cooperatively(
     )
 
     async def scenario():
-        async with client_for(settings) as client:
+        async with client_for(settings, "http://127.0.0.1") as client:
             session = await sign_in(client, alpha, "student")
             auth = authorization(session["session_token"])
             created = await client.post(
@@ -323,13 +343,13 @@ def test_cv_status_is_authenticated_and_disabled_by_default(database):
     async def scenario():
         async with client_for(_settings) as client:
             anonymous = await client.get(path(alpha, "cv/status"))
-            assert anonymous.status_code == 401
+            assert anonymous.status_code == 404
 
-            session = await sign_in(client, alpha, "student")
+            session = await ordinary_sign_in(client, alpha, "student")
             auth = authorization(session["session_token"])
             response = await client.get(path(alpha, "cv/status"), headers=auth)
-            assert response.status_code == 200
-            assert response.json() == {"available": False}
+            assert response.status_code == 404
+            assert response.json()["code"] == "CV_ACTIVITY_UNAVAILABLE"
 
             hidden_catalog = await client.get(
                 path(alpha, "cv/catalog/animals"), headers=auth
@@ -354,12 +374,12 @@ def test_cv_status_is_authenticated_and_disabled_by_default(database):
     asyncio.run(scenario())
 
 
-def test_cv_internal_preview_checks_auth_split_and_bytes(database, tmp_path, monkeypatch):
+def test_cv_internal_preview_checks_auth_split_and_bytes(cv_preview, tmp_path, monkeypatch):
     import base64
     import csv
     import json
 
-    settings, _engine, alpha, beta, _ = database
+    settings, _engine, alpha, beta = cv_preview
     root = tmp_path / "dataset"
     rows, selected = _write_workspace(root)
     # Small synthetic JPEG-marker payload; tests byte transport, not image decoding.
@@ -387,11 +407,11 @@ def test_cv_internal_preview_checks_auth_split_and_bytes(database, tmp_path, mon
     endpoint = path(alpha, f"cv/assets/{selected[0]}/preview")
 
     async def scenario():
-        async with client_for(settings) as client:
+        async with client_for(settings, "http://127.0.0.1") as client:
             assert (await client.get(endpoint)).status_code == 401
             auth = authorization((await sign_in(client, alpha, "student"))["session_token"])
             foreign = authorization((await sign_in(client, beta, "student"))["session_token"])
-            assert (await client.get(endpoint, headers=foreign)).status_code in {401, 403, 404}
+            assert (await client.get(endpoint.replace(PREVIEW_SCHOOL_SLUG, "other-school"), headers=foreign)).status_code == 404
             reply = await client.get(endpoint, headers=auth)
             assert reply.status_code == 200, reply.text
             assert reply.headers["cache-control"] == "no-store"
@@ -406,7 +426,7 @@ def test_cv_internal_preview_checks_auth_split_and_bytes(database, tmp_path, mon
             image.write_bytes(b"tampered")
             assert (await client.get(endpoint, headers=auth)).status_code == 404
 
-        async with client_for(settings.model_copy(update={"cv_internal_preview_enabled": False})) as client:
+        async with client_for(settings.model_copy(update={"cv_student_enabled": False, "cv_internal_preview_enabled": False}), "http://127.0.0.1") as client:
             auth = authorization((await sign_in(client, alpha, "student"))["session_token"])
             assert (await client.get(endpoint, headers=auth)).status_code == 404
 

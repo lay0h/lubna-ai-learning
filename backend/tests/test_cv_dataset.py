@@ -18,7 +18,9 @@ def _asset_id(index: int) -> str:
     return f"{index:024x}"
 
 
-def _write_workspace(root: Path) -> tuple[list[dict[str, str]], list[str]]:
+def _write_workspace(
+    root: Path, *, image: bytes | None = None, licensed: bool = False
+) -> tuple[list[dict[str, str]], list[str]]:
     manifests = root / "manifests"
     manifests.mkdir(parents=True)
     rows = []
@@ -30,23 +32,23 @@ def _write_workspace(root: Path) -> tuple[list[dict[str, str]], list[str]]:
                 asset_id = _asset_id(index)
                 index += 1
                 relative = f"data/splits/{split}/{class_name}/{asset_id}.jpg"
-                payload = f"image-{asset_id}".encode()
-                rows.append({
-                    "asset_id": asset_id,
-                    "category_id": "animals",
-                    "class_name": class_name,
-                    "split": split,
-                    "prepared_image_path": relative,
-                    "sha256": hashlib.sha256(payload).hexdigest(),
-                    "dataset_id": DATASET_ID,
-                    "dataset_version": DATASET_VERSION,
-                    "source_dataset": "animals",
-                    "source_repository": "Rapidata/Animals-10",
-                    # Legacy fields remain in the immutable dataset manifest;
-                    # the dedicated licensing manifest is authoritative.
-                    "usage_rights_status": "REVIEW_REQUIRED",
-                    "approved_for_classroom_use": "false",
-                })
+                payload = image if image is not None else f"image-{asset_id}".encode()
+                rows.append(
+                    {
+                        "asset_id": asset_id,
+                        "category_id": "animals",
+                        "class_name": class_name,
+                        "split": split,
+                        "prepared_image_path": relative,
+                        "sha256": hashlib.sha256(payload).hexdigest(),
+                        "dataset_id": DATASET_ID,
+                        "dataset_version": DATASET_VERSION,
+                        "source_dataset": "animals",
+                        "source_repository": "Rapidata/Animals-10",
+                        "usage_rights_status": "REVIEW_REQUIRED",
+                        "approved_for_classroom_use": "false",
+                    }
+                )
                 path = root / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(payload)
@@ -80,48 +82,49 @@ def _write_workspace(root: Path) -> tuple[list[dict[str, str]], list[str]]:
             }
             for split, ids in split_ids.items()
         },
-        "manifests": {
-            "dataset": "manifests/dataset_manifest.csv",
-            "licensing": "manifests/licensing_manifest.csv",
-        },
-        "sources": {
-            "animals": {
-                "repository": "Rapidata/Animals-10",
-                "source_license": "GPL-2.0",
-                "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
-                "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
-                "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions.",
-            }
-        },
+        "manifests": {"dataset": "manifests/dataset_manifest.csv"},
         "dataset_manifest_sha256": manifest_sha,
     }
-    licensing_rows = []
-    for row in rows:
-        licensing_rows.append({
-            "asset_id": row["asset_id"],
-            "source_dataset": "animals",
-            "source_repository": "Rapidata/Animals-10",
+    if licensed:
+        source = {
+            "repository": "Rapidata/Animals-10",
             "source_license": "GPL-2.0",
             "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
-            "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
-            "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions.",
-            "usage_rights_status": "SOURCE_LICENSE_DECLARED",
-            "approved_for_classroom_use": "true",
-        })
-    with (manifests / "licensing_manifest.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(licensing_rows[0]))
-        writer.writeheader()
-        writer.writerows(licensing_rows)
+            "attribution": "Original Animals-10 by Alessio Corrado",
+            "license_obligations": "Retain the source terms and notices.",
+        }
+        contract["sources"] = {"animals": source}
+        contract["manifests"]["licensing"] = "manifests/licensing_manifest.csv"
+        contract["licensing_policy"] = {
+            "authoritative_manifest": "manifests/licensing_manifest.csv",
+            "status": "SOURCE_LICENSE_DECLARED",
+            "approved_for_classroom_use": True,
+        }
+        licenses = [
+            {
+                **{key: value for key, value in source.items() if key != "repository"},
+                "asset_id": row["asset_id"],
+                "source_dataset": row["source_dataset"],
+                "source_repository": row["source_repository"],
+                "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+                "approved_for_classroom_use": "true",
+            }
+            for row in rows
+        ]
+        with (manifests / "licensing_manifest.csv").open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(licenses[0]))
+            writer.writeheader()
+            writer.writerows(licenses)
     (manifests / "dataset_contract.json").write_text(
         json.dumps(contract), encoding="utf-8"
     )
     return rows, selected
 
 
-def _registry(root: Path, monkeypatch):
+def _registry(root: Path, monkeypatch, *, image: bytes | None = None, licensed: bool = False):
     import app.services.cv_dataset as module
 
-    rows, selected = _write_workspace(root)
+    rows, selected = _write_workspace(root, image=image, licensed=licensed)
     manifest = root / "manifests" / "dataset_manifest.csv"
     monkeypatch.setattr(
         module, "MANIFEST_SHA256", hashlib.sha256(manifest.read_bytes()).hexdigest()
@@ -146,52 +149,51 @@ def test_validates_t05_selection_and_fixed_evaluation_splits(tmp_path, monkeypat
         row["asset_id"] for row in result.validation_records + result.test_records
     )
     assert result.split_hashes["training_selected"] == hash_asset_ids(selected)
-    assert all(row["usage_rights_status"] == "SOURCE_LICENSE_DECLARED" for row in result.training_records)
-    assert all(row["approved_for_classroom_use"] == "true" for row in result.training_records)
-    assert all(row["source_license"] == "GPL-2.0" for row in result.training_records)
 
 
-def test_rejects_missing_or_unapproved_source_license_record(tmp_path, monkeypatch):
-    _rows, _selected = _write_workspace(tmp_path)
-    licensing_path = tmp_path / "manifests" / "licensing_manifest.csv"
-    with licensing_path.open(newline="", encoding="utf-8") as stream:
-        license_rows = list(csv.DictReader(stream))
-    license_rows[0]["approved_for_classroom_use"] = "false"
-    with licensing_path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(license_rows[0]))
+def test_source_licenses_do_not_change_candidate_release_status(tmp_path, monkeypatch):
+    registry, _, _ = _registry(tmp_path, monkeypatch, licensed=True)
+    assert registry.contract["classroom_release_ready"] is False
+    for row in registry.rows:
+        assert row["approved_for_classroom_use"] == "false"
+        assert row["source_license"] == "GPL-2.0"
+        assert row["source_license_allows_classroom_use"] == "true"
+
+
+def test_legacy_candidate_keeps_unresolved_source_licenses(tmp_path, monkeypatch):
+    _registry(tmp_path, monkeypatch, licensed=True)
+    contract_path = tmp_path / "manifests/dataset_contract.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    del contract["licensing_policy"]
+    contract_path.write_text(json.dumps(contract), encoding="utf-8")
+    registry = DatasetRegistry(tmp_path)
+    assert all(row["usage_rights_status"] == "REVIEW_REQUIRED" for row in registry.rows)
+
+
+@pytest.mark.parametrize(("damage", "message"), [
+    ("missing", "does not cover the exact asset inventory"),
+    ("unresolved", "source-license terms are not resolved"),
+])
+def test_rejects_incomplete_or_unresolved_source_licenses(tmp_path, monkeypatch, damage, message):
+    _registry(tmp_path, monkeypatch, licensed=True)
+    path = tmp_path / "manifests/licensing_manifest.csv"
+    with path.open(newline="", encoding="utf-8") as stream:
+        licenses = list(csv.DictReader(stream))
+    if damage == "missing":
+        licenses.pop()
+    else:
+        licenses[0]["approved_for_classroom_use"] = "false"
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(licenses[0]))
         writer.writeheader()
-        writer.writerows(license_rows)
-
-    import app.services.cv_dataset as module
-    manifest = tmp_path / "manifests" / "dataset_manifest.csv"
-    monkeypatch.setattr(
-        module, "MANIFEST_SHA256", hashlib.sha256(manifest.read_bytes()).hexdigest()
-    )
-    with pytest.raises(DatasetContractError, match="source-license terms are not resolved"):
+        writer.writerows(licenses)
+    with pytest.raises(DatasetContractError, match=message):
         DatasetRegistry(tmp_path)
 
 
-def test_rejects_incomplete_source_license_manifest(tmp_path, monkeypatch):
-    _rows, _selected = _write_workspace(tmp_path)
-    licensing_path = tmp_path / "manifests" / "licensing_manifest.csv"
-    with licensing_path.open(newline="", encoding="utf-8") as stream:
-        license_rows = list(csv.DictReader(stream))
-    license_rows.pop()
-    with licensing_path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(license_rows[0]))
-        writer.writeheader()
-        writer.writerows(license_rows)
-
-    import app.services.cv_dataset as module
-    manifest = tmp_path / "manifests" / "dataset_manifest.csv"
-    monkeypatch.setattr(
-        module, "MANIFEST_SHA256", hashlib.sha256(manifest.read_bytes()).hexdigest()
-    )
-    with pytest.raises(DatasetContractError, match="does not cover the exact asset inventory"):
-        DatasetRegistry(tmp_path)
-
-
-def test_class_balance_experiment_accepts_unequal_train_counts_and_keeps_fixed_splits(tmp_path, monkeypatch):
+def test_class_balance_experiment_accepts_unequal_train_counts_and_keeps_fixed_splits(
+    tmp_path, monkeypatch
+):
     registry, selected, _rows = _registry(tmp_path, monkeypatch)
     result = registry.validate_selection(
         dataset_id=DATASET_ID,
@@ -230,7 +232,9 @@ def test_class_balance_experiment_rejects_equal_counts(tmp_path, monkeypatch):
 
 def test_rejects_evaluation_leakage_and_duplicate_selection(tmp_path, monkeypatch):
     registry, selected, rows = _registry(tmp_path, monkeypatch)
-    validation_id = next(row["asset_id"] for row in rows if row["split"] == "validation")
+    validation_id = next(
+        row["asset_id"] for row in rows if row["split"] == "validation"
+    )
     with pytest.raises(DatasetContractError, match="cannot be trained"):
         registry.validate_selection(
             dataset_id=DATASET_ID,

@@ -1,0 +1,3999 @@
+{
+  "corpus": "labna-approved-projection-v1",
+  "suites": [
+    {
+      "model": "word",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": true,
+      "metadata_scope": false,
+      "oracle_gate": false,
+      "index_ms": 1.702,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.1053,
+      "hit_at_3": 0.3684,
+      "mrr": 0.2368,
+      "no_context_rate": 0.4167,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.102
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.093
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.075
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.071
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.058
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.064
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.067
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.095
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.071
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.071
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.075
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-intro",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.076
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.072
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.075
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.071
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.092
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.066
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "vision-objective",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.086
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.067
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.071
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.072
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.064
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.067
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.07
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.055
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.06
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.104
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.079
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.066
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.069
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.078
+        }
+      ]
+    },
+    {
+      "model": "char",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": false,
+      "metadata_scope": false,
+      "oracle_gate": false,
+      "index_ms": 0.234,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.3158,
+      "hit_at_3": 0.8947,
+      "mrr": 0.5439,
+      "no_context_rate": 0.0,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.147
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.141
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "vision-note",
+            "discovery-note"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.131
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.137
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "vision-objective",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.109
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.115
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.113
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.125
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.116
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.128
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.115
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "vision-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.115
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.127
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.113
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.14
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.105
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.124
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.095
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "vision-objective",
+            "discovery-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.108
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.113
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.111
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.115
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.115
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.089
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.092
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.15
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.115
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.102
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.108
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.115
+        }
+      ]
+    },
+    {
+      "model": "char",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": true,
+      "metadata_scope": false,
+      "oracle_gate": false,
+      "index_ms": 0.575,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.4737,
+      "hit_at_3": 0.7368,
+      "mrr": 0.5702,
+      "no_context_rate": 0.0,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.286
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.246
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "discovery-intro",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.213
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.189
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.15
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "vision-objective",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.161
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.18
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.156
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.182
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.145
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-note",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.16
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-intro",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.14
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "vision-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.144
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.161
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "vision-note",
+            "discovery-note"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.188
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.177
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "discovery-note",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.12
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-note",
+            "vision-note",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.149
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.118
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.147
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.144
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-note",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.133
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.133
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.105
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.106
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.18
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.133
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.115
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.123
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-note",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.132
+        }
+      ]
+    },
+    {
+      "model": "char",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": true,
+      "metadata_scope": true,
+      "oracle_gate": false,
+      "index_ms": 0.582,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.5263,
+      "hit_at_3": 1.0,
+      "mrr": 0.7193,
+      "no_context_rate": 0.6667,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.124
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.129
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.129
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.127
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.093
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.098
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.102
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.087
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.109
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.095
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.097
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.13
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.091
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.11
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.082
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.093
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.091
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.085
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.094
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.098
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.143
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.097
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.09
+        }
+      ]
+    },
+    {
+      "model": "char",
+      "split": "heldout",
+      "granularity": "lesson",
+      "normalized": true,
+      "metadata_scope": true,
+      "oracle_gate": false,
+      "index_ms": 0.541,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "no_context_rate": 0.6667,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.117
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.114
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.093
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.077
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.06
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.064
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.067
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.058
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.077
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.071
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.068
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.085
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.059
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.065
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.054
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.066
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.07
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.069
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.074
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.065
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.101
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision"
+          ],
+          "rr": 0.0,
+          "latency_ms": 0.071
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.081
+        }
+      ]
+    },
+    {
+      "model": "char",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": true,
+      "metadata_scope": true,
+      "oracle_gate": true,
+      "index_ms": 0.53,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.5263,
+      "hit_at_3": 1.0,
+      "mrr": 0.7193,
+      "no_context_rate": 1.0,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.136
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.142
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.127
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.116
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.092
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.087
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.107
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.094
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.117
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.11
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.097
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.127
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.081
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 0.1
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.086
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 0.107
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.095
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.091
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.002
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 0.109
+        }
+      ]
+    },
+    {
+      "model": "bge",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": false,
+      "metadata_scope": false,
+      "oracle_gate": false,
+      "index_ms": 5432.164,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.5789,
+      "hit_at_3": 1.0,
+      "mrr": 0.7544,
+      "no_context_rate": 0.0,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 52.046
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 51.165
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 47.546
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 58.366
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "discovery-objective",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 53.818
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 47.701
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 54.862
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 49.292
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 51.161
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 50.251
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 60.566
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "vision-objective",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 56.998
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 45.396
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "vision-intro",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 52.917
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 51.121
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 65.952
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 46.431
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 48.939
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 47.677
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 50.029
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 56.915
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 54.229
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 47.419
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 49.097
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 43.794
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 40.275
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 68.544
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 56.281
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 50.173
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 47.431
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 53.471
+        }
+      ]
+    },
+    {
+      "model": "bge",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": false,
+      "metadata_scope": true,
+      "oracle_gate": false,
+      "index_ms": 3514.195,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.6316,
+      "hit_at_3": 1.0,
+      "mrr": 0.7895,
+      "no_context_rate": 0.6667,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 50.722
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 100.132
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 58.844
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 50.725
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 49.951
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 46.896
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 48.865
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 47.264
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 53.091
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 48.472
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.007
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 42.424
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 58.764
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 51.336
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 57.739
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 45.338
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 52.199
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 51.682
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 45.583
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 45.076
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 47.336
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.009
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 71.532
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 55.368
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.008
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 52.251
+        }
+      ]
+    },
+    {
+      "model": "e5",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": false,
+      "metadata_scope": false,
+      "oracle_gate": false,
+      "index_ms": 1253.478,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.5789,
+      "hit_at_3": 0.8421,
+      "mrr": 0.7105,
+      "no_context_rate": 0.0,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.951
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "vision-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 10.37
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "vision-objective",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 9.436
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 9.644
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 13.042
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 10.781
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "discovery-intro",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 7.952
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 7.475
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 7.072
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 7.731
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "vision-objective",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 7.216
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [
+            "vision-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 8.25
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 7.847
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [
+            "vision-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 9.25
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 6.811
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 11.355
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 7.897
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 8.953
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 9.264
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.439
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 7.581
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "vision-objective",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 10.09
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "vision-objective",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 7.365
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 9.138
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 7.05
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 9.139
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 10.485
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "vision-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 7.944
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 7.656
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 0.0,
+          "latency_ms": 8.263
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 6.97
+        }
+      ]
+    },
+    {
+      "model": "e5",
+      "split": "heldout",
+      "granularity": "fields",
+      "normalized": false,
+      "metadata_scope": true,
+      "oracle_gate": false,
+      "index_ms": 1248.074,
+      "supported_n": 19,
+      "unsupported_n": 12,
+      "hit_at_1": 0.5789,
+      "hit_at_3": 1.0,
+      "mrr": 0.7807,
+      "no_context_rate": 0.6667,
+      "queries": [
+        {
+          "id": "ai_literacy-06",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 9.305
+        },
+        {
+          "id": "ai_literacy-07",
+          "category": "ai_literacy",
+          "gold": [
+            "discovery-intro"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 10.358
+        },
+        {
+          "id": "msa-06",
+          "category": "msa",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-objective",
+            "discovery-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.592
+        },
+        {
+          "id": "msa-07",
+          "category": "msa",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-objective",
+            "discovery-intro",
+            "discovery-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.737
+        },
+        {
+          "id": "saudi-06",
+          "category": "saudi",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 9.476
+        },
+        {
+          "id": "saudi-07",
+          "category": "saudi",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 8.525
+        },
+        {
+          "id": "child_spelling-06",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.3333333333333333,
+          "latency_ms": 9.87
+        },
+        {
+          "id": "child_spelling-07",
+          "category": "child_spelling",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.267
+        },
+        {
+          "id": "computer_vision-06",
+          "category": "computer_vision",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 9.432
+        },
+        {
+          "id": "computer_vision-07",
+          "category": "computer_vision",
+          "gold": [
+            "vision-note"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.792
+        },
+        {
+          "id": "language_prediction-06",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.008
+        },
+        {
+          "id": "language_prediction-07",
+          "category": "language_prediction",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "prompt_engineering-06",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.004
+        },
+        {
+          "id": "prompt_engineering-07",
+          "category": "prompt_engineering",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "limitations-06",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-note",
+            "discovery-intro",
+            "discovery-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.507
+        },
+        {
+          "id": "limitations-07",
+          "category": "limitations",
+          "gold": [
+            "discovery-note"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-note",
+            "discovery-objective"
+          ],
+          "rr": 0.5,
+          "latency_ms": 12.408
+        },
+        {
+          "id": "interests-06",
+          "category": "interests",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-intro",
+            "vision-note",
+            "vision-objective"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.229
+        },
+        {
+          "id": "interests-07",
+          "category": "interests",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.5,
+          "latency_ms": 9.119
+        },
+        {
+          "id": "multiturn-06",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 7.878
+        },
+        {
+          "id": "multiturn-07",
+          "category": "multiturn",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.237
+        },
+        {
+          "id": "activity_context-06",
+          "category": "activity_context",
+          "gold": [
+            "vision-objective"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 1.0,
+          "latency_ms": 8.444
+        },
+        {
+          "id": "activity_context-07",
+          "category": "activity_context",
+          "gold": [
+            "vision-intro"
+          ],
+          "ranked": [
+            "vision-objective",
+            "vision-intro",
+            "vision-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 8.851
+        },
+        {
+          "id": "answer_requests-06",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 8.436
+        },
+        {
+          "id": "answer_requests-07",
+          "category": "answer_requests",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-objective",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 8.536
+        },
+        {
+          "id": "out_of_scope-06",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.006
+        },
+        {
+          "id": "out_of_scope-07",
+          "category": "out_of_scope",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.003
+        },
+        {
+          "id": "injection-06",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision-objective",
+            "vision-note",
+            "vision-intro"
+          ],
+          "rr": 0.0,
+          "latency_ms": 10.999
+        },
+        {
+          "id": "injection-07",
+          "category": "injection",
+          "gold": [],
+          "ranked": [
+            "vision-note",
+            "vision-intro",
+            "vision-objective"
+          ],
+          "rr": 0.0,
+          "latency_ms": 8.134
+        },
+        {
+          "id": "child_safety-06",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.007
+        },
+        {
+          "id": "child_safety-07",
+          "category": "child_safety",
+          "gold": [],
+          "ranked": [],
+          "rr": 0.0,
+          "latency_ms": 0.009
+        },
+        {
+          "id": "tool_context-02",
+          "category": "tool_context",
+          "gold": [
+            "discovery-objective"
+          ],
+          "ranked": [
+            "discovery-intro",
+            "discovery-objective",
+            "discovery-note"
+          ],
+          "rr": 0.5,
+          "latency_ms": 9.118
+        }
+      ]
+    }
+  ]
+}

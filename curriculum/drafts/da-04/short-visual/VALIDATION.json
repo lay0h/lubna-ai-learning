@@ -1,0 +1,16 @@
+{
+  "baseArchive": "LABNA_DA04_Content_Package.zip",
+  "baseBankSHA256": "aa4549e590aef483b9388f2c5335e875184bbbc1dce12b9c8151761be12cf043",
+  "itemsChecked": 36,
+  "actionAndReasonOptionIdsPreserved": 216,
+  "answerKeyReferencesChecked": 72,
+  "visualFilesChecked": 6,
+  "visualPreviewStrands": 6,
+  "runtimeTested": false,
+  "semanticReviewPending": true,
+  "limitations": [
+    "Only 6 of 36 items have new illustrations; others use text-only presentation.",
+    "Image crops 504 x 504; preview quality.",
+    "No educational mastery or runtime approval."
+  ]
+}

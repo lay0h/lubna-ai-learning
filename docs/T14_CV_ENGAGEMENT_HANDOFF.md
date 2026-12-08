@@ -1,6 +1,44 @@
 # T14 — Optional Engagement Support / Adult CV Feasibility
 
-Related issue: [#14](https://github.com/lay0h/lubna-ai-learning/issues/14). Research source: `feature/t14-cv-engagement-support` at `e6166e1ffe0ea0cc98daff1a6a47beb1e6e3165e`. Full Journey Preview reviewed at `6f8d0d9afe261971d987c5de302e5771c1a33a08`. The preview does not contain an implemented T14 shared lesson-shell integration. This handoff is a research/reference implementation, not a child-camera deployment.
+The original adult feasibility study is documented below. The integrated preview reuses the temporal engine and camera lifecycle reviewed in PR #31 at `f3fce70aac03a49c420bd1dda05d29fb0e2b91fa`. The notebook remains on `feature/t14-cv-engagement-support` at `e6166e1ffe0ea0cc98daff1a6a47beb1e6e3165e`. [Issue #14](https://github.com/lay0h/lubna-ai-learning/issues/14) · [PR #31](https://github.com/lay0h/lubna-ai-learning/pull/31)
+
+## Integrated lesson support
+
+The Flutter-hosted lesson shell offers «أبي مساعدة» inside active activities across the five worlds. The overlay uses the authenticated display name and saved 3D companion. Breaks and games leave the active lesson mounted and restore button focus on resume. Visual Intelligence pauses polling and displaying model results while the panel is open. The existing backend can finish a model run in flight. The game runs locally with two difficulty settings. Its outcomes and support choices stay in memory and have no academic API or storage fields.
+
+The shared start button arms automatic support when the activity opens. A resumed checkpoint still offers student-requested support. In the adult research preview, a researcher who has opted in can select «شغّل الكاميرا لهالدرس» at a resumed checkpoint to start the camera explicitly without restarting the activity. If the browser blocks camera access, the preview directs the researcher to the site's permission settings. Two successful, voluntary hint requests can offer a break in activities that already expose hints. In the adult research preview, one newly sustained movement is sufficient to offer support. The existing thresholds remain 1.4 seconds for mouth opening, 0.8 seconds for bilateral eye closure, and 1.6 seconds for the head-turn proxy. Face presence remains an observable research signal. The seven-minute cooldown begins when an automatic notification opens and persists between learning units within the same open journey. Cooldown events are discarded. A student can request support at any time in the active lesson, including during cooldown.
+
+## Optional adult research setup
+
+1. Launch the dedicated loopback Full Journey Preview according to the [stable checkpoint guide](STABLE_CHECKPOINT.md). Use a separate synthetic student account for a consenting adult researcher. Set `LUBNA_T14_ADULT_RESEARCH_STUDENT_ID` to that account's authenticated UUID for this local backend process. The server rejects this setting outside the loopback synthetic preview.
+2. Build the hybrid bundle using `npm run build` from `apps/student/hybrid`. From `apps/student`, run the debug Flutter web build below. Point `LUBNA_FLUTTER_WEB_DIR` at the resulting absolute `build/t14-preview` directory.
+
+   ```powershell
+   flutter build web --debug --output build/t14-preview --dart-define=LABNA_FULL_JOURNEY_PREVIEW=true --dart-define=T01_SCHOOL_SLUG=synthetic-preview --dart-define=LABNA_T14_RESEARCH_CAMERA=true
+   ```
+
+3. Obtain the pinned runtime and model into the ignored workspace directory, then stage them into that build from the repository root.
+
+   ```powershell
+   $researchFiles = Join-Path (Get-Location) '.venv/runtime/t14-artifacts'
+   New-Item -ItemType Directory -Force -Path $researchFiles | Out-Null
+   npm.cmd install --prefix $researchFiles --no-save --ignore-scripts @mediapipe/tasks-vision@0.10.21
+   $faceModel = Join-Path $researchFiles 'face_landmarker.task'
+   Invoke-WebRequest 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task' -OutFile $faceModel
+   node ai/engagement/stage-research-runtime.mjs (Join-Path $researchFiles 'node_modules/@mediapipe/tasks-vision') $faceModel
+   ```
+
+   The authorized account can select «السماح بالكاميرا» beside «خزانتي» and «إنجازاتي» on the map. The choice is held in memory while the journey stays open. The browser requests its own camera permission and loads the pinned local runtime and model only after the researcher presses Start inside a lesson. The browser parent owns capture. The sandboxed lesson receives status and the presence of a new qualifying trigger through a restricted versioned channel. Camera frames, landmarks and scores stay in memory in the parent. Closing the lesson, selecting «إيقاف الكاميرا», hiding the page or opening the support panel releases camera tracks. [MediaPipe Face Landmarker Web guide](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker?tab=Web)
+
+4. To exercise the signed-in browser checks, run `node engagement-browser-test.mjs` from `apps/student/hybrid`. Set `LABNA_T14_ENROLLMENT_FIXTURE` to a local ignored JSON file with a synthetic enrollment `code` and `LABNA_T14_RESEARCH_FIXTURE` to the ignored JSON credentials for the authorized synthetic researcher. The test defaults to loopback port 8014.
+
+Camera capture is browser-only in the adult research preview. Normal accounts and native WebViews have the camera-independent overlay. T18 still needs to coordinate deployment review. Independent adult validation, physical device verification, school authorization, and an approved parental consent and child assent process remain open.
+
+## Integration verification
+
+- Signed-in Edge testing opened a lesson in each of the five worlds. It verified the start gate, Arabic greeting, top modal, focus restoration, preserved practice selection, break and game, and absence of learning API requests while using support. This run used the optional `LABNA_T14_TEST_LIGHT_RENDERER=true` browser fixture. The separate hybrid viewport suite checked the 3D mascot and lesson completion across five viewport sizes.
+- The signed-in adult research path loaded the pinned MediaPipe model using a synthetic browser camera. It exercised an injected qualifying trigger, cooldown suppression, pause and resume, reduced motion, permission denial and revocation, track shutdown on lesson exit, and same-origin model asset requests.
+- The original 28 synthetic research checks and eight policy and game tests passed. The integration run also passed 97 backend tests and 22 Flutter tests. The two opt-in Flutter live tests were skipped in the standard Flutter suite. Flutter analysis reported no issues.
 
 ## Model and scope
 
@@ -44,7 +82,7 @@ The notebook's early MotionEngine uses the baseline CONFIG; the later replay use
 
 The support contract passes only the kind and Arabic prompt text; no raw observation, camera status, identity, grades or ability inference. Nothing in this module uploads or stores video or feature traces. No claim is made about network behavior of the complete application until integration tests pass.
 
-## Verification and remaining gates
+## Original research verification and review gates
 
 28 synthetic checks passed when the exact committed class/function definitions and check functions were exercised in a JavaScript execution environment, with simulated timestamps, feature vectors and mocked media streams. This is not a physical webcam test, browser permission test or repository CI run.
 

@@ -11,11 +11,19 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.models import Base
+
+
+def bind_cv_membership(db, membership_id: UUID) -> None:
+    db.execute(
+        text("SELECT set_config('lubna.cv_membership', :member, true)"),
+        {"member": str(membership_id)},
+    )
 
 
 class CVTrainingRun(Base):
@@ -57,7 +65,9 @@ class CVTrainingRun(Base):
     dataset_version: Mapped[str] = mapped_column(String(32))
     manifest_sha256: Mapped[str] = mapped_column(String(64))
     category_id: Mapped[str] = mapped_column(String(32))
-    selection_mode: Mapped[str] = mapped_column(String(32), default="balanced", server_default="balanced")
+    selection_mode: Mapped[str] = mapped_column(
+        String(32), default="balanced", server_default="balanced"
+    )
     selected_asset_ids: Mapped[list] = mapped_column(JSONB)
     split_hashes: Mapped[dict] = mapped_column(JSONB)
     model_id: Mapped[str | None] = mapped_column(String(128))
@@ -68,7 +78,9 @@ class CVTrainingRun(Base):
     progress: Mapped[int] = mapped_column(Integer, default=0)
     result: Mapped[dict | None] = mapped_column(JSONB)
     error: Mapped[dict | None] = mapped_column(JSONB)
-    cancel_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    cancel_requested_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

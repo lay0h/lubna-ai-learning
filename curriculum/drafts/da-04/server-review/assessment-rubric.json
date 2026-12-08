@@ -1,0 +1,76 @@
+{
+  "version": "1.1.0-draft.da04.1",
+  "worldId": "discover_ai",
+  "lessonKey": "explorer-challenge",
+  "activityId": "discover-ai.explorer-challenge",
+  "objectiveId": "DA-04",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "status": "proposal_not_approved",
+  "strands": [
+    {
+      "id": "recognition",
+      "titleAr": "أعرف الذكاء الاصطناعي",
+      "countPerInitialAttempt": 1,
+      "bankCount": 6
+    },
+    {
+      "id": "human_limits",
+      "titleAr": "أعرف قدراته وحدوده",
+      "countPerInitialAttempt": 1,
+      "bankCount": 6
+    },
+    {
+      "id": "error",
+      "titleAr": "أعرف أنه قد يخطئ",
+      "countPerInitialAttempt": 1,
+      "bankCount": 6
+    },
+    {
+      "id": "privacy",
+      "titleAr": "أحمي الخصوصية",
+      "countPerInitialAttempt": 1,
+      "bankCount": 6
+    },
+    {
+      "id": "agency",
+      "titleAr": "أفكر بنفسي",
+      "countPerInitialAttempt": 1,
+      "bankCount": 6
+    },
+    {
+      "id": "ethics",
+      "titleAr": "أستخدمه بمسؤولية",
+      "countPerInitialAttempt": 1,
+      "bankCount": 6
+    }
+  ],
+  "pairScoring": {
+    "both_correct": "supported_on_this_item",
+    "action_only": "action_correct_reason_unconfirmed",
+    "reason_only": "inconsistent_or_partial",
+    "neither_correct": "needs_support",
+    "missing": "incomplete_not_scored"
+  },
+  "masteryPolicy": {
+    "standaloneScoreIsNotWorldMastery": true,
+    "proposedReadyForTeacherReview": "all six strands supported across valid first attempts or fresh targeted checks, AND approved prerequisite mastery evidence for DA-01, DA-02, DA-03; unresolved conflicts require educator review",
+    "noPublishedThresholdChange": true,
+    "noAutomaticUnlock": true,
+    "noTutorGrading": true,
+    "noMasteryFromSelfReport": true,
+    "noAutomaticMisconceptionDiagnosis": true,
+    "teacherApprovalRequired": true,
+    "missingEvidence": "pending_review_not_failure",
+    "note": "One selected reason pair is limited evidence. No standalone score such as 5/6 overrides earlier mastery. Human-limits subskills vary by form; do not infer untested subskills."
+  },
+  "retry": {
+    "kind": "targeted_fresh_items",
+    "preservePriorSupportedStrands": true,
+    "sameSubskillPreferredAndRequiredToClaimSubskillResolution": true,
+    "excludePreviouslyAssignedOrExposedItems": true,
+    "ifExhausted": "insufficient_independent_evidence_teacher_review",
+    "noSilentSubskillSubstitution": true
+  },
+  "safety": "Real disclosures are handled via safeguarding policy, not assessment or misconception evidence."
+}

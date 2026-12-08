@@ -1,0 +1,47 @@
+{
+  "version": "1.1.0-draft.da04.1",
+  "worldId": "discover_ai",
+  "lessonKey": "explorer-challenge",
+  "activityId": "discover-ai.explorer-challenge",
+  "objectiveId": "DA-04",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "initialSelection": {
+    "count": 6,
+    "onePerStrand": [
+      "recognition",
+      "human_limits",
+      "error",
+      "privacy",
+      "agency",
+      "ethics"
+    ],
+    "exclude": "all previously assigned/exposed IDs, including abandoned attempts",
+    "shuffleItems": true,
+    "shuffleActionOptions": true,
+    "shuffleReasonOptions": true,
+    "personalization": false,
+    "pinServerSide": [
+      "version",
+      "plan_id",
+      "item_ids",
+      "item_order",
+      "action_option_order",
+      "reason_option_order",
+      "stage",
+      "committed_action",
+      "committed_reason",
+      "revision"
+    ],
+    "resume": "reuse pinned plan; never select again",
+    "onInsufficiency": "explicit insufficiency; teacher review; no exposed items reused"
+  },
+  "targetedSelection": {
+    "count": "one fresh item per unresolved strand/subskill, if available",
+    "match": "strand and exact subskill of unresolved evidence",
+    "doNotInvalidateEarlierSupport": true,
+    "onInsufficiency": "pending teacher review / independently reviewed new form; no silent substitution"
+  },
+  "optionIdPolicy": "opaque, not position or correctness labels",
+  "randomization": "server-side fresh random seed; do not transmit seed or unassigned bank; example selector is offline only"
+}

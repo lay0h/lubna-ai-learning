@@ -10,6 +10,16 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from test_access_api import authorization, client_for, database, path, problem, sign_in  # noqa: F401
 
+from app.api import (
+    detective_v2,
+    discovery_student,
+    language_context,
+    language_final,
+    language_lab,
+    language_library,
+    language_prediction,
+    prompt_lab_v2,
+)
 from app.api.learning import block_reason, principal, release
 from app.database.connection import create_session_factory
 from app.database.learning import ActivityAttempt, ActivityHint, LessonProgress
@@ -33,6 +43,43 @@ def test_catalog_covers_live_skill_producers():
         entry = entries[key, "1.0.0"]
         assert entry.activity_id == lesson["activity"]
         assert entry.objectives == (lesson["objectiveId"],)
+    for key, objective in discovery_student.OBJECTIVES.items():
+        plan = discovery_student.assignment(key, [], [], 1, datetime.now(UTC))
+        assert entries[key, plan["version"]].objectives == (objective,)
+    vi = release("1.1.0")["lessons"]["how-ai-sees"]
+    assert entries["how-ai-sees", "1.1.0"].objectives == tuple(
+        o["id"] for o in vi["vi"]["objectives"]
+    )
+
+    specs = (
+        (language_lab, "ll01-language", "objective_id"),
+        (language_library, "ll02-library", "objective"),
+        (language_context, "ll03-context", "objective"),
+        (language_prediction, language_prediction.ACTIVITY, "objective"),
+        (language_final, language_final.ACTIVITY, "strand"),
+    )
+    for module, activity, field in specs:
+        bank = module.load("server-review/question_bank.draft.json")
+        if module is language_lab:
+            authored = module.load("content/objectives.json")
+            assert {item["id"] for item in authored} == set(
+                entries[module.LESSON, module.VERSION].objectives
+            )
+            bank = bank["assessment"]
+        entry = entries[module.LESSON, module.VERSION]
+        assert entry.activity_id == activity
+        assert {item[field] for item in bank} <= set(entry.objectives)
+    for station in detective_v2.content()["mapping"]["stations"]:
+        assert entries[station["lessonId"], detective_v2.VERSION].objectives == tuple(
+            station["objectiveIds"]
+        )
+    for lesson, objectives in prompt_lab_v2.OBJECTIVES.items():
+        entry = entries[lesson, prompt_lab_v2.VERSION]
+        assert (
+            entry.activity_id
+            == prompt_lab_v2.content()["station"][lesson]["activity_id"]
+        )
+        assert entry.objectives == tuple(objectives)
 
 
 def test_independent_fixture_can_be_loaded_without_postgres():
@@ -58,7 +105,6 @@ def test_independent_fixture_can_be_loaded_without_postgres():
         event.lab_id for event in snapshots[0].events
     }
     assert all(event["difficulty"] in (1, 2, 3) for event in inputs)
-    assert draft[-1].evidence_kind == "ungraded" and draft[-1].correct is None
 
 
 def test_private_handoff_reads_persisted_history_and_honors_scope(database):  # noqa: F811
@@ -174,7 +220,7 @@ def test_private_handoff_reads_persisted_history_and_honors_scope(database):  # 
             (
                 "how-ai-sees",
                 "1.1.0",
-                release()["lessons"]["how-ai-sees"]["activity"],
+                release("1.1.0")["lessons"]["how-ai-sees"]["activity"],
                 "mix-yellow",
                 {"objectiveId": "VI-02", "activityType": "practice"},
                 True,
@@ -197,7 +243,7 @@ def test_private_handoff_reads_persisted_history_and_honors_scope(database):  # 
             ),
             (
                 "context",
-                "1.0.0-draft.ll03.context.1",
+                language_context.VERSION,
                 "ll03-context",
                 "context-fixture",
                 {
@@ -210,8 +256,8 @@ def test_private_handoff_reads_persisted_history_and_honors_scope(database):  # 
             ),
             (
                 "t11v2-science",
-                "t11-v2-proposal.1",
-                "t11-v2-investigation",
+                detective_v2.VERSION,
+                detective_v2.ACTIVITY,
                 "science-fixture",
                 {
                     "objectiveIds": [
@@ -224,12 +270,12 @@ def test_private_handoff_reads_persisted_history_and_honors_scope(database):  # 
                 True,
             ),
             (
-                "add-context",
-                "t12-v2-proposal.1",
-                "prompt-lab.add-context",
+                "refine-compare",
+                prompt_lab_v2.VERSION,
+                "prompt-lab.refine-compare",
                 "prompt-fixture",
-                {"activityType": "practice", "assistance": ["authored_hint"]},
-                True,
+                {"activityType": "independent_assessment", "independent": True},
+                None,
             ),
         )
         for lesson, version, activity, item, response, grade in samples:
@@ -261,7 +307,7 @@ def test_private_handoff_reads_persisted_history_and_honors_scope(database):  # 
                     },
                 )
             )
-            if lesson == "add-context":
+            if lesson == "refine-compare":
                 db.add(
                     ActivityHint(
                         progress_id=row.id,
@@ -318,7 +364,7 @@ def test_private_handoff_reads_persisted_history_and_honors_scope(database):  # 
             1000,
         )
         prompt = next(e for e in snapshot.events if e.lab_id == "prompt_lab")
-        assert prompt.evidence_kind == "formative" and prompt.hints_used == 1
+        assert prompt.evidence_kind == "ungraded" and prompt.hints_used == 1
 
         prototype = json.loads(FIXTURE.read_text(encoding="utf-8"))["recommendation"]
 

@@ -1,0 +1,128 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "profiles": [
+    {
+      "id": "da03-mc01",
+      "conceptIds": [
+        "privacy"
+      ],
+      "titleAr": "كل تطبيق يحتاج يعرفني",
+      "observableEvidenceAr": "يشارك معلومات أكثر من حاجة النشاط أو يختار أن الإجابة واجبة في موقفين مستقلين مع سبب يدعم الفكرة نفسها.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional; single incorrect choice or self-report never confirms; disclosures are safeguarding events not misconception evidence",
+      "remediationGoalAr": "يفرق بين المعلومة المطلوبة والمعلومة الخاصة",
+      "teachingStrategyAr": "قارن سؤالًا يحتاج لونًا فقط بطلب تفاصيل شخصية",
+      "knowledgeIds": [
+        "da03-k01",
+        "da03-k02",
+        "da03-k03"
+      ],
+      "fallbackId": "da03-fb01",
+      "reassessmentAr": "سؤال جديد مستقل من نفس المفهوم مع سبب، ولا تكرر سؤالًا سبق كشف إجابته.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-mc02",
+      "conceptIds": [
+        "privacy"
+      ],
+      "titleAr": "معلومات الآخرين أو الخلفية ما تهم",
+      "observableEvidenceAr": "يقبل مشاركة صورة أو صوت أو تفاصيل خلفية دون إذن مناسب في موقفين مستقلين مع سبب يدعم الفكرة نفسها.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional; single incorrect choice or self-report never confirms; disclosures are safeguarding events not misconception evidence",
+      "remediationGoalAr": "ينتبه لمعلومات نفسه والآخرين في الوسائط",
+      "teachingStrategyAr": "اعرض إطارًا وهميًا واطلب اختيار الجزء المناسب",
+      "knowledgeIds": [
+        "da03-k04",
+        "da03-k05"
+      ],
+      "fallbackId": "da03-fb02",
+      "reassessmentAr": "سؤال جديد مستقل من نفس المفهوم مع سبب، ولا تكرر سؤالًا سبق كشف إجابته.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-mc03",
+      "conceptIds": [
+        "agency"
+      ],
+      "titleAr": "اقتراح الذكاء الاصطناعي لازم أتبعه",
+      "observableEvidenceAr": "يختار الاقتراح رغم تعارضه مع هدفه أو ذوقه أو يترك كل العمل للبرنامج في موقفين مستقلين مع سبب يدعم الفكرة نفسها.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional; single incorrect choice or self-report never confirms; disclosures are safeguarding events not misconception evidence",
+      "remediationGoalAr": "يختار ويعدل ويمارس بنفسه عند التعلم",
+      "teachingStrategyAr": "اعرض اختيارين مناسبين وتلميحًا بدل الحل الكامل",
+      "knowledgeIds": [
+        "da03-k06",
+        "da03-k07",
+        "da03-k08"
+      ],
+      "fallbackId": "da03-fb03",
+      "reassessmentAr": "سؤال جديد مستقل من نفس المفهوم مع سبب، ولا تكرر سؤالًا سبق كشف إجابته.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-mc04",
+      "conceptIds": [
+        "ethics"
+      ],
+      "titleAr": "إذا المحتوى مزيف فهو ما يضر",
+      "observableEvidenceAr": "يختار نشر محتوى محرج أو انتحال شخص لأنه مجرد مزاح في موقفين مستقلين مع سبب يدعم الفكرة نفسها.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional; single incorrect choice or self-report never confirms; disclosures are safeguarding events not misconception evidence",
+      "remediationGoalAr": "يتوقع أثر المحتوى على الناس ويختار بديلًا آمنًا",
+      "teachingStrategyAr": "اعرض نتيجتين محتملتين دون إعادة تمثيل الإهانة",
+      "knowledgeIds": [
+        "da03-k09",
+        "da03-k10"
+      ],
+      "fallbackId": "da03-fb04",
+      "reassessmentAr": "سؤال جديد مستقل من نفس المفهوم مع سبب، ولا تكرر سؤالًا سبق كشف إجابته.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-mc05",
+      "conceptIds": [
+        "ethics"
+      ],
+      "titleAr": "ما يحتاج أقول مين ساعدني",
+      "observableEvidenceAr": "يخفي مساهمة الآخرين أو ينسب عملًا غير مسموح له إلى نفسه في موقفين مستقلين مع سبب يدعم الفكرة نفسها.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional; single incorrect choice or self-report never confirms; disclosures are safeguarding events not misconception evidence",
+      "remediationGoalAr": "يحترم الإذن وقواعد النشاط ويذكر المساعدة بصدق",
+      "teachingStrategyAr": "قارن نشاطًا يسمح بالمساعدة مع آخر يحدد حدودها",
+      "knowledgeIds": [
+        "da03-k10",
+        "da03-k11"
+      ],
+      "fallbackId": "da03-fb05",
+      "reassessmentAr": "سؤال جديد مستقل من نفس المفهوم مع سبب، ولا تكرر سؤالًا سبق كشف إجابته.",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da03-mc06",
+      "conceptIds": [
+        "help"
+      ],
+      "titleAr": "البرنامج يكفيني وما أحتاج كبير",
+      "observableEvidenceAr": "يختار متابعة طلب غير مريح أو إخفاء مشكلة أو تنفيذ قرار خطير وحده في موقفين مستقلين مع سبب يدعم الفكرة نفسها.",
+      "minimumDistinctReasonedItems": 2,
+      "statusRule": "provisional; single incorrect choice or self-report never confirms; disclosures are safeguarding events not misconception evidence",
+      "remediationGoalAr": "يتوقف ويطلب دعمًا بشريًا مناسبًا",
+      "teachingStrategyAr": "أظهر زر توقف وشخصًا موثوقًا متاحًا للمساعدة",
+      "knowledgeIds": [
+        "da03-k12",
+        "da03-k13",
+        "da03-k14"
+      ],
+      "fallbackId": "da03-fb06",
+      "reassessmentAr": "سؤال جديد مستقل من نفس المفهوم مع سبب، ولا تكرر سؤالًا سبق كشف إجابته.",
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

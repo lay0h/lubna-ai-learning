@@ -1,0 +1,42 @@
+{
+  "id": "LL-05",
+  "track_refs": [
+    "T09",
+    "T10",
+    "T15"
+  ],
+  "version": "1.0.0-draft.ll05.final.1",
+  "title_ar": "الحين عرفت سري!",
+  "status": "draft_review",
+  "intro_ar": "تتذكر سؤالك في بداية الرحلة؟ ورّني وش اكتشفت عن طريقة كلامي معك!",
+  "round": {
+    "size": 4,
+    "strands": [
+      {
+        "id": "text_parts",
+        "title_ar": "كيف أقرأ كلامك؟"
+      },
+      {
+        "id": "patterns",
+        "title_ar": "كيف تعلمت الكلام؟"
+      },
+      {
+        "id": "context",
+        "title_ar": "كيف أعرف وش تقصد؟"
+      },
+      {
+        "id": "reply",
+        "title_ar": "كيف أرد عليك؟"
+      }
+    ],
+    "one_per_strand": true,
+    "hints": false,
+    "feedback_during_assessment": false,
+    "unseen_on_reassessment": true,
+    "mastery": "provisional_no_auto_unlock"
+  },
+  "closing_ar": "أحسنت! خلصت رحلة التواصل مع الذكاء الاصطناعي. خلنا نرجع لسؤالك الأول.",
+  "award_ar": "مستكشف اللغة",
+  "bridge_ar": "الحين عرفت كيف أرد عليك، بس تتوقع كل شيء أقوله لك صحيح؟",
+  "no_new_rag": "Reuse reviewed LL01-04 knowledge for optional support after independent assessment; do not retrieve protected answer keys."
+}

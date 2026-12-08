@@ -1,0 +1,110 @@
+[
+  {
+    "id": "ll03-k01",
+    "objective": "meaning",
+    "question_ar": "وش يعني السياق؟",
+    "answer_ar": "الكلمات والجمل اللي حول كلمة تساعدنا نعرف وش المقصود.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k02",
+    "objective": "meaning",
+    "question_ar": "هل الكلمة لها معنى واحد؟",
+    "answer_ar": "بعض الكلمات لها أكثر من معنى. الكلام حولها يساعدنا نحدد المعنى.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k03",
+    "objective": "meaning",
+    "question_ar": "وش الفرق بين كتابة الكلمة ومعناها؟",
+    "answer_ar": "ممكن نكتب نفس الكلمة ونقصد شيئين مختلفين.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k04",
+    "objective": "clue",
+    "question_ar": "وش يعني دليل في الجملة؟",
+    "answer_ar": "كلمة أو مجموعة كلمات تساعدنا نعرف المقصود.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k05",
+    "objective": "clue",
+    "question_ar": "هل الدليل دائمًا جنب الكلمة؟",
+    "answer_ar": "مو لازم، ممكن يكون في أول الجملة أو آخرها.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k06",
+    "objective": "clue",
+    "question_ar": "هل كلمة واحدة تكفي دائمًا؟",
+    "answer_ar": "لا. أحيانًا نحتاج أكثر من كلمة أو جملة كاملة.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k07",
+    "objective": "change",
+    "question_ar": "ليش يتغير معنى الكلمة؟",
+    "answer_ar": "لأن الكلام اللي حولها قد يوضح معنى مختلفًا.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k08",
+    "objective": "change",
+    "question_ar": "هل تغيير الكلام يغير التدريب؟",
+    "answer_ar": "لا. تغيير الجملة في هذي التجربة يغير الكلام اللي نفحصه، مو تدريب لَبِنة.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k09",
+    "objective": "change",
+    "question_ar": "هل تكرار كلمة يحدد معناها دائمًا؟",
+    "answer_ar": "لا. التكرار يساعدنا نلاحظ أنماطًا، لكن السياق مهم أيضًا.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k10",
+    "objective": "clarify",
+    "question_ar": "وش أسوي إذا ما فهمت المقصود؟",
+    "answer_ar": "اسأل سؤالًا قصيرًا يوضح وش يقصد المتكلم.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k11",
+    "objective": "clarify",
+    "question_ar": "هل الذكاء الاصطناعي يعرف المقصود دائمًا؟",
+    "answer_ar": "لا. ممكن يختار معنى غير مقصود، خصوصًا إذا الكلام ما يكفي.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  },
+  {
+    "id": "ll03-k12",
+    "objective": "clarify",
+    "question_ar": "هل اللعبة تفهم أي جملة جديدة؟",
+    "answer_ar": "لا. هذي تجربة بأمثلة جاهزة توضّح فكرة السياق، مو أداة تفهم أي كلام.",
+    "scope": "LL-03",
+    "audience": "9-12",
+    "status": "educator_review"
+  }
+]

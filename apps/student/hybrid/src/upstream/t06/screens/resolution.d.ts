@@ -1,4 +1,4 @@
 export function createResolutionExplorer(input: {
   levels: readonly number[];
   source: { image: ImageData };
-}): { node: HTMLElement; dispose: () => void };
+}): { node: HTMLElement; cleanup: () => void };

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ll04-m01",
+    "signal_ar": "فيه تكملة واحدة صحيحة دائمًا",
+    "support_ar": "نعرض تكملتين ظهرتا فعلًا ونقارن العد.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll04-m02",
+    "signal_ar": "الأكثر تكرارًا أكيد صحيح",
+    "support_ar": "نعرض أن العدد يصف الكتاب وليس الحقيقة.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll04-m03",
+    "signal_ar": "تغيير الكتاب يعيد تدريب لَبِنة",
+    "support_ar": "وضح أننا غيرنا النصوص التي نعد منها فقط.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll04-m04",
+    "signal_ar": "الكلمة السابقة ما تفرق",
+    "support_ar": "قارن النتائج بعد تغيير آخر كلمة.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll04-m05",
+    "signal_ar": "عدم وجود مثال يعني أن التكملة مستحيلة",
+    "support_ar": "جرب كتابًا آخر أو بداية ثانية.",
+    "requires_corroboration": true
+  },
+  {
+    "id": "ll04-m06",
+    "signal_ar": "اختيار كلمة ينهي التوقع دائمًا",
+    "support_ar": "أضف كلمة ثم أعد الحساب.",
+    "requires_corroboration": true
+  }
+]

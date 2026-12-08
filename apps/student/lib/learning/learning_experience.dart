@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../auth.dart';
+import '../entry_theme.dart';
 import '../labna_brand.dart';
 import 'learning_gateway.dart';
 import 'lesson_shell.dart';
@@ -16,11 +17,13 @@ class LearningExperience extends StatefulWidget {
     required this.avatar,
     required this.onExit,
     required this.onSessionRejected,
+    this.onWardrobe,
     this.initialWorld,
   });
   final LearningRequest request;
   final Widget avatar;
   final VoidCallback onExit, onSessionRejected;
+  final VoidCallback? onWardrobe;
   final String? initialWorld;
 
   @override
@@ -147,10 +150,10 @@ class _LearningExperienceState extends State<LearningExperience> {
           if (!popped) back();
         },
         child: Scaffold(
-          backgroundColor: const Color(0xfffff9ff),
+          backgroundColor: const Color(0xffd6f5e6),
           appBar: AppBar(
-            backgroundColor: hub ? const Color(0xffcad8ff) : theme.glow,
-            foregroundColor: hub ? const Color(0xff2e2d54) : theme.ink,
+            backgroundColor: hub ? EntryTheme.sky : theme.glow,
+            foregroundColor: EntryTheme.navy,
             leading: IconButton(
               onPressed: back,
               tooltip: 'رجوع إلى الرحلة',
@@ -175,11 +178,18 @@ class _LearningExperienceState extends State<LearningExperience> {
                     ),
                   ),
                 ),
-                IconButton(
-                  tooltip: 'ملفي',
-                  onPressed: widget.onExit,
-                  icon: const Icon(Icons.account_circle_outlined),
-                ),
+                if (widget.onWardrobe case final open?)
+                  TextButton.icon(
+                    onPressed: open,
+                    icon: const Icon(Icons.checkroom_outlined),
+                    label: const Text('خزانتي'),
+                  )
+                else
+                  IconButton(
+                    tooltip: 'ملفي',
+                    onPressed: widget.onExit,
+                    icon: const Icon(Icons.account_circle_outlined),
+                  ),
                 IconButton(
                   tooltip: 'الإعدادات',
                   icon: const Icon(Icons.settings_outlined),

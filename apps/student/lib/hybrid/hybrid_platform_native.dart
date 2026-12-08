@@ -9,10 +9,12 @@ class HybridPlatform extends StatefulWidget {
     required this.document,
     required this.initial,
     required this.receive,
+    this.researchCamera = false,
   });
 
   final String document, initial;
   final Future<String?> Function(String) receive;
+  final bool researchCamera;
 
   @override
   State<HybridPlatform> createState() => _HybridPlatformState();

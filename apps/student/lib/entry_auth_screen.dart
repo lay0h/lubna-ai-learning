@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import 'entry_theme.dart';
+import 'labna_brand.dart';
 
 class EntryAuthScreen extends StatelessWidget {
   const EntryAuthScreen({
@@ -13,6 +14,7 @@ class EntryAuthScreen extends StatelessWidget {
     required this.onBack,
     required this.onToggleTheme,
     required this.companionMessage,
+    this.morningPreview = false,
     this.message,
   });
 
@@ -23,6 +25,7 @@ class EntryAuthScreen extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback onToggleTheme;
   final String companionMessage;
+  final bool morningPreview;
   final String? message;
 
   @override
@@ -45,7 +48,7 @@ class EntryAuthScreen extends StatelessWidget {
                 tooltip: 'رجوع',
                 onPressed: onBack,
               );
-              final wordmark = EntryWordmark(palette: palette);
+              const wordmark = LabnaWordmark(width: 92);
               final panel = DecoratedBox(
                 decoration: BoxDecoration(
                   border: Border.all(color: palette.line),
@@ -82,55 +85,72 @@ class EntryAuthScreen extends StatelessWidget {
               final mascot = SizedBox(
                 height: wide
                     ? (viewport.maxHeight * .68).clamp(200.0, 455.0)
+                    : morningPreview
+                    ? (viewport.maxHeight * .34).clamp(142.0, 330.0)
                     : (viewport.maxHeight * .26).clamp(132.0, 300.0),
                 width: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 28),
-                      child: avatar,
-                    ),
-                    Align(
-                      alignment: AlignmentDirectional.topStart,
-                      child: EntrySpeech(
-                        palette: palette,
-                        child: Text(
-                          companionMessage,
-                          style: palette.heading(19),
+                child: IgnorePointer(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 28),
+                        child: avatar,
+                      ),
+                      Align(
+                        alignment: AlignmentDirectional.topStart,
+                        child: EntrySpeech(
+                          palette: palette,
+                          child: Text(
+                            companionMessage,
+                            style: palette.heading(19),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
               return SingleChildScrollView(
                 controller: scrollController,
-                padding: EdgeInsets.fromLTRB(wide ? 36 : 22, 8, wide ? 36 : 22, 26),
+                padding: EdgeInsets.fromLTRB(
+                  wide ? 36 : 22,
+                  morningPreview
+                      ? (viewport.maxHeight * .05).clamp(12.0, 46.0)
+                      : 8,
+                  wide ? 36 : 22,
+                  26,
+                ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: wide ? 1000 : 510),
                     child: Column(
                       children: [
                         Row(
-                          children: [
-                            back,
-                            const Spacer(),
-                            wordmark,
-                            const Spacer(),
-                            EntryRoundControl(
-                              palette: palette,
-                              icon: palette.dark
-                                  ? Icons.light_mode_outlined
-                                  : Icons.dark_mode_outlined,
-                              tooltip: palette.dark
-                                  ? 'الوضع الفاتح'
-                                  : 'الوضع الداكن',
-                              onPressed: onToggleTheme,
-                            ),
-                          ],
+                          children: morningPreview
+                              ? [wordmark, const Spacer(), back]
+                              : [
+                                  back,
+                                  const Spacer(),
+                                  wordmark,
+                                  const Spacer(),
+                                  EntryRoundControl(
+                                    palette: palette,
+                                    icon: palette.dark
+                                        ? Icons.light_mode_outlined
+                                        : Icons.dark_mode_outlined,
+                                    tooltip: palette.dark
+                                        ? 'الوضع الفاتح'
+                                        : 'الوضع الداكن',
+                                    onPressed: onToggleTheme,
+                                  ),
+                                ],
                         ),
-                        const SizedBox(height: 14),
+                        SizedBox(
+                          height: wide && morningPreview
+                              ? (viewport.maxHeight * .06).clamp(24.0, 64.0)
+                              : 14,
+                        ),
                         if (wide)
                           Row(
                             spacing: 28,

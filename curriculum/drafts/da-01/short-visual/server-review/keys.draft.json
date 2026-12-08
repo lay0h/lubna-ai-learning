@@ -1,0 +1,58 @@
+{
+  "practice": [
+    {
+      "id": "da01-v-practice-translate",
+      "classification": "ai",
+      "feedback": "تعلم من أمثلة للغات مختلفة."
+    },
+    {
+      "id": "da01-v-practice-lamp",
+      "classification": "not_ai",
+      "feedback": "ينفذ أمر الزر."
+    },
+    {
+      "id": "da01-v-practice-plant",
+      "classification": "ai",
+      "feedback": "يستخدم ما تعلمه من الصور."
+    },
+    {
+      "id": "da01-v-practice-alarm",
+      "classification": "not_ai",
+      "feedback": "يتبع الوقت المحدد."
+    },
+    {
+      "id": "da01-v-practice-draw",
+      "classification": "ai",
+      "feedback": "يستخدم نموذجًا تعلم من أمثلة."
+    },
+    {
+      "id": "da01-v-practice-record",
+      "classification": "not_ai",
+      "feedback": "يحفظ الصوت فقط."
+    }
+  ],
+  "assessment": [
+    {
+      "id": "da01-v-assess-vacuum",
+      "classification": "ai",
+      "reason": "تتعرف على أشياء من صور باستخدام ما تعلمته."
+    },
+    {
+      "id": "da01-v-assess-watch",
+      "classification": "not_ai",
+      "reason": "تعرض القياس فقط في هذه الوظيفة."
+    },
+    {
+      "id": "da01-v-assess-bus",
+      "classification": "ai",
+      "reason": "يستخدم ما تعلمه لتوقع وقت الوصول."
+    },
+    {
+      "id": "da01-v-assess-stars",
+      "classification": "not_ai",
+      "reason": "تطبق قاعدة حسابية ثابتة."
+    }
+  ],
+  "status": "provisional_not_approved_mastery",
+  "note": "Keep server-only. Each of six practice choices is evaluated independently. Four assessment answers are independent and do not expose feedback during attempt."
+}

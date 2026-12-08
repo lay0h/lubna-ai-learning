@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.1.0-draft.da01.3",
+  "reviewStatus": "draft",
+  "baseRelease": "1.0.0",
+  "worldId": "discover_ai",
+  "lessonId": "ai-around-me",
+  "objectiveId": "DA-01",
+  "activityId": "discover-ai.ai-around-me",
+  "ageRange": [9, 12],
+  "introduction": [
+    "تخيّل إنك ورّيت برنامج صورة وسألته: «وش فيها؟» ممكن يقول لك: «أشوف عصفور». الذكاء الاصطناعي يساعد البرامج تسوي أشياء مثل هذي. وأحيانًا تخطئ في اللي تشوفه.",
+    "فيه برامج تتعلّم من أمثلة كثيرة. وفيه برامج توصل لجواب من معلومات ربطها الناس ببعض. أما الجرس اللي ضبطناه على وقت معيّن، يدق في وقته وبس. خلّنا نشوف كيف يطلع الجواب أو الحركة في كل مثال."
+  ],
+  "interestKeys": ["art_design", "science", "nature", "space", "robotics", "stories", "sports", "puzzles"],
+  "sources": {
+    "day-ai": "https://dayofai.org/curriculum-resources",
+    "oecd": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+    "oecd-memo": "https://www.oecd.org/en/publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_623da898-en.html",
+    "google-ml": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+  },
+  "understandingChoices": {
+    "try": "فهمت، خليني أجرب",
+    "more": "اشرح لي أكثر",
+    "question": "عندي سؤال"
+  },
+  "stageOrder": ["learn", "self-report", "formative", "support-if-needed", "recheck", "practice", "mastery"],
+  "understandingRoutes": {
+    "try": ["formative"],
+    "more": ["optional-explanation", "formative"],
+    "question": ["optional-question-support", "formative"]
+  },
+  "practice": {"size": 8, "maxInterestShare": 0.5, "requiredModes": ["classification", "reason-selection", "paired-comparison"]},
+  "mastery": {"state": "proposal-only", "minCorrect": 6, "minPerDimension": 1, "dimensions": ["recognition", "understanding", "transfer"], "teacherProgression": true},
+  "statusNotice": "مسودة للمراجعة التربوية",
+  "scenarioNotice": "سيناريو تعليمي افتراضي"
+}

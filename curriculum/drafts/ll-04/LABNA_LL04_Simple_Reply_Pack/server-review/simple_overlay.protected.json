@@ -1,0 +1,75 @@
+{
+  "version": "1.1.0-draft.ll04.reply.1",
+  "original_policy": "content/prediction_policy.json",
+  "guess_rounds": [
+    {
+      "book_id": "sports",
+      "seed": "نجم"
+    },
+    {
+      "book_id": "ocean",
+      "seed": "سلحفاة"
+    },
+    {
+      "book_id": "space",
+      "seed": "صاروخ"
+    }
+  ],
+  "frequency_demo": {
+    "book_id": "sports",
+    "history": "نجم",
+    "order": 1
+  },
+  "reply_demo": {
+    "question_ar": "وين تعيش مخلوقات البحر؟",
+    "book_id": "ocean",
+    "initial_fragment": "تعيش مخلوقات",
+    "order": 2,
+    "limit_new_words": 8,
+    "selection": "highest observed count; stable lexical tie-break",
+    "expected_trace": [
+      "كثيرة",
+      "في",
+      "البحر",
+      "<END>"
+    ],
+    "disclosure_ar": "مثال مبسّط من كتاب البحر، مو رد مباشر على أي سؤال."
+  },
+  "assessment": {
+    "size": 3,
+    "strands": [
+      {
+        "id": "build_reply",
+        "eligible_item_ids": [
+          "ll04-next_word-05",
+          "ll04-next_word-06",
+          "ll04-next_word-07",
+          "ll04-next_word-08"
+        ]
+      },
+      {
+        "id": "patterns_context",
+        "eligible_item_ids": [
+          "ll04-context-05",
+          "ll04-context-06",
+          "ll04-context-08",
+          "ll04-frequency-08"
+        ]
+      },
+      {
+        "id": "not_always_true",
+        "eligible_item_ids": [
+          "ll04-limits-05",
+          "ll04-limits-07"
+        ]
+      }
+    ],
+    "status": "draft review required; do not award mastery"
+  },
+  "ui": {
+    "show_percentages": false,
+    "show_counts": false,
+    "show_bars": true,
+    "free_text": false
+  }
+}

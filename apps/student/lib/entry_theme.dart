@@ -22,6 +22,7 @@ class EntryTheme {
   static const compactGap = 12.0;
   static const panelRadius = 28.0;
   static const transition = Duration(milliseconds: 320);
+  static const exit = Duration(milliseconds: 440);
   static const ease = Curves.easeOutCubic;
 
   Color get background => dark ? const Color(0xff172139) : peach;
@@ -120,7 +121,7 @@ class EntryTheme {
           horizontal: 16,
           vertical: 15,
         ),
-        labelStyle: TextStyle(color: muted, fontFamily: 'BalooBhaijaan2'),
+        labelStyle: TextStyle(color: muted, fontFamily: 'IBMPlexSansArabic'),
         errorStyle: TextStyle(color: error),
         errorMaxLines: 3,
         border: border(line),
@@ -137,14 +138,14 @@ class EntryBackdrop extends StatelessWidget {
   const EntryBackdrop({
     super.key,
     required this.palette,
-    this.closeUp = false,
     this.scene = EntryScene.sky,
+    this.sunHeight = .13,
     this.child,
   });
 
   final EntryTheme palette;
-  final bool closeUp;
   final EntryScene scene;
+  final double sunHeight;
   final Widget? child;
 
   @override
@@ -190,9 +191,8 @@ class EntryBackdrop extends StatelessWidget {
         ),
       ),
       child: CustomPaint(
-        painter:
-            !closeUp && (scene == EntryScene.sky || scene == EntryScene.map)
-            ? _EntryLandscape(palette.dark, scene)
+        painter: scene == EntryScene.sky || scene == EntryScene.map
+            ? _EntryLandscape(palette.dark, scene, sunHeight)
             : null,
         child: child,
       ),
@@ -201,15 +201,16 @@ class EntryBackdrop extends StatelessWidget {
 }
 
 class _EntryLandscape extends CustomPainter {
-  const _EntryLandscape(this.dark, this.scene);
+  const _EntryLandscape(this.dark, this.scene, this.sunHeight);
 
   final bool dark;
   final EntryScene scene;
+  final double sunHeight;
 
   @override
   void paint(Canvas canvas, Size size) {
     final unit = (size.width / 390).clamp(.58, 1.55);
-    final sun = Offset(size.width * .846, size.height * .13);
+    final sun = Offset(size.width * .846, size.height * sunHeight);
     canvas.drawCircle(sun, 54 * unit, Paint()..color = const Color(0x52ffe27a));
     canvas.drawCircle(sun, 38 * unit, Paint()..color = const Color(0xffffe27a));
     final cloud = Paint()
@@ -259,7 +260,9 @@ class _EntryLandscape extends CustomPainter {
 
   @override
   bool shouldRepaint(_EntryLandscape oldDelegate) =>
-      dark != oldDelegate.dark || scene != oldDelegate.scene;
+      dark != oldDelegate.dark ||
+      scene != oldDelegate.scene ||
+      sunHeight != oldDelegate.sunHeight;
 }
 
 class EntrySpeech extends StatelessWidget {
@@ -284,6 +287,90 @@ class EntrySpeech extends StatelessWidget {
       child: child,
     ),
   );
+}
+
+class EntryChoiceGrid extends StatelessWidget {
+  const EntryChoiceGrid({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) {
+      const spacing = 12.0;
+      final twoColumns =
+          bounds.maxWidth > 255 &&
+          MediaQuery.textScalerOf(context).scale(16) < 27;
+      final width = twoColumns
+          ? (bounds.maxWidth - spacing) / 2
+          : bounds.maxWidth;
+      return Wrap(
+        spacing: spacing,
+        runSpacing: 13,
+        children: [
+          for (final child in children) SizedBox(width: width, child: child),
+        ],
+      );
+    },
+  );
+}
+
+class EntryChoiceTile extends StatelessWidget {
+  const EntryChoiceTile({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.accent,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color accent;
+  final bool selected;
+  final ValueChanged<bool> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final corners = BorderRadius.circular(22);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: corners,
+        boxShadow: const [
+          BoxShadow(color: Color(0xffebd7c4), offset: Offset(0, 4)),
+        ],
+      ),
+      child: FilterChip(
+        avatar: CircleAvatar(
+          backgroundColor: accent,
+          foregroundColor: EntryTheme.navy,
+          child: Icon(icon, size: 17),
+        ),
+        label: SizedBox(
+          width: double.infinity,
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontFamily: 'BalooBhaijaan2',
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: EntryTheme.navy,
+            ),
+          ),
+        ),
+        selected: selected,
+        backgroundColor: Colors.white,
+        selectedColor: const Color(0xffd6f5e6),
+        padding: const EdgeInsets.all(10),
+        shape: RoundedRectangleBorder(borderRadius: corners),
+        side: BorderSide(
+          color: selected ? const Color(0xff168a7c) : const Color(0xfff1dfd6),
+          width: selected ? 2 : 1,
+        ),
+        onSelected: onSelected,
+      ),
+    );
+  }
 }
 
 class EntryRaisedButton extends StatelessWidget {
@@ -357,19 +444,5 @@ class EntryRoundControl extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
-  );
-}
-
-class EntryWordmark extends StatelessWidget {
-  const EntryWordmark({super.key, required this.palette, this.large = false});
-
-  final EntryTheme palette;
-  final bool large;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'لَبِنة، LABNA',
-    excludeSemantics: true,
-    child: Text('لَبِنة', style: palette.heading(large ? 60 : 33)),
   );
 }

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "t06_resolution_pencil",
+    "asset_id": "pencil",
+    "option_asset_ids": [
+      "pencil",
+      "rocket",
+      "robot_arm",
+      "open_book"
+    ],
+    "correct_asset_id": "pencil",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  },
+  {
+    "id": "t06_resolution_microscope",
+    "asset_id": "microscope",
+    "option_asset_ids": [
+      "microscope",
+      "pencil",
+      "castle",
+      "flask"
+    ],
+    "correct_asset_id": "microscope",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  },
+  {
+    "id": "t06_resolution_butterfly",
+    "asset_id": "butterfly",
+    "option_asset_ids": [
+      "butterfly",
+      "cat",
+      "puzzle_piece",
+      "open_book"
+    ],
+    "correct_asset_id": "butterfly",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  },
+  {
+    "id": "t06_resolution_ringed_planet",
+    "asset_id": "ringed_planet",
+    "option_asset_ids": [
+      "ringed_planet",
+      "rocket",
+      "basketball",
+      "flask"
+    ],
+    "correct_asset_id": "ringed_planet",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  },
+  {
+    "id": "t06_resolution_robot_arm",
+    "asset_id": "robot_arm",
+    "option_asset_ids": [
+      "robot_arm",
+      "wheeled_robot",
+      "microscope",
+      "pencil"
+    ],
+    "correct_asset_id": "robot_arm",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  },
+  {
+    "id": "t06_resolution_castle",
+    "asset_id": "castle",
+    "option_asset_ids": [
+      "castle",
+      "open_book",
+      "rocket",
+      "robot_arm"
+    ],
+    "correct_asset_id": "castle",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  },
+  {
+    "id": "t06_resolution_basketball",
+    "asset_id": "basketball",
+    "option_asset_ids": [
+      "basketball",
+      "soccer_ball",
+      "ringed_planet",
+      "color_cube"
+    ],
+    "correct_asset_id": "basketball",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  },
+  {
+    "id": "t06_resolution_color_cube",
+    "asset_id": "color_cube",
+    "option_asset_ids": [
+      "color_cube",
+      "puzzle_piece",
+      "castle",
+      "basketball"
+    ],
+    "correct_asset_id": "color_cube",
+    "activity_type": "assisted_practice",
+    "shuffle_options": true
+  }
+]

@@ -1,0 +1,2 @@
+PASS: 16 independent draft items, 48 unique options, 16 keys, 4 balanced strands, 6 curated starters; no protected items/IDs in demo HTML.
+PASS: Chromium set_content walkthrough at 390x844, 820x1180, 1280x900; all four confirmations, exact starter/answer pairing, reset, no JS exceptions or horizontal overflow. Direct file:// navigation blocked by test environment. Standalone preview only; no backend integration tested.

@@ -1,0 +1,66 @@
+{
+  "ll05-text_parts-01": {
+    "correct_option_id": "ll05-text_parts-01-o1",
+    "rationale_ar": "في لعبة فصل الكلمات نضع كل كلمة في بطاقة مستقلة."
+  },
+  "ll05-text_parts-02": {
+    "correct_option_id": "ll05-text_parts-02-o2",
+    "rationale_ar": "نفصل الكلمات عند المسافات في هذه اللعبة."
+  },
+  "ll05-text_parts-03": {
+    "correct_option_id": "ll05-text_parts-03-o3",
+    "rationale_ar": "وحدات النص قد تكون كلمات أو أجزاء أو رموزًا."
+  },
+  "ll05-text_parts-04": {
+    "correct_option_id": "ll05-text_parts-04-o1",
+    "rationale_ar": "الترتيب يمكن أن يغيّر المعنى."
+  },
+  "ll05-patterns-01": {
+    "correct_option_id": "ll05-patterns-01-o2",
+    "rationale_ar": "سفينة ظهرت مرتين، والباقي مرة."
+  },
+  "ll05-patterns-02": {
+    "correct_option_id": "ll05-patterns-02-o3",
+    "rationale_ar": "تحمل ظهرت في جملتين مع شجرة."
+  },
+  "ll05-patterns-03": {
+    "correct_option_id": "ll05-patterns-03-o1",
+    "rationale_ar": "تغيير النص يغيّر الأنماط التي يمكن ملاحظتها."
+  },
+  "ll05-patterns-04": {
+    "correct_option_id": "ll05-patterns-04-o2",
+    "rationale_ar": "كتاب البحر أكثر صلة بالموضوع؛ هذا اختيار نص للتجربة، وليس إعادة تدريب الشخصية."
+  },
+  "ll05-context-01": {
+    "correct_option_id": "ll05-context-01-o2",
+    "rationale_ar": "الخياط والقميص يوضحان أن الزر للملابس."
+  },
+  "ll05-context-02": {
+    "correct_option_id": "ll05-context-02-o2",
+    "rationale_ar": "الفعل ثبت والنجار يوضحان الاستخدام."
+  },
+  "ll05-context-03": {
+    "correct_option_id": "ll05-context-03-o3",
+    "rationale_ar": "الجبل يوضح المقصود برأس في الجملة."
+  },
+  "ll05-context-04": {
+    "correct_option_id": "ll05-context-04-o1",
+    "rationale_ar": "قد تعني فرشاة الرسم أو الأسنان أو غيرها؛ طلب التوضيح يساعد."
+  },
+  "ll05-reply-01": {
+    "correct_option_id": "ll05-reply-01-o2",
+    "rationale_ar": "الماء تكملة ممكنة، وقد توجد تكملات أخرى."
+  },
+  "ll05-reply-02": {
+    "correct_option_id": "ll05-reply-02-o3",
+    "rationale_ar": "يستخدم الذكاء الاصطناعي ما سبق من النص في توقع الجزء التالي."
+  },
+  "ll05-reply-03": {
+    "correct_option_id": "ll05-reply-03-o1",
+    "rationale_ar": "الكلام السابق يؤثر في الجزء المتوقع."
+  },
+  "ll05-reply-04": {
+    "correct_option_id": "ll05-reply-04-o2",
+    "rationale_ar": "تكوّن النص لا يضمن صحة المعلومات؛ هذا جسر للعالم التالي."
+  }
+}

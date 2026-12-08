@@ -1,0 +1,48 @@
+{
+  "version": "1.1.0-draft.da04.1",
+  "worldId": "discover_ai",
+  "lessonKey": "explorer-challenge",
+  "activityId": "discover-ai.explorer-challenge",
+  "objectiveId": "DA-04",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "duringAssessment": {
+    "tutorAnswering": false,
+    "hints": false,
+    "showCorrectness": false,
+    "showReasonBeforeActionLock": false,
+    "actionEditableAfterReasonReveal": false,
+    "accessibleReadAloudOfAssignedText": true,
+    "recordFirstCommittedPairOnly": true
+  },
+  "afterFinalization": {
+    "recommendSupportFor": [
+      "action_correct_reason_unconfirmed",
+      "inconsistent_or_partial",
+      "needs_support"
+    ],
+    "missingResponse": "resume_or_review_not_misconception",
+    "diagnosisMinimumDistinctReasonedItems": 2,
+    "diagnosisRequiresSameMisconceptionReasonEvidenceAndValidatedMapping": true,
+    "candidateMappingsAreNotDiagnoses": true,
+    "tutorAllowedPayload": [
+      "approved_source_objective_id",
+      "approved_concept_id",
+      "neutral_remediation_goal",
+      "approved_knowledge_ids_if_available",
+      "support_phase"
+    ],
+    "neverSendToTutor": [
+      "active_item_text",
+      "options",
+      "correct_ids",
+      "rubric",
+      "review_doc",
+      "assessment_bank",
+      "student_identifiers",
+      "raw_answers"
+    ],
+    "knowledgeSource": "Reuse approved DA-01/02/03 knowledge via existing T04 scope; no DA-04 corpus; if unavailable use reviewed prior teaching or teacher support, not ungrounded generation."
+  },
+  "progression": "T13 recommendations only; T03/T15/T16 server authority and teacher approval remain intact."
+}

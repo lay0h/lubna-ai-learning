@@ -3,23 +3,32 @@
 import base64
 import hashlib
 from datetime import UTC, datetime
+from io import BytesIO
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Request
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 
 from app.api.access import Database, SchoolSlug, SessionToken
 from app.api.learning import principal
-from app.database.cv_training import CVTrainingRun
-from app.schemas.cv import CreateCVRun, CVRunView
+from app.api.vision_lab import require_previous_station
+from app.config import TEAM_TESTING_SCHOOL_SLUG
+from app.database.cv_training import CVTrainingRun, bind_cv_membership
+from app.database.models import PREVIEW_SCHOOL_SLUG
+from app.schemas.cv import AssetId, CreateCVRun, CVRunView
 from app.services.access_errors import AccessError
 from app.services.cv_dataset import DatasetContractError, DatasetRegistry
 from app.services.cv_runs import CVTrainingQueueFull
+from app.services.world_progression import completed_stations, require_world_access
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/cv",
     tags=["T07 computer vision"],
 )
+
+MAX_SOURCE_IMAGE_BYTES = 4 * 1024 * 1024
+MAX_PREVIEW_BYTES = 512 * 1024
 
 
 @router.get("/catalog/{category_id}")
@@ -33,44 +42,39 @@ def get_catalog(
     """Return a bounded, train-only selection catalog without filesystem paths."""
     settings = request.app.state.settings
     with db.begin():
-        principal(db, school_slug, token)
-        _require_student_enabled(settings)
-        if settings.cv_dataset_root is None:
-            raise AccessError(
-                503, "CV_STORAGE_NOT_CONFIGURED", "T07 dataset storage is not configured."
-            )
-        try:
-            registry = DatasetRegistry(settings.cv_dataset_root)
-        except DatasetContractError:
-            raise AccessError(
-                503, "CV_DATASET_UNAVAILABLE", "The T05 dataset is unavailable."
-            ) from None
+        cv_student(db, school_slug, token, settings)
+        registry = dataset(settings)
 
         categories = registry.contract.get("categories", {})
         class_names = categories.get(category_id)
         if not isinstance(class_names, list) or len(class_names) < 2:
-            raise AccessError(404, "CV_CATEGORY_NOT_FOUND", "This image category is unavailable.")
+            raise AccessError(
+                404, "CV_CATEGORY_NOT_FOUND", "This image category is unavailable."
+            )
 
         classes = []
         for class_name in class_names:
             records = sorted(
                 (
-                    row for row in registry.rows
+                    row
+                    for row in registry.rows
                     if row["category_id"] == category_id
                     and row["class_name"] == class_name
                     and row["split"] == "train"
                 ),
                 key=lambda row: row["asset_id"],
             )
-            classes.append({
-                "class_name": class_name,
-                "available_count": len(records),
-                # A deterministic, bounded choice set keeps the bridge payload small.
-                "assets": [
-                    {"asset_id": row["asset_id"], "sample_number": index + 1}
-                    for index, row in enumerate(records[:20])
-                ],
-            })
+            classes.append(
+                {
+                    "class_name": class_name,
+                    "available_count": len(records),
+                    # A deterministic, bounded choice set keeps the bridge payload small.
+                    "assets": [
+                        {"asset_id": row["asset_id"], "sample_number": index + 1}
+                        for index, row in enumerate(records[:20])
+                    ],
+                }
+            )
 
         return {
             "dataset_id": registry.contract["dataset_id"],
@@ -86,46 +90,84 @@ def get_catalog(
 
 @router.get("/assets/{asset_id}/preview")
 def get_asset_preview(
-    asset_id: str,
+    asset_id: AssetId,
     school_slug: SchoolSlug,
     token: SessionToken,
     db: Database,
     request: Request,
-    response: Response,
 ):
     """Internal preview through the existing authenticated JSON bridge."""
     settings = request.app.state.settings
     with db.begin():
-        principal(db, school_slug, token)
-        _require_student_enabled(settings)
-        unavailable = AccessError(404, "CV_PREVIEW_UNAVAILABLE", "Image preview unavailable.")
-        if not settings.cv_internal_preview_enabled or settings.cv_dataset_root is None:
+        cv_student(db, school_slug, token, settings)
+        return image_preview(dataset(settings), asset_id, "train")
+
+
+def image_preview(registry, asset_id, split):
+    unavailable = AccessError(
+        404, "CV_PREVIEW_UNAVAILABLE", "Image preview unavailable."
+    )
+    try:
+        row = registry.by_id.get(asset_id)
+        if row is None or row["split"] != split:
             raise unavailable
-        try:
-            registry = DatasetRegistry(settings.cv_dataset_root)
-            row = registry.by_id.get(asset_id)
-            if row is None or row["split"] != "train":
+        with registry.resolve_asset(row).open("rb") as stream:
+            payload = stream.read(MAX_SOURCE_IMAGE_BYTES + 1)
+        if (
+            len(payload) > MAX_SOURCE_IMAGE_BYTES
+            or not payload.startswith(b"\xff\xd8\xff")
+            or hashlib.sha256(payload).hexdigest() != row["sha256"]
+        ):
+            raise unavailable
+        if len(payload) > MAX_PREVIEW_BYTES:
+            from PIL import Image
+
+            with Image.open(BytesIO(payload), formats=["JPEG"]) as thumbnail:
+                thumbnail.thumbnail((320, 320), Image.Resampling.LANCZOS)
+                with BytesIO() as preview:
+                    thumbnail.convert("RGB").save(preview, format="JPEG", quality=85)
+                    payload = preview.getvalue()
+            if len(payload) > MAX_PREVIEW_BYTES:
                 raise unavailable
-            path = registry.resolve_asset(row)
-            # Read bounded bytes once and verify the exact bytes returned.
-            with path.open("rb") as stream:
-                payload = stream.read(2 * 1024 * 1024 + 1)
-            if (
-                len(payload) > 2 * 1024 * 1024
-                or not payload.startswith(b"\xff\xd8\xff")
-                or hashlib.sha256(payload).hexdigest() != row["sha256"]
-            ):
-                raise unavailable
-        except (DatasetContractError, OSError):
-            raise unavailable from None
-        response.headers["Cache-Control"] = "no-store"
-        return {"asset_id": asset_id, "media_type": "image/jpeg",
-                "base64": base64.b64encode(payload).decode("ascii")}
+    except (DatasetContractError, ImportError, OSError):
+        raise unavailable from None
+    return {
+        "asset_id": asset_id,
+        "media_type": "image/jpeg",
+        "base64": base64.b64encode(payload).decode("ascii"),
+    }
 
 
-def _require_student_enabled(settings) -> None:
-    if not settings.cv_student_enabled:
-        raise AccessError(404, "CV_ACTIVITY_UNAVAILABLE", "This learning activity is not available.")
+def cv_student(db, slug, token, settings):
+    preview = db.info.get("full_journey_preview") and slug == PREVIEW_SCHOOL_SLUG
+    team = db.info.get("team_testing") and slug == TEAM_TESTING_SCHOOL_SLUG
+    if not (settings.cv_internal_preview_enabled and (preview or team)):
+        raise AccessError(
+            404, "CV_ACTIVITY_UNAVAILABLE", "This learning activity is not available."
+        )
+    student = principal(db, slug, token)
+    if team:
+        require_world_access(db, student, "visual_intelligence")
+    bind_cv_membership(db, student.membership.id)
+    return student
+
+
+def require_cv_station(db, student, station):
+    if db.info.get("team_testing"):
+        require_previous_station(station, completed_stations(db, student))
+
+
+def dataset(settings):
+    if settings.cv_dataset_root is None:
+        raise AccessError(
+            503, "CV_STORAGE_NOT_CONFIGURED", "T05 dataset storage is not configured."
+        )
+    try:
+        return DatasetRegistry(settings.cv_dataset_root)
+    except (DatasetContractError, OSError):
+        raise AccessError(
+            503, "CV_DATASET_UNAVAILABLE", "The T05 dataset is unavailable."
+        ) from None
 
 
 @router.get("/status")
@@ -136,8 +178,18 @@ def get_status(
     request: Request,
 ):
     with db.begin():
-        principal(db, school_slug, token)
-        return {"available": request.app.state.settings.cv_student_enabled}
+        settings = request.app.state.settings
+        cv_student(db, school_slug, token, settings)
+        registry = dataset(settings)
+        if settings.cv_model_dir is None:
+            raise AccessError(
+                503, "CV_STORAGE_NOT_CONFIGURED", "CV model storage is not configured."
+            )
+        thumbnails = {}
+        for row in registry.rows:
+            if row["split"] == "train":
+                thumbnails.setdefault(row["category_id"], row["asset_id"])
+        return {"available": True, "thumbnails": thumbnails}
 
 
 def _view(row: CVTrainingRun) -> CVRunView:
@@ -194,15 +246,24 @@ def create_run(
 ):
     settings = request.app.state.settings
     with db.begin():
-        student = principal(db, school_slug, token)
-        _require_student_enabled(settings)
+        student = cv_student(db, school_slug, token, settings)
+        require_cv_station(
+            db, student,
+            "vi-train-model" if data.selection_mode == "balanced" else "why-ai-makes-mistakes",
+        )
         manager = getattr(request.app.state, "cv_training_manager", None)
         if manager is None:
-            raise AccessError(503, "CV_SERVICE_UNAVAILABLE", "The training service is unavailable.")
+            raise AccessError(
+                503, "CV_SERVICE_UNAVAILABLE", "The training service is unavailable."
+            )
         if settings.cv_dataset_root is None or settings.cv_model_dir is None:
-            raise AccessError(503, "CV_STORAGE_NOT_CONFIGURED", "T07 private storage is not configured.")
+            raise AccessError(
+                503,
+                "CV_STORAGE_NOT_CONFIGURED",
+                "T07 private storage is not configured.",
+            )
         try:
-            registry = DatasetRegistry(settings.cv_dataset_root)
+            registry = dataset(settings)
             selection = registry.validate_selection(
                 dataset_id=data.dataset_id,
                 dataset_version=data.dataset_version,
@@ -213,33 +274,51 @@ def create_run(
             )
         except DatasetContractError:
             raise AccessError(
-                409, "CV_DATASET_INVALID", "The selected images do not match the T05 dataset."
+                409,
+                "CV_DATASET_INVALID",
+                "The selected images do not match the T05 dataset.",
             ) from None
 
-        row = CVTrainingRun(
-            id=uuid4(),
-            school_id=student.membership.school_id,
-            classroom_id=student.membership.classroom_id,
-            membership_id=student.membership.id,
-            dataset_id=selection.dataset_id,
-            dataset_version=selection.dataset_version,
-            manifest_sha256=selection.manifest_sha256,
-            category_id=selection.category_id,
-            selection_mode=selection.selection_mode,
-            selected_asset_ids=list(selection.selected_asset_ids),
-            split_hashes=selection.split_hashes,
-            status="queued",
-            stage="queued",
-            progress=0,
+        run_id = data.operation_id or uuid4()
+        inserted = db.scalar(
+            insert(CVTrainingRun)
+            .values(
+                id=run_id,
+                school_id=student.membership.school_id,
+                classroom_id=student.membership.classroom_id,
+                membership_id=student.membership.id,
+                dataset_id=selection.dataset_id,
+                dataset_version=selection.dataset_version,
+                manifest_sha256=selection.manifest_sha256,
+                category_id=selection.category_id,
+                selection_mode=selection.selection_mode,
+                selected_asset_ids=list(selection.selected_asset_ids),
+                split_hashes=selection.split_hashes,
+                status="queued",
+                stage="queued",
+                progress=0,
+            )
+            .on_conflict_do_nothing(index_elements=["id"])
+            .returning(CVTrainingRun.id)
         )
-        db.add(row)
-        db.flush()
-        run_id = row.id
+        row = _owned_run(db, student, run_id)
+        member_id = student.membership.id
+        if inserted is None:
+            if (
+                row.category_id != data.category_id
+                or row.selection_mode != data.selection_mode
+                or row.selected_asset_ids != list(selection.selected_asset_ids)
+            ):
+                raise AccessError(
+                    409, "EVENT_CONFLICT", "This training request was already used."
+                )
+            return _view(row)
 
     try:
-        manager.submit(run_id, school_slug)
+        manager.submit(run_id, member_id)
     except CVTrainingQueueFull:
         with db.begin():
+            bind_cv_membership(db, member_id)
             row = db.get(CVTrainingRun, run_id)
             if row is not None and row.status == "queued":
                 row.status = "failed"
@@ -251,13 +330,16 @@ def create_run(
         ) from None
     except RuntimeError:
         with db.begin():
+            bind_cv_membership(db, member_id)
             row = db.get(CVTrainingRun, run_id)
             if row is not None and row.status == "queued":
                 row.status = "failed"
                 row.stage = "failed"
                 row.error = {"code": "WORKER_UNAVAILABLE"}
                 row.completed_at = datetime.now(UTC)
-        raise AccessError(503, "CV_SERVICE_UNAVAILABLE", "The training service is unavailable.") from None
+        raise AccessError(
+            503, "CV_SERVICE_UNAVAILABLE", "The training service is unavailable."
+        ) from None
 
     return _view(row)
 
@@ -271,12 +353,13 @@ def get_run(
     request: Request,
 ):
     with db.begin():
-        student = principal(db, school_slug, token)
-        _require_student_enabled(request.app.state.settings)
+        student = cv_student(db, school_slug, token, request.app.state.settings)
         row = _owned_run(db, student, run_id)
         manager = getattr(request.app.state, "cv_training_manager", None)
-        if row.status in {"queued", "running"} and (
-            manager is None or not manager.is_active(run_id)
+        if (
+            row.status in {"queued", "running"}
+            and (manager is None or not manager.is_active(run_id))
+            and (datetime.now(UTC) - row.created_at).total_seconds() > 5
         ):
             _mark_worker_lost(row)
         return _view(row)
@@ -292,11 +375,12 @@ def cancel_run(
 ):
     manager = getattr(request.app.state, "cv_training_manager", None)
     with db.begin():
-        student = principal(db, school_slug, token)
-        _require_student_enabled(request.app.state.settings)
+        student = cv_student(db, school_slug, token, request.app.state.settings)
         row = _owned_run(db, student, run_id)
         if row.status not in {"queued", "running"}:
-            raise AccessError(409, "CV_RUN_NOT_CANCELLABLE", "This training run has finished.")
+            raise AccessError(
+                409, "CV_RUN_NOT_CANCELLABLE", "This training run has finished."
+            )
         if manager is None or not manager.cancel(run_id):
             _mark_worker_lost(row)
             return _view(row)
@@ -313,15 +397,14 @@ def get_result(
     request: Request,
 ):
     with db.begin():
-        student = principal(db, school_slug, token)
-        _require_student_enabled(request.app.state.settings)
+        student = cv_student(db, school_slug, token, request.app.state.settings)
         row = _owned_run(db, student, run_id)
         if row.status != "completed" or row.result is None:
-            raise AccessError(409, "CV_RESULT_NOT_READY", "Training results are not ready.")
+            raise AccessError(
+                409, "CV_RESULT_NOT_READY", "Training results are not ready."
+            )
         result = {
-            key: value
-            for key, value in row.result.items()
-            if key != "artifact_path"
+            key: value for key, value in row.result.items() if key != "artifact_path"
         }
         return {
             "summary_schema_version": "1.0.0",
@@ -342,3 +425,51 @@ def get_result(
             },
             **result,
         }
+
+
+@router.get("/runs")
+def list_runs(
+    school_slug: SchoolSlug, token: SessionToken, db: Database, request: Request
+):
+    with db.begin():
+        student = cv_student(db, school_slug, token, request.app.state.settings)
+        member = student.membership
+        following = db.scalars(
+            select(CVTrainingRun)
+            .where(
+                CVTrainingRun.membership_id == member.id,
+                CVTrainingRun.school_id == member.school_id,
+                CVTrainingRun.classroom_id == member.classroom_id,
+            )
+            .order_by(CVTrainingRun.created_at.desc())
+            .limit(30)
+        )
+        return {"runs": [_view(row) for row in following]}
+
+
+@router.get("/runs/{run_id}/errors/{asset_id}/preview")
+def get_error_preview(
+    run_id: UUID,
+    asset_id: AssetId,
+    school_slug: SchoolSlug,
+    token: SessionToken,
+    db: Database,
+    request: Request,
+):
+    settings = request.app.state.settings
+    with db.begin():
+        student = cv_student(db, school_slug, token, settings)
+        row = _owned_run(db, student, run_id)
+        if row.status != "completed" or not any(
+            item["asset_id"] == asset_id and item["correct"] is False
+            for item in (row.result or {}).get("predictions", [])
+        ):
+            raise AccessError(
+                404, "CV_PREVIEW_UNAVAILABLE", "Image preview unavailable."
+            )
+        registry = dataset(settings)
+        if registry.manifest_sha256 != row.manifest_sha256:
+            raise AccessError(
+                404, "CV_PREVIEW_UNAVAILABLE", "Image preview unavailable."
+            )
+        return image_preview(registry, asset_id, "test")

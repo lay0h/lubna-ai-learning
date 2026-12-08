@@ -1,0 +1,213 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "authorized_activity_only_not_tutor",
+  "shuffleOptionsOnFirstStart": true,
+  "interestPersonalization": false,
+  "items": [
+    {
+      "id": "da02-m-01",
+      "promptAr": "نظام ذكاء اصطناعي راجع تسجيلات أرشيف كبيرة بسرعة. أي نتيجة نقدر نثبتها من الموقف؟",
+      "options": [
+        {
+          "id": "opt-92745bb02ed2",
+          "textAr": "أن النظام سريع في هالمهمة المحددة"
+        },
+        {
+          "id": "opt-b485ae270b7b",
+          "textAr": "أنه ما يخطئ في أي تسجيل"
+        },
+        {
+          "id": "opt-2e68a0e55ca6",
+          "textAr": "أنه يفهم كل موقف أفضل من البشر"
+        }
+      ],
+      "conceptIds": [
+        "capability"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m-02",
+      "promptAr": "في معرض تفاعلي، روبوت يلوّح ويقول «يسعدني أشوفك». وش نعرف من هالشيء؟",
+      "options": [
+        {
+          "id": "opt-2e60a7eefd0b",
+          "textAr": "عرض كلامًا وحركة تشبه تعبير البشر"
+        },
+        {
+          "id": "opt-831cdb14cdc0",
+          "textAr": "يحتاج وجودي عشان ما يحزن"
+        },
+        {
+          "id": "opt-0340d2b0c46d",
+          "textAr": "عاش مشاعر مثل الزوار"
+        }
+      ],
+      "conceptIds": [
+        "emotion"
+      ],
+      "cognitiveSkill": "recognition",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m-03",
+      "promptAr": "تعلم طفل كيف يطوي طائرة ورقية بعدما شاف طريقة صديقه وجربها. وتدرب برنامج على بيانات رقمية. وش الفرق بينهما؟",
+      "options": [
+        {
+          "id": "opt-7b2939ebed71",
+          "textAr": "البرنامج طوى الورقة وعاش التجربة بنفسه"
+        },
+        {
+          "id": "opt-330c3296214b",
+          "textAr": "الطفل تعلم باستخدام نموذج رقمي فقط"
+        },
+        {
+          "id": "opt-677afd680991",
+          "textAr": "الطفل تعلم من مشاهدة وتجربة، والبرنامج من تدريب حاسوبي"
+        }
+      ],
+      "conceptIds": [
+        "learn"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m-04",
+      "promptAr": "في لعبة تعليمية، وصف برنامج شكلًا له أربعة أضلاع بأنه مثلث. تقدر تعد الأضلاع في الشكل. وش تسوي؟",
+      "options": [
+        {
+          "id": "opt-14bf7d5484ee",
+          "textAr": "أعد الأضلاع وأراجع وصف البرنامج"
+        },
+        {
+          "id": "opt-693ecb859c28",
+          "textAr": "أقول إن أربعة أضلاع تعني مثلثًا لأن البرنامج قال كذا"
+        },
+        {
+          "id": "opt-f6adc96e6f27",
+          "textAr": "أغير الرسم ليطابق كلام البرنامج"
+        }
+      ],
+      "conceptIds": [
+        "error"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m-05",
+      "promptAr": "يقترح برنامج أماكن جلوس في حفل، لكن المنظم يعرف أن أحد الحضور يحتاج مكانًا يسهل الوصول إليه. وش الأفضل؟",
+      "options": [
+        {
+          "id": "opt-c4ac120e513d",
+          "textAr": "المنظم يراجع الاقتراح ويعدل الترتيب بما يناسب الجميع"
+        },
+        {
+          "id": "opt-d2fcd9c789ff",
+          "textAr": "يلتزم باقتراح البرنامج لأنه جاهز"
+        },
+        {
+          "id": "opt-c8883ff8a06e",
+          "textAr": "يرفض كل المعلومات التي قدمها البرنامج"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m-06",
+      "promptAr": "في نشاط تخيلي، عرفت لَبِنة أنك اخترت مثالًا عن المطر. اقترحت مظلة، وقالت يمكن تكون مظلتك صفراء. وش نقدر نستنتج؟",
+      "options": [
+        {
+          "id": "opt-ce92d434020f",
+          "textAr": "اقتراح المظلة مرتبط بالمثال، لكن لونها مو معلومة مؤكدة"
+        },
+        {
+          "id": "opt-9b50e87bd81d",
+          "textAr": "هي شافت مظلتي من غير ما أشاركها"
+        },
+        {
+          "id": "opt-65c2f0ddb4d6",
+          "textAr": "اختيار المطر يكشف لون المظلة الحقيقي"
+        }
+      ],
+      "conceptIds": [
+        "context"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m-07",
+      "promptAr": "يقترح نظام أفكارًا لتنظيم معرض. اختار الفريق بعضها وغيّر بعضها. مين يتحمل قرار التنظيم؟",
+      "options": [
+        {
+          "id": "opt-3f6d427f1ac7",
+          "textAr": "ما أحد مسؤول لأن الاقتراح من AI"
+        },
+        {
+          "id": "opt-31232a43dff7",
+          "textAr": "الفريق والمنظم المسؤول، والنظام أداة مساعدة"
+        },
+        {
+          "id": "opt-876ce5be12c0",
+          "textAr": "النظام وحده لأنه اقترح أولًا"
+        }
+      ],
+      "conceptIds": [
+        "agency"
+      ],
+      "cognitiveSkill": "understanding",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "da02-m-08",
+      "promptAr": "عرض برنامج تفسيرًا واثقًا لرسم في متحف، لكن بطاقة المتحف تقول شيئًا مختلفًا. وش أفضل خطوة؟",
+      "options": [
+        {
+          "id": "opt-13f87d2078c5",
+          "textAr": "أطلب من البرنامج يكرر نفس التفسير وأعتبره دليلًا"
+        },
+        {
+          "id": "opt-335aa8ecd582",
+          "textAr": "أراجع بطاقة المتحف وأسأل المسؤول إذا احتجت"
+        },
+        {
+          "id": "opt-abec6ae2b576",
+          "textAr": "أقبل كلام البرنامج لأنه مرتب"
+        }
+      ],
+      "conceptIds": [
+        "error"
+      ],
+      "cognitiveSkill": "transfer",
+      "interestTags": [],
+      "hypothetical": true,
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

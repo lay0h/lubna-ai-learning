@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0",
+  "content_version": "t12-v2-proposal.1",
+  "world": "prompt_lab",
+  "language": "ar",
+  "grade": 4,
+  "age_range": [
+    9,
+    12
+  ],
+  "review_status": "draft",
+  "items": [
+    {
+      "item_id": "PL01-gift",
+      "correct_option_id": "b",
+      "feedback_ar": "شفت الفرق؟ لما وضّحت لي وش تبي، قدرت أعطيك إجابة تناسبك أكثر!",
+      "retry_hint_ar": "ارجع للمهمة وقارن الإجابتين. أي وحدة تحقق اللي تبيه؟"
+    },
+    {
+      "item_id": "PL01-volcano",
+      "correct_option_id": "a",
+      "feedback_ar": "لما عرفت لمين الشرح وكم طوله، صار أقرب للي تحتاجه.",
+      "retry_hint_ar": "ارجع للمهمة وقارن الإجابتين. أي وحدة تحقق اللي تبيه؟"
+    },
+    {
+      "item_id": "PL01-team-name",
+      "correct_option_id": "b",
+      "feedback_ar": "ذكرت موضوع الفريق وعدد الأسماء، فصارت الأفكار أقرب للمطلوب.",
+      "retry_hint_ar": "ارجع للمهمة وقارن الإجابتين. أي وحدة تحقق اللي تبيه؟"
+    },
+    {
+      "item_id": "PL02-rabbit",
+      "correct_option_id": "0",
+      "improved_prompt_ar": "اكتب قصة عن أرنب لطفلة عمرها 6 سنوات.",
+      "after_reply_ar": "كان يا ما كان، أرنب صغير يحب الجزر. قابل صديقًا جديدًا وشاركه طعامه بسعادة.",
+      "feedback_ar": "الحين عرفت لمين تبي القصة، وقدرت أبسّطها!",
+      "retry_hint_ar": "قارن الرد بالمهمة وحدد التفصيل اللي يفرق."
+    },
+    {
+      "item_id": "PL02-games-count",
+      "correct_option_id": "1",
+      "improved_prompt_ar": "اقترح 3 ألعاب لحفل الصف.",
+      "after_reply_ar": "البحث عن الكنز، تمثيل الكلمات، تركيب البازل.",
+      "feedback_ar": "لما حددت العدد، صارت القائمة أقرب للي تبيه.",
+      "retry_hint_ar": "قارن الرد بالمهمة وحدد التفصيل اللي يفرق."
+    },
+    {
+      "item_id": "PL02-animal-topic",
+      "correct_option_id": "1",
+      "improved_prompt_ar": "اكتب لي 4 جمل عن البطريق لطالب في الصف الرابع.",
+      "after_reply_ar": "البطريق طائر لا يطير. يسبح جيدًا. له ريش يحميه. يتغذى كثير من أنواعه على كائنات بحرية.",
+      "feedback_ar": "الحين عرفت عن وش تبي المعلومات!",
+      "retry_hint_ar": "قارن الرد بالمهمة وحدد التفصيل اللي يفرق."
+    },
+    {
+      "item_id": "PL02-study-format",
+      "correct_option_id": "0",
+      "improved_prompt_ar": "رتب نفس خطة المذاكرة في جدول فيه اليوم والمادة والوقت.",
+      "after_reply_ar": "الأحد | رياضيات | 20 دقيقة\nالاثنين | علوم | 20 دقيقة\nالثلاثاء | قراءة | 20 دقيقة",
+      "feedback_ar": "نفس المعلومات، لكن الجدول أسهل للمراجعة.",
+      "retry_hint_ar": "قارن الرد بالمهمة وحدد التفصيل اللي يفرق."
+    },
+    {
+      "item_id": "PL03-party",
+      "correct_part_ids": {
+        "action": "action0",
+        "count": "count1",
+        "audience": "audience0",
+        "format": "format0"
+      },
+      "reply_spec": {
+        "kind": "game_list",
+        "count_by_option": {
+          "count0": 10,
+          "count1": 3
+        },
+        "lists": {
+          "audience0": [
+            "الكراسي الموسيقية",
+            "البحث عن الكنز",
+            "تمثيل الكلمات",
+            "سباق الأكواب",
+            "تحدي الرسم",
+            "تركيب البازل",
+            "لعبة الذاكرة",
+            "تخمين الأصوات",
+            "تمرير الكرة",
+            "ألغاز الصور"
+          ],
+          "audience1": [
+            "مسابقة معلومات عامة",
+            "تحدي التخطيط",
+            "ألغاز معقدة",
+            "لعبة الذاكرة",
+            "تحدي الكلمات",
+            "مسابقة الرسم",
+            "تحدي الصور",
+            "مسابقة الثقافة",
+            "لعبة التخمين",
+            "تحدي السرعة"
+          ]
+        },
+        "wrong_action_reply": "كان يا ما كان، في مدرسة جميلة اجتمع الأصدقاء للاحتفال.",
+        "long_suffix": " — يتناوب المشاركون على تنفيذ تحديات اللعبة ضمن مجموعات.",
+        "long_option": "format1"
+      },
+      "feedback_ar": "جمعت التفاصيل ووصلت لي فكرتك!",
+      "retry_hint_ar": "هل النتيجة تناسب مهمتك؟ غيّر قطعة وشوف الفرق."
+    },
+    {
+      "item_id": "PL03-story",
+      "correct_part_ids": {
+        "action": "action1",
+        "count": "count0",
+        "audience": "audience1",
+        "format": "format1"
+      },
+      "reply_spec": {
+        "kind": "line_pool",
+        "count_by_option": {
+          "count0": 3,
+          "count1": 6
+        },
+        "pools": {
+          "audience0": [
+            "بدأت القطة رحلة استكشافية لبيئتها.",
+            "راقبت تغير الإضاءة في محيطها.",
+            "استقرت في مأوى هادئ.",
+            "تابعت مسارها في الحديقة.",
+            "استجابت لمؤثرات صوتية.",
+            "عادت في نهاية اليوم."
+          ],
+          "audience1": [
+            "كانت هناك قطة صغيرة تحب اللعب.",
+            "وجدت كرة صوف قرب الباب.",
+            "لعبت بها ثم نامت بسعادة.",
+            "في الصباح قابلت صديقتها.",
+            "تقاسمتا الطعام.",
+            "وعادتا إلى البيت."
+          ]
+        },
+        "wrong_action_reply": "القطط حيوانات ثديية، ولها حواس تساعدها على استكشاف المكان.",
+        "format_bullets_option": "format0",
+        "wrong_action_id": "action0"
+      },
+      "feedback_ar": "الحين القصة تناسب أخوك وطولها واضح.",
+      "retry_hint_ar": "هل النتيجة تناسب مهمتك؟ غيّر قطعة وشوف الفرق."
+    },
+    {
+      "item_id": "PL03-space",
+      "correct_part_ids": {
+        "action": "action0",
+        "count": "count1",
+        "audience": "audience0",
+        "format": "format1"
+      },
+      "reply_spec": {
+        "kind": "line_pool",
+        "count_by_option": {
+          "count0": 5,
+          "count1": 2
+        },
+        "pools": {
+          "audience0": [
+            "الأرض تدور حول نفسها.",
+            "لهذا يتعاقب الليل والنهار.",
+            "تكمل دورة في نحو يوم.",
+            "الجهة التي تواجه الشمس تكون في نهار.",
+            "والجهة الأخرى تكون في ليل."
+          ],
+          "audience1": [
+            "تدور الأرض حول محورها.",
+            "ينتج عن الدوران تعاقب الليل والنهار.",
+            "تستغرق الدورة نحو يوم.",
+            "يتغير موضع الراصد بالنسبة لاتجاه الشمس.",
+            "يظهر ذلك في الحركة اليومية الظاهرية للشمس."
+          ]
+        },
+        "technical_pool": [
+          "تدور الأرض حول محورها بالنسبة إلى إطار مرجعي.",
+          "ينتج عن الحركة الدورانية تعاقب الإضاءة والظلام.",
+          "تستغرق الدورة نحو يوم.",
+          "تتغير زاوية الإضاءة عند الراصد.",
+          "تظهر الشمس كأنها تتحرك في السماء."
+        ],
+        "technical_option": "format0",
+        "wrong_action_id": "action1",
+        "wrong_action_reply": "عطارد، الزهرة، الأرض، المريخ."
+      },
+      "feedback_ar": "وضحت الموضوع ولمن الشرح وطوله وطريقته.",
+      "retry_hint_ar": "هل النتيجة تناسب مهمتك؟ غيّر قطعة وشوف الفرق."
+    },
+    {
+      "item_id": "PL04-bedtime-write",
+      "criteria": [
+        {
+          "id": "action",
+          "goal_requirement_ar": "طلب كتابة قصة",
+          "formative_hint_ar": "وش تبي مني أسوي؟"
+        },
+        {
+          "id": "topic",
+          "goal_requirement_ar": "سلحفاة",
+          "formative_hint_ar": "عن وش تبي القصة؟"
+        },
+        {
+          "id": "audience",
+          "goal_requirement_ar": "طفل صغير أو أخ صغير",
+          "formative_hint_ar": "لمين تبي القصة؟"
+        },
+        {
+          "id": "length",
+          "goal_requirement_ar": "قصة قصيرة؛ 2–6 جمل أو وصف واضح للقصر",
+          "formative_hint_ar": "كم تبي طولها؟"
+        }
+      ],
+      "reply_examples": {
+        "clarify": "وش تبي مني أسوي؟ أكتب أو أشرح أو أقترح؟",
+        "off_topic": "كان يا ما كان، طائر صغير يعيش في غابة بعيدة.",
+        "on_topic_hard": "انطلقت السلحفاة في مغامرة مليئة بالتحديات لاستكشاف المناطق المجهولة في الغابة.",
+        "on_topic_long": "كانت هناك سلحفاة صغيرة تحب النجوم. قابلت أصدقاءها عند النهر. سارت إلى الغابة. رأت الأزهار. عادت إلى بيتها. ثم نامت وهي تحلم.",
+        "on_topic_fit": [
+          "كانت هناك سلحفاة صغيرة تحب النجوم.",
+          "تمنت لأصدقائها ليلة سعيدة.",
+          "ثم نامت وهي تحلم بمغامرة جميلة.",
+          "في الصباح فتحت عينيها بسعادة.",
+          "قالت لصديقها: صباح الخير!",
+          "وبدأ يوم جديد."
+        ]
+      },
+      "feedback_ar": "يا سلام! قدرت توصل لي فكرتك بنفسك!",
+      "hint_policy": "one_missing_or_mismatch_at_a_time",
+      "accept_semantic_variants": true
+    },
+    {
+      "item_id": "PL04-science-write",
+      "criteria": [
+        {
+          "id": "action",
+          "goal_requirement_ar": "اقتراح أفكار",
+          "formative_hint_ar": "وش تبي مني أسوي؟"
+        },
+        {
+          "id": "topic",
+          "goal_requirement_ar": "مشاريع أو تجارب علوم",
+          "formative_hint_ar": "حدد موضوع الأفكار."
+        },
+        {
+          "id": "audience",
+          "goal_requirement_ar": "طلاب الصف الرابع أو أطفال في العمر المناسب",
+          "formative_hint_ar": "لمين المشاريع؟"
+        },
+        {
+          "id": "length",
+          "goal_requirement_ar": "ثلاث أفكار بالضبط",
+          "formative_hint_ar": "كم فكرة تحتاج؟"
+        },
+        {
+          "id": "feasibility",
+          "goal_requirement_ar": "بسيطة أو سهلة وآمنة تحت إشراف المعلم",
+          "formative_hint_ar": "وش يخلي الأفكار مناسبة لكم؟"
+        }
+      ],
+      "reply_examples": {
+        "clarify": "وش تبي مني أسوي؟",
+        "off_topic": "البحث عن الكنز، الرسم، لعبة الذاكرة.",
+        "on_topic_hard": "قياس معامل الانكسار، تحليل عينات مخبرية، نمذجة انتقال الحرارة.",
+        "on_topic_long": "توجد أفكار كثيرة: زراعة بذور، ملاحظة ذوبان الثلج، تجربة الطفو، قياس الظل، فرز مواد، مقارنة أوراق.",
+        "on_topic_fit": [
+          "قارن نمو بذرتين في الضوء والظل بإشراف المعلم.",
+          "لاحظ أي مكعب ثلج يذوب أسرع في مكانين مختلفين.",
+          "جرب الطفو والغرق بأشياء آمنة في وعاء ماء مع المعلم."
+        ]
+      },
+      "feedback_ar": "قدرت تطلب أفكار تناسب صفك!",
+      "hint_policy": "one_missing_or_mismatch_at_a_time",
+      "accept_semantic_variants": true
+    },
+    {
+      "item_id": "PL04-explain-write",
+      "criteria": [
+        {
+          "id": "action",
+          "goal_requirement_ar": "شرح",
+          "formative_hint_ar": "وش تبي مني أسوي؟"
+        },
+        {
+          "id": "topic",
+          "goal_requirement_ar": "المغناطيس",
+          "formative_hint_ar": "عن وش تبي الشرح؟"
+        },
+        {
+          "id": "audience",
+          "goal_requirement_ar": "طفل في السابعة أو صغير",
+          "formative_hint_ar": "لمين الشرح؟"
+        },
+        {
+          "id": "length",
+          "goal_requirement_ar": "قصير أو 2–4 جمل",
+          "formative_hint_ar": "كم تبي طول الشرح؟"
+        },
+        {
+          "id": "style",
+          "goal_requirement_ar": "بكلمات بسيطة",
+          "formative_hint_ar": "كيف تبي الكلمات؟"
+        }
+      ],
+      "reply_examples": {
+        "clarify": "وش تبي مني أسوي؟",
+        "off_topic": "الشمس تعطينا الضوء والدفء.",
+        "on_topic_hard": "المجال المغناطيسي يؤثر في المواد ذات الخصائص المغناطيسية.",
+        "on_topic_long": "المغناطيس يجذب بعض المعادن. له قطبان. قد يتجاذب مغناطيسان أو يتنافران. نراه في بعض الأدوات.",
+        "on_topic_fit": [
+          "المغناطيس يجذب بعض المعادن مثل الحديد.",
+          "له طرفان، وقد يجذب مغناطيسًا آخر أو يدفعه بعيدًا.",
+          "تقدر تشوف أثره وهو يجذب مشبكًا حديديًا.",
+          "مو كل المعادن تنجذب إليه."
+        ]
+      },
+      "feedback_ar": "صار الشرح مناسبًا للشخص اللي يحتاجه.",
+      "hint_policy": "one_missing_or_mismatch_at_a_time",
+      "accept_semantic_variants": true
+    },
+    {
+      "item_id": "PL05-rain-revise",
+      "criteria": [
+        {
+          "id": "action",
+          "goal_requirement_ar": "شرح تكوّن المطر",
+          "formative_hint_ar": ""
+        },
+        {
+          "id": "topic",
+          "goal_requirement_ar": "المطر أو تكوّنه",
+          "formative_hint_ar": ""
+        },
+        {
+          "id": "audience",
+          "goal_requirement_ar": "طفل صغير أو الصف الأول",
+          "formative_hint_ar": ""
+        },
+        {
+          "id": "length",
+          "goal_requirement_ar": "قصير أو 2–5 جمل",
+          "formative_hint_ar": ""
+        },
+        {
+          "id": "style",
+          "goal_requirement_ar": "كلمات بسيطة أو مستوى مناسب لطفل",
+          "formative_hint_ar": ""
+        }
+      ],
+      "reply_examples": {
+        "clarify": "وش تبي مني أسوي؟",
+        "off_topic": "الشمس نجم يعطينا الضوء والدفء.",
+        "on_topic_hard": "يتشكل الهطول نتيجة تكاثف بخار الماء وتجمع القطرات داخل السحب.",
+        "on_topic_long": "تسخّن الشمس الماء فيتبخر. يرتفع البخار ويبرد ويتكاثف إلى قطرات صغيرة. تتكون السحب. تكبر القطرات وتسقط مطرًا. يعود الماء إلى الأرض.",
+        "on_topic_fit": [
+          "تسخّن الشمس الماء فيتحول إلى بخار.",
+          "يبرد البخار في السماء ويتحول إلى قطرات صغيرة تتجمع في الغيوم.",
+          "لما تكبر القطرات وتسقط، ينزل المطر.",
+          "ثم يعود الماء إلى الأرض.",
+          "وتبدأ الرحلة مرة ثانية."
+        ]
+      },
+      "feedback_ar": "كنت أنا أساعدك، والحين صرت أنت تعرف كيف تساعد غيرك يستخدم الذكاء الاصطناعي!",
+      "hint_policy": "none_before_independent_submission",
+      "accept_semantic_variants": true
+    }
+  ],
+  "note": "Server-only. Never index or bundle. IDs are proposed; map to new pinned release."
+}

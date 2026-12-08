@@ -1,0 +1,3 @@
+PASS: corpus hash, 10 books / 200 sentences, reference distributions, zero and END, 32 item/key links, draft knowledge, no protected IDs in preview
+PASS: four steps, three distinct independent assessment strands, dynamic reply trace and END, protected overlay excluded from preview
+PASS: Chromium standalone preview via set_content; 3 guessing rounds, actual book comparison, sequential reply, END, reset, 3 demo questions, restart, mobile width, no page errors. Production integration and educator review pending.

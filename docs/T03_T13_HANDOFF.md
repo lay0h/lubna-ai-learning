@@ -1,8 +1,8 @@
 # T03 handoff to T13 Adaptive Learning
 
-This handoff is published on `feature/t03-curriculum-lesson-engine`. That branch runs the original DA-01 and T06 Colour Lab with schema revision `0005_t03`. The shared reader also recognizes the five-world evidence formats from the [Full Journey Preview development branch](https://github.com/lay0h/lubna-ai-learning/tree/feature/full-journey-preview). The later lesson producers and curriculum assets remain on that branch. T03 supplies curriculum identity, persisted history and a read-only integration point. T13 owns adaptive policy, estimates, recommendation delivery and rollout.
+This handoff covers the integrated five-world journey on `feature/full-journey-preview`, based on `6f8d0d9`. T03 supplies the curriculum identity, persisted history and a read-only integration point. T13 owns adaptive policy, estimates, recommendation delivery and its rollout.
 
-Sources reviewed include [T03 Issue #3](https://github.com/lay0h/lubna-ai-learning/issues/3), [T13 Issue #13](https://github.com/lay0h/lubna-ai-learning/issues/13), [T15 Issue #15](https://github.com/lay0h/lubna-ai-learning/issues/15), [T16 Issue #16](https://github.com/lay0h/lubna-ai-learning/issues/16), [T18 Issue #18](https://github.com/lay0h/lubna-ai-learning/issues/18), [system architecture](SYSTEM_ARCHITECTURE.md), [API contracts](API_CONTRACTS.md), [database schema](DATABASE_SCHEMA.md), [Discovery evidence on the preview branch](https://github.com/lay0h/lubna-ai-learning/blob/feature/full-journey-preview/docs/DISCOVERY_STUDENT_EVIDENCE.md), and the [T13 implementation branch](https://github.com/lay0h/lubna-ai-learning/tree/feature/t13-adaptive-learning). The T13 branch already has a student endpoint, version 1 `LearningEvidence`, a two-activity reader, BKT and a separate recommendation policy. This branch supplies its replacement data source.
+Sources reviewed include [T03 Issue #3](https://github.com/lay0h/lubna-ai-learning/issues/3), [T13 Issue #13](https://github.com/lay0h/lubna-ai-learning/issues/13), [T15 Issue #15](https://github.com/lay0h/lubna-ai-learning/issues/15), [T16 Issue #16](https://github.com/lay0h/lubna-ai-learning/issues/16), [T18 Issue #18](https://github.com/lay0h/lubna-ai-learning/issues/18), [system architecture](SYSTEM_ARCHITECTURE.md), [API contracts](API_CONTRACTS.md), [database schema](DATABASE_SCHEMA.md), [Discovery evidence](DISCOVERY_STUDENT_EVIDENCE.md), and the [T13 implementation branch](https://github.com/lay0h/lubna-ai-learning/tree/feature/t13-adaptive-learning). The T13 branch already has a student endpoint, version 1 `LearningEvidence`, a two-activity reader, BKT and a separate recommendation policy. This branch supplies its replacement data source.
 
 ## 1. Dependency audit
 
@@ -22,11 +22,11 @@ Sources reviewed include [T03 Issue #3](https://github.com/lay0h/lubna-ai-learni
 
 | Storage | Relevant columns |
 | --- | --- |
-| `lubna.lesson_progress` | UUID `id`, `school_id`, `classroom_id`, `membership_id`. Lesson and release keys, scene checkpoint, revision, completion boolean and timezone-aware update time. One row per school, membership and lesson. Full Journey Preview adds a private JSONB `visual_plan`. |
-| `lubna.activity_attempts` | Composite primary key `(progress_id, event_id)`, school ID, activity and item keys, private JSONB `response`, server grade `correct` and timezone-aware `created_at`. Distinct accepted submissions remain distinct rows. The later preview schema also allows null grades. |
+| `lubna.lesson_progress` | UUID `id`, `school_id`, `classroom_id`, `membership_id`. Lesson and release keys, scene checkpoint, revision, completion boolean, timezone-aware update time and a private JSONB `visual_plan`. One row per school, membership and lesson. |
+| `lubna.activity_attempts` | Composite primary key `(progress_id, event_id)`, school ID, activity and item keys, private JSONB `response`, nullable server grade `correct`, timezone-aware `created_at`. Distinct accepted submissions remain distinct rows. |
 | `lubna.activity_hints` | Composite primary key `(progress_id, event_id)`, school ID, item key, zero-based hint index and timezone-aware `created_at`. Some activities record inline assistance on attempt events. |
 
-The reader uses the tables from Alembic revisions `0004_t03` and `0005_t03` and also supports the later preview ledger through `0007_t03`. It needs the existing runtime read privileges. PostgreSQL RLS enforces school scope, while the query also binds classroom and membership. It reads progress, hints and attempts in a single statement so each projection uses one database snapshot.
+Applied schema dependencies are Alembic revisions `0004_t03` through `0007_t03`. The reader needs the existing runtime read privileges. PostgreSQL RLS enforces school scope, while the query also binds classroom and membership. It reads progress, hints and attempts in a single statement so each projection uses one database snapshot.
 
 The [Python evidence schema](../backend/app/services/t03_evidence.py) uses snake_case to match the existing T13 contract.
 
@@ -85,9 +85,9 @@ Browser requests use the existing same-origin session cookie. Native or local AP
 | --- | --- |
 | `GET /v1/schools/{school_slug}/learning/worlds` | Catalog, playable states and lock reasons. Use this existing source for frontend availability. |
 | `GET /v1/schools/{school_slug}/learning/progress/{id}/result` | Original activity result v1. Includes `activityCompleted`, `lessonCompleted`, `mastery`, attempts and hints for supported progress. |
-| `GET /v1/schools/{school_slug}/learning/discovery/v1/{stage}/evidence` | Student-facing Discovery evidence v2 on the Full Journey Preview branch. Independent question identifiers, selected responses and grades remain redacted. |
-| `GET /v1/schools/{school_slug}/learning/detective/v2/stations/{stage}/result` | Station result on the Full Journey Preview branch when the Detective rollout is enabled. |
-| `GET /v1/schools/{school_slug}/learning/prompt-lab/v2/stations/{stage}/result` | Station result on the Full Journey Preview branch when the Prompt Lab rollout is enabled. |
+| `GET /v1/schools/{school_slug}/learning/discovery/v1/{stage}/evidence` | Student-facing Discovery evidence v2. Independent question identifiers, selected responses and grades remain redacted. |
+| `GET /v1/schools/{school_slug}/learning/detective/v2/stations/{stage}/result` | Existing station result, when the Detective rollout is enabled. |
+| `GET /v1/schools/{school_slug}/learning/prompt-lab/v2/stations/{stage}/result` | Existing station result, when the Prompt Lab rollout is enabled. |
 | `GET /v1/schools/{school_slug}/learning/adaptive/skills/{skill_id}` | T13's existing student advisory endpoint on its feature branch. T13 can keep this route and use the shared backend reader. |
 
 Example request once the T13 branch endpoint is mounted and connected to the hook:
@@ -145,7 +145,7 @@ Excerpt from the evidence snapshot:
 2. Filter by skill and consume the snapshot from a single request transaction. Use the provided stable event IDs for deduplication and `exposed_challenge_ids` as an additional exclusion when selecting an unseen question. Keep scope per membership. Establish a separate transfer policy before combining records across classroom memberships.
 3. Start with the synthetic fixture for cold start, retry, duplicates, conflicting events and bounded advice. Accept known-version evidence only, keep ungraded and null-difficulty events available for review, and use T15-approved scoring when combining multipart work.
 4. Call the recommendation hook with teacher limits from the trusted configuration or T16 service. Leave new-item selection to authorized T03 or T15 routes. Gate support outside independent assessment. Keep the current Flutter journey available regardless of whether a provider is configured.
-5. Run the project backend suite against disposable loopback PostgreSQL. Run from `backend` with `LUBNA_TEST_DATABASE_URL` set to a fresh `lubna_test_…` database. For the preview branch, also supply the distinct restricted runtime role required by `0007_t03`.
+5. Run the project backend suite against disposable loopback PostgreSQL using a distinct restricted runtime role for `0007_t03`. Run from `backend` with `LUBNA_TEST_DATABASE_URL` set to a fresh `lubna_test_…` database.
 
 ```sh
 uv run --locked pytest -q tests/test_t03_t13_handoff.py tests/test_learning.py
@@ -156,10 +156,10 @@ uv run --locked pytest -q tests/test_t03_t13_handoff.py tests/test_learning.py
 - **T13** can develop independently now against the interface and fixtures. Its owner still needs to wire the reader into the feature branch, decide when to use evidence for the policy, persist profiles and recommendation history where required, and validate the fresh reassessment workflow with T15.
 - **T15 and lab owners** review provisional skill aliases, difficulty coverage, rubric versions, semantic independence and treatment of action/reason, retries, assisted responses and partial scores. Every incomplete or future activity must register its metadata when its producer becomes available. The current catalog covers the playable implementations, including those flagged as local drafts.
 - **T16** owns classroom bounds, durable approvals and teacher review. The current teacher gate remains in force. The T13 branch's configuration can exercise bounds in development.
-- **T18** confirms shared retention, deployment review, scoped access for any future out-of-process consumer and end-to-end acceptance. Review full-history read performance once representative volumes are available. This handoff requires no additional migration or Supabase changes.
+- **T18** confirms shared retention, deployment review, scoped access for any future out-of-process consumer and end-to-end acceptance. Review full-history read performance once representative volumes are available. This handoff uses the existing schema through `0007_t03` and requires no Supabase changes.
 
 ## 7. Verification
 
-On the T03 branch, all 19 backend tests passed on disposable PostgreSQL 17 with migrations through `0005_t03`. The four handoff tests cover the original authenticated write path, attempts and hints, restricted-role RLS reads, classroom scope, teacher bounds, and synthetic records for later evidence mappings. The existing regression suite also verifies the two live reference activities. Ruff lint, formatting checks and `git diff --check` passed.
+The focused suite passed 21 tests on disposable PostgreSQL 17, including the four new handoff tests. It covered the original authenticated attempt and hint routes, replay, version and skill mappings, all five worlds in the reader, teacher-bound advice and school/classroom/membership isolation. The Full Journey Preview suite passed 10 tests when run separately from the migration environment. Ruff lint, format checks and `git diff --check` passed.
 
-On Full Journey Preview, 21 focused tests and 10 preview tests passed before the backport. That run covered the later source mappings separately from the published T03 branch.
+The broader run reported 56 passed, two preview tests deselected for their separate run, and three baseline failures reproduced before adding the reader. DA-02's test expects `interestSource` before an interest is chosen. LL-01 requires the pinned SentencePiece runtime, which was unavailable in the test environment. Prompt Lab's replay test expects `shownReply` on a repeated reveal, while the replay response omits it. The existing ledger idempotency checks and new read-path regressions passed.

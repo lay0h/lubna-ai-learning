@@ -1,7 +1,14 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import DateTime, ForeignKeyConstraint, Index, String, UniqueConstraint, func
+from sqlalchemy import (
+    DateTime,
+    ForeignKeyConstraint,
+    Index,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -35,9 +42,16 @@ class CVRunComparison(Base):
                 "cv_training_runs.id",
             ],
         ),
-        UniqueConstraint("school_id", "membership_id", "id", name="uq_cv_comparison_scope"),
+        UniqueConstraint(
+            "school_id", "membership_id", "id", name="uq_cv_comparison_scope"
+        ),
         UniqueConstraint("school_id", "membership_id", "v1_run_id", "v2_run_id"),
-        Index("ix_cv_comparisons_member_created", "school_id", "membership_id", "created_at"),
+        Index(
+            "ix_cv_comparisons_member_created",
+            "school_id",
+            "membership_id",
+            "created_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True)

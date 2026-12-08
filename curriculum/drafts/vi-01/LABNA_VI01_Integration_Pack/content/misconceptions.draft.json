@@ -1,0 +1,42 @@
+{
+  "status": "draft",
+  "rule": "Treat as tentative signals; require corroborated evidence; never diagnose from a single response.",
+  "entries": [
+    {
+      "id": "human_like_vision",
+      "objective_id": "digital_image",
+      "possible_belief_ar": "الحاسوب يشوف بنفس طريقة الإنسان",
+      "support_ar": "الحاسوب يعالج أرقام الصورة. خلنا نختار بكسل ونشوف قيمه."
+    },
+    {
+      "id": "pixel_is_object",
+      "objective_id": "digital_image",
+      "possible_belief_ar": "البكسل هو الشيء الموجود بالصورة",
+      "support_ar": "البكسل جزء صغير من الصورة، مو الشيء الكامل."
+    },
+    {
+      "id": "paint_mixing",
+      "objective_id": "rgb",
+      "possible_belief_ar": "خلط الضوء مثل خلط ألوان الرسم",
+      "support_ar": "نجرب ألوان الضوء في المختبر ونلاحظ الفرق."
+    },
+    {
+      "id": "only_three_colors",
+      "objective_id": "rgb",
+      "possible_belief_ar": "الصورة ما فيها إلا ثلاثة ألوان",
+      "support_ar": "الثلاث قيم تقدر تتغير وتتكون منها ألوان كثيرة."
+    },
+    {
+      "id": "zoom_adds_details",
+      "objective_id": "resolution",
+      "possible_belief_ar": "التكبير يضيف معلومات جديدة للصورة",
+      "support_ar": "قارن التكبير مع تغيير الدقة من المصدر الأصلي."
+    },
+    {
+      "id": "more_pixels_always_clear",
+      "objective_id": "resolution",
+      "possible_belief_ar": "عدد بكسلات أكثر يضمن صورة واضحة",
+      "support_ar": "قارن من نفس المصدر؛ جودة المصدر تؤثر بعد."
+    }
+  ]
+}

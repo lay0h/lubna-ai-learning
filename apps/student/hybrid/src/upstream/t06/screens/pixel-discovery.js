@@ -112,6 +112,7 @@ export function createPixelDiscoveryScreen({ lesson, screen, source }) {
         ]),
       ]),
     ]),
-    dispose: () => observer.disconnect(),
+    onShow: draw,
+    cleanup: () => observer.disconnect(),
   };
 }

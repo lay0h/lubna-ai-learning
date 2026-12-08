@@ -1,0 +1,34 @@
+{
+  "version": "1.1.0-draft.da04.visual.1",
+  "baseVersion": "1.1.0-draft.da04.1",
+  "objectiveId": "DA-04",
+  "lessonKey": "explorer-challenge",
+  "status": "draft_local_review_only",
+  "titleAr": "مهمة المستكشف",
+  "introAr": "جاهز لمهمتك الأخيرة؟ عندي لك ٦ مواقف. ورّني وش تعلمت!",
+  "startButtonAr": "يلا نبدأ",
+  "actionConfirmAr": "تأكيد الاختيار",
+  "reasonConfirmAr": "التالي",
+  "finalReasonConfirmAr": "إنهاء التحدي",
+  "neutralAcknowledgmentAr": "تم تسجيل إجابتك.",
+  "endAr": "أحسنت! خلصت مهمة المستكشف.",
+  "endNote": "Completion only; do not award badge/unlock or assert mastery without approved gates.",
+  "countPerAttempt": 6,
+  "bankCount": 36,
+  "stepsPerItem": [
+    "action",
+    "reason"
+  ],
+  "visualMode": "optional_item_specific",
+  "defaultMissingVisual": "text_only",
+  "previewVisualSampleItemIds": [
+    "da04-e-01",
+    "da04-e-10",
+    "da04-e-18",
+    "da04-e-20",
+    "da04-e-28",
+    "da04-e-36"
+  ],
+  "previewSamplePolicy": "Explicit developer-only storyboard preview, not fixed default assessment; respect exposure policy for scored sessions.",
+  "progressLabelAr": "الموقف {current} من ٦"
+}

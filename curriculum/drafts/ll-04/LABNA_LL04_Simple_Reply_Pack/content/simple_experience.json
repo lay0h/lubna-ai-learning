@@ -1,0 +1,38 @@
+{
+  "version": "1.1.0-draft.ll04.reply.1",
+  "original_policy": "content/prediction_policy.json",
+  "guess_rounds": [
+    {
+      "book_id": "sports",
+      "seed": "نجم"
+    },
+    {
+      "book_id": "ocean",
+      "seed": "سلحفاة"
+    },
+    {
+      "book_id": "space",
+      "seed": "صاروخ"
+    }
+  ],
+  "frequency_demo": {
+    "book_id": "sports",
+    "history": "نجم",
+    "order": 1
+  },
+  "ui": {
+    "show_percentages": false,
+    "show_counts": false,
+    "show_bars": true,
+    "free_text": false
+  },
+  "reply_demo": {
+    "question_ar": "وين تعيش مخلوقات البحر؟",
+    "book_id": "ocean",
+    "initial_fragment": "تعيش مخلوقات",
+    "order": 2,
+    "limit_new_words": 8,
+    "selection": "highest observed count; stable lexical tie-break",
+    "disclosure_ar": "مثال مبسّط من كتاب البحر، مو رد مباشر على أي سؤال."
+  }
+}

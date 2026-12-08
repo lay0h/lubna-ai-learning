@@ -1,0 +1,706 @@
+[
+  {
+    "id": "ll04-next_word-01",
+    "objective": "next_word",
+    "type": "practice",
+    "prompt_ar": "بعد «فتح الولد»، وش تكملة ممكنة؟",
+    "options": [
+      {
+        "id": "ll04-next_word-01-o2",
+        "text_ar": "يطيرون"
+      },
+      {
+        "id": "ll04-next_word-01-o3",
+        "text_ar": "فوق من"
+      },
+      {
+        "id": "ll04-next_word-01-o1",
+        "text_ar": "الباب"
+      }
+    ],
+    "feedback_ar": "الباب تكملة ممكنة، وقد توجد تكملات ثانية.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-next_word-02",
+    "objective": "next_word",
+    "type": "practice",
+    "prompt_ar": "أضفت كلمة إلى الجملة. وش تسوي عشان تكمل؟",
+    "options": [
+      {
+        "id": "ll04-next_word-02-o3",
+        "text_ar": "أحذف كل الكلمات"
+      },
+      {
+        "id": "ll04-next_word-02-o1",
+        "text_ar": "أتوقع كلمة بعدها"
+      },
+      {
+        "id": "ll04-next_word-02-o2",
+        "text_ar": "أبدأ كل مرة من الصفر"
+      }
+    ],
+    "feedback_ar": "نعيد التوقع بعد إضافة الكلمة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-next_word-03",
+    "objective": "next_word",
+    "type": "practice",
+    "prompt_ar": "إذا ظهرت علامة نهاية الجملة، وش معناها؟",
+    "options": [
+      {
+        "id": "ll04-next_word-03-o1",
+        "text_ar": "نقدر نوقف هنا"
+      },
+      {
+        "id": "ll04-next_word-03-o2",
+        "text_ar": "لازم نضيف كلمة نجم"
+      },
+      {
+        "id": "ll04-next_word-03-o3",
+        "text_ar": "كل الكلام غلط"
+      }
+    ],
+    "feedback_ar": "نهاية الجملة اختيار للتوقف.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-next_word-04",
+    "objective": "next_word",
+    "type": "practice",
+    "prompt_ar": "وش الشي اللي نتوقعه في لعبتنا؟",
+    "options": [
+      {
+        "id": "ll04-next_word-04-o2",
+        "text_ar": "لون الشاشة"
+      },
+      {
+        "id": "ll04-next_word-04-o3",
+        "text_ar": "عمر القارئ"
+      },
+      {
+        "id": "ll04-next_word-04-o1",
+        "text_ar": "الكلمة اللي بعدها"
+      }
+    ],
+    "feedback_ar": "التجربة عن تكملة الكلام.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-next_word-05",
+    "objective": "next_word",
+    "type": "independent",
+    "prompt_ar": "«ركبت البنت ...» وش تكملة ممكنة؟",
+    "options": [
+      {
+        "id": "ll04-next_word-05-o3",
+        "text_ar": "يكتبون"
+      },
+      {
+        "id": "ll04-next_word-05-o1",
+        "text_ar": "الدراجة"
+      },
+      {
+        "id": "ll04-next_word-05-o2",
+        "text_ar": "تحت إلى"
+      }
+    ],
+    "feedback_ar": "يمكن أن تكتمل الجملة بأكثر من كلمة مناسبة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-next_word-06",
+    "objective": "next_word",
+    "type": "independent",
+    "prompt_ar": "بعد اختيار «القصة» في «قرأ الطفل القصة»، كيف نكمل؟",
+    "options": [
+      {
+        "id": "ll04-next_word-06-o1",
+        "text_ar": "نشوف الخيارات بعد القصة"
+      },
+      {
+        "id": "ll04-next_word-06-o2",
+        "text_ar": "نحسب ألوان الغلاف"
+      },
+      {
+        "id": "ll04-next_word-06-o3",
+        "text_ar": "نكرر أول كلمة فقط"
+      }
+    ],
+    "feedback_ar": "نتوقع من الكلام الحالي.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-next_word-07",
+    "objective": "next_word",
+    "type": "independent",
+    "prompt_ar": "متى نوقف بناء الكلام في التجربة؟",
+    "options": [
+      {
+        "id": "ll04-next_word-07-o2",
+        "text_ar": "لازم نكتب بلا نهاية"
+      },
+      {
+        "id": "ll04-next_word-07-o3",
+        "text_ar": "قبل اختيار أي كلمة"
+      },
+      {
+        "id": "ll04-next_word-07-o1",
+        "text_ar": "إذا انتهت الجملة أو وصلنا للحد"
+      }
+    ],
+    "feedback_ar": "هناك نهاية أو حد للتجربة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-next_word-08",
+    "objective": "next_word",
+    "type": "independent",
+    "prompt_ar": "وش الخطوة التالية بعد «رسمت سلمى زهرة»؟",
+    "options": [
+      {
+        "id": "ll04-next_word-08-o3",
+        "text_ar": "نحسب عدد الكتب"
+      },
+      {
+        "id": "ll04-next_word-08-o1",
+        "text_ar": "نبحث عن تكملة أو نهاية"
+      },
+      {
+        "id": "ll04-next_word-08-o2",
+        "text_ar": "نغير كل الكلمات تلقائيًا"
+      }
+    ],
+    "feedback_ar": "نحسب الاحتمالات من آخر الكلام.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-01",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "بعد كلمة ظهر «أحمر» ٣ مرات و«أزرق» مرة. أيهما أكثر ظهورًا؟",
+    "options": [
+      {
+        "id": "ll04-frequency-01-o2",
+        "text_ar": "أزرق"
+      },
+      {
+        "id": "ll04-frequency-01-o3",
+        "text_ar": "متساويتان"
+      },
+      {
+        "id": "ll04-frequency-01-o1",
+        "text_ar": "أحمر"
+      }
+    ],
+    "feedback_ar": "٣ أكبر من ١.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-02",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "ظهرت «كرة» مرتين و«كتاب» مرتين. أيهما أكثر؟",
+    "options": [
+      {
+        "id": "ll04-frequency-02-o3",
+        "text_ar": "كتاب"
+      },
+      {
+        "id": "ll04-frequency-02-o1",
+        "text_ar": "متساويتان"
+      },
+      {
+        "id": "ll04-frequency-02-o2",
+        "text_ar": "كرة"
+      }
+    ],
+    "feedback_ar": "العدد متساو.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-03",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "من ٤ تكملات، ظهرت كلمة مرتين. كم حصتها؟",
+    "options": [
+      {
+        "id": "ll04-frequency-03-o1",
+        "text_ar": "نصف التكملات"
+      },
+      {
+        "id": "ll04-frequency-03-o2",
+        "text_ar": "كل التكملات"
+      },
+      {
+        "id": "ll04-frequency-03-o3",
+        "text_ar": "ولا مرة"
+      }
+    ],
+    "feedback_ar": "٢ من ٤ نصف.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-04",
+    "objective": "frequency",
+    "type": "practice",
+    "prompt_ar": "ظهرت «بيت» مرة و«حديقة» ٥ مرات. أيها فرصته أكبر في التجربة؟",
+    "options": [
+      {
+        "id": "ll04-frequency-04-o2",
+        "text_ar": "بيت"
+      },
+      {
+        "id": "ll04-frequency-04-o3",
+        "text_ar": "متساويتان"
+      },
+      {
+        "id": "ll04-frequency-04-o1",
+        "text_ar": "حديقة"
+      }
+    ],
+    "feedback_ar": "نستخدم عدد المشاهدات.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-05",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "من ٦ تكملات، ظهر «الفريق» ٤ و«المدرب» ٢. أيهما أكثر؟",
+    "options": [
+      {
+        "id": "ll04-frequency-05-o3",
+        "text_ar": "متساويتان"
+      },
+      {
+        "id": "ll04-frequency-05-o1",
+        "text_ar": "الفريق"
+      },
+      {
+        "id": "ll04-frequency-05-o2",
+        "text_ar": "المدرب"
+      }
+    ],
+    "feedback_ar": "٤ أكبر من ٢.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-06",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "ظهرت «قلم» ٣ مرات و«دفتر» ٣ مرات. وش نستنتج؟",
+    "options": [
+      {
+        "id": "ll04-frequency-06-o1",
+        "text_ar": "فرصتهما متساوية في الأمثلة"
+      },
+      {
+        "id": "ll04-frequency-06-o2",
+        "text_ar": "القلم أكيد"
+      },
+      {
+        "id": "ll04-frequency-06-o3",
+        "text_ar": "الدفتر مستحيل"
+      }
+    ],
+    "feedback_ar": "العد متساو.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-07",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "من ٨ تكملات، ظهرت كلمة ٤ مرات. وش حصتها؟",
+    "options": [
+      {
+        "id": "ll04-frequency-07-o2",
+        "text_ar": "الكل"
+      },
+      {
+        "id": "ll04-frequency-07-o3",
+        "text_ar": "الصفر"
+      },
+      {
+        "id": "ll04-frequency-07-o1",
+        "text_ar": "النصف"
+      }
+    ],
+    "feedback_ar": "٤ من ٨ نصف.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-frequency-08",
+    "objective": "frequency",
+    "type": "independent",
+    "prompt_ar": "كلمة ظهرت ٧ مرات والثانية مرتين. أيهما أكثر تكرارًا؟",
+    "options": [
+      {
+        "id": "ll04-frequency-08-o3",
+        "text_ar": "متساويتان"
+      },
+      {
+        "id": "ll04-frequency-08-o1",
+        "text_ar": "الأولى"
+      },
+      {
+        "id": "ll04-frequency-08-o2",
+        "text_ar": "الثانية"
+      }
+    ],
+    "feedback_ar": "نقارن الأعداد.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-01",
+    "objective": "context",
+    "type": "practice",
+    "prompt_ar": "إذا غيرنا آخر كلمة في الجملة، وش ممكن يصير؟",
+    "options": [
+      {
+        "id": "ll04-context-01-o2",
+        "text_ar": "كل الخيارات ثابتة دائمًا"
+      },
+      {
+        "id": "ll04-context-01-o3",
+        "text_ar": "تختفي الكتب"
+      },
+      {
+        "id": "ll04-context-01-o1",
+        "text_ar": "تتغير التكملات"
+      }
+    ],
+    "feedback_ar": "السياق يؤثر في العد.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-02",
+    "objective": "context",
+    "type": "practice",
+    "prompt_ar": "نفس البداية في كتابين، لكن النتائج مختلفة. ليه؟",
+    "options": [
+      {
+        "id": "ll04-context-02-o3",
+        "text_ar": "الأرقام عشوائية دائمًا"
+      },
+      {
+        "id": "ll04-context-02-o1",
+        "text_ar": "الأمثلة في الكتابين مختلفة"
+      },
+      {
+        "id": "ll04-context-02-o2",
+        "text_ar": "لون الغلاف يحددها"
+      }
+    ],
+    "feedback_ar": "نعد من النص المختار.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-03",
+    "objective": "context",
+    "type": "practice",
+    "prompt_ar": "بعد «في البحر» وش أقرب تكملة من هذي؟",
+    "options": [
+      {
+        "id": "ll04-context-03-o1",
+        "text_ar": "سمكة"
+      },
+      {
+        "id": "ll04-context-03-o2",
+        "text_ar": "يركل الكرة"
+      },
+      {
+        "id": "ll04-context-03-o3",
+        "text_ar": "طعم التفاحة"
+      }
+    ],
+    "feedback_ar": "الكلام السابق يساعدنا.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-04",
+    "objective": "context",
+    "type": "practice",
+    "prompt_ar": "اختيار كتاب جديد يغير وش؟",
+    "options": [
+      {
+        "id": "ll04-context-04-o2",
+        "text_ar": "اسم الطالب"
+      },
+      {
+        "id": "ll04-context-04-o3",
+        "text_ar": "كل مهاراته"
+      },
+      {
+        "id": "ll04-context-04-o1",
+        "text_ar": "النصوص اللي نحسب منها"
+      }
+    ],
+    "feedback_ar": "الكتاب مصدر أمثلة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-05",
+    "objective": "context",
+    "type": "independent",
+    "prompt_ar": "بعد «على الملعب» تتوقع كلمات مثل؟",
+    "options": [
+      {
+        "id": "ll04-context-05-o3",
+        "text_ar": "كواكب بعيدة"
+      },
+      {
+        "id": "ll04-context-05-o1",
+        "text_ar": "لاعبون"
+      },
+      {
+        "id": "ll04-context-05-o2",
+        "text_ar": "شعاب مرجانية"
+      }
+    ],
+    "feedback_ar": "الكلام يوجه التكملة المحتملة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-06",
+    "objective": "context",
+    "type": "independent",
+    "prompt_ar": "كتاب الحديقة وكتاب المطبخ فيهما كلمة «في». ليه الخيارات تختلف؟",
+    "options": [
+      {
+        "id": "ll04-context-06-o1",
+        "text_ar": "الكلمات التالية في النصوص مختلفة"
+      },
+      {
+        "id": "ll04-context-06-o2",
+        "text_ar": "كل كلمة لها تكملة ثابتة"
+      },
+      {
+        "id": "ll04-context-06-o3",
+        "text_ar": "الكتاب الأكبر يفوز دائمًا"
+      }
+    ],
+    "feedback_ar": "النتائج من الأمثلة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-07",
+    "objective": "context",
+    "type": "independent",
+    "prompt_ar": "لو استخدمنا آخر كلمتين بدل كلمة واحدة، وش يتغير؟",
+    "options": [
+      {
+        "id": "ll04-context-07-o2",
+        "text_ar": "عدد الطلاب"
+      },
+      {
+        "id": "ll04-context-07-o3",
+        "text_ar": "لون الشخصية"
+      },
+      {
+        "id": "ll04-context-07-o1",
+        "text_ar": "الأمثلة المطابقة التي نحسبها"
+      }
+    ],
+    "feedback_ar": "نبحث عن بداية أطول.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-context-08",
+    "objective": "context",
+    "type": "independent",
+    "prompt_ar": "إذا بدّلنا «ركب القطار» إلى «ركب الدراجة»، وش نتوقع؟",
+    "options": [
+      {
+        "id": "ll04-context-08-o3",
+        "text_ar": "الجملة ما لها نهاية"
+      },
+      {
+        "id": "ll04-context-08-o1",
+        "text_ar": "قد تختلف التكملات"
+      },
+      {
+        "id": "ll04-context-08-o2",
+        "text_ar": "لازم تتطابق كل النتائج"
+      }
+    ],
+    "feedback_ar": "تغير الكلام قد يغير التوقع.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-01",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "الكلمة الأكثر ظهورًا، هل معناها أنها صحيحة دائمًا؟",
+    "options": [
+      {
+        "id": "ll04-limits-01-o2",
+        "text_ar": "نعم دائمًا"
+      },
+      {
+        "id": "ll04-limits-01-o3",
+        "text_ar": "إذا لونها أزرق"
+      },
+      {
+        "id": "ll04-limits-01-o1",
+        "text_ar": "لا، التكرار ما يضمن الصحة"
+      }
+    ],
+    "feedback_ar": "التوقع ليس ضمانًا للصحة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-02",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "ما لقينا تكملة في كتابنا. وش نسوي؟",
+    "options": [
+      {
+        "id": "ll04-limits-02-o3",
+        "text_ar": "نخترع عددًا"
+      },
+      {
+        "id": "ll04-limits-02-o1",
+        "text_ar": "نجرب بداية ثانية"
+      },
+      {
+        "id": "ll04-limits-02-o2",
+        "text_ar": "نقول الكلمة مستحيلة"
+      }
+    ],
+    "feedback_ar": "لا نخترع أمثلة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-03",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "فيه تكملتان مناسبتان. هل لازم وحدة فقط؟",
+    "options": [
+      {
+        "id": "ll04-limits-03-o1",
+        "text_ar": "لا، ممكن أكثر من تكملة"
+      },
+      {
+        "id": "ll04-limits-03-o2",
+        "text_ar": "نعم دائمًا"
+      },
+      {
+        "id": "ll04-limits-03-o3",
+        "text_ar": "نحذف الكتاب"
+      }
+    ],
+    "feedback_ar": "يمكن وجود خيارات عديدة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-04",
+    "objective": "limits",
+    "type": "practice",
+    "prompt_ar": "هل تبديل الكتاب يدرب لَبِنة من جديد؟",
+    "options": [
+      {
+        "id": "ll04-limits-04-o2",
+        "text_ar": "نعم كل مرة"
+      },
+      {
+        "id": "ll04-limits-04-o3",
+        "text_ar": "فقط إذا ضغطنا مرتين"
+      },
+      {
+        "id": "ll04-limits-04-o1",
+        "text_ar": "لا، نغير أمثلة التجربة"
+      }
+    ],
+    "feedback_ar": "هذه تجربة عد بسيطة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-05",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "طلع كلام غريب بعد اختيار عدة كلمات. هل هذا ممكن؟",
+    "options": [
+      {
+        "id": "ll04-limits-05-o3",
+        "text_ar": "الكتاب تعطل أكيد"
+      },
+      {
+        "id": "ll04-limits-05-o1",
+        "text_ar": "إيه، التجربة ما تضمن معنى صحيح"
+      },
+      {
+        "id": "ll04-limits-05-o2",
+        "text_ar": "لا، كل كلامها صحيح"
+      }
+    ],
+    "feedback_ar": "السلسلة المبنية على العد قد تكون غريبة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-06",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "ما ظهرت كلمة في الأمثلة. هل مستحيل تظهر في كتاب آخر؟",
+    "options": [
+      {
+        "id": "ll04-limits-06-o1",
+        "text_ar": "لا، ممكن تظهر في نص آخر"
+      },
+      {
+        "id": "ll04-limits-06-o2",
+        "text_ar": "نعم مستحيل"
+      },
+      {
+        "id": "ll04-limits-06-o3",
+        "text_ar": "فقط لو لونها أخضر"
+      }
+    ],
+    "feedback_ar": "الكتاب الصغير لا يغطي اللغة.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-07",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "توقع شائع يخالف معلومة نعرفها. وش نستنتج؟",
+    "options": [
+      {
+        "id": "ll04-limits-07-o2",
+        "text_ar": "التوقع صحيح لأنه شائع"
+      },
+      {
+        "id": "ll04-limits-07-o3",
+        "text_ar": "كل المعلومات خطأ"
+      },
+      {
+        "id": "ll04-limits-07-o1",
+        "text_ar": "الشيوع مو دليل على الصحة"
+      }
+    ],
+    "feedback_ar": "العد ليس تحققًا من الحقائق.",
+    "status": "draft"
+  },
+  {
+    "id": "ll04-limits-08",
+    "objective": "limits",
+    "type": "independent",
+    "prompt_ar": "هل أرقام لعبتنا هي أرقام لَبِنة الحقيقية؟",
+    "options": [
+      {
+        "id": "ll04-limits-08-o3",
+        "text_ar": "كل أنظمة الذكاء لها نفس الأرقام"
+      },
+      {
+        "id": "ll04-limits-08-o1",
+        "text_ar": "لا، هي من الكتب الصغيرة في التجربة"
+      },
+      {
+        "id": "ll04-limits-08-o2",
+        "text_ar": "نعم بالضبط"
+      }
+    ],
+    "feedback_ar": "التجربة توضح فكرة واحدة.",
+    "status": "draft"
+  }
+]

@@ -68,10 +68,10 @@ jobs:
           --health-timeout 5s
           --health-retries 20
     env:
-      LUBNA_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv
-      LUBNA_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv
+      LUBNA_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_preview_team_real_cv
+      LUBNA_TEAM_TESTING: "true"
       LUBNA_CV_STUDENT_ENABLED: "true"
-      LUBNA_CV_INTERNAL_PREVIEW_ENABLED: "false"
+      LUBNA_CV_INTERNAL_PREVIEW_ENABLED: "true"
       LUBNA_CV_RUNTIME_BUDGET_SECONDS: "600"
       LUBNA_CV_MAX_ACTIVE_RUNS: "2"
       LUBNA_T15_PROVIDER: bank
@@ -150,36 +150,82 @@ jobs:
           PY
       - name: Compile authenticated API acceptance runner
         run: backend/.venv/bin/python -m py_compile ai/computer-vision/real_api_acceptance.py
-      - name: Create disposable database, migrate, and seed synthetic student
+      - name: Migrate and seed the disposable team-testing classroom
         working-directory: backend
         shell: bash
         run: |
           set -euo pipefail
           psql postgresql://postgres:postgres@127.0.0.1:5432/postgres \
-            -v ON_ERROR_STOP=1 -c "CREATE DATABASE lubna_test_real_cv"
+            -v ON_ERROR_STOP=1 -c "CREATE DATABASE lubna_preview_team_real_cv"
           export LUBNA_T01_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "::add-mask::$LUBNA_T01_SECRET_KEY"
           echo "LUBNA_T01_SECRET_KEY=$LUBNA_T01_SECRET_KEY" >> "$GITHUB_ENV"
-          .venv/bin/alembic upgrade head
-          .venv/bin/python -m app.services.seed > "$RUNNER_TEMP/lubna-seed.json"
-          student_password="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["student_password"])' "$RUNNER_TEMP/lubna-seed.json")"
-          echo "::add-mask::$student_password"
-          echo "LUBNA_CV_TEST_STUDENT_PASSWORD=$student_password" >> "$GITHUB_ENV"
           runtime_password="$(python -c 'import secrets; print(secrets.token_hex(32))')"
           echo "::add-mask::$runtime_password"
           psql postgresql://postgres:postgres@127.0.0.1:5432/postgres \
             -v ON_ERROR_STOP=1 \
-            -c "CREATE ROLE lubna_cv_app LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD '$runtime_password'"
-          psql postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv \
-            -v ON_ERROR_STOP=1 \
-            -c "GRANT CONNECT ON DATABASE lubna_test_real_cv TO lubna_cv_app; GRANT USAGE ON SCHEMA lubna TO lubna_cv_app; GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA lubna TO lubna_cv_app; GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA lubna TO lubna_cv_app; ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA lubna GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO lubna_cv_app; ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA lubna GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO lubna_cv_app"
-          echo "LUBNA_DATABASE_URL=postgresql://lubna_cv_app:$runtime_password@127.0.0.1:5432/lubna_test_real_cv" >> "$GITHUB_ENV"
+            -c "CREATE ROLE lubna_cv_app LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE PASSWORD '$runtime_password'"
+          export LUBNA_DATABASE_URL="postgresql://lubna_cv_app:$runtime_password@127.0.0.1:5432/lubna_preview_team_real_cv"
+          echo "LUBNA_DATABASE_URL=$LUBNA_DATABASE_URL" >> "$GITHUB_ENV"
+          .venv/bin/alembic upgrade head
+          .venv/bin/python -m scripts.grant_local_vision_preview_runtime
+          .venv/bin/python -m scripts.seed_team_testing
+          .venv/bin/python - <<'PYTHON'
+          import json
+          import os
+          from uuid import uuid4
+
+          from sqlalchemy import create_engine, select
+          from sqlalchemy.orm import Session
+
+          from app.config import Settings, TEAM_TESTING_SCHOOL_SLUG
+          from app.database.learning import LessonProgress
+          from app.database.models import Account, ClassroomMembership, School
+          from app.database.teacher import TeacherEvent
+          from app.services.journey_rewards import WORLDS
+          from scripts.seed_team_testing import OUTPUT
+
+          settings = Settings()
+          settings.validate_team_testing_database()
+          engine = create_engine(settings.migration_url(), hide_parameters=True)
+          with Session(engine) as db, db.begin():
+              school = db.scalar(select(School).where(School.slug == TEAM_TESTING_SCHOOL_SLUG))
+              student = db.scalars(select(ClassroomMembership).join(
+                  Account, ClassroomMembership.account_id == Account.id,
+              ).where(
+                  ClassroomMembership.school_id == school.id,
+                  Account.username == "student",
+              )).one()
+              teacher = db.scalars(select(ClassroomMembership).where(
+                  ClassroomMembership.school_id == school.id,
+                  ClassroomMembership.classroom_id == student.classroom_id,
+                  ClassroomMembership.role == "teacher",
+              )).one()
+              scope = {"school_id": school.id, "classroom_id": student.classroom_id}
+              for lesson in (*WORLDS["discover_ai"].stations, "how-ai-sees", "vi-train-model"):
+                  db.add(LessonProgress(**scope, lesson=lesson, membership_id=student.id,
+                                        release="acceptance-fixture", scene="complete",
+                                        revision=1, completed=True))
+              payload = {"scope": "world", "student_id": str(student.id),
+                         "from_world": "discover_ai", "to_world": "visual_intelligence"}
+              event_id = uuid4()
+              db.add(TeacherEvent(**scope, event_id=event_id, kind="approval-requested", payload=payload))
+              db.add(TeacherEvent(**scope, event_id=uuid4(), kind="approval-approved",
+                                  actor_membership_id=teacher.id,
+                                  payload={**payload, "approval_id": str(event_id)}))
+          engine.dispose()
+          password = json.loads(OUTPUT.read_text())["student_password"]
+          print(f"::add-mask::{password}")
+          with open(os.environ["GITHUB_ENV"], "a") as target:
+              target.write(f"LUBNA_CV_TEST_STUDENT_PASSWORD={password}\n")
+          PYTHON
       - name: Start integrated FastAPI application
         working-directory: backend
         shell: bash
         run: |
           set -euo pipefail
           nohup .venv/bin/uvicorn app.main:app \
-            --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/lubna-api.log" 2>&1 &
+            --host 127.0.0.1 --port 8765 --no-proxy-headers --no-access-log > "$RUNNER_TEMP/lubna-api.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/lubna-api.pid"
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:8765/healthz > /dev/null; then exit 0; fi

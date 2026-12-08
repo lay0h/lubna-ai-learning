@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#A9E4FF">
+    <title>لَبِنة — الترحيب</title>
+    <link rel="preload" href="./assets/BalooBhaijaan2.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="./welcome.css">
+    <script type="module" src="./welcome.js"></script>
+  </head>
+  <body>
+    <main class="welcome" id="Main" aria-labelledby="welcome-title">
+      <svg class="landscape" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="none">
+        <path class="far-hill" d="M0 560Q100 520 200 548T390 530V844H0Z"/>
+        <path class="near-hill" d="M0 600Q140 570 260 592T390 585V844H0Z"/>
+      </svg>
+      <svg class="sky-art" aria-hidden="true" viewBox="0 0 390 450">
+        <defs>
+          <symbol id="sparkle-shape" viewBox="0 0 24 24">
+            <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>
+          </symbol>
+        </defs>
+        <circle class="sun-halo" cx="330" cy="110" r="54"/>
+        <circle class="sun" cx="330" cy="110" r="38"/>
+        <g class="clouds">
+          <ellipse cx="70" cy="120" rx="44" ry="16"/>
+          <ellipse cx="96" cy="108" rx="28" ry="18"/>
+          <ellipse cx="250" cy="200" rx="34" ry="12"/>
+          <ellipse cx="270" cy="192" rx="20" ry="12"/>
+        </g>
+        <use class="sparkle sparkle-gold" href="#sparkle-shape" x="40" y="260" width="26" height="26"/>
+        <use class="sparkle sparkle-pink" href="#sparkle-shape" x="334" y="420" width="20" height="20"/>
+      </svg>
+      <header class="masthead">
+        <span class="wordmark">لَبِنة</span>
+        <span class="language">عربي</span>
+        <a class="role-back" href="#Main" aria-label="العودة إلى شاشة الترحيب" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </header>
+      <section class="stage">
+        <p class="greeting" id="companion-greeting">أهلًا! أنا لَبِنة</p>
+        <div class="companion" hidden>
+          <button class="companion-target" type="button" aria-label="لَبِنة" aria-describedby="companion-greeting">
+            <span class="companion-idle">
+              <canvas class="companion-visual" aria-hidden="true"></canvas>
+            </span>
+          </button>
+        </div>
+        <span class="visually-hidden" role="status" id="companion-reaction"></span>
+      </section>
+      <div class="screen-content" id="start-panel">
+        <h1 id="welcome-title" tabindex="-1">تعال نكتشف الذكاء الاصطناعي سوا!</h1>
+        <div class="welcome-actions">
+          <a class="start" href="#Roles">يلّا نبدأ!</a>
+        </div>
+      </div>
+      <div class="screen-content" id="role-panel" hidden>
+        <h1 id="role-title" tabindex="-1">اختر كيف تبدأ رحلتك؟</h1>
+        <div class="welcome-actions role-actions">
+          <a class="role-choice role-student" data-role="student" href="./app/?role=student">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34" fill="none">
+              <path d="M12 3 2 8l10 5 10-5-10-5ZM6 10v6c3 3 9 3 12 0v-6m4-2v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            أنا طالب
+          </a>
+          <a class="role-choice role-teacher" data-role="teacher" href="./app/?role=teacher">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34" fill="none">
+              <path d="M3.5 5.5h17v11h-17zm8.5 11v4m-5 0h10M8 12l2.5-2.5 2 2 3.5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            أنا معلم
+          </a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

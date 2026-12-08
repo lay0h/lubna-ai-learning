@@ -1,0 +1,390 @@
+[
+  {
+    "id": "ll05-text_parts-01",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "text_parts",
+    "subskill": "word_split",
+    "mode": "independent",
+    "prompt_ar": "قسّم كلمات السؤال: كيف يصنع النحل العسل؟",
+    "options": [
+      {
+        "id": "ll05-text_parts-01-o1",
+        "text_ar": "كيف | يصنع | النحل | العسل؟"
+      },
+      {
+        "id": "ll05-text_parts-01-o2",
+        "text_ar": "كيف يصنع | النحل العسل؟"
+      },
+      {
+        "id": "ll05-text_parts-01-o3",
+        "text_ar": "كيف يص | نع النحل | العسل؟"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-text_parts-02",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "text_parts",
+    "subskill": "word_split",
+    "mode": "independent",
+    "prompt_ar": "قسّم كلمات السؤال: متى تتفتح أزهار الحديقة؟",
+    "options": [
+      {
+        "id": "ll05-text_parts-02-o1",
+        "text_ar": "متى تتفتح | أزهار الحديقة؟"
+      },
+      {
+        "id": "ll05-text_parts-02-o2",
+        "text_ar": "متى | تتفتح | أزهار | الحديقة؟"
+      },
+      {
+        "id": "ll05-text_parts-02-o3",
+        "text_ar": "متى | تتف | تح أزهار | الحديقة؟"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-text_parts-03",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "text_parts",
+    "subskill": "subwords",
+    "mode": "independent",
+    "prompt_ar": "في تجربة أجزاء الكلام ظهرت كلمة في بطاقتين. وش ممكن يكون السبب؟",
+    "options": [
+      {
+        "id": "ll05-text_parts-03-o1",
+        "text_ar": "الكلمة صارت سؤالين"
+      },
+      {
+        "id": "ll05-text_parts-03-o2",
+        "text_ar": "كل بطاقة لازم تكون جملة"
+      },
+      {
+        "id": "ll05-text_parts-03-o3",
+        "text_ar": "أحيانًا نقسّم الكلمة إلى أجزاء أصغر"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-text_parts-04",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "text_parts",
+    "subskill": "order",
+    "mode": "independent",
+    "prompt_ar": "«ساعدت نورة سارة» و«ساعدت سارة نورة». وش اللي تغيّر؟",
+    "options": [
+      {
+        "id": "ll05-text_parts-04-o1",
+        "text_ar": "مين ساعد الثانية"
+      },
+      {
+        "id": "ll05-text_parts-04-o2",
+        "text_ar": "عدد الكلمات"
+      },
+      {
+        "id": "ll05-text_parts-04-o3",
+        "text_ar": "لون الكلمات"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-patterns-01",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "patterns",
+    "subskill": "frequency",
+    "mode": "independent",
+    "prompt_ar": "في ثلاث جمل: «تطفو سفينة»، «تبحر سفينة»، «يرسو قارب». أي كلمة تكررت أكثر؟",
+    "options": [
+      {
+        "id": "ll05-patterns-01-o1",
+        "text_ar": "قارب"
+      },
+      {
+        "id": "ll05-patterns-01-o2",
+        "text_ar": "سفينة"
+      },
+      {
+        "id": "ll05-patterns-01-o3",
+        "text_ar": "تبحر"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-patterns-02",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "patterns",
+    "subskill": "relationship",
+    "mode": "independent",
+    "prompt_ar": "في النص: «شجرة تحمل ثمرًا»، «شجرة قرب النهر»، «شجرة تحمل أوراقًا». أي كلمة ظهرت مع شجرة في أكثر من جملة؟",
+    "options": [
+      {
+        "id": "ll05-patterns-02-o1",
+        "text_ar": "النهر"
+      },
+      {
+        "id": "ll05-patterns-02-o2",
+        "text_ar": "أوراقًا"
+      },
+      {
+        "id": "ll05-patterns-02-o3",
+        "text_ar": "تحمل"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-patterns-03",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "patterns",
+    "subskill": "data_change",
+    "mode": "independent",
+    "prompt_ar": "كتاب فيه «قطار سريع» و«قطار طويل». وكتاب آخر فيه «قطار قديم» و«قطار خشبي». ليه تختلف الكلمات اللي ظهرت مع قطار؟",
+    "options": [
+      {
+        "id": "ll05-patterns-03-o1",
+        "text_ar": "لأن النصوص مختلفة"
+      },
+      {
+        "id": "ll05-patterns-03-o2",
+        "text_ar": "لأن كلمة قطار اختفت"
+      },
+      {
+        "id": "ll05-patterns-03-o3",
+        "text_ar": "لأن عدد الحروف تغيّر"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-patterns-04",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "patterns",
+    "subskill": "data_change",
+    "mode": "independent",
+    "prompt_ar": "تبي تكتشف كلمات تظهر مع الأسماك. أي كتاب تبدأ فيه؟",
+    "options": [
+      {
+        "id": "ll05-patterns-04-o1",
+        "text_ar": "صديقي الروبوت"
+      },
+      {
+        "id": "ll05-patterns-04-o2",
+        "text_ar": "تحت الأمواج"
+      },
+      {
+        "id": "ll05-patterns-04-o3",
+        "text_ar": "يوم في الملعب"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": [
+      "robots",
+      "ocean",
+      "sports"
+    ]
+  },
+  {
+    "id": "ll05-context-01",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "context",
+    "subskill": "meaning",
+    "mode": "independent",
+    "prompt_ar": "«وضع الخياط الزر في القميص». وش المقصود بالزر؟",
+    "options": [
+      {
+        "id": "ll05-context-01-o1",
+        "text_ar": "زر في جهاز"
+      },
+      {
+        "id": "ll05-context-01-o2",
+        "text_ar": "زر في الملابس"
+      },
+      {
+        "id": "ll05-context-01-o3",
+        "text_ar": "قطعة من الطعام"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-context-02",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "context",
+    "subskill": "clue",
+    "mode": "independent",
+    "prompt_ar": "«ثبت النجار مسمارًا في الخشب». وش أقوى دليل أن المسمار هنا أداة تثبيت؟",
+    "options": [
+      {
+        "id": "ll05-context-02-o1",
+        "text_ar": "في"
+      },
+      {
+        "id": "ll05-context-02-o2",
+        "text_ar": "ثبت النجار"
+      },
+      {
+        "id": "ll05-context-02-o3",
+        "text_ar": "أن الجملة قصيرة"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-context-03",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "context",
+    "subskill": "meaning",
+    "mode": "independent",
+    "prompt_ar": "«مرّ القارب بجانب رأس الجبل». وش معنى رأس هنا؟",
+    "options": [
+      {
+        "id": "ll05-context-03-o1",
+        "text_ar": "جزء من جسم الإنسان"
+      },
+      {
+        "id": "ll05-context-03-o2",
+        "text_ar": "غطاء الرأس"
+      },
+      {
+        "id": "ll05-context-03-o3",
+        "text_ar": "أعلى الجبل أو طرفه"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-context-04",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "context",
+    "subskill": "clarify",
+    "mode": "independent",
+    "prompt_ar": "قال أحدهم: «أحتاج فرشاة». وش أفضل رد إذا ما عرفت نوعها؟",
+    "options": [
+      {
+        "id": "ll05-context-04-o1",
+        "text_ar": "تقصد فرشاة رسم أو نوع ثاني؟"
+      },
+      {
+        "id": "ll05-context-04-o2",
+        "text_ar": "أكيد تقصد فرشاة أسنان"
+      },
+      {
+        "id": "ll05-context-04-o3",
+        "text_ar": "ما يحتاج أعرف قصدك"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-reply-01",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "reply",
+    "subskill": "next_word",
+    "mode": "independent",
+    "prompt_ar": "بدأ الرد بـ«تحتاج النباتات إلى». أي كلمة تصلح تكملة؟",
+    "options": [
+      {
+        "id": "ll05-reply-01-o1",
+        "text_ar": "يركض"
+      },
+      {
+        "id": "ll05-reply-01-o2",
+        "text_ar": "الماء"
+      },
+      {
+        "id": "ll05-reply-01-o3",
+        "text_ar": "فوق ثم"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-reply-02",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "reply",
+    "subskill": "sequence",
+    "mode": "independent",
+    "prompt_ar": "ظهر في الرد «يتحرك القارب». وش يصير بعدين عادة؟",
+    "options": [
+      {
+        "id": "ll05-reply-02-o1",
+        "text_ar": "ينسى كل الكلام السابق"
+      },
+      {
+        "id": "ll05-reply-02-o2",
+        "text_ar": "يكرر أول كلمة فقط"
+      },
+      {
+        "id": "ll05-reply-02-o3",
+        "text_ar": "يستفيد من الكلام السابق ويتوقع الجزء التالي"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-reply-03",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "reply",
+    "subskill": "context",
+    "mode": "independent",
+    "prompt_ar": "بعد «أضع الحليب في» قد تظهر كلمة «الكوب». لو تغيرت البداية إلى «أضع الكتاب في»، وش ممكن يصير؟",
+    "options": [
+      {
+        "id": "ll05-reply-03-o1",
+        "text_ar": "تتغير الكلمات المتوقعة"
+      },
+      {
+        "id": "ll05-reply-03-o2",
+        "text_ar": "لازم تظهر الكوب مرة ثانية"
+      },
+      {
+        "id": "ll05-reply-03-o3",
+        "text_ar": "يختفي كل الكلام"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  },
+  {
+    "id": "ll05-reply-04",
+    "version": "1.0.0-draft.ll05.final.1",
+    "strand": "reply",
+    "subskill": "limits",
+    "mode": "independent",
+    "prompt_ar": "طلع رد مرتب وواضح من الذكاء الاصطناعي. هل هذا يضمن أنه صحيح؟",
+    "options": [
+      {
+        "id": "ll05-reply-04-o1",
+        "text_ar": "إيه، لأنه مكتوب بوضوح"
+      },
+      {
+        "id": "ll05-reply-04-o2",
+        "text_ar": "لا، ممكن يكون فيه خطأ"
+      },
+      {
+        "id": "ll05-reply-04-o3",
+        "text_ar": "إيه، إذا كان الرد طويل"
+      }
+    ],
+    "status": "draft_review",
+    "asset_ids": []
+  }
+]

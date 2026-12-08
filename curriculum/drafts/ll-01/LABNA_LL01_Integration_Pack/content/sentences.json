@@ -1,0 +1,386 @@
+[
+  {
+    "id": "ll01-art-01",
+    "interest_key_proposed": "art",
+    "interest_ar": "الرسم والتصميم",
+    "text_ar": "أرسم نجمة على الورق",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-art-02",
+    "interest_key_proposed": "art",
+    "interest_ar": "الرسم والتصميم",
+    "text_ar": "أختار ألوانا لرسمتي",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-art-03",
+    "interest_key_proposed": "art",
+    "interest_ar": "الرسم والتصميم",
+    "text_ar": "مزجت الأزرق مع الأصفر",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-art-04",
+    "interest_key_proposed": "art",
+    "interest_ar": "الرسم والتصميم",
+    "text_ar": "أرسم زهرة في دفتري",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-art-05",
+    "interest_key_proposed": "art",
+    "interest_ar": "الرسم والتصميم",
+    "text_ar": "ألون شكل القمر",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-art-06",
+    "interest_key_proposed": "art",
+    "interest_ar": "الرسم والتصميم",
+    "text_ar": "صممت بطاقة لأمي",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-science-01",
+    "interest_key_proposed": "science",
+    "interest_ar": "العلوم والتجارب",
+    "text_ar": "أراقب الماء في الكأس",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-science-02",
+    "interest_key_proposed": "science",
+    "interest_ar": "العلوم والتجارب",
+    "text_ar": "نبتت بذرة صغيرة",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-science-03",
+    "interest_key_proposed": "science",
+    "interest_ar": "العلوم والتجارب",
+    "text_ar": "أقيس طول النبات",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-science-04",
+    "interest_key_proposed": "science",
+    "interest_ar": "العلوم والتجارب",
+    "text_ar": "أخلط الماء والرمل",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-science-05",
+    "interest_key_proposed": "science",
+    "interest_ar": "العلوم والتجارب",
+    "text_ar": "ألاحظ ظل الشجرة",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-science-06",
+    "interest_key_proposed": "science",
+    "interest_ar": "العلوم والتجارب",
+    "text_ar": "أجرب مغناطيسا صغيرا",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-nature-01",
+    "interest_key_proposed": "nature",
+    "interest_ar": "الحيوانات والطبيعة",
+    "text_ar": "تطير الفراشة فوق الزهرة",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-nature-02",
+    "interest_key_proposed": "nature",
+    "interest_ar": "الحيوانات والطبيعة",
+    "text_ar": "تنام القطة قرب النافذة",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-nature-03",
+    "interest_key_proposed": "nature",
+    "interest_ar": "الحيوانات والطبيعة",
+    "text_ar": "يسبح السمك في الماء",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-nature-04",
+    "interest_key_proposed": "nature",
+    "interest_ar": "الحيوانات والطبيعة",
+    "text_ar": "يبني الطائر عشا",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-nature-05",
+    "interest_key_proposed": "nature",
+    "interest_ar": "الحيوانات والطبيعة",
+    "text_ar": "أراقب أوراق الشجر",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-nature-06",
+    "interest_key_proposed": "nature",
+    "interest_ar": "الحيوانات والطبيعة",
+    "text_ar": "يأكل الأرنب جزرة",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-space-01",
+    "interest_key_proposed": "space",
+    "interest_ar": "الفضاء",
+    "text_ar": "أنا أحب اكتشاف الفضاء",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-space-02",
+    "interest_key_proposed": "space",
+    "interest_ar": "الفضاء",
+    "text_ar": "يدور القمر حول الأرض",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-space-03",
+    "interest_key_proposed": "space",
+    "interest_ar": "الفضاء",
+    "text_ar": "أرى نجمة في السماء",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-space-04",
+    "interest_key_proposed": "space",
+    "interest_ar": "الفضاء",
+    "text_ar": "ينطلق الصاروخ نحو الفضاء",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-space-05",
+    "interest_key_proposed": "space",
+    "interest_ar": "الفضاء",
+    "text_ar": "أرسم كوكبا بعيدا",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-space-06",
+    "interest_key_proposed": "space",
+    "interest_ar": "الفضاء",
+    "text_ar": "أشاهد صور المريخ",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-robots-01",
+    "interest_key_proposed": "robots",
+    "interest_ar": "الروبوتات",
+    "text_ar": "يتحرك الروبوت فوق العجلات",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-robots-02",
+    "interest_key_proposed": "robots",
+    "interest_ar": "الروبوتات",
+    "text_ar": "أبرمج روبوتا صغيرا",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-robots-03",
+    "interest_key_proposed": "robots",
+    "interest_ar": "الروبوتات",
+    "text_ar": "يحمل الروبوت صندوقا",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-robots-04",
+    "interest_key_proposed": "robots",
+    "interest_ar": "الروبوتات",
+    "text_ar": "أرتب قطع الروبوت",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-robots-05",
+    "interest_key_proposed": "robots",
+    "interest_ar": "الروبوتات",
+    "text_ar": "يضيء مصباح الروبوت",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-robots-06",
+    "interest_key_proposed": "robots",
+    "interest_ar": "الروبوتات",
+    "text_ar": "أختبر حركة الذراع",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-stories-01",
+    "interest_key_proposed": "stories",
+    "interest_ar": "القصص",
+    "text_ar": "أقرأ قصة عن البحر",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-stories-02",
+    "interest_key_proposed": "stories",
+    "interest_ar": "القصص",
+    "text_ar": "فتح البطل باب القلعة",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-stories-03",
+    "interest_key_proposed": "stories",
+    "interest_ar": "القصص",
+    "text_ar": "وجدت البطلة مفتاحا",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-stories-04",
+    "interest_key_proposed": "stories",
+    "interest_ar": "القصص",
+    "text_ar": "بدأت رحلة في الغابة",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-stories-05",
+    "interest_key_proposed": "stories",
+    "interest_ar": "القصص",
+    "text_ar": "أكتب نهاية للقصة",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-stories-06",
+    "interest_key_proposed": "stories",
+    "interest_ar": "القصص",
+    "text_ar": "أختار اسما للشخصية",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-sports-01",
+    "interest_key_proposed": "sports",
+    "interest_ar": "الرياضة",
+    "text_ar": "ركل اللاعب الكرة",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-sports-02",
+    "interest_key_proposed": "sports",
+    "interest_ar": "الرياضة",
+    "text_ar": "أقفز فوق الحبل",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-sports-03",
+    "interest_key_proposed": "sports",
+    "interest_ar": "الرياضة",
+    "text_ar": "أرمي الكرة نحو السلة",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-sports-04",
+    "interest_key_proposed": "sports",
+    "interest_ar": "الرياضة",
+    "text_ar": "يجري الفريق في الملعب",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-sports-05",
+    "interest_key_proposed": "sports",
+    "interest_ar": "الرياضة",
+    "text_ar": "أرتدي حذاء الرياضة",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-sports-06",
+    "interest_key_proposed": "sports",
+    "interest_ar": "الرياضة",
+    "text_ar": "نتدرب على تمرير الكرة",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-puzzles-01",
+    "interest_key_proposed": "puzzles",
+    "interest_ar": "الألغاز",
+    "text_ar": "أبحث عن القطعة الناقصة",
+    "word_count": 4,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-puzzles-02",
+    "interest_key_proposed": "puzzles",
+    "interest_ar": "الألغاز",
+    "text_ar": "أرتب قطع الأحجية",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-puzzles-03",
+    "interest_key_proposed": "puzzles",
+    "interest_ar": "الألغاز",
+    "text_ar": "أحل لغزا جديدا",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-puzzles-04",
+    "interest_key_proposed": "puzzles",
+    "interest_ar": "الألغاز",
+    "text_ar": "ألاحظ شكل المربع",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-puzzles-05",
+    "interest_key_proposed": "puzzles",
+    "interest_ar": "الألغاز",
+    "text_ar": "أدير مكعب الألوان",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  },
+  {
+    "id": "ll01-puzzles-06",
+    "interest_key_proposed": "puzzles",
+    "interest_ar": "الألغاز",
+    "text_ar": "أختار القطعة المناسبة",
+    "word_count": 3,
+    "usage": "teaching_practice_only"
+  }
+]

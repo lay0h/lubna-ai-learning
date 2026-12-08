@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "content_version": "t12-v2-proposal.1",
+  "world": "prompt_lab",
+  "language": "ar",
+  "grade": 4,
+  "age_range": [
+    9,
+    12
+  ],
+  "review_status": "draft",
+  "items": [
+    {
+      "id": "PL01-gift",
+      "station_id": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "type": "compare",
+      "goal_ar": "تبي تصنع هدية لأمك بيدك.",
+      "options": [
+        {
+          "id": "a",
+          "prompt_ar": "عطيني أفكار هدايا.",
+          "reply_ar": "ساعة، عطر، حقيبة، كتاب."
+        },
+        {
+          "id": "b",
+          "prompt_ar": "عطيني 3 أفكار هدايا لأمي أقدر أصنعها بيدي.",
+          "reply_ar": "بطاقة مرسومة، إطار صور، علبة مزينة."
+        }
+      ],
+      "question_ar": "أي طلب عطاك النتيجة اللي تبيها؟",
+      "reveal_cta_ar": "جرّب الطلب",
+      "require_both_revealed": true
+    },
+    {
+      "id": "PL01-volcano",
+      "station_id": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "type": "compare",
+      "goal_ar": "تبي شرحًا عن البراكين يفهمه أخوك الصغير.",
+      "options": [
+        {
+          "id": "a",
+          "prompt_ar": "اشرح البراكين لطفل عمره 7 سنوات في جملتين.",
+          "reply_ar": "البركان فتحة في الأرض قد يخرج منها صخر ذائب حار وغازات. لما تخرج الصخور الذائبة نسميها حممًا."
+        },
+        {
+          "id": "b",
+          "prompt_ar": "ما البراكين؟",
+          "reply_ar": "البراكين فتحات في القشرة الأرضية تندفع عبرها الصهارة والغازات والمواد البركانية."
+        }
+      ],
+      "question_ar": "أي طلب عطاك النتيجة اللي تبيها؟",
+      "reveal_cta_ar": "جرّب الطلب",
+      "require_both_revealed": true
+    },
+    {
+      "id": "PL01-team-name",
+      "station_id": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "type": "compare",
+      "goal_ar": "تبي 5 أسماء مرحة لفريق علوم في الصف الرابع.",
+      "options": [
+        {
+          "id": "a",
+          "prompt_ar": "اقترح أسماء.",
+          "reply_ar": "محمد، ليلى، النجوم، البرق، سارة."
+        },
+        {
+          "id": "b",
+          "prompt_ar": "اقترح 5 أسماء مرحة لفريق علوم في الصف الرابع.",
+          "reply_ar": "مكتشفو الكواكب، علماء الغد، فريق الذرة، نجوم المختبر، صائدو الأفكار."
+        }
+      ],
+      "question_ar": "أي طلب عطاك النتيجة اللي تبيها؟",
+      "reveal_cta_ar": "جرّب الطلب",
+      "require_both_revealed": true
+    },
+    {
+      "id": "PL02-rabbit",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "type": "missing_context",
+      "goal_ar": "تبي قصة تناسب أختك الصغيرة اللي عمرها 6 سنوات.",
+      "prompt_ar": "اكتب قصة عن أرنب.",
+      "before_reply_ar": "انطلق الأرنب في رحلة لاستكشاف أسرار الغابة، مواجهًا تحديات معقدة ومغامرات غامضة.",
+      "options": [
+        {
+          "id": "0",
+          "text_ar": "عمر أختي"
+        },
+        {
+          "id": "1",
+          "text_ar": "لون الأرنب"
+        },
+        {
+          "id": "2",
+          "text_ar": "اسم الغابة"
+        }
+      ],
+      "question_ar": "وش تحتاج تضيف لطلبك؟",
+      "send_cta_ar": "أرسل الطلب",
+      "retry_cta_ar": "جرّب طلبك الجديد"
+    },
+    {
+      "id": "PL02-games-count",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "type": "missing_context",
+      "goal_ar": "تحتاج 3 أفكار ألعاب لحفل صفك.",
+      "prompt_ar": "اقترح ألعابًا لحفل الصف.",
+      "before_reply_ar": "البحث عن الكنز، الكراسي الموسيقية، الرسم، الألغاز، التمثيل، البازل.",
+      "options": [
+        {
+          "id": "0",
+          "text_ar": "لون الحفل"
+        },
+        {
+          "id": "1",
+          "text_ar": "عدد الألعاب"
+        },
+        {
+          "id": "2",
+          "text_ar": "اسم المدرسة"
+        }
+      ],
+      "question_ar": "وش تحتاج تضيف لطلبك؟",
+      "send_cta_ar": "أرسل الطلب",
+      "retry_cta_ar": "جرّب طلبك الجديد"
+    },
+    {
+      "id": "PL02-animal-topic",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "type": "missing_context",
+      "goal_ar": "تبي تعرف معلومات عن البطريق في أربع جمل تناسب الصف الرابع.",
+      "prompt_ar": "اكتب لي 4 جمل لطالب في الصف الرابع.",
+      "before_reply_ar": "الحديقة مكان جميل. فيها أشجار. وفيها زهور. يحب الناس زيارتها.",
+      "options": [
+        {
+          "id": "0",
+          "text_ar": "طول الجمل"
+        },
+        {
+          "id": "1",
+          "text_ar": "الموضوع: البطريق"
+        },
+        {
+          "id": "2",
+          "text_ar": "عمر الكاتب"
+        }
+      ],
+      "question_ar": "وش تحتاج تضيف لطلبك؟",
+      "send_cta_ar": "أرسل الطلب",
+      "retry_cta_ar": "جرّب طلبك الجديد"
+    },
+    {
+      "id": "PL02-study-format",
+      "station_id": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "type": "missing_context",
+      "goal_ar": "تبي جدول مذاكرة واضح فيه الأيام والمادة والوقت.",
+      "prompt_ar": "ساعدني أرتب مذاكرتي لثلاثة أيام: الأحد رياضيات والاثنين علوم والثلاثاء قراءة، كل يوم 20 دقيقة.",
+      "before_reply_ar": "الأحد تذاكر الرياضيات 20 دقيقة ثم الاثنين العلوم 20 دقيقة وبعده الثلاثاء القراءة 20 دقيقة.",
+      "options": [
+        {
+          "id": "0",
+          "text_ar": "بأي شكل: جدول"
+        },
+        {
+          "id": "1",
+          "text_ar": "عدد الكتب"
+        },
+        {
+          "id": "2",
+          "text_ar": "اسم صديقي"
+        }
+      ],
+      "question_ar": "وش تحتاج تضيف لطلبك؟",
+      "send_cta_ar": "أرسل الطلب",
+      "retry_cta_ar": "جرّب طلبك الجديد"
+    },
+    {
+      "id": "PL03-party",
+      "station_id": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "type": "build_prompt",
+      "goal_ar": "تحتاج 3 أفكار ألعاب لحفل صفك في قائمة قصيرة.",
+      "parts": [
+        {
+          "id": "action",
+          "label_ar": "وش تبي؟",
+          "options": [
+            {
+              "id": "action0",
+              "text_ar": "اقترح ألعابًا"
+            },
+            {
+              "id": "action1",
+              "text_ar": "اكتب قصة"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label_ar": "كم؟",
+          "options": [
+            {
+              "id": "count0",
+              "text_ar": "10 ألعاب"
+            },
+            {
+              "id": "count1",
+              "text_ar": "3 ألعاب"
+            }
+          ]
+        },
+        {
+          "id": "audience",
+          "label_ar": "لمين؟",
+          "options": [
+            {
+              "id": "audience0",
+              "text_ar": "لطلاب الصف الرابع"
+            },
+            {
+              "id": "audience1",
+              "text_ar": "للكبار"
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "label_ar": "بأي شكل؟",
+          "options": [
+            {
+              "id": "format0",
+              "text_ar": "في قائمة قصيرة"
+            },
+            {
+              "id": "format1",
+              "text_ar": "في شرح طويل"
+            }
+          ]
+        }
+      ],
+      "send_cta_ar": "جرّب طلبي!",
+      "join_order": [
+        "action",
+        "count",
+        "audience",
+        "format"
+      ]
+    },
+    {
+      "id": "PL03-story",
+      "station_id": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "type": "build_prompt",
+      "goal_ar": "تبي قصة قصيرة عن قطة لأخوك الصغير في ثلاث جمل.",
+      "parts": [
+        {
+          "id": "action",
+          "label_ar": "وش تبي؟",
+          "options": [
+            {
+              "id": "action0",
+              "text_ar": "اشرح معلومات عن القطط"
+            },
+            {
+              "id": "action1",
+              "text_ar": "اكتب قصة عن قطة"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label_ar": "كم؟",
+          "options": [
+            {
+              "id": "count0",
+              "text_ar": "في 3 جمل"
+            },
+            {
+              "id": "count1",
+              "text_ar": "في 6 جمل"
+            }
+          ]
+        },
+        {
+          "id": "audience",
+          "label_ar": "لمين؟",
+          "options": [
+            {
+              "id": "audience0",
+              "text_ar": "للكبار"
+            },
+            {
+              "id": "audience1",
+              "text_ar": "لطفل صغير"
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "label_ar": "بأي شكل؟",
+          "options": [
+            {
+              "id": "format0",
+              "text_ar": "في نقاط معلومات"
+            },
+            {
+              "id": "format1",
+              "text_ar": "كقصة قبل النوم"
+            }
+          ]
+        }
+      ],
+      "send_cta_ar": "جرّب طلبي!",
+      "join_order": [
+        "action",
+        "count",
+        "audience",
+        "format"
+      ]
+    },
+    {
+      "id": "PL03-space",
+      "station_id": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "type": "build_prompt",
+      "goal_ar": "تبي شرحًا عن دوران الأرض يناسب صفك في جملتين بسيطتين.",
+      "parts": [
+        {
+          "id": "action",
+          "label_ar": "وش تبي؟",
+          "options": [
+            {
+              "id": "action0",
+              "text_ar": "اشرح دوران الأرض"
+            },
+            {
+              "id": "action1",
+              "text_ar": "اقترح أسماء كواكب"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label_ar": "كم؟",
+          "options": [
+            {
+              "id": "count0",
+              "text_ar": "في 5 جمل"
+            },
+            {
+              "id": "count1",
+              "text_ar": "في جملتين"
+            }
+          ]
+        },
+        {
+          "id": "audience",
+          "label_ar": "لمين؟",
+          "options": [
+            {
+              "id": "audience0",
+              "text_ar": "لطالب في الصف الرابع"
+            },
+            {
+              "id": "audience1",
+              "text_ar": "لمتخصص في الفلك"
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "label_ar": "بأي شكل؟",
+          "options": [
+            {
+              "id": "format0",
+              "text_ar": "بمصطلحات معقدة"
+            },
+            {
+              "id": "format1",
+              "text_ar": "بكلمات بسيطة"
+            }
+          ]
+        }
+      ],
+      "send_cta_ar": "جرّب طلبي!",
+      "join_order": [
+        "action",
+        "count",
+        "audience",
+        "format"
+      ]
+    },
+    {
+      "id": "PL04-bedtime-write",
+      "station_id": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "type": "write_prompt",
+      "goal_ar": "تبي قصة قصيرة عن سلحفاة لأخوك الصغير قبل النوم.",
+      "task_id": "bedtime",
+      "send_cta_ar": "أرسل طلبي",
+      "max_chars": 300
+    },
+    {
+      "id": "PL04-science-write",
+      "station_id": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "type": "write_prompt",
+      "goal_ar": "تبي 3 أفكار مشاريع علوم بسيطة لطلاب الصف الرابع.",
+      "task_id": "science",
+      "send_cta_ar": "أرسل طلبي",
+      "max_chars": 300
+    },
+    {
+      "id": "PL04-explain-write",
+      "station_id": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "type": "write_prompt",
+      "goal_ar": "تبي شرحًا قصيرًا عن المغناطيس يفهمه طفل عمره 7 سنوات.",
+      "task_id": "magnet",
+      "send_cta_ar": "أرسل طلبي",
+      "max_chars": 300
+    },
+    {
+      "id": "PL05-rain-revise",
+      "station_id": "refine-compare",
+      "objective_id": "PL-V2-REVISE",
+      "type": "revise_prompt",
+      "goal_ar": "صديقك يبي يشرح لأخوه الصغير كيف يتكون المطر بطريقة بسيطة وقصيرة.",
+      "task_id": "rain",
+      "send_cta_ar": "جرّب الطلب الجديد",
+      "max_chars": 300,
+      "before_prompt_ar": "اشرح المطر.",
+      "before_reply_ar": "يتشكل الهطول نتيجة تكاثف بخار الماء في الغلاف الجوي وتجمع القطرات المائية نتيجة العمليات الديناميكية الجوية...",
+      "comparison_question_ar": "هل النتيجة الجديدة أقرب للمطلوب؟",
+      "justification_options": [
+        {
+          "id": "action",
+          "text_ar": "وضحت وش أبيه يسوي"
+        },
+        {
+          "id": "topic",
+          "text_ar": "حددت الموضوع"
+        },
+        {
+          "id": "audience",
+          "text_ar": "حددت لمن الشرح"
+        },
+        {
+          "id": "length",
+          "text_ar": "حددت طول الشرح"
+        },
+        {
+          "id": "style",
+          "text_ar": "حددت طريقة الشرح"
+        }
+      ]
+    }
+  ],
+  "note": "Reference content for reviewed import; not a public API payload. All authored response examples require visible simulation label."
+}

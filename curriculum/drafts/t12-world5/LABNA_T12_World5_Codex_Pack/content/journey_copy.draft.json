@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "content_version": "t12-v2-proposal.1",
+  "world": "prompt_lab",
+  "language": "ar",
+  "grade": 4,
+  "age_range": [
+    9,
+    12
+  ],
+  "review_status": "draft",
+  "title_ar": "عالم الأوامر",
+  "entry_bubbles_ar": [
+    "صار وقت أعطيك ميزة خارقة!",
+    "بتتعلم كيف تكلمني بطريقة تخليني أعطيك إجابات أقرب للي تبيه!"
+  ],
+  "entry_cta_ar": "أبي أتعلم!",
+  "stations": [
+    {
+      "id": "different-prompts",
+      "activity_id": "prompt-lab.different-prompts",
+      "title_ar": "اكتشف الفرق",
+      "intro_ar": "خلنا نجرب نفس المهمة بطريقتين مختلفتين ونشوف وش يصير!",
+      "closing_ar": "اكتشفت أول جزء من ميزتك الخارقة: كل ما وضّحت لي وش تبي، زادت فرصتي إني أعطيك نتيجة تناسبك!",
+      "objective_id": "PL-V2-COMPARE",
+      "mode": "formative_practice"
+    },
+    {
+      "id": "add-context",
+      "activity_id": "prompt-lab.add-context",
+      "title_ar": "وش ناقص طلبي؟",
+      "intro_ar": "أحيانًا يكون في بالك شيء، بس أنا ما أعرفه! خلنا نكتشف كيف توصل لي فكرتك.",
+      "closing_ar": "الحين عرفت كيف توصل لي اللي في بالك! جاهز تجمع كل التفاصيل وتسوي طلبك الخاص؟",
+      "objective_id": "PL-V2-CONTEXT",
+      "mode": "formative_practice"
+    },
+    {
+      "id": "create-prompt",
+      "activity_id": "prompt-lab.create-prompt",
+      "title_ar": "ركّب طلبك",
+      "intro_ar": "الحين بعطيك قطع صغيرة، جرّب تجمعها وتسوي لي طلبك الخاص!",
+      "closing_ar": "أشوفك صرت محترف في تركيب الطلبات! تتوقع تقدر تسوي طلبك بنفسك بدون ما أعطيك القطع؟",
+      "objective_id": "PL-V2-BUILD",
+      "mode": "formative_practice"
+    },
+    {
+      "id": "prompt-coach",
+      "activity_id": "prompt-lab.prompt-coach",
+      "title_ar": "الحين دورك!",
+      "intro_ar": "الحين ما راح أعطيك طلب جاهز، أبيك تكلمني بطريقتك!",
+      "closing_ar": "شفت كيف كل مرة تحسّن طلبك، تصير إجابتي أقرب للي تبيه؟ أنت الحين تعرف تستخدم ميزتك الخارقة بنفسك!",
+      "objective_id": "PL-V2-WRITE",
+      "mode": "formative_practice"
+    },
+    {
+      "id": "refine-compare",
+      "activity_id": "prompt-lab.refine-compare",
+      "title_ar": "المهمة الخارقة",
+      "intro_ar": "عندي صديق يحاول يستخدمني، بس مو قادر يوصل لي فكرته. تقدر تساعده بميزتك الخارقة؟",
+      "closing_ar": "كنت أنا أساعدك، والحين صرت أنت تعرف كيف تساعد غيرك يستخدم الذكاء الاصطناعي!",
+      "objective_id": "PL-V2-REVISE",
+      "mode": "independent_then_optional_practice"
+    }
+  ],
+  "closing_bubbles_ar": [
+    "ميزتك الخارقة مو إني أقدر أجاوبك... ميزتك إنك تعرف كيف تسأل، وكيف تفكر، وكيف تتحقق من إجابتي.",
+    "أنا أساعدك، بس أنت اللي تقود الرحلة!"
+  ],
+  "celebration_ar": "تم فتح المهارة الخارقة — الاستخدام الذكي للذكاء الاصطناعي.",
+  "reply_label_ar": "رد تعليمي معدّ مسبقًا، مو إجابة من ذكاء اصطناعي حقيقي.",
+  "celebration_is_mastery": false
+}

@@ -1,0 +1,29 @@
+{
+  "world_id": "language_lab",
+  "intro_ar": "هلا! اسألني سؤال.",
+  "after_question_ar": "سؤال حلو! ودّك تعرف كيف أقرأ كلامك وأفهمه وأرد عليك؟",
+  "stations": [
+    {
+      "id": "LL-01",
+      "title_ar": "كيف أقرأ كلامك؟"
+    },
+    {
+      "id": "LL-02",
+      "title_ar": "كيف تعلمت الكلام؟"
+    },
+    {
+      "id": "LL-03",
+      "title_ar": "كيف أعرف وش تقصد؟"
+    },
+    {
+      "id": "LL-04",
+      "title_ar": "كيف أرد عليك؟"
+    },
+    {
+      "id": "LL-05",
+      "title_ar": "الحين عرفت سري!"
+    }
+  ],
+  "intro_mode": "curated question picker; preserve existing real chat only if independently approved for children",
+  "closing": "resume same curated question id; never answer a different free text with an unrelated curated answer"
+}

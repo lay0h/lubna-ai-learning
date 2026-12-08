@@ -6,9 +6,9 @@ import hashlib
 import os
 import tempfile
 import time
+from collections.abc import Callable
 from pathlib import Path
 from threading import Event
-from typing import Callable
 from uuid import UUID
 
 from app.services.cv_dataset import CVSelection, DatasetRegistry
@@ -55,10 +55,15 @@ def _runtime():
         import joblib
         import numpy as np
         from PIL import Image, ImageOps
-        from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.metrics import (
+            accuracy_score,
+            classification_report,
+            confusion_matrix,
+            f1_score,
+        )
         from sklearn.pipeline import make_pipeline
         from sklearn.preprocessing import StandardScaler
-        from sklearn.linear_model import LogisticRegression
         from tensorflow.keras.applications import MobileNetV2
         from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
     except ImportError as exc:
@@ -238,7 +243,9 @@ def train_cv_model(
         or model_root in registry.root.parents
         or registry.root in model_root.parents
     ):
-        raise ValueError("T07 model artifacts must be separate from the dataset workspace.")
+        raise ValueError(
+            "T07 model artifacts must be separate from the dataset workspace."
+        )
     run_dir = model_root / str(run_id)
     run_dir.mkdir(parents=True, exist_ok=True)
     artifact = run_dir / "classifier.joblib"
@@ -279,7 +286,10 @@ def train_cv_model(
         "model_config": MODEL_CONFIG,
         "preprocessing": PREPROCESSING_CONFIG,
         "training_class_counts": {
-            class_name: sum(record["class_name"] == class_name for record in selection.training_records)
+            class_name: sum(
+                record["class_name"] == class_name
+                for record in selection.training_records
+            )
             for class_name in selection.classes
         },
         "selection_mode": selection.selection_mode,

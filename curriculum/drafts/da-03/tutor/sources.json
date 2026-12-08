@@ -1,0 +1,34 @@
+{
+  "version": "1.1.0-draft.da03.1",
+  "worldId": "discover_ai",
+  "lessonKey": "responsible-ai",
+  "activityId": "discover-ai.responsible-ai",
+  "objectiveId": "DA-03",
+  "reviewStatus": "draft_pending_educator_review",
+  "sources": [
+    {
+      "id": "day-ai",
+      "title": "Day of AI — Grade 4: Understanding AI Decisions and Human Responsibility",
+      "url": "https://dayofai.org/units/grade-4-understanding-ai-decisions-and-human-responsibility",
+      "use": "مواقف تمثيل أدوار ومسؤولية الإنسان؛ القصص هنا أصلية وليست نقلًا للمنهج."
+    },
+    {
+      "id": "unesco",
+      "title": "UNESCO — Guidance for generative AI in education and research",
+      "url": "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+      "use": "حماية الخصوصية والنهج المتمحور حول الإنسان والتعلم."
+    },
+    {
+      "id": "unicef",
+      "title": "UNICEF — Guidance on AI and children v3",
+      "url": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+      "use": "سلامة الأطفال وخصوصيتهم وحقوقهم واستقلاليتهم."
+    },
+    {
+      "id": "unicef-parent",
+      "title": "UNICEF Parenting — Parenting in the AI age",
+      "url": "https://www.unicef.org/parenting/digital-parenting/how-approach-ai-children",
+      "use": "الدعم الأسري وحماية المعلومات الخاصة في الاستخدام اليومي."
+    }
+  ]
+}

@@ -1,0 +1,765 @@
+{
+  "version": "t11-v2-proposal.1",
+  "worldId": "ai_detective",
+  "language": "ar",
+  "grade": 4,
+  "ageRange": [
+    9,
+    12
+  ],
+  "lessonKeys": [
+    "t11v2-science",
+    "t11v2-visual",
+    "t11v2-numbers",
+    "t11v2-secret"
+  ],
+  "activityId": "t11-v2-investigation",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "draft_not_runtime_retrievable",
+  "runtimeAllowed": false,
+  "eligibleAfterApproval": false,
+  "records": [
+    {
+      "id": "AD-K01",
+      "titleAr": "تصنيف الكائنات",
+      "knowledgeAr": "نصنّف الكائنات حسب صفاتها، وليس حسب المكان الذي تعيش فيه فقط. نبحث عن صفة تساعدنا نعرف المجموعة.",
+      "alternateExampleAr": "البط يعيش قرب الماء لكنه طائر.",
+      "keywordsAr": [
+        "تصنيف الكائنات",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-SCI",
+      "station": "science",
+      "sourceRefs": [
+        "https://www.noaa.gov/resource-collections/marine-mammals"
+      ],
+      "sourceIds": [
+        "noaa_marine_mammals"
+      ],
+      "sourceStatus": "inherited reference; educator verification pending",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/0",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "science",
+        "lessonKey": "t11v2-science",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-SCI",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K02",
+      "titleAr": "مصدر الضوء وانعكاسه",
+      "knowledgeAr": "بعض الأجسام تصنع الضوء، وبعضها نراه لأن الضوء يسقط عليه ثم ينعكس.",
+      "alternateExampleAr": "المرآة تعكس ضوء المصباح ولا تصنعه.",
+      "keywordsAr": [
+        "مصدر الضوء وانعكاسه",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-SCI",
+      "station": "science",
+      "sourceRefs": [
+        "https://spaceplace.nasa.gov/all-about-the-moon/"
+      ],
+      "sourceIds": [
+        "nasa_moon"
+      ],
+      "sourceStatus": "inherited reference; educator verification pending",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/1",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "science",
+        "lessonKey": "t11v2-science",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-SCI",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K03",
+      "titleAr": "الاستثناءات والتعميم",
+      "knowledgeAr": "كلمة «كل» تشمل جميع أفراد المجموعة. إذا وجدت مثالًا واحدًا موثوقًا يخالفها، فالتعميم غير صحيح.",
+      "alternateExampleAr": "لو قال أحد إن كل الفواكه صفراء، تكفي فراولة حمراء لمراجعة كلامه.",
+      "keywordsAr": [
+        "الاستثناءات والتعميم",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-EVID",
+      "station": "science",
+      "sourceRefs": [
+        "https://nationalzoo.si.edu/animals/news/how-fast-ostrich-and-more-fun-facts"
+      ],
+      "sourceIds": [
+        "smithsonian_ostrich"
+      ],
+      "sourceStatus": "inherited reference; educator verification pending",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/2",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "science",
+        "lessonKey": "t11v2-science",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-EVID",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K04",
+      "titleAr": "النجوم والكواكب",
+      "knowledgeAr": "النجوم تنتج ضوءها وطاقتها. الكواكب تدور حول النجوم أو بقاياها ولا تضيء بالطريقة نفسها. نراجع مصادر الفلك لمعرفة نوع الجسم والمسافات.",
+      "alternateExampleAr": "الأرض كوكب يدور حول نجم.",
+      "keywordsAr": [
+        "النجوم والكواكب",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-SCI",
+      "station": "science",
+      "sourceRefs": [
+        "https://spaceplace.nasa.gov/all-about-the-sun/"
+      ],
+      "sourceIds": [
+        "nasa_sun"
+      ],
+      "sourceStatus": "inherited reference; educator verification pending",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/3",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "science",
+        "lessonKey": "t11v2-science",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-SCI",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K05",
+      "titleAr": "القياس والظروف",
+      "knowledgeAr": "نتائج التجارب تتعلق بظروفها. ننتبه لنوع المادة ووحدة القياس والضغط والحرارة قبل مقارنة رقمين.",
+      "alternateExampleAr": "درجة حرارة غرفة باردة تختلف عن غرفة دافئة؛ نستخدم المقياس نفسه للمقارنة.",
+      "keywordsAr": [
+        "القياس والظروف",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-SCI",
+      "station": "science",
+      "sourceRefs": [
+        "https://www.usgs.gov/special-topics/water-science-school/science/facts-about-water"
+      ],
+      "sourceIds": [
+        "noaa_freshwater_freezing_candidate"
+      ],
+      "sourceStatus": "inherited reference; educator verification pending",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/4",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "science",
+        "lessonKey": "t11v2-science",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-SCI",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K06",
+      "titleAr": "المعلومة والتوقع",
+      "knowledgeAr": "التوقع يتكلم عن شيء قد يحدث مستقبلًا. لا يصير حقيقة مؤكدة فقط لأن المساعد قاله بثقة؛ نحتاج دليلًا يناسب الادعاء والوقت.",
+      "alternateExampleAr": "قد تمطر الأسبوع القادم، لكن لا نعرف ذلك من صورة لسماء صافية اليوم.",
+      "keywordsAr": [
+        "المعلومة والتوقع",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-UNC",
+      "station": "science",
+      "sourceRefs": [
+        "https://spaceplace.nasa.gov/all-about-the-moon/"
+      ],
+      "sourceIds": [],
+      "sourceStatus": "inherited reference; educator verification pending",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/5",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "science",
+        "lessonKey": "t11v2-science",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-UNC",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K07",
+      "titleAr": "التعرّف على الأشكال",
+      "knowledgeAr": "قد يخلط نظام التعرف على الصور بين الأشياء. نتحقق من ملامح الشكل الأساسي مثل الحدود والأجزاء بدل الاعتماد على الاسم المقترح.",
+      "alternateExampleAr": "العجلة والطبق دائريان، لكن لهما أجزاء واستخدامات مختلفة.",
+      "keywordsAr": [
+        "التعرّف على الأشكال",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-VIS",
+      "station": "visual",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/6",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "visual",
+        "lessonKey": "t11v2-visual",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-VIS",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K08",
+      "titleAr": "اللون والوصف",
+      "knowledgeAr": "وصف اللون يحتاج ملاحظة الجزء المقصود من الصورة. قد تؤثر الإضاءة أو الظلال في اللون؛ انتبه إلى اللون الأساسي.",
+      "alternateExampleAr": "قد يكون كوب أخضر على خلفية بنفسجية؛ لون الخلفية ليس لون الكوب.",
+      "keywordsAr": [
+        "اللون والوصف",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-VIS",
+      "station": "visual",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/7",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "visual",
+        "lessonKey": "t11v2-visual",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-VIS",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K09",
+      "titleAr": "العلاقات المكانية",
+      "knowledgeAr": "كلمات مثل فوق وتحت وبجانب تصف مكان شيء بالنسبة إلى شيء آخر. نحدد الجسمين ثم نقارن موضعهما.",
+      "alternateExampleAr": "كتاب فوق رف، وحقيبة بجانب الرف.",
+      "keywordsAr": [
+        "العلاقات المكانية",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-VIS",
+      "station": "visual",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/8",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "visual",
+        "lessonKey": "t11v2-visual",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-VIS",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K10",
+      "titleAr": "البحث عن التفاصيل",
+      "knowledgeAr": "نفحص الصورة كاملة وبطريقة منظمة حتى لا تفوتنا الأشياء الصغيرة. نقارن الشكل بالشيء المذكور في الادعاء.",
+      "alternateExampleAr": "ابحث عن ممحاة بين أدوات مكتبية، ولا تكتفِ بأول جزء من الصورة.",
+      "keywordsAr": [
+        "البحث عن التفاصيل",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-OBS",
+      "station": "visual",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/9",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "visual",
+        "lessonKey": "t11v2-visual",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-OBS",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K11",
+      "titleAr": "حدود الرؤية",
+      "knowledgeAr": "نستطيع الحكم على الأشياء الظاهرة في صورة واضحة ومكتملة. إذا كان جزء منها مخفيًا أو خارج الإطار، فلا نستطيع الجزم بما لا نراه.",
+      "alternateExampleAr": "إذا رأيت رفًا كاملًا واضحًا، تستطيع فحص محتوياته الظاهرة، لكن لا تعرف ما داخل صندوق مغلق.",
+      "keywordsAr": [
+        "حدود الرؤية",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-OBS",
+      "station": "visual",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/10",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "visual",
+        "lessonKey": "t11v2-visual",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-OBS",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K12",
+      "titleAr": "الوصف المطابق للدليل",
+      "knowledgeAr": "ليس كل كلام الذكاء الاصطناعي خاطئًا. عندما تتطابق صفات الوصف مع الدليل الواضح، يمكننا قبول المعلومة في هذا السياق.",
+      "alternateExampleAr": "إذا وُصف رسم زهرة بأنها ذات ساق وبتلات، نقارن هذه الصفات بالصورة.",
+      "keywordsAr": [
+        "الوصف المطابق للدليل",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-VIS",
+      "station": "visual",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/11",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "visual",
+        "lessonKey": "t11v2-visual",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-VIS",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K13",
+      "titleAr": "الضرب بالمجموعات",
+      "knowledgeAr": "الضرب طريقة مختصرة لجمع مجموعات متساوية. نعد عدد المجموعات والعناصر في كل مجموعة ثم نتحقق من الناتج.",
+      "alternateExampleAr": "٣ مجموعات في كل منها ٤ خرزات تعطي ١٢ خرزة.",
+      "keywordsAr": [
+        "الضرب بالمجموعات",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-NUM",
+      "station": "numbers",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/12",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "numbers",
+        "lessonKey": "t11v2-numbers",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-NUM",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K14",
+      "titleAr": "العد المنظم",
+      "knowledgeAr": "نعد كل عنصر مرة واحدة. يساعد ترتيب الأشياء في صفوف أو وضع علامة على كل عنصر على منع النسيان والتكرار.",
+      "alternateExampleAr": "عد خمسة أقلام بلمس كل قلم مرة واحدة.",
+      "keywordsAr": [
+        "العد المنظم",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-NUM",
+      "station": "numbers",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/13",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "numbers",
+        "lessonKey": "t11v2-numbers",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-NUM",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K15",
+      "titleAr": "الطرح",
+      "knowledgeAr": "الطرح يوضح كم يتبقى عندما نزيل عناصر من مجموعة. نبدأ بالعدد الأصلي ونزيل العدد المطلوب ثم نعد الباقي.",
+      "alternateExampleAr": "إذا كان عندنا ٩ كرات وأزلنا ٣، تبقى ٦.",
+      "keywordsAr": [
+        "الطرح",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-NUM",
+      "station": "numbers",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/14",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "numbers",
+        "lessonKey": "t11v2-numbers",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-NUM",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K16",
+      "titleAr": "مقارنة الأعداد",
+      "knowledgeAr": "على خط الأعداد الذي يزيد من اليسار إلى اليمين، العدد الذي يقع إلى اليمين أكبر. نقرأ اتجاه الخط قبل المقارنة.",
+      "alternateExampleAr": "١٨ أكبر من ١٣ لأن ١٨ تأتي بعد ١٣ على الخط المتزايد.",
+      "keywordsAr": [
+        "مقارنة الأعداد",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-NUM",
+      "station": "numbers",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/15",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "numbers",
+        "lessonKey": "t11v2-numbers",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-NUM",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K17",
+      "titleAr": "قراءة الساعة",
+      "knowledgeAr": "العقرب القصير يوضح الساعة، والطويل يوضح الدقائق. عندما يكون الطويل عند ١٢ تكون الساعة تمامًا، ونقرأ الرقم الذي يشير إليه القصير.",
+      "alternateExampleAr": "عند القصير على ٧ والطويل على ١٢ تكون الساعة السابعة تمامًا.",
+      "keywordsAr": [
+        "قراءة الساعة",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-NUM",
+      "station": "numbers",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/16",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "numbers",
+        "lessonKey": "t11v2-numbers",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-NUM",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K18",
+      "titleAr": "القسمة والتوزيع",
+      "knowledgeAr": "القسمة بالتساوي تعني توزيع العدد على مجموعات لها العدد نفسه. نتحقق بإعادة جمع ما في المجموعات.",
+      "alternateExampleAr": "وزع ١٥ قلمًا على ٥ مجموعات متساوية: ٣ في كل مجموعة.",
+      "keywordsAr": [
+        "القسمة والتوزيع",
+        "تحقق",
+        "دليل"
+      ],
+      "objectiveIdProposal": "AD-V2-NUM",
+      "station": "numbers",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/17",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "numbers",
+        "lessonKey": "t11v2-numbers",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-NUM",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K19",
+      "titleAr": "الثقة ليست دليلًا",
+      "knowledgeAr": "قد ينتج الذكاء الاصطناعي إجابة تبدو واثقة لكنها غير دقيقة. نراجعها باستخدام دليل مناسب، لا نبرة الكلام.",
+      "alternateExampleAr": "لو قال مساعد إن عاصمة بلد ما مدينة معينة، نراجع خريطة أو مصدرًا موثوقًا.",
+      "keywordsAr": [
+        "الثقة ليست دليلًا",
+        "ذكاء اصطناعي",
+        "تحقق"
+      ],
+      "objectiveIdProposal": "AD-V2-EVID",
+      "station": "general",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/18",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "general",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveIdProposal": "AD-V2-EVID",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K20",
+      "titleAr": "المصدر الموثوق",
+      "knowledgeAr": "الدليل الجيد مرتبط بالسؤال، واضح، ويمكن الرجوع إلى مصدره. اسم المصدر وحده لا يثبت أن الكلام موجود فيه.",
+      "alternateExampleAr": "إذا نُسبت معلومة إلى كتاب، نفتح الصفحة ونقرأ ما يقوله بالفعل.",
+      "keywordsAr": [
+        "المصدر الموثوق",
+        "ذكاء اصطناعي",
+        "تحقق"
+      ],
+      "objectiveIdProposal": "AD-V2-EVID",
+      "station": "science",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/19",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "science",
+        "lessonKey": "t11v2-science",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-EVID",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K21",
+      "titleAr": "ثلاثة أحكام",
+      "knowledgeAr": "المعلومة مدعومة إذا وافقها دليل مناسب، وخاطئة إذا ناقضها دليل واضح، وغير محسومة إذا لم يكف الدليل.",
+      "alternateExampleAr": "لو لم تخبرنا بطاقة عن لون طائر فلا نحكم على لونه منها.",
+      "keywordsAr": [
+        "ثلاثة أحكام",
+        "ذكاء اصطناعي",
+        "تحقق"
+      ],
+      "objectiveIdProposal": "AD-V2-UNC",
+      "station": "general",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/20",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "general",
+        "lessonKey": null,
+        "activityId": null,
+        "objectiveIdProposal": "AD-V2-UNC",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K22",
+      "titleAr": "كيف يخطئ الذكاء الاصطناعي في الصور؟",
+      "knowledgeAr": "أنظمة الرؤية تتعلم أنماطًا من أمثلة. قد تخطئ مع زاوية جديدة أو إضاءة مختلفة أو تفاصيل غير واضحة.",
+      "alternateExampleAr": "قد يخلط النظام بين شكل لعبة وشكل جسم حقيقي.",
+      "keywordsAr": [
+        "كيف يخطئ الذكاء الاصطناعي في الصور؟",
+        "ذكاء اصطناعي",
+        "تحقق"
+      ],
+      "objectiveIdProposal": "AD-V2-VIS",
+      "station": "visual",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/21",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "visual",
+        "lessonKey": "t11v2-visual",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-VIS",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K23",
+      "titleAr": "كيف يخطئ الذكاء الاصطناعي في الحساب؟",
+      "knowledgeAr": "بعض مساعدات اللغة تنتج النص من أنماط تعلمتها ولا تنفذ دائمًا حسابًا دقيقًا. أدوات الحساب الفعلية تساعد في التحقق.",
+      "alternateExampleAr": "راجع مجموع أسعار أشياء بسيطة باستخدام آلة حاسبة أو الجمع اليدوي.",
+      "keywordsAr": [
+        "كيف يخطئ الذكاء الاصطناعي في الحساب؟",
+        "ذكاء اصطناعي",
+        "تحقق"
+      ],
+      "objectiveIdProposal": "AD-V2-NUM",
+      "station": "numbers",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/22",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "numbers",
+        "lessonKey": "t11v2-numbers",
+        "activityId": "t11-v2-investigation",
+        "objectiveIdProposal": "AD-V2-NUM",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "AD-K24",
+      "titleAr": "أنت أفضل مساعد لنفسك",
+      "knowledgeAr": "الذكاء الاصطناعي أداة تساعدك، وليس بديلًا عن تفكيرك. اسأل عن الدليل، تحقق بنفسك، وإذا بقيت محتارًا اسأل معلمك أو شخصًا بالغًا تثق به.",
+      "alternateExampleAr": "قبل استخدام إجابة في واجبك، افهمها وراجعها.",
+      "keywordsAr": [
+        "أنت أفضل مساعد لنفسك",
+        "ذكاء اصطناعي",
+        "تحقق"
+      ],
+      "objectiveIdProposal": "AD-V2-AGENCY",
+      "station": "closing",
+      "sourceRefs": [],
+      "sourceIds": [],
+      "sourceStatus": "authored teaching explanation",
+      "sourcePointer": "rag_knowledge.draft.json#/chunks/23",
+      "scope": {
+        "worldId": "ai_detective",
+        "station": "closing",
+        "lessonKey": "t11v2-secret",
+        "activityId": null,
+        "objectiveIdProposal": "AD-V2-AGENCY",
+        "version": "t11-v2-proposal.1"
+      },
+      "allowedContexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "reviewStatus": "draft"
+    }
+  ]
+}

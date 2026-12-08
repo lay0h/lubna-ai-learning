@@ -1,0 +1,14 @@
+{
+  "status": "provisional_not_approved_mastery",
+  "practice": {
+    "da02-v-practice-imagine": ["human", "الطفل يتخيّل اللعبة في باله. البرنامج يقدر يقترح فكرة، لكنه ما يتخيّلها مثلنا."],
+    "da02-v-practice-sort": ["ai", "البرنامج هو اللي يفحص الصور في هاللعبة. الطفل يقدر يفرزها بطريقة ثانية."],
+    "da02-v-practice-idea": ["both", "كلهم يقدرون يقترحون فكرة. الطفل يفكّر فيها، والبرنامج يستفيد من أمثلة."]
+  },
+  "assessment": {
+    "da02-v-assess-cat": "both",
+    "da02-v-assess-comfort": "human",
+    "da02-v-assess-word": "both",
+    "da02-v-assess-choice": "human"
+  }
+}

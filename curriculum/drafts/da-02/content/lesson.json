@@ -1,0 +1,88 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "titleAr": "الإنسان والذكاء الاصطناعي",
+  "audience": {
+    "minAge": 9,
+    "maxAge": 12,
+    "language": "ar-SA"
+  },
+  "prerequisiteObjectiveIds": [
+    "DA-01"
+  ],
+  "legacyObjectiveAr": "يقارن بين قدرات الإنسان والذكاء الاصطناعي ويحدد حدًا واحدًا من حدود الذكاء الاصطناعي.",
+  "proposedExpandedOutcomes": [
+    {
+      "conceptId": "capability",
+      "textAr": "قدرات مختلفة"
+    },
+    {
+      "conceptId": "emotion",
+      "textAr": "المشاعر والتعبير عنها"
+    },
+    {
+      "conceptId": "learn",
+      "textAr": "طرق التعلم"
+    },
+    {
+      "conceptId": "error",
+      "textAr": "احتمال الخطأ"
+    },
+    {
+      "conceptId": "agency",
+      "textAr": "التعاون والقرار"
+    },
+    {
+      "conceptId": "context",
+      "textAr": "كيف يعرف البرنامج المعلومات؟"
+    }
+  ],
+  "openingAr": "الحين عرفنا وش هو الذكاء الاصطناعي! قد فكرت وش الفرق بيني وبينك؟ وهل أقدر أسوي كل شيء تسويه أنت؟ تعال نكتشف.",
+  "phaseOrder": [
+    "learn",
+    "self-check",
+    "formative",
+    "adaptive-support-if-needed",
+    "personalized-practice",
+    "mastery"
+  ],
+  "sceneIds": [
+    "da02-sc01",
+    "da02-sc02",
+    "da02-sc03",
+    "da02-sc04",
+    "da02-sc05",
+    "da02-sc06"
+  ],
+  "selfCheckOptions": [
+    {
+      "id": "ready",
+      "textAr": "فهمت، خليني أجرب!"
+    },
+    {
+      "id": "explain",
+      "textAr": "اشرح لي أكثر"
+    },
+    {
+      "id": "question",
+      "textAr": "عندي سؤال"
+    }
+  ],
+  "selfCheckMasteryCredit": false,
+  "practicePlanSize": 8,
+  "masteryPlanSize": 8,
+  "estimatedMinutes": {
+    "learn": 4,
+    "formativeAndSupport": 2,
+    "practice": 5,
+    "mastery": 4,
+    "note": "Design estimate only, not measured; no forced time limit, adaptive support may extend."
+  },
+  "closingAr": "عرفنا إن لي قدرات وحدود، وإنك تقدر تستفيد مني وتراجع كلامي. في رحلتنا الجاية بنتعلم كيف نستخدم الذكاء الاصطناعي بمسؤولية!",
+  "crossWorldBridgeAr": "في عالم سر الكلام، ارجع لفكرة أن لَبِنة تستخدم المعلومات اللي توصلها، واشرح كيف يؤثر الكلام والسياق في الرد. لا تشرح آلية اللغة هنا.",
+  "publication": false
+}

@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import DateTime, ForeignKeyConstraint, Index, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, DateTime, ForeignKeyConstraint, Index, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -63,6 +63,7 @@ class MicroEvent(Base):
             ondelete="CASCADE",
         ),
         Index("ix_micro_event_assignment", "assignment_id", "created_at"),
+        CheckConstraint("kind IN ('attempt', 'hint', 'reflection')", name="kind"),
     )
 
     school_id: Mapped[UUID] = mapped_column(primary_key=True)

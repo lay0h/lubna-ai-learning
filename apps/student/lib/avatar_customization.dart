@@ -2,6 +2,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import 'entry_theme.dart';
 import 'student_profile.dart';
 
 const _catalog = <(String, String, IconData)>[
@@ -17,12 +18,32 @@ const _catalog = <(String, String, IconData)>[
   ('moon', 'هلال', Icons.nightlight_outlined),
 ];
 
-const _channels = {
-  AvatarColor.body: 'لون الجسم',
-  AvatarColor.glow: 'لون الأجزاء الثانوية',
-  AvatarColor.light: 'لون الإضاءة',
-  AvatarColor.visor: 'لون الشاشة',
+const _flowerChannels = {
+  AvatarColor.light: 'الذهبي',
+  AvatarColor.body: 'الجسم من فوق',
+  AvatarColor.glow: 'الجسم من تحت',
+  AvatarColor.visor: 'البتلات',
 };
+
+const _flowerOriginals = {
+  AvatarColor.light: '#ffc55e',
+  AvatarColor.body: '#cdebd5',
+  AvatarColor.glow: '#66bcb6',
+  AvatarColor.visor: '#79cfc8',
+};
+
+const _flowerAccents = [
+  Color(0xffb7dafa),
+  Color(0xffffdc7d),
+  Color(0xffc7b7f8),
+  Color(0xffffbda7),
+  Color(0xfffbd881),
+  Color(0xffffb1cb),
+  Color(0xffffa9bc),
+  Color(0xffa9e1bf),
+  Color(0xffa5d9f0),
+  Color(0xffd4c2fa),
+];
 
 const _softColors = <(String, String)>[
   ('أبيض', '#ffffff'),
@@ -33,22 +54,6 @@ const _softColors = <(String, String)>[
   ('ليموني', '#ffe29a'),
   ('نعناعي', '#a6e1ce'),
   ('سماوي', '#b2d8f3'),
-];
-
-const _visorColors = <(String, String)>[
-  ('بنفسجي ليلي', AvatarPreferences.defaultVisor),
-  ('أسود', '#000000'),
-  ('أبيض لؤلؤي', '#fff7ee'),
-  ('لافندر', '#bca6f0'),
-  ('وردي', '#f3a6c9'),
-  ('أزرق', '#80bafb'),
-  ('نعناعي', '#89e0c3'),
-  ('أصفر', '#ffe38b'),
-  ('برتقالي', '#ffa76e'),
-  ('أزرق ليلي', '#233951'),
-  ('وردي دخاني', '#56314b'),
-  ('أخضر غامق', '#1b4845'),
-  ('رمادي فحمي', '#303541'),
 ];
 
 class AvatarCustomization extends StatefulWidget {
@@ -73,23 +78,49 @@ class _AvatarCustomizationState extends State<AvatarCustomization> {
   AvatarColor channel = AvatarColor.body;
   bool showLimit = false;
 
+  Color swatchColor(AvatarColor part, String hex) {
+    final display = hex == AvatarPreferences.defaultColors[part]
+        ? _flowerOriginals[part]!
+        : hex;
+    return Color(int.parse('ff${display.substring(1)}', radix: 16));
+  }
+
+  void selectAccessory(String id, bool add) {
+    if (add &&
+        widget.avatar.accessories.length >= AvatarPreferences.accessoryLimit) {
+      setState(() => showLimit = true);
+      return;
+    }
+    setState(() => showLimit = false);
+    widget.onAccessory(id, add);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final selected = widget.avatar.accessories;
     final limit = AvatarPreferences.accessoryLimit;
     final current = widget.avatar.color(channel);
-    final palette = switch (channel) {
-      AvatarColor.visor => _visorColors,
-      AvatarColor.body => [
-        ..._softColors,
-        ('تركواز', '#75c9c3'),
-        ('أزرق', '#7196e8'),
-        ('مرجاني', '#ef858a'),
-        ('رمادي داكن', '#545669'),
+    final original = AvatarPreferences.defaultColors[channel]!;
+    final palette = <(String, String)>[
+      ('اللون الأصلي', original),
+      if (channel == AvatarColor.light) ...const [
+        ('عسلي', '#f3ab48'),
+        ('ذهبي فاتح', '#ffe38b'),
+        ('خوخي', '#ffc9a0'),
+        ('وردي لامع', '#f3a6c9'),
+        ('سماوي لامع', '#80bafb'),
+        ('فضي', '#c7cdd6'),
+        ('لافندر', '#c4b2ed'),
+      ] else ...[
+        ..._softColors.where((item) => item.$2 != original),
+        const ('لؤلؤي', '#fff7ee'),
+        const ('تركواز', '#53bdb0'),
+        const ('خوخي داكن', '#e58767'),
+        const ('بنفسجي ناعم', '#9775d1'),
+        if (channel == AvatarColor.visor) const ('أزرق ليلي', '#233951'),
       ],
-      _ => _softColors,
-    };
+    ];
     final savedColor = !palette.any((color) => color.$2 == current);
     final number = MaterialLocalizations.of(context).formatDecimal;
 
@@ -105,10 +136,25 @@ class _AvatarCustomizationState extends State<AvatarCustomization> {
           spacing: 8,
           runSpacing: 6,
           children: [
-            for (final entry in _channels.entries)
+            for (final entry in _flowerChannels.entries)
               ChoiceChip(
-                label: Text(entry.value),
+                avatar: CircleAvatar(
+                  backgroundColor: swatchColor(
+                    entry.key,
+                    widget.avatar.color(entry.key),
+                  ),
+                ),
+                label: Text(
+                  entry.value,
+                  style: const TextStyle(
+                    fontFamily: 'BalooBhaijaan2',
+                    color: EntryTheme.navy,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 selected: channel == entry.key,
+                selectedColor: const Color(0xffd6f5e6),
                 onSelected: (_) => setState(() => channel = entry.key),
               ),
           ],
@@ -124,7 +170,7 @@ class _AvatarCustomizationState extends State<AvatarCustomization> {
             ])
               _Swatch(
                 name: name,
-                color: Color(int.parse('ff${hex.substring(1)}', radix: 16)),
+                color: swatchColor(channel, hex),
                 selected: hex == current,
                 onTap: () => widget.onColor(channel, hex),
               ),
@@ -145,7 +191,7 @@ class _AvatarCustomizationState extends State<AvatarCustomization> {
             ),
             DecoratedBox(
               decoration: const ShapeDecoration(
-                color: Color(0xffeee7fa),
+                color: Color(0xffd6f5e6),
                 shape: StadiumBorder(),
               ),
               child: Padding(
@@ -173,23 +219,15 @@ class _AvatarCustomizationState extends State<AvatarCustomization> {
             ),
           ),
         const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
+        EntryChoiceGrid(
           children: [
-            for (final (id, name, icon) in _catalog)
-              FilterChip(
-                avatar: Icon(icon, size: 20),
-                label: Text(name),
+            for (final (index, (id, name, icon)) in _catalog.indexed)
+              EntryChoiceTile(
+                label: name,
+                icon: icon,
+                accent: _flowerAccents[index],
                 selected: selected.contains(id),
-                onSelected: (add) {
-                  if (add && selected.length >= limit) {
-                    setState(() => showLimit = true);
-                    return;
-                  }
-                  setState(() => showLimit = false);
-                  widget.onAccessory(id, add);
-                },
+                onSelected: (add) => selectAccessory(id, add),
               ),
           ],
         ),
@@ -230,6 +268,8 @@ class _Swatch extends StatelessWidget {
     button: true,
     selected: selected,
     label: name,
+    onTap: onTap,
+    excludeSemantics: true,
     child: Tooltip(
       message: name,
       excludeFromSemantics: true,
@@ -246,7 +286,7 @@ class _Swatch extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: selected
-                      ? const Color(0xff6453b4)
+                      ? const Color(0xff168a7c)
                       : const Color(0xffdbd4e5),
                   width: selected ? 3 : 1,
                 ),

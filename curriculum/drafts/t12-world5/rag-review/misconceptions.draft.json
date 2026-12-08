@@ -1,0 +1,276 @@
+{
+  "version": "1.1.0-draft.t12v2.1",
+  "contentVersion": "t12-v2-proposal.1",
+  "worldId": "prompt_lab",
+  "reviewStatus": "draft_pending_educator_review",
+  "runtimeAllowed": false,
+  "visibility": "server_only_review_draft",
+  "profiles": [
+    {
+      "id": "PL-M01",
+      "world": "prompt_lab",
+      "station": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "possible_misconception_ar": "كل إجابة عن الموضوع تناسب المهمة.",
+      "correction_ar": "قارن الإجابة بما تحتاجه فعلًا.",
+      "general_practice_hint_ar": "وش الشرط المهم في المهمة؟",
+      "knowledge_chunk_id": "PL-K01",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "different-prompts",
+      "activityId": "prompt-lab.different-prompts",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M02",
+      "world": "prompt_lab",
+      "station": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "possible_misconception_ar": "الشرح الأصعب أفضل دائمًا.",
+      "correction_ar": "الشرح المناسب للقارئ أهم من الكلمات الصعبة.",
+      "general_practice_hint_ar": "مين بيقرأ الرد؟",
+      "knowledge_chunk_id": "PL-K02",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "different-prompts",
+      "activityId": "prompt-lab.different-prompts",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M03",
+      "world": "prompt_lab",
+      "station": "different-prompts",
+      "objective_id": "PL-V2-COMPARE",
+      "possible_misconception_ar": "الذكاء يعرف المقصود من كلمة أسماء وحدها.",
+      "correction_ar": "الكلمة قد تعني أشياء كثيرة؛ وضح المقصود.",
+      "general_practice_hint_ar": "أسماء لأي شيء؟ وكم تحتاج؟",
+      "knowledge_chunk_id": "PL-K03",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "different-prompts",
+      "activityId": "prompt-lab.different-prompts",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M04",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "possible_misconception_ar": "كل التفاصيل لها الأهمية نفسها.",
+      "correction_ar": "اختر التفاصيل التي تؤثر في الهدف.",
+      "general_practice_hint_ar": "مين يحتاج القصة؟",
+      "knowledge_chunk_id": "PL-K04",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M05",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "possible_misconception_ar": "قائمة أطول تعني ردًا أفضل.",
+      "correction_ar": "الكمية المناسبة تعتمد على المهمة.",
+      "general_practice_hint_ar": "كم فكرة تحتاج؟",
+      "knowledge_chunk_id": "PL-K05",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M06",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "possible_misconception_ar": "الذكاء يعرف ما أفكر فيه دون أن أقوله.",
+      "correction_ar": "المساعد يعتمد على التفاصيل المتاحة له.",
+      "general_practice_hint_ar": "عن وش تحتاج المعلومات؟",
+      "knowledge_chunk_id": "PL-K06",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M07",
+      "world": "prompt_lab",
+      "station": "add-context",
+      "objective_id": "PL-V2-CONTEXT",
+      "possible_misconception_ar": "إذا كانت المعلومات صحيحة ما يهم شكلها.",
+      "correction_ar": "الشكل قد يجعل الرد أسهل في الاستخدام.",
+      "general_practice_hint_ar": "وش الشكل اللي يساعدك ترتب المعلومات؟",
+      "knowledge_chunk_id": "PL-K07",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "add-context",
+      "activityId": "prompt-lab.add-context",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M08",
+      "world": "prompt_lab",
+      "station": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "possible_misconception_ar": "أي مجموعة قطع تكون طلبًا مناسبًا.",
+      "correction_ar": "كل قطعة لازم تخدم الهدف.",
+      "general_practice_hint_ar": "هل العدد والجمهور والشكل يناسبون المهمة؟",
+      "knowledge_chunk_id": "PL-K08",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "create-prompt",
+      "activityId": "prompt-lab.create-prompt",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M09",
+      "world": "prompt_lab",
+      "station": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "possible_misconception_ar": "تحديد العدد يكفي مهما كان نوع الطلب.",
+      "correction_ar": "نوع المهمة مهم مثل طولها.",
+      "general_practice_hint_ar": "هل تبي قصة أو معلومات؟",
+      "knowledge_chunk_id": "PL-K09",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "create-prompt",
+      "activityId": "prompt-lab.create-prompt",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M10",
+      "world": "prompt_lab",
+      "station": "create-prompt",
+      "objective_id": "PL-V2-BUILD",
+      "possible_misconception_ar": "المصطلحات الصعبة تجعل الرد أكثر صحة.",
+      "correction_ar": "الصعوبة لا تضمن الصحة ولا الفائدة.",
+      "general_practice_hint_ar": "أي كلمات تساعدك تفهم؟",
+      "knowledge_chunk_id": "PL-K10",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "create-prompt",
+      "activityId": "prompt-lab.create-prompt",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M11",
+      "world": "prompt_lab",
+      "station": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "possible_misconception_ar": "لازم أحفظ جملة جاهزة حرفيًا.",
+      "correction_ar": "توجد صياغات كثيرة تحقق الهدف نفسه.",
+      "general_practice_hint_ar": "اقرأ طلبك كأنك تسمعه لأول مرة.",
+      "knowledge_chunk_id": "PL-K11",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "prompt-coach",
+      "activityId": "prompt-lab.prompt-coach",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M12",
+      "world": "prompt_lab",
+      "station": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "possible_misconception_ar": "أي فكرة علمية مناسبة لطفل.",
+      "correction_ar": "العمر والسلامة والإمكانات تفرق.",
+      "general_practice_hint_ar": "هل تقدر تنفذها بأمان مع معلمك؟",
+      "knowledge_chunk_id": "PL-K12",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "prompt-coach",
+      "activityId": "prompt-lab.prompt-coach",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M13",
+      "world": "prompt_lab",
+      "station": "prompt-coach",
+      "objective_id": "PL-V2-WRITE",
+      "possible_misconception_ar": "المساعد يعطي دائمًا الشرح المناسب دون سياق.",
+      "correction_ar": "حدد لمن وكيف تبي الشرح.",
+      "general_practice_hint_ar": "هل يفهمه القارئ بسهولة؟",
+      "knowledge_chunk_id": "PL-K13",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "prompt-coach",
+      "activityId": "prompt-lab.prompt-coach",
+      "reviewStatus": "draft_pending_educator_review"
+    },
+    {
+      "id": "PL-M14",
+      "world": "prompt_lab",
+      "station": "refine-compare",
+      "objective_id": "PL-V2-REVISE",
+      "possible_misconception_ar": "إذا عدلت الطلب لازم يكون الرد الجديد صحيحًا.",
+      "correction_ar": "التحسين قد يزيد الملاءمة لكنه لا يضمن الصحة.",
+      "general_practice_hint_ar": "قارن النتيجة بالهدف وتحقق من المعلومات.",
+      "knowledge_chunk_id": "PL-K14",
+      "review_status": "draft",
+      "allowed_contexts": [
+        "general_learning",
+        "post_activity_review"
+      ],
+      "note": "Hypothesis only; never infer a learner trait from one response.",
+      "lessonKey": "refine-compare",
+      "activityId": "prompt-lab.refine-compare",
+      "reviewStatus": "draft_pending_educator_review"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0-draft.da02.1",
+  "worldId": "discover_ai",
+  "lessonKey": "human-vs-ai",
+  "activityId": "discover-ai.human-vs-ai",
+  "objectiveId": "DA-02",
+  "reviewStatus": "draft_pending_educator_review",
+  "visibility": "server_only",
+  "selfReportRouting": {
+    "ready": "formative_check",
+    "explain": "tutor_support_general_then_formative",
+    "question": "tutor_question_then_formative"
+  },
+  "formativeCheck": {
+    "initialCountProposed": 2,
+    "differentConceptsPreferred": true,
+    "ifWrong": "record weak evidence; request rationale through independent item or appropriate reason probe; provide neutral concept support",
+    "ifCorrect": "continue or check another concept; do not declare mastery",
+    "noQuestionReuseForReassessment": true
+  },
+  "misconceptions": {
+    "minDistinctItemsWithSupportingReasoning": 2,
+    "onSingleWrong": "unconfirmed signal only",
+    "onRepeatedSameItem": "does not increment distinct count",
+    "onInsufficientEvidence": "unknown; give neutral support",
+    "onConflictingEvidence": "keep provisional"
+  },
+  "practiceSelection": {
+    "size": 8,
+    "maxInterestMatches": 4,
+    "minScenarioItems": 4,
+    "whoCanItems": 4,
+    "requireWhoCanAnswerCategories": [
+      "human",
+      "ai",
+      "both"
+    ],
+    "requireAllSixConcepts": true,
+    "difficultyPreference": "soft; teacher bounds remain authoritative, no silent relaxation in production",
+    "avoidPreviousIds": "prefer unseen; if exhausted report reason, do not repeat within plan",
+    "resume": "server pins content version, selected item IDs and each option order; no regeneration on resume"
+  },
+  "tutorRequestAllowlist": [
+    "objectiveId",
+    "conceptIds",
+    "approvedKnowledgeIds",
+    "remediationGoalAr",
+    "teachingPhase",
+    "verifiedInterestLabelArOptional",
+    "studentQuestionSanitized",
+    "difficultyBand"
+  ],
+  "tutorForbidden": [
+    "activeItemPrompt",
+    "activeOptions",
+    "correctOptionId",
+    "assessmentKey",
+    "rubric",
+    "studentName",
+    "studentId",
+    "rawProfile",
+    "cameraData",
+    "voiceRecording",
+    "unrelatedHistory"
+  ],
+  "tutorOutput": "short grounded explanation, one optional example and one non-graded check; no grading, unlocking or mastery decisions; reject unsupported claims and use approved fallback",
+  "assessmentMode": "Tutor disabled or restricted to generic navigation help while active mastery; formative support between items only; do not retrieve practice examples that duplicate active item.",
+  "noRuntimeIntegration": true
+}

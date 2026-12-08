@@ -1,0 +1,122 @@
+{
+  "status": "local_preview_proposal",
+  "lesson": "DA-01",
+  "intro": "هلا! أنا لَبِنة. أستخدم الذكاء الاصطناعي عشان أقدر أتكلم معك وأجاوب على أسئلتك. ودّك تعرف وين ممكن تلقى الذكاء الاصطناعي غيري؟",
+  "teaching_pairs": [
+    [
+      {
+        "id": "da01-v-teach-face-unlock",
+        "image": "images/teaching/face-unlock.png",
+        "title": "جوال يتعرف على وجهك",
+        "description": "تعلم يميز ملامح الوجه.",
+        "classification": "ai"
+      },
+      {
+        "id": "da01-v-teach-key-lock",
+        "image": "images/teaching/key-lock.png",
+        "title": "باب بالمفتاح",
+        "description": "يفتح بالمفتاح المناسب.",
+        "classification": "not_ai"
+      }
+    ],
+    [
+      {
+        "id": "da01-v-teach-video-recommendations",
+        "image": "images/teaching/video-recommendations.png",
+        "title": "اقتراح الفيديوهات",
+        "description": "يتعلم من مشاهداتك ويقترح مقاطع.",
+        "classification": "ai"
+      },
+      {
+        "id": "da01-v-teach-remote-control",
+        "image": "images/teaching/remote-control.png",
+        "title": "ريموت التلفاز",
+        "description": "ينفذ الأمر اللي تضغطه.",
+        "classification": "not_ai"
+      }
+    ],
+    [
+      {
+        "id": "da01-v-teach-image-recognition",
+        "image": "images/teaching/image-recognition.png",
+        "title": "التعرف على الصور",
+        "description": "تعلم يميز الأشياء داخل الصورة.",
+        "classification": "ai"
+      },
+      {
+        "id": "da01-v-teach-calculator",
+        "image": "images/teaching/calculator.png",
+        "title": "آلة حاسبة",
+        "description": "تحسب الأرقام اللي تدخلها.",
+        "classification": "not_ai"
+      }
+    ]
+  ],
+  "transition": "مو كل جهاز أو برنامج يستخدم الذكاء الاصطناعي!",
+  "practice": {
+    "instruction": "يلا نجرب مع بعض! اختر كل الأشياء اللي تستخدم الذكاء الاصطناعي.",
+    "items": [
+      {
+        "id": "da01-v-practice-translate",
+        "image": "images/practice/translate.png",
+        "text": "برنامج تعلم يترجم جملًا جديدة."
+      },
+      {
+        "id": "da01-v-practice-lamp",
+        "image": "images/practice/lamp.png",
+        "text": "مصباح يشتغل إذا ضغطت الزر."
+      },
+      {
+        "id": "da01-v-practice-plant",
+        "image": "images/practice/plant.png",
+        "text": "برنامج تعلم يتعرف على النباتات من صورها."
+      },
+      {
+        "id": "da01-v-practice-alarm",
+        "image": "images/practice/alarm.png",
+        "text": "منبه يرن في الوقت اللي ضبطته."
+      },
+      {
+        "id": "da01-v-practice-draw",
+        "image": "images/practice/draw.png",
+        "text": "برنامج تعلم يصنع رسمة من وصفك."
+      },
+      {
+        "id": "da01-v-practice-record",
+        "image": "images/practice/record.png",
+        "text": "مسجل يحفظ صوتك مثل ما هو."
+      }
+    ]
+  },
+  "assessment": {
+    "instruction": "هل تستخدم هذه الوظيفة الذكاء الاصطناعي؟",
+    "items": [
+      {
+        "id": "da01-v-assess-vacuum",
+        "type": "image",
+        "image": "images/assessment/vacuum.png",
+        "text": "مكنسة تعلمت من صور سابقة تميز الألعاب على الأرض وتتجنبها."
+      },
+      {
+        "id": "da01-v-assess-watch",
+        "type": "image",
+        "image": "images/assessment/watch.png",
+        "text": "ساعة تعرض رقم النبض اللي قاسه حساسها مباشرة."
+      },
+      {
+        "id": "da01-v-assess-bus",
+        "type": "scenario",
+        "text": "برنامج تعلم من رحلات سابقة ويتوقع متى توصل الحافلة اليوم."
+      },
+      {
+        "id": "da01-v-assess-stars",
+        "type": "scenario",
+        "text": "لعبة تزيد نقاطك نقطة واحدة كل ما جمعت نجمة."
+      }
+    ],
+    "option_labels": [
+      "AI",
+      "مو AI"
+    ]
+  }
+}

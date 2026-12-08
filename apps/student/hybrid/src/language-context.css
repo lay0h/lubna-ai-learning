@@ -1,0 +1,12 @@
+﻿.language-context .context-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-block: .65rem; }
+.language-context .context-pair article { background: #fff8ee; border-radius: 14px; padding: .65rem; }
+.language-context .context-book { display: flex; align-items: center; gap: .55rem; margin-bottom: .6rem; }
+.language-context .context-book img { inline-size: clamp(42px, 10vw, 80px); border-radius: 7px; }
+.language-context .context-select select { margin-inline-start: .45rem; min-height: 44px; }
+.language-context .context-spans { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin-block: .6rem; }
+.language-context .context-spans button { min-height: 44px; padding-inline: .55rem; }
+.language-context .context-spans button[aria-pressed=true] { background: var(--accent); color: white; }
+.language-context .context-sentence { font-size: 1.2rem; font-weight: 700; }
+@media (max-width: 600px) {
+  .language-context .context-pair { grid-template-columns: minmax(0, 1fr); }
+}

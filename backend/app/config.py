@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -11,6 +12,10 @@ from sqlalchemy.exc import ArgumentError
 from app.services.adaptive_learning import DifficultyBounds
 
 ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "localhost"})
+TEAM_TESTING_DATABASE_PREFIX = "lubna_preview_team_"
+TEAM_TESTING_SCHOOL_SLUG = "synthetic-team-testing"
+TEAM_TESTING_RESEARCH_USERNAME = "adult-research"
 
 
 class Settings(BaseSettings):
@@ -32,41 +37,69 @@ class Settings(BaseSettings):
     flutter_web_dir: Path | None = None
     allow_loopback_http_cookie: bool = False
     local_demo_passwords: bool = False
-    adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(
-        default_factory=dict
-    )
-
+    hosted_demo_school_slug: str | None = None
+    hosted_demo_origin: str | None = None
+    discovery_preview: bool = False
+    discovery_student_flow: bool = False
+    vision_student_flow: bool = False
+    vision_mission_preview: bool = False
+    cv_student_enabled: bool = False
+    cv_internal_preview_enabled: bool = False
+    cv_dataset_root: Path | None = None
+    cv_model_dir: Path | None = None
+    cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
+    cv_max_active_runs: int = Field(default=2, ge=1, le=8)
+    language_student_flow: bool = False
+    detective_v2_student_flow: bool = False
+    prompt_lab_v2_student_flow: bool = False
+    full_journey_preview: bool = False
+    team_testing: bool = False
+    discovery_preview_state: Path | None = None
+    t04_tutor_preview: bool = False
+    t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
+    t14_adult_research_student_id: UUID | None = None
+    adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(default_factory=dict)
     t15_generation_version: Literal["v1", "v2"] = "v1"
     t15_provider: Literal["bank", "mock", "hosted"] = "bank"
     t15_url: str = "https://api.openai.com/v1/chat/completions"
     t15_model: str = "gpt-4.1-mini"
     t15_api_key: SecretStr | None = Field(default=None, repr=False)
 
-    # T07's image/model runtime is mounted separately from the backend package.
-    # Student access stays off until T05 grants classroom release approval.
-    cv_student_enabled: bool = False
-    # Internal candidate previews only; never enable in a classroom deployment.
-    cv_internal_preview_enabled: bool = False
-    cv_dataset_root: Path | None = None
-    cv_model_dir: Path | None = None
-    cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
-    cv_max_active_runs: int = Field(default=2, ge=1, le=8)
-
     @field_validator("t15_url")
     @classmethod
     def secure_t15_endpoint(cls, value: str) -> str:
         url = urlsplit(value)
-        if (
-            url.scheme != "https"
-            or not url.hostname
-            or url.username
-            or url.password
-            or url.query
-            or url.fragment
+        if url.scheme != "https" or not url.hostname or any(
+            (url.username, url.password, url.query, url.fragment)
         ):
-            raise ValueError(
-                "Expected an HTTPS completion endpoint without embedded credentials."
-            )
+            raise ValueError("Expected an HTTPS completion endpoint without embedded credentials.")
+        return value
+
+    @field_validator("cv_dataset_root", "cv_model_dir")
+    @classmethod
+    def validate_cv_directories(cls, value: Path | None) -> Path | None:
+        if value is not None and not value.is_absolute():
+            raise ValueError("CV data and model directories must be absolute paths.")
+        return value
+
+    @field_validator("hosted_demo_school_slug")
+    @classmethod
+    def validate_hosted_demo_school(cls, value: str | None) -> str | None:
+        if value is not None and (
+            not re.fullmatch(r"synthetic-[a-z0-9]+(?:-[a-z0-9]+)*", value)
+            or len(value) > 63
+            or value in {"synthetic-preview", TEAM_TESTING_SCHOOL_SLUG}
+        ):
+            raise ValueError("Expected a dedicated synthetic hosted school slug.")
+        return value
+
+    @field_validator("hosted_demo_origin")
+    @classmethod
+    def validate_hosted_demo_origin(cls, value: str | None) -> str | None:
+        if value is not None and not re.fullmatch(
+            r"https://(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9]+", value
+        ):
+            raise ValueError("Expected the exact HTTPS site origin without a trailing slash.")
         return value
 
     def access_key(self) -> bytes:
@@ -92,13 +125,6 @@ class Settings(BaseSettings):
                 )
         return value
 
-    @field_validator("cv_dataset_root", "cv_model_dir")
-    @classmethod
-    def validate_cv_directories(cls, value: Path | None) -> Path | None:
-        if value is not None and not value.is_absolute():
-            raise ValueError("T07 data and model directories must be absolute paths.")
-        return value
-
     def runtime_url(self) -> URL:
         return self._require_url(self.database_url, "LUBNA_DATABASE_URL")
 
@@ -106,6 +132,20 @@ class Settings(BaseSettings):
         return self._require_url(
             self.migration_database_url, "LUBNA_MIGRATION_DATABASE_URL"
         )
+
+    def validate_team_testing_database(self) -> None:
+        runtime, owner = self.runtime_url(), self.migration_url()
+        if (
+            runtime.host not in LOOPBACK_HOSTS
+            or (runtime.host, runtime.port, runtime.database)
+            != (owner.host, owner.port, owner.database)
+            or not (runtime.database or "").startswith(TEAM_TESTING_DATABASE_PREFIX)
+            or not runtime.username or not owner.username or runtime.username == owner.username
+            or runtime.query or owner.query
+        ):
+            raise RuntimeError(
+                "Team testing requires matching dedicated loopback databases and separate roles."
+            )
 
     @staticmethod
     def _require_url(value: SecretStr | None, variable: str) -> URL:
