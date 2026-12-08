@@ -20,7 +20,7 @@ from uuid import UUID
 
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
-from sqlalchemy.orm import Session
+from app.database.connection import create_session_factory
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / "backend"
@@ -243,8 +243,11 @@ def main() -> None:
 
     database_url = make_url(os.environ["LUBNA_DATABASE_URL"]).set(drivername="postgresql+psycopg")
     engine = create_engine(database_url, hide_parameters=True)
+    session_factory = create_session_factory(engine)
     try:
-        with Session(engine) as db:
+        with session_factory() as db:
+            # CV tables enforce school-level RLS through this transaction-local scope.
+            db.info["school_slug"] = SCHOOL_SLUG
             persisted = db.get(CVRunComparison, UUID(comparison_id))
             if persisted is None:
                 raise RuntimeError("T08 API returned a Comparison ID but no PostgreSQL row exists.")
