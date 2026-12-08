@@ -11,6 +11,7 @@ on:
       - "ai/computer-vision/requirements.txt"
       - "datasets/t05/T05_Dataset_Library_V2_Validated.ipynb"
       - "datasets/t05/dataset_contract.json"
+      - "datasets/t05/reference_environment.json"
       - "backend/app/api/cv.py"
       - "backend/app/api/cv_improvement.py"
       - "backend/app/services/cv_dataset.py"
@@ -42,7 +43,6 @@ jobs:
     env:
       LUBNA_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv
       LUBNA_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv
-      LUBNA_CV_MODEL_DIR: ${{ runner.temp }}/lubna-cv-models
       LUBNA_CV_STUDENT_ENABLED: "true"
       LUBNA_CV_INTERNAL_PREVIEW_ENABLED: "false"
       LUBNA_CV_RUNTIME_BUDGET_SECONDS: "600"
@@ -56,6 +56,12 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           version: latest
+      - name: Configure private CV model storage outside the checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lubna-cv-models"
+          echo "LUBNA_CV_MODEL_DIR=$RUNNER_TEMP/lubna-cv-models" >> "$GITHUB_ENV"
       - name: Install notebook execution support and pinned T05 dependencies
         run: |
           python -m pip install --disable-pip-version-check --no-cache-dir \
