@@ -1,0 +1,151 @@
+name: T05-T07-T08 Real Data API Acceptance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/t05-t07-t08-real-acceptance.yml"
+      - "ai/computer-vision/real_api_acceptance.py"
+      - "datasets/t05/T05_Dataset_Library_V2_Validated.ipynb"
+      - "backend/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  real-api-acceptance:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'ci/real-t05-t07-t08-api-acceptance'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      LUBNA_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv
+      LUBNA_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv
+      LUBNA_CV_MODEL_DIR: ${{ runner.temp }}/lubna-cv-models
+      LUBNA_CV_STUDENT_ENABLED: "true"
+      LUBNA_CV_INTERNAL_PREVIEW_ENABLED: "false"
+      LUBNA_CV_RUNTIME_BUDGET_SECONDS: "600"
+      LUBNA_CV_MAX_ACTIVE_RUNS: "2"
+      LUBNA_T15_PROVIDER: bank
+    steps:
+      - name: Check out the exact pull request source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: latest
+
+      - name: Install notebook execution support
+        run: |
+          python -m pip install --disable-pip-version-check "nbconvert==7.16.6" "ipykernel==6.29.5"
+          mkdir -p /content
+
+      - name: Rebuild the pinned T05 V2 workspace from public source revisions
+        run: |
+          python -m jupyter nbconvert \
+            --to notebook \
+            --execute datasets/t05/T05_Dataset_Library_V2_Validated.ipynb \
+            --output-dir "$RUNNER_TEMP" \
+            --output "T05_Dataset_Library_V2_executed.ipynb" \
+            --ExecutePreprocessor.timeout=21600
+          dataset_root="$(find /content -mindepth 1 -maxdepth 1 -type d -name 'LUBNA_T05_V2_replay_*' -printf '%T@ %p\n' | sort -nr | head -n1 | cut -d' ' -f2-)"
+          test -n "$dataset_root"
+          python - "$dataset_root" <<'PY'
+          import hashlib, json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          contract = json.loads((root / "manifests/dataset_contract.json").read_text())
+          manifest = hashlib.sha256((root / "manifests/dataset_manifest.csv").read_bytes()).hexdigest()
+          expected = "fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e"
+          assert manifest == expected, f"Unexpected T05 manifest: {manifest}"
+          assert contract["total_images"] == 3320
+          assert contract["split_counts"] == {"train": 2324, "validation": 498, "test": 498}
+          assert contract["classroom_release_ready"] is False
+          print("T05 V2 workspace verified:", manifest)
+          PY
+          echo "LUBNA_CV_DATASET_ROOT=$dataset_root" >> "$GITHUB_ENV"
+
+      - name: Install locked backend and isolated CV training runtime
+        run: |
+          uv sync --directory backend --locked --all-groups
+          uv pip install --python backend/.venv/bin/python -r ai/computer-vision/requirements.txt
+
+      - name: Create disposable database, apply migrations, and seed synthetic student
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql postgresql://postgres:postgres@127.0.0.1:5432/postgres \
+            -v ON_ERROR_STOP=1 -c "CREATE DATABASE lubna_test_real_cv"
+          export LUBNA_T01_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "LUBNA_T01_SECRET_KEY=$LUBNA_T01_SECRET_KEY" >> "$GITHUB_ENV"
+          uv run --directory backend --locked alembic upgrade head
+          uv run --directory backend --locked python -m app.services.seed > "$RUNNER_TEMP/lubna-seed.json"
+          student_password="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["student_password"])' "$RUNNER_TEMP/lubna-seed.json")"
+          echo "::add-mask::$student_password"
+          echo "LUBNA_CV_TEST_STUDENT_PASSWORD=$student_password" >> "$GITHUB_ENV"
+
+      - name: Start the integrated FastAPI application
+        shell: bash
+        run: |
+          set -euo pipefail
+          nohup uv run --directory backend --locked uvicorn app.main:app \
+            --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/lubna-api.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/lubna-api.pid"
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8765/healthz > /dev/null; then
+              echo "Integrated API is healthy."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/lubna-api.log"
+          exit 1
+
+      - name: Execute authenticated V1/V2 training and persisted T08 comparison
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend
+        run: backend/.venv/bin/python ai/computer-vision/real_api_acceptance.py
+
+      - name: Upload redacted acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lubna-real-t05-t07-t08-acceptance-evidence
+          path: real-cv-acceptance-evidence.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload private model artifacts (no images or source archives)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lubna-real-t07-api-models
+          path: ${{ runner.temp }}/lubna-cv-models/**/classifier.joblib
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Stop the integrated API
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/lubna-api.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/lubna-api.pid")" 2>/dev/null || true
+          fi
