@@ -151,6 +151,46 @@ def test_validates_t05_selection_and_fixed_evaluation_splits(tmp_path, monkeypat
     assert all(row["source_license"] == "GPL-2.0" for row in result.training_records)
 
 
+def test_rejects_missing_or_unapproved_source_license_record(tmp_path, monkeypatch):
+    _rows, _selected = _write_workspace(tmp_path)
+    licensing_path = tmp_path / "manifests" / "licensing_manifest.csv"
+    with licensing_path.open(newline="", encoding="utf-8") as stream:
+        license_rows = list(csv.DictReader(stream))
+    license_rows[0]["approved_for_classroom_use"] = "false"
+    with licensing_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(license_rows[0]))
+        writer.writeheader()
+        writer.writerows(license_rows)
+
+    import app.services.cv_dataset as module
+    manifest = tmp_path / "manifests" / "dataset_manifest.csv"
+    monkeypatch.setattr(
+        module, "MANIFEST_SHA256", hashlib.sha256(manifest.read_bytes()).hexdigest()
+    )
+    with pytest.raises(DatasetContractError, match="source-license terms are not resolved"):
+        DatasetRegistry(tmp_path)
+
+
+def test_rejects_incomplete_source_license_manifest(tmp_path, monkeypatch):
+    _rows, _selected = _write_workspace(tmp_path)
+    licensing_path = tmp_path / "manifests" / "licensing_manifest.csv"
+    with licensing_path.open(newline="", encoding="utf-8") as stream:
+        license_rows = list(csv.DictReader(stream))
+    license_rows.pop()
+    with licensing_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(license_rows[0]))
+        writer.writeheader()
+        writer.writerows(license_rows)
+
+    import app.services.cv_dataset as module
+    manifest = tmp_path / "manifests" / "dataset_manifest.csv"
+    monkeypatch.setattr(
+        module, "MANIFEST_SHA256", hashlib.sha256(manifest.read_bytes()).hexdigest()
+    )
+    with pytest.raises(DatasetContractError, match="does not cover the exact asset inventory"):
+        DatasetRegistry(tmp_path)
+
+
 def test_class_balance_experiment_accepts_unequal_train_counts_and_keeps_fixed_splits(tmp_path, monkeypatch):
     registry, selected, _rows = _registry(tmp_path, monkeypatch)
     result = registry.validate_selection(
