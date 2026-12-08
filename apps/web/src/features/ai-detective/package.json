@@ -1,0 +1,9 @@
+{
+  "name": "@lubna/ai-detective",
+  "private": true,
+  "type": "module",
+  "description": "T11 AI Detective & Evidence: judge pre-authored AI claims against cited evidence (framework-free prototype)",
+  "scripts": {
+    "test": "node --test"
+  }
+}
