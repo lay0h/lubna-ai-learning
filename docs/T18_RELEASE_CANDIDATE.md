@@ -85,19 +85,28 @@ stub training.
    `uv run --locked alembic heads` and `uv run --locked pytest -q`.
    The [workflow](../.github/workflows/t07-cv-validation.yml) shows the
    complete synthetic browser smoke setup. Use bank mode for no paid calls.
-2. **Prepare images.** Maljumhur runs the [pinned T05 notebook](../datasets/t05/T05_Dataset_Library_V2_Validated.ipynb)
-   in an authorized runtime or provides its existing verified prepared
-   workspace through team-approved private storage. Verify the manifest
-   and split hashes before mounting it at `LUBNA_CV_DATASET_ROOT`. Set a
-   separate private path for `LUBNA_CV_MODEL_DIR`. Keep classroom access off.
-3. **Verify the integrated experiment.** In an isolated authorized instance,
-   enable `LUBNA_CV_STUDENT_ENABLED=true` for the synthetic student. Complete a
-   balanced baseline and a second run with a documented training-only
-   intervention and identical evaluation fingerprints. Persist the pair at
-   `POST /v1/schools/{school_slug}/cv/comparisons`. Attach redacted run and
-   comparison IDs, manifest and split-fingerprint evidence, accuracy, macro
-   F1 and comparison outcome. To reproduce the separate archived experiment,
-   install `ai/computer-vision/requirements.txt` and use the [T07 runner](T07_CV_MODEL_TRAINING.md#reproducible-fruits-and-sports-balls-held-out-evaluation).
+2. **Prepare images.** The dedicated [T05/T07/T08 real-acceptance workflow](../.github/workflows/t05-t07-t08-real-acceptance.yml)
+   rebuilds the pinned T05 notebook from its public source revisions inside an
+   isolated GitHub Actions runner; Google Drive and a manually uploaded image
+   archive are not required. After the workflow is merged through review, its
+   main-branch push trigger rebuilds the workspace and verifies the exact
+   3,320-image manifest, split counts, split fingerprints, and unchanged
+   classroom-approval flags before setting `LUBNA_CV_DATASET_ROOT`. A failed
+   or mismatched rebuild must leave the real-data acceptance gate blocked.
+   Model files are written separately to private `LUBNA_CV_MODEL_DIR` storage.
+   For local reproduction, run the [pinned T05 notebook](../datasets/t05/T05_Dataset_Library_V2_Validated.ipynb)
+   in a fresh authorized runtime and mount its verified workspace. Keep
+   classroom access off.
+3. **Verify the integrated experiment.** The workflow enables
+   `LUBNA_CV_STUDENT_ENABLED=true` only for a synthetic student in disposable
+   PostgreSQL. It authenticates through the student API, completes a balanced
+   baseline and a second run with a documented training-only intervention,
+   verifies identical evaluation fingerprints, and persists the pair at
+   `POST /v1/schools/{school_slug}/cv/comparisons`. It records redacted run and
+   comparison IDs, manifest and split-fingerprint evidence, model checksums,
+   metrics, and the comparison outcome. The classroom approval flags remain
+   false. To reproduce the separate archived experiment, install
+   `ai/computer-vision/requirements.txt` and use the [T07 runner](T07_CV_MODEL_TRAINING.md#reproducible-fruits-and-sports-balls-held-out-evaluation).
 
 ### Main merge conditions
 
