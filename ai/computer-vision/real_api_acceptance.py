@@ -20,13 +20,13 @@ from uuid import UUID
 
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
-from app.database.connection import create_session_factory
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 
+from app.database.connection import create_session_factory
 from app.database.cv_comparisons import CVRunComparison
 from app.database.cv_training import CVTrainingRun
 from app.services.cv_dataset import DATASET_ID, DATASET_VERSION, DatasetRegistry
