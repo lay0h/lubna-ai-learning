@@ -18,7 +18,7 @@ The default T07 student run contract uses exactly 10 selected training images pe
 
 T08 adds an explicit, opt-in `class_balance_experiment` mode on the graduation-aligned integration branch. It permits 1–20 distinct train images per class, at most 40 images total, and requires unequal class counts. This does not change the T07 default: clients that omit `selection_mode` continue to use balanced selection. The selected mode and per-class counts are persisted and revalidated by the training worker. Validation and test assets remain unavailable for training in both modes. See [T08 experiment modes](T08_DATA_QUALITY_MODEL_IMPROVEMENT.md).
 
-T05 currently sets classroom_release_ready=false and approved_for_classroom_use=false. Internal technical experiments may read this candidate, but this status must be preserved in every run. T07 does not approve the assets, publish them, or make a classroom-release decision.
+T05 records source-declared license terms for every selected asset in `licensing_manifest.csv`; the per-asset rights status is `SOURCE_LICENSE_DECLARED` and classroom use is permitted subject to each source license's conditions. The top-level `classroom_release_ready=false` flag remains a separate application rollout gate. T07 validates the licensing manifest and does not override product deployment checks.
 
 ## Training evidence and integration
 
@@ -47,15 +47,15 @@ The backend exposes `GET /v1/schools/{school_slug}/cv/catalog/{category_id}` thr
 - The response is bounded to the first 20 training-record identifiers per class and states the required 10 selections per class.
 - It returns asset IDs and sample numbers only. It does not return image bytes, source paths, manifest rows, validation records, or test records.
 - The route requires an authenticated student membership and returns a generic unavailable response if the private T05 workspace cannot be validated.
-- The catalog exposes `preview_available` only when `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`; this is an internal development switch, not classroom approval.
-- The original T05 PR #25 was superseded by the graduation integration and closed. Deployment hosting, asset-rights review, classroom authorization, and release approval remain open under Issue #5. Candidate data must retain `classroom_release_ready=false` and `approved_for_classroom_use=false`.
+- The catalog exposes `preview_available` only when `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`; this is an internal development switch. Source-license eligibility is recorded per asset; full application rollout remains separately gated.
+- The original T05 PR #25 was superseded by the graduation integration and closed. Source-license terms are documented and mapped per asset. Private deployment hosting and full application release checks remain open under Issue #5; keep `classroom_release_ready=false` until those product checks pass.
 
 The catalog contract is covered by a PostgreSQL-backed API test that verifies authentication, expected class coverage, unique identifiers, train-only membership, and omission of filesystem/image fields. On the latest T07 validation run, backend tests and the migration-chain check passed; the hybrid type-check/build and preview/bridge checks also passed.
 
 ## Remaining acceptance work
 
 1. The authenticated API training and persisted T08 comparison gate has passed. Complete a separate signed-in student UI smoke for the internal train-image preview and result display. The real API acceptance workflow deliberately leaves the internal preview flag disabled; enable it only in an isolated development environment for this UI check.
-2. Confirm persistent deployment hosting, classroom authorization, and release approval with T05 before any classroom exposure. Do not change candidate release flags for internal testing.
+2. Confirm persistent deployment hosting and product release acceptance with T05/T18 before exposing the integrated feature to a live class. Source-license eligibility is already documented; do not treat it as a missing permission request.
 3. Obtain T13 owner confirmation of the proposed `t13-label-quality` and `t13-prediction-errors` skill/rubric mapping. T15 remains the sole evidence producer; training metrics remain model metrics, not learner mastery.
 4. Complete cross-track accessibility and camera-off parity checks.
 
