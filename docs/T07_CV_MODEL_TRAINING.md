@@ -18,7 +18,7 @@ The default T07 student run contract uses exactly 10 selected training images pe
 
 T08 adds an explicit, opt-in `class_balance_experiment` mode on the graduation-aligned integration branch. It permits 1–20 distinct train images per class, at most 40 images total, and requires unequal class counts. This does not change the T07 default: clients that omit `selection_mode` continue to use balanced selection. The selected mode and per-class counts are persisted and revalidated by the training worker. Validation and test assets remain unavailable for training in both modes. See [T08 experiment modes](T08_DATA_QUALITY_MODEL_IMPROVEMENT.md).
 
-T05 records source-declared license terms for every selected asset in `licensing_manifest.csv`; the per-asset rights status is `SOURCE_LICENSE_DECLARED` and classroom use is permitted subject to each source license's conditions. The top-level `classroom_release_ready=false` flag remains a separate application rollout gate. T07 validates the licensing manifest and does not override product deployment checks.
+T05 currently sets classroom_release_ready=false and approved_for_classroom_use=false. Internal technical experiments may read this candidate, but this status must be preserved in every run. T07 does not approve the assets, publish them, or make a classroom-release decision.
 
 ## Training evidence and integration
 
@@ -47,15 +47,15 @@ The backend exposes `GET /v1/schools/{school_slug}/cv/catalog/{category_id}` thr
 - The response is bounded to the first 20 training-record identifiers per class and states the required 10 selections per class.
 - It returns asset IDs and sample numbers only. It does not return image bytes, source paths, manifest rows, validation records, or test records.
 - The route requires an authenticated student membership and returns a generic unavailable response if the private T05 workspace cannot be validated.
-- The catalog exposes `preview_available` only when `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`; this is an internal development switch. Source-license eligibility is recorded per asset; full application rollout remains separately gated.
-- The original T05 PR #25 was superseded by the graduation integration and closed. Source-license terms are documented and mapped per asset. Private deployment hosting and full application release checks remain open under Issue #5; keep `classroom_release_ready=false` until those product checks pass.
+- The catalog exposes `preview_available` only when `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`; this is an internal development switch, not classroom approval.
+- T05 PR #25 remains a draft and leaves deployment hosting, classroom authorization, and release approval open. Candidate data must retain `classroom_release_ready=false` and `approved_for_classroom_use=false`.
 
 The catalog contract is covered by a PostgreSQL-backed API test that verifies authentication, expected class coverage, unique identifiers, train-only membership, and omission of filesystem/image fields. On the latest T07 validation run, backend tests and the migration-chain check passed; the hybrid type-check/build and preview/bridge checks also passed.
 
 ## Remaining acceptance work
 
-1. The authenticated API training and persisted T08 comparison gate has passed. Complete a separate signed-in student UI smoke for the internal train-image preview and result display. The real API acceptance workflow deliberately leaves the internal preview flag disabled; enable it only in an isolated development environment for this UI check.
-2. Confirm persistent deployment hosting and product release acceptance with T05/T18 before exposing the integrated feature to a live class. Source-license eligibility is already documented; do not treat it as a missing permission request.
+1. Complete an internal end-to-end run using the mounted T05 workspace and both T07 development flags; verify the student sees actual training-image previews, can select the required IDs, train, and view held-out results.
+2. Confirm deployment hosting, classroom authorization, and release approval with T05 before any classroom exposure. Do not change candidate release flags for internal testing.
 3. Obtain T13 owner confirmation of the proposed `t13-label-quality` and `t13-prediction-errors` skill/rubric mapping. T15 remains the sole evidence producer; training metrics remain model metrics, not learner mastery.
 4. Complete cross-track accessibility and camera-off parity checks.
 
@@ -112,35 +112,3 @@ PYTHONPATH=backend python ai/computer-vision/evaluate_t07_categories.py \
 ```
 
 The runner deterministically selects the first ten checksum-verified train assets per class, validates the selection against the pinned T05 manifest, and evaluates the unchanged validation and held-out test partitions. It writes the selected asset IDs/hash, manifest identity, fixed split fingerprints, model/preprocessing configuration, per-class classification reports, accuracy, macro-F1 and confusion matrices. Model artifacts and reports stay outside the repository and dataset workspace. This runner is reproducible evaluation code; actual Fruits/Sports Balls metrics are not claimed until it has been executed against the generated T05 workspace.
-
-
-## Real-data API acceptance automation
-
-The dedicated T05 → T07 → T08 acceptance runner is
-`ai/computer-vision/real_api_acceptance.py`. It uses a synthetic student
-session against the integrated FastAPI application, creates distinct
-authenticated V1/V2 runs from the pinned T05 candidate, submits the existing
-T08 comparison endpoint, and verifies the corresponding PostgreSQL rows and
-private classifier artifact checksums.
-
-The runner is invoked by the `real-data-api-acceptance` job in
-`.github/workflows/t05-t07-t08-real-acceptance.yml`. The workflow runs on
-relevant pull requests and `main` pushes, and can also be started manually
-with `workflow_dispatch`. It rebuilds the authoritative T05 workspace from
-the notebook's pinned public source revisions. It keeps classroom approval
-flags false and uploads only redacted evidence plus the small classifier
-artifacts as private GitHub Actions artifacts with 30-day retention; raw image
-archives and prepared images are not uploaded or committed.
-
-**Latest acceptance: PASS** in [GitHub Actions run #48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543):
-- V1 run: `dca9ff4a-5783-4a60-bace-486b2fac5226`
-- V2 run: `021f4d15-d5f6-4597-904f-0d4119bcab35`
-- Persisted T08 comparison: `30c68287-b4f4-42cc-9e1d-c48a9267689f`
-- PostgreSQL persistence and non-superuser cross-school RLS checks passed.
-- Model artifacts match their recorded SHA-256 checksums.
-- Student mastery was not emitted.
-
-This is real authenticated API acceptance, not a substitute for the separate
-signed-in student UI preview smoke, classroom rights approval, or production
-storage configuration. Offline Colab reports remain supporting historical
-evidence.

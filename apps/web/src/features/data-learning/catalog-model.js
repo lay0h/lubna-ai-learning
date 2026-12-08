@@ -26,10 +26,8 @@ export function validateCatalog(catalog) {
       if (!/^[0-9a-f]{24}$/.test(sample.asset_id) || ids.has(sample.asset_id) ||
           !/^[a-z_]+$/.test(sample.label) || !sample.label_ar || sample.split !== "train" ||
           sample.image_path !== `data/splits/train/${sample.label}/${sample.asset_id}.jpg` ||
-          !/^[0-9a-f]{64}$/.test(sample.sha256) || sample.usage_rights_status !== "SOURCE_LICENSE_DECLARED" ||
-          sample.approved_for_classroom_use !== true || !sample.source_license ||
-          !/^https:\/\//.test(sample.license_url || "") || !sample.attribution ||
-          !sample.license_obligations) fail();
+          !/^[0-9a-f]{64}$/.test(sample.sha256) || sample.usage_rights_status !== "REVIEW_REQUIRED" ||
+          sample.approved_for_classroom_use !== false) fail();
       ids.add(sample.asset_id);
     }
   }

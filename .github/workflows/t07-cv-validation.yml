@@ -1,7 +1,6 @@
 name: T07 CV validation
 
 on:
-  workflow_dispatch:
   pull_request:
     paths:
       - "backend/**"
@@ -12,7 +11,6 @@ on:
       - ".github/workflows/t07-cv-validation.yml"
   push:
     branches:
-      - main
       - feature/t07-cv-model-training-integration
       - "integration/final-release-candidate"
       - "integration/complete-learning-worlds"
@@ -137,21 +135,21 @@ jobs:
         working-directory: backend
         run: uv run --locked alembic upgrade head --sql > /tmp/lubna-migrations.sql
       - name: Prepare Node for signed-in candidate smoke
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support' || github.ref_name == 'main'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/student/hybrid/package-lock.json
       - name: Prepare Flutter for signed-in candidate smoke
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support' || github.ref_name == 'main'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.50.1"
           channel: stable
           cache: true
       - name: Build the signed-in candidate web app
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support' || github.ref_name == 'main'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         run: |
           npm --prefix apps/student/hybrid ci
           npm --prefix apps/student/hybrid run build
@@ -159,7 +157,7 @@ jobs:
           flutter pub get
           flutter build web --dart-define=T03_HYBRID=true --dart-define=T01_SCHOOL_SLUG=synthetic
       - name: Run signed-in candidate smoke against PostgreSQL
-        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support' || github.ref_name == 'main'
+        if: github.ref_name == 'integration/final-release-candidate' || github.ref_name == 'integration/complete-learning-worlds' || github.ref_name == 'integration/t18-practice-support'
         env:
           LUBNA_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_rc_browser
           LUBNA_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_rc_browser
@@ -201,36 +199,3 @@ jobs:
           done
           echo "The synthetic candidate service did not start."
           exit 1
-
-  cv-runtime:
-    name: Optional T07 ML runtime compatibility
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - uses: astral-sh/setup-uv@v5
-        with:
-          version: latest
-      - name: Create isolated optional CV environment
-        run: uv venv --python 3.13 "$RUNNER_TEMP/lubna-cv-runtime"
-      - name: Install pinned T07 runtime dependencies
-        run: uv pip install --python "$RUNNER_TEMP/lubna-cv-runtime/bin/python" -r ai/computer-vision/requirements.txt
-      - name: Verify TensorFlow, NumPy, sklearn and MobileNetV2 imports
-        env:
-          TF_CPP_MIN_LOG_LEVEL: "2"
-        run: |
-          "$RUNNER_TEMP/lubna-cv-runtime/bin/python" - <<'PY'
-          import numpy
-          import sklearn
-          import tensorflow
-          from tensorflow.keras.applications import MobileNetV2
-          from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
-
-          assert numpy.__version__ == "2.1.3", numpy.__version__
-          assert sklearn.__version__ == "1.6.1", sklearn.__version__
-          assert tensorflow.__version__ == "2.21.0", tensorflow.__version__
-          assert callable(MobileNetV2) and callable(preprocess_input)
-          print("T07 optional ML runtime: PASS")
-          PY

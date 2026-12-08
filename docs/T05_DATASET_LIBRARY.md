@@ -25,8 +25,6 @@ The supplied handoff report records 58,313 target-class source records inspected
 - T03/T13/T15: model metrics are experiment evidence, not automatic mastery scores. Shared lesson, authentication and assessment integration requires coordination with the existing branches.
 - T18: verify camera-off parity, accessibility, release policy, and cross-track integration before deployment.
 
-## Licensing and remaining release work
+## Remaining release work
 
-The source-declared licenses are mapped to every selected asset in the generated licensing manifest; no separate permission request is a blocker for the educational MVP when the published license terms are followed. See the [T05 license compliance policy](T05_LICENSE_COMPLIANCE.md). The historical rights-placeholder columns in the immutable dataset manifest are superseded by the dedicated licensing manifest.
-
-`classroom_release_ready=false` remains a separate application rollout gate, not a missing-source-license status. The source inventory, full manifests and images are generated at runtime, not stored in Git. The local server is development-only. Private deployment storage, host integration, student-scoped backend checks and end-to-end acceptance remain pending.
+All assets remain REVIEW_REQUIRED and classroom_release_ready=false. This is a development candidate, not classroom deployment approval. The source inventory, full manifests and images are generated at runtime, not stored in Git. The local server is development-only. Team-authorized deployment storage, host integration, student-scoped backend checks and end-to-end acceptance remain pending. No shared contracts or other track branches are changed by this update.
