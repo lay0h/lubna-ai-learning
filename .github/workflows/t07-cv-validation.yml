@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - feature/t07-cv-model-training-integration
+      - "integration/final-release-candidate"
     paths:
       - "backend/**"
       - "ai/computer-vision/**"

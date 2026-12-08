@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - "feature/t05-dataset-library"
+      - "integration/final-release-candidate"
     paths:
       - "apps/web/src/features/data-learning/**"
       - ".github/workflows/t05-dataset-library.yml"

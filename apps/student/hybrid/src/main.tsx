@@ -15,6 +15,7 @@ import { StationProp } from './station_prop';
 import { MicroActivity, microSkills } from './micro-activity';
 import { CVTrainingPanel } from './cv-training';
 import './style.css';
+import './journey-theme.css';
 
 type Node = { id: string; title: string; state: string; playable?: boolean };
 type World = { id: string; title: string; lessons: Node[] };
@@ -205,7 +206,7 @@ function App({ data }: { data: Initial }) {
     <MicroActivity key={microSkill} skill={microSkill} send={request} cue={activityCue} />
   </> : null;
   const state = (node: Node) => stateLabels[node.state] ?? node.state;
-  return <main data-world={world ?? 0} className={data.reduced ? 'reduce' : ''}>
+  return <main data-world={world ?? 0} data-view={progress ? "lesson" : active ? "map" : "journey"} className={data.reduced ? 'reduce' : ''}>
     {!progress && <div className="atmosphere" aria-hidden="true"><i /><i /><i /></div>}
     <header className="bar">
       <img src={wordmark} alt="لَبِنة LABNA" />
