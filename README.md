@@ -10,7 +10,7 @@ journey with a configurable mascot.
 | Status | Features |
 | --- | --- |
 | Integrated | T01 student registration and authentic student/teacher sessions. T02 Discover AI, Human vs AI and Responsible AI. T03 versioned lessons, server grading, saved progress and resume. T06 RGB practice, pixel and resolution exploration, and optional camera-free practice support. T13 adaptive estimates and next-step recommendations. T15 independent challenges with deterministic grading and replay-safe evidence. |
-| Integrated, default off | T05 candidate dataset pipeline and T07/T08 authenticated CV training and model comparison. Real authenticated V1/V2 API acceptance and the persisted T08 comparison passed on PR #39 (Actions run #48121924543); classroom release remains disabled pending asset-rights approval. |
+| Integrated, default off | T05 candidate dataset pipeline and T07/T08 authenticated CV training and model comparison. Real authenticated V1/V2 API acceptance and the persisted T08 comparison passed on PR #39 (latest PR-head run #48131076480). Per-asset source licenses and obligations are declared and validated; classroom release remains disabled pending separate private hosting, student-preview, privacy, accessibility and T18 rollout acceptance. |
 | Research-only | T04 curriculum RAG and T14 adult camera-policy research. Learner tutoring and camera support are disabled. |
 | Approval-gated or incomplete | Explorer Challenge, the remaining T06 assessment, full T09–T12 lesson activities, T16 persisted teacher approvals, and T17 live progress and final mission. T15 offers supplemental micro-challenges in other worlds. |
 
@@ -36,7 +36,7 @@ See the [API contracts](docs/API_CONTRACTS.md) and [T18 QA record](docs/T18_RELE
 
 ## Evidence and notebooks
 
-The [T05/T07/T08 evidence report](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) records both the earlier offline experiments and the completed authenticated real-data API acceptance on PR #39. The run rebuilt the pinned T05 candidate, trained V1/V2 through the student API, and persisted the T08 comparison in PostgreSQL. The CV feature remains default-off and classroom approval remains false.
+The [T05/T07/T08 evidence report](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) records both the earlier offline experiments and the completed authenticated real-data API acceptance on PR #39. The run rebuilt the pinned T05 candidate, trained V1/V2 through the student API, and persisted the T08 comparison in PostgreSQL. The CV feature remains default-off and the top-level classroom-release flag remains false. This is a product rollout gate, distinct from the per-asset source-license declarations.
 
 See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATION.md) for artifact provenance, reproduction and release gates.
 
@@ -52,8 +52,11 @@ See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATIO
 
 The dataset sources are Fruits-360, Rapidata's curated Animals-10, and
 Sports-Balls. Their source-declared licenses are CC BY-SA 4.0, GPL-2.0, and
-CC0 1.0, respectively. Refer to the cited source revisions, per-source
-attribution and asset-level review before redistribution or classroom use.
+CC0 1.0, respectively. The pinned T05 licensing manifest records each asset's
+source, license URL, attribution and obligations. Preserve each source's terms
+when copying or redistributing; the combined collection has no single blanket
+license. Classroom deployment remains gated by the separate product rollout
+controls.
 Keep the prepared workspace private. [Dataset attribution](datasets/t05/README.md#dataset-sources--attribution)
 
 ## Run the signed-in candidate locally
