@@ -20,12 +20,7 @@ export class AdultMotionEngine {
     return result;
   }
 }
-export function supportSuggestion({mode,request,elapsedMs=0,dismissed=false}={}){
-  if(!["teaching","practice","general_learning","post_activity_review"].includes(mode)||dismissed)return null;
-  if(request==="hint")return {kind:"hint",text:"ودّك نراجع الفكرة مع بعض؟"};
-  if(request==="break"||(Number.isFinite(elapsedMs)&&elapsedMs>=600000))return {kind:"break",text:"ودّك ترتاح شوي أو نكمل؟"};
-  return null;
-}
+export { supportSuggestion } from "./support-suggestion.mjs";
 function stopTracks(stream){for(const track of stream?.getTracks?.()??[]){try{track.stop()}catch{}}}
 export class AdultCameraSession {
   constructor(getUserMedia){this.getUserMedia=getUserMedia;this.authorized=false;this.foreground=true;this.epoch=0;this.pending=false;this.stream=null}

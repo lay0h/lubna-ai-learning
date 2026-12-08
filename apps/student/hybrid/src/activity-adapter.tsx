@@ -1,3 +1,5 @@
+import { PracticeSupport } from './practice-support';
+import { LessonProgress } from './lesson-progress';
 import type { MicroCommand } from './micro-activity';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -165,7 +167,7 @@ export function ActivityHost({ initial, submit, reveal, close, cue, supplemental
   supplemental?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const [completed, setCompleted] = useState(initial.activityCompleted);
+  const [progress, setProgress] = useState(initial);
   const [error, setError] = useState('');
   useEffect(() => {
     const adapter = adapters[initial.lesson.adapter];
@@ -179,7 +181,7 @@ export function ActivityHost({ initial, submit, reveal, close, cue, supplemental
     const accept = (next: Progress) => {
       if (!active) throw new Error('تم إغلاق النشاط.');
       state = next;
-      setCompleted(next.activityCompleted);
+      setProgress(next);
     };
     let unmount: (() => void) | undefined;
     try {
@@ -206,8 +208,14 @@ export function ActivityHost({ initial, submit, reveal, close, cue, supplemental
   }, [initial, submit, reveal, close, cue]);
   return <section className="activity">
     {error && <p className="notice" role="alert">{error} <button onClick={close}>رجوع</button></p>}
+    {initial.evidenceKind === 'practice' && <LessonProgress
+      label="تقدّم التدريب"
+      current={progress.correct.length}
+      total={initial.lesson.items.length}
+    />}
     <div ref={root} />
-    {initial.evidenceKind === 'practice' && completed &&
+    {initial.evidenceKind === 'practice' && <PracticeSupport objective={initial.lesson.objective} />}
+    {initial.evidenceKind === 'practice' && progress.activityCompleted &&
       <p className="notice" role="status">أحسنت! أكملت تدريب خلط الألوان.</p>}
     {supplemental}
   </section>;
