@@ -37,8 +37,8 @@ The older 91.6 MB prepared-data archive was excluded from this acceptance: its m
 
 ## 2. Integrated authenticated API acceptance
 
-**Workflow:** [T05 T07 T08 Real API Acceptance — run #48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543)  
-**PR:** [#39 — real T05 → T07 → T08 acceptance](https://github.com/lay0h/lubna-ai-learning/pull/39)  
+**Workflow:** [T05 T07 T08 Real API Acceptance — run #48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543)
+**PR:** [#39 — real T05 → T07 → T08 acceptance](https://github.com/lay0h/lubna-ai-learning/pull/39)
 **Checked-out source commit:** `58734ab54c587a627b1f019a26dc30fe6d4803d9`
 
 ### Dataset rebuilt and verified in CI
