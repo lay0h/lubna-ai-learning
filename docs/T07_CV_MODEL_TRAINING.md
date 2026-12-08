@@ -112,3 +112,24 @@ PYTHONPATH=backend python ai/computer-vision/evaluate_t07_categories.py \
 ```
 
 The runner deterministically selects the first ten checksum-verified train assets per class, validates the selection against the pinned T05 manifest, and evaluates the unchanged validation and held-out test partitions. It writes the selected asset IDs/hash, manifest identity, fixed split fingerprints, model/preprocessing configuration, per-class classification reports, accuracy, macro-F1 and confusion matrices. Model artifacts and reports stay outside the repository and dataset workspace. This runner is reproducible evaluation code; actual Fruits/Sports Balls metrics are not claimed until it has been executed against the generated T05 workspace.
+
+
+## Real-data API acceptance automation
+
+The dedicated T05 → T07 → T08 acceptance runner is
+`ai/computer-vision/real_api_acceptance.py`. It uses a synthetic student
+session against the integrated FastAPI application, creates distinct
+authenticated V1/V2 runs from the pinned T05 candidate, submits the existing
+T08 comparison endpoint, and verifies the corresponding PostgreSQL rows and
+private classifier artifact checksums.
+
+The runner is invoked by the `real-data-api-acceptance` job in
+`.github/workflows/t07-cv-validation.yml` for the dedicated acceptance PR.
+The workflow rebuilds the authoritative T05 workspace from the notebook's
+pinned public source revisions. It keeps classroom approval flags false and
+uploads only redacted evidence plus the small classifier artifacts as private
+GitHub Actions artifacts; raw image archives and prepared images are not
+uploaded or committed.
+
+A successful run is the required real API acceptance evidence. Offline
+Colab reports and synthetic API tests remain supporting evidence only.
