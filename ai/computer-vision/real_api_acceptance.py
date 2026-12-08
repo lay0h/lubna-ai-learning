@@ -171,8 +171,12 @@ def main() -> None:
         raise RuntimeError("T05 classroom release flag must remain false.")
     if contract.get("dataset_id") != DATASET_ID or contract.get("dataset_version") != DATASET_VERSION:
         raise RuntimeError("T05 dataset identity does not match the pinned T07 contract.")
-    if any(str(row.get("approved_for_classroom_use", "")).lower() != "false" for row in registry.rows):
-        raise RuntimeError("T05 candidate approval flags changed; refusing to run.")
+    if any(
+        row.get("usage_rights_status") != "SOURCE_LICENSE_DECLARED"
+        or str(row.get("approved_for_classroom_use", "")).lower() != "true"
+        for row in registry.rows
+    ):
+        raise RuntimeError("T05 per-asset source-license manifest is incomplete or unapproved.")
 
     health = request_json("GET", "/healthz")
     if health.get("status") != "ok":
@@ -298,7 +302,9 @@ def main() -> None:
             "split_counts": contract.get("split_counts"),
             "split_identifiers": contract.get("split_identifiers"),
             "classroom_release_ready": contract.get("classroom_release_ready"),
-            "approved_for_classroom_use": False,
+            "approved_for_classroom_use": True,
+            "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+            "licensing_manifest": contract.get("manifests", {}).get("licensing"),
             "source_revisions": contract.get("sources"),
         },
         "student_session": {"authenticated": True, "role": "student", "synthetic": True},
