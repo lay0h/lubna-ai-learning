@@ -40,6 +40,10 @@ def ask(
 ):
     with db.begin():
         principal(db, school_slug, token)
+    settings = request.app.state.settings
     return respond(
-        data.question, data.world, request.app.state.settings.t04_local_model_port
+        data.question,
+        data.world,
+        settings.t04_local_model_port,
+        hosted=settings if settings.hosted_team_testing else None,
     )

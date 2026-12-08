@@ -326,7 +326,7 @@ class DatasetRegistry:
             training_class_counts=dict(counts),
         )
 
-    def resolve_asset(self, record: dict[str, str]) -> Path:
+    def asset_relative_path(self, record: dict[str, str]) -> str:
         split = record["split"]
         expected = (
             f"data/splits/{split}/{record['class_name']}/{record['asset_id']}.jpg"
@@ -335,7 +335,10 @@ class DatasetRegistry:
             raise DatasetContractError(
                 "T05 image path does not match its asset identity."
             )
-        path = (self.root / expected).resolve()
+        return expected
+
+    def resolve_asset(self, record: dict[str, str]) -> Path:
+        path = (self.root / self.asset_relative_path(record)).resolve()
         if not path.is_relative_to(self.root) or not path.is_file():
             raise DatasetContractError("A required T05 image is missing.")
         return path

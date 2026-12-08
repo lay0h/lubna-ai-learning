@@ -9,6 +9,29 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 export LUBNA_HOSTED_DEMO_ORIGIN="${LUBNA_HOSTED_DEMO_ORIGIN:-${RENDER_EXTERNAL_URL:?Set the canonical HTTPS origin.}}"
 export LUBNA_FLUTTER_WEB_DIR="$PWD/apps/student/build/hosted-classroom"
 
+if [[ "${LUBNA_HOSTED_TEAM_TESTING:-false}" == true ]]; then
+  : "${LUBNA_HOSTED_TEAM_ACCESS_PASSWORD:?Set the private team access password.}"
+  : "${LUBNA_CV_STORAGE_PROJECT_URL:?Set the Supabase project HTTPS origin.}"
+  : "${LUBNA_CV_STORAGE_PUBLISHABLE_KEY:?Set the Supabase publishable key.}"
+  : "${LUBNA_CV_STORAGE_EMAIL:?Set the dedicated CV storage account email.}"
+  : "${LUBNA_CV_STORAGE_PASSWORD:?Set the dedicated CV storage account password.}"
+  : "${LUBNA_T04_HOSTED_URL:?Set the hosted tutor chat completions endpoint.}"
+  : "${LUBNA_T04_HOSTED_MODEL:?Set the hosted tutor model.}"
+  : "${LUBNA_T04_HOSTED_API_KEY:?Set the hosted tutor API key.}"
+  export KERAS_HOME="$PWD/backend/.venv/labna-keras"
+  weights="$KERAS_HOME/models/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224_no_top.h5"
+  if ! test -s "$weights"; then
+    printf '%s\n' 'Build with LUBNA_HOSTED_TEAM_TESTING=true before starting private team testing.' >&2
+    exit 1
+  fi
+  umask 077
+  cv_workspace="$(mktemp -d /tmp/labna-cv.XXXXXXXX)"
+  export LUBNA_CV_DATASET_ROOT="$cv_workspace/dataset"
+  export LUBNA_CV_MODEL_DIR="$cv_workspace/models"
+  mkdir "$LUBNA_CV_DATASET_ROOT" "$LUBNA_CV_MODEL_DIR"
+  export LUBNA_CV_RUNTIME_BUDGET_SECONDS="${LUBNA_CV_RUNTIME_BUDGET_SECONDS:-480}"
+fi
+
 cd backend
 exec .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" \
   --workers 1 --no-proxy-headers --no-access-log

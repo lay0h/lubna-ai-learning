@@ -1,0 +1,101 @@
+import asyncio
+from base64 import b64encode
+from uuid import uuid4
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+from test_hosted_demo import ORIGIN, SCHOOL, demo_settings
+
+from app.main import create_app
+
+REVIEW_SECRET = uuid4().hex + uuid4().hex
+AUTH = "Basic " + b64encode(f"labna-team:{REVIEW_SECRET}".encode()).decode()
+
+
+def team_settings(tmp_path, **overrides):
+    fields = {
+        "hosted_team_testing": True,
+        "hosted_team_access_password": REVIEW_SECRET,
+        "cv_dataset_root": tmp_path / "data",
+        "cv_model_dir": tmp_path / "models",
+        "cv_storage_project_url": "https://fixture.supabase.co",
+        "cv_storage_publishable_key": "fixture-publishable",
+        "cv_storage_email": "fixture@example.test",
+        "cv_storage_password": uuid4().hex,
+        "t04_hosted_url": "https://model.example.test/v1/chat/completions",
+        "t04_hosted_model": "fixture-model",
+        "t04_hosted_api_key": uuid4().hex,
+    }
+    return demo_settings(tmp_path, **(fields | overrides))
+
+
+def test_hosted_team_requires_synthetic_tenant_and_private_configuration(tmp_path):
+    with pytest.raises(RuntimeError, match="dedicated synthetic-render"):
+        create_app(team_settings(tmp_path, hosted_demo_school_slug="synthetic-other"))
+    with pytest.raises(RuntimeError, match="private storage"):
+        create_app(team_settings(tmp_path, cv_storage_password=None))
+    with pytest.raises(RuntimeError, match="same Supabase project"):
+        create_app(team_settings(tmp_path, cv_storage_project_url="https://foreign.supabase.co"))
+    with pytest.raises(RuntimeError, match="outside the static"):
+        create_app(team_settings(tmp_path, flutter_web_dir=tmp_path))
+    with pytest.raises(RuntimeError, match="random printable"):
+        create_app(team_settings(tmp_path, hosted_team_access_password="short"))
+
+
+@pytest.mark.parametrize("unsafe", [
+    {"team_testing": True}, {"full_journey_preview": True},
+    {"t04_local_model_port": 18044}, {"t14_adult_research_student_id": uuid4()},
+    {"migration_database_url": "postgresql://local@127.0.0.1/fixture"},
+])
+def test_hosted_team_cannot_enable_local_or_research_modes(tmp_path, unsafe):
+    with pytest.raises(RuntimeError, match="classroom mode"):
+        create_app(team_settings(tmp_path, **unsafe))
+
+
+def test_hosted_team_protects_all_routes_before_app_auth(tmp_path):
+    app = create_app(team_settings(tmp_path))
+    app.state.settings = team_settings(tmp_path)
+    base = f"/v1/schools/{SCHOOL}/learning"
+
+    async def scenario():
+        async with AsyncClient(
+            transport=ASGITransport(app=app), base_url=ORIGIN.replace("https:", "http:"),
+        ) as client:
+            assert (await client.get("/healthz", headers={"Host": "127.0.0.1"})).status_code == 200
+            denied = await client.get(f"{base}/worlds")
+            assert denied.status_code == 401
+            assert denied.headers["WWW-Authenticate"].startswith("Basic")
+            assert denied.headers["Cache-Control"] == "no-store"
+            foreign = await client.get(f"{base}/worlds", headers={
+                "Host": "foreign.test", "X-Forwarded-Host": ORIGIN.split("//")[1],
+                "Authorization": AUTH,
+            })
+            assert foreign.status_code == 404
+            other_school = await client.get(
+                "/v1/schools/synthetic-other/learning/worlds",
+                headers={"Authorization": AUTH},
+            )
+            assert other_school.status_code == 404
+            assert other_school.json()["code"] == "DEMO_UNAVAILABLE"
+            allowed = {"Authorization": AUTH}
+            # With no database lifespan these registered, protected routes reach
+            # the regular T01 dependency and return its connection error.
+            for method, path in [
+                ("GET", f"{base}/worlds"),
+                ("GET", f"{base}/discovery/v1/da-01/evidence"),
+                ("POST", f"{base}/lessons/vi-train-model/start"),
+                ("POST", f"{base}/language/v1/ll-01"),
+                ("GET", f"{base}/detective/v2/stations/t11v2-science/result"),
+                ("GET", f"{base}/prompt-lab/v2/stations/different-prompts/result"),
+                ("POST", f"{base}/tutor/v1/question"),
+                ("GET", f"/v1/schools/{SCHOOL}/cv/status"),
+                ("GET", f"/v1/schools/{SCHOOL}/teacher/classrooms/{uuid4()}/dashboard"),
+            ]:
+                response = await client.request(method, path, headers=allowed)
+                assert response.status_code == 503, (path, response.status_code)
+                assert response.headers["Permissions-Policy"] == "camera=(), microphone=()"
+            docs = await client.get("/docs", headers=allowed)
+            assert docs.status_code == 200
+            assert docs.headers["Cache-Control"] == "no-store"
+
+    asyncio.run(scenario())

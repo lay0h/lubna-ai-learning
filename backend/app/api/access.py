@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Header, Path, Request, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from app.config import TEAM_TESTING_SCHOOL_SLUG
+from app.config import HOSTED_TEAM_SCHOOL_SLUG, TEAM_TESTING_SCHOOL_SLUG
 from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.schemas.access import (
     Avatar,
@@ -65,6 +65,7 @@ def database_session(request: Request, school_slug: SchoolSlug):
         db.info.update(
             school_slug=school_slug, full_journey_preview=preview_mode,
             preview_mode=preview_mode, team_testing=settings.team_testing,
+            hosted_team_testing=settings.hosted_team_testing and school_slug == HOSTED_TEAM_SCHOOL_SLUG,
             settings=settings,
         )
         yield db

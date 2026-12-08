@@ -10,6 +10,7 @@ from uuid import UUID
 from app.config import TEAM_TESTING_SCHOOL_SLUG, Settings
 from app.database.cv_training import CVTrainingRun, bind_cv_membership
 from app.database.models import PREVIEW_SCHOOL_SLUG
+from app.services.cv_cloud_storage import CloudCVStorage, CloudCVStorageError
 from app.services.cv_dataset import DatasetContractError, DatasetRegistry
 from app.services.cv_model import (
     CVRuntimeUnavailable,
@@ -24,13 +25,28 @@ class CVTrainingQueueFull(RuntimeError):
 
 
 class CVTrainingManager:
-    def __init__(self, session_factory, settings: Settings):
+    def __init__(
+        self,
+        session_factory,
+        settings: Settings,
+        *,
+        cloud_storage: CloudCVStorage | None = None,
+        dataset_registry: DatasetRegistry | None = None,
+    ):
         self._session_factory = session_factory
         self._settings = settings
+        self._cloud_storage = cloud_storage
+        self._dataset_registry = dataset_registry
+        school_slug = (
+            TEAM_TESTING_SCHOOL_SLUG if settings.team_testing else PREVIEW_SCHOOL_SLUG
+        )
+        if settings.hosted_team_testing:
+            school_slug = settings.hosted_demo_school_slug
         self._scope = {
-            "school_slug": TEAM_TESTING_SCHOOL_SLUG if settings.team_testing else PREVIEW_SCHOOL_SLUG,
+            "school_slug": school_slug,
             "preview_mode": settings.full_journey_preview,
             "team_testing": settings.team_testing,
+            "hosted_team_testing": settings.hosted_team_testing,
         }
         self._executor = ThreadPoolExecutor(
             max_workers=1, thread_name_prefix="lubna-t07-cv"
@@ -154,8 +170,16 @@ class CVTrainingManager:
                 raise DatasetContractError(
                     "T07 private dataset/model storage is not configured."
                 )
-            registry = DatasetRegistry(self._settings.cv_dataset_root)
+            registry = self._dataset_registry or DatasetRegistry(
+                self._settings.cv_dataset_root
+            )
             selection = registry.validate_selection(**selection_request)
+
+            def report(stage: str, progress: int) -> None:
+                if stage == "completed" and self._cloud_storage is not None:
+                    stage, progress = "publishing_artifact", 99
+                self._progress(run_id, membership_id, stage, progress)
+
             result = train_cv_model(
                 registry=registry,
                 selection=selection,
@@ -163,10 +187,16 @@ class CVTrainingManager:
                 model_dir=self._settings.cv_model_dir,
                 cancel_event=cancel_event,
                 budget_seconds=self._settings.cv_runtime_budget_seconds,
-                report=lambda stage, progress: self._progress(
-                    run_id, membership_id, stage, progress
-                ),
+                report=report,
             )
+            if self._cloud_storage is not None:
+                if cancel_event.is_set():
+                    raise CVTrainingCancelled()
+                result["artifact_path"] = self._cloud_storage.publish_model(
+                    self._settings.cv_model_dir, run_id, result["model_sha256"]
+                )
+                if cancel_event.is_set():
+                    raise CVTrainingCancelled()
             self._finish(run_id, membership_id, status="completed", result=result)
         except CVTrainingCancelled:
             self._finish(
@@ -181,6 +211,13 @@ class CVTrainingManager:
                 membership_id,
                 status="failed",
                 error={"code": "RUNTIME_BUDGET_EXCEEDED"},
+            )
+        except CloudCVStorageError:
+            self._finish(
+                run_id,
+                membership_id,
+                status="failed",
+                error={"code": "CV_STORAGE_UNAVAILABLE"},
             )
         except DatasetContractError:
             self._finish(

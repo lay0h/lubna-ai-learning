@@ -15,6 +15,7 @@ ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "localhost"})
 TEAM_TESTING_DATABASE_PREFIX = "lubna_preview_team_"
 TEAM_TESTING_SCHOOL_SLUG = "synthetic-team-testing"
+HOSTED_TEAM_SCHOOL_SLUG = "synthetic-render"
 TEAM_TESTING_RESEARCH_USERNAME = "adult-research"
 
 
@@ -39,6 +40,8 @@ class Settings(BaseSettings):
     local_demo_passwords: bool = False
     hosted_demo_school_slug: str | None = None
     hosted_demo_origin: str | None = None
+    hosted_team_testing: bool = False
+    hosted_team_access_password: SecretStr | None = Field(default=None, repr=False)
     discovery_preview: bool = False
     discovery_student_flow: bool = False
     vision_student_flow: bool = False
@@ -47,6 +50,11 @@ class Settings(BaseSettings):
     cv_internal_preview_enabled: bool = False
     cv_dataset_root: Path | None = None
     cv_model_dir: Path | None = None
+    cv_storage_project_url: str | None = None
+    cv_storage_publishable_key: SecretStr | None = Field(default=None, repr=False)
+    cv_storage_email: str | None = Field(default=None, repr=False)
+    cv_storage_password: SecretStr | None = Field(default=None, repr=False)
+    cv_storage_bucket: str = "labna-team-cv"
     cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
     cv_max_active_runs: int = Field(default=2, ge=1, le=8)
     language_student_flow: bool = False
@@ -57,6 +65,9 @@ class Settings(BaseSettings):
     discovery_preview_state: Path | None = None
     t04_tutor_preview: bool = False
     t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
+    t04_hosted_url: str | None = None
+    t04_hosted_model: str | None = None
+    t04_hosted_api_key: SecretStr | None = Field(default=None, repr=False)
     t14_adult_research_student_id: UUID | None = None
     adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(default_factory=dict)
     t15_generation_version: Literal["v1", "v2"] = "v1"
@@ -73,6 +84,19 @@ class Settings(BaseSettings):
             (url.username, url.password, url.query, url.fragment)
         ):
             raise ValueError("Expected an HTTPS completion endpoint without embedded credentials.")
+        return value
+
+    @field_validator("t04_hosted_url")
+    @classmethod
+    def validate_tutor_endpoint(cls, value: str | None) -> str | None:
+        if value is not None:
+            url = urlsplit(value)
+            if (
+                url.scheme != "https" or not url.hostname
+                or not url.path.endswith("/chat/completions")
+                or any((url.username, url.password, url.query, url.fragment))
+            ):
+                raise ValueError("Use a private HTTPS model configuration with a chat completions endpoint.")
         return value
 
     @field_validator("cv_dataset_root", "cv_model_dir")

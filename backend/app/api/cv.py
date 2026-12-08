@@ -43,7 +43,7 @@ def get_catalog(
     settings = request.app.state.settings
     with db.begin():
         cv_student(db, school_slug, token, settings)
-        registry = dataset(settings)
+        registry = request_dataset(request)
 
         categories = registry.contract.get("categories", {})
         class_names = categories.get(category_id)
@@ -100,7 +100,7 @@ def get_asset_preview(
     settings = request.app.state.settings
     with db.begin():
         cv_student(db, school_slug, token, settings)
-        return image_preview(dataset(settings), asset_id, "train")
+        return image_preview(request_dataset(request), asset_id, "train")
 
 
 def image_preview(registry, asset_id, split):
@@ -141,19 +141,20 @@ def image_preview(registry, asset_id, split):
 def cv_student(db, slug, token, settings):
     preview = db.info.get("full_journey_preview") and slug == PREVIEW_SCHOOL_SLUG
     team = db.info.get("team_testing") and slug == TEAM_TESTING_SCHOOL_SLUG
-    if not (settings.cv_internal_preview_enabled and (preview or team)):
+    hosted_team = db.info.get("hosted_team_testing") and slug == settings.hosted_demo_school_slug
+    if not (settings.cv_internal_preview_enabled and (preview or team or hosted_team)):
         raise AccessError(
             404, "CV_ACTIVITY_UNAVAILABLE", "This learning activity is not available."
         )
     student = principal(db, slug, token)
-    if team:
+    if team or hosted_team:
         require_world_access(db, student, "visual_intelligence")
     bind_cv_membership(db, student.membership.id)
     return student
 
 
 def require_cv_station(db, student, station):
-    if db.info.get("team_testing"):
+    if db.info.get("team_testing") or db.info.get("hosted_team_testing"):
         require_previous_station(station, completed_stations(db, student))
 
 
@@ -170,6 +171,13 @@ def dataset(settings):
         ) from None
 
 
+def request_dataset(request: Request):
+    registry = getattr(request.app.state, "cv_dataset_registry", None)
+    if registry is not None:
+        return registry
+    return dataset(request.app.state.settings)
+
+
 @router.get("/status")
 def get_status(
     school_slug: SchoolSlug,
@@ -180,7 +188,7 @@ def get_status(
     with db.begin():
         settings = request.app.state.settings
         cv_student(db, school_slug, token, settings)
-        registry = dataset(settings)
+        registry = request_dataset(request)
         if settings.cv_model_dir is None:
             raise AccessError(
                 503, "CV_STORAGE_NOT_CONFIGURED", "CV model storage is not configured."
@@ -263,7 +271,7 @@ def create_run(
                 "T07 private storage is not configured.",
             )
         try:
-            registry = dataset(settings)
+            registry = request_dataset(request)
             selection = registry.validate_selection(
                 dataset_id=data.dataset_id,
                 dataset_version=data.dataset_version,
@@ -467,7 +475,7 @@ def get_error_preview(
             raise AccessError(
                 404, "CV_PREVIEW_UNAVAILABLE", "Image preview unavailable."
             )
-        registry = dataset(settings)
+        registry = request_dataset(request)
         if registry.manifest_sha256 != row.manifest_sha256:
             raise AccessError(
                 404, "CV_PREVIEW_UNAVAILABLE", "Image preview unavailable."

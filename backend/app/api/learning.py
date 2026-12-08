@@ -13,15 +13,19 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.api import vision_lab, vision_stations
-from app.config import TEAM_TESTING_RESEARCH_USERNAME
 from app.api.access import Database, SchoolSlug, SessionToken
+from app.config import TEAM_TESTING_RESEARCH_USERNAME
 from app.database.learning import ActivityAttempt, ActivityHint, LessonProgress
 from app.services.access import authenticate
 from app.services.access_errors import AccessError
 from app.services.journey_rewards import achievements
 from app.services.profiles import get_profile
 from app.services.world_progression import (
-    LOCK_CODES, STATION_WORLDS, record_station_completion, require_world_access, world_states,
+    LOCK_CODES,
+    STATION_WORLDS,
+    record_station_completion,
+    require_world_access,
+    world_states,
 )
 
 router = APIRouter(prefix="/v1/schools/{school_slug}/learning", tags=["T03 learning"])
@@ -376,7 +380,7 @@ def journey_roadmap(settings, rows, *, full_preview=False):
             vision_lab.roadmap(world, nodes, {
                 key: vision_stations.VERSION for key in vision_stations.STATIONS
                 if vision_stations.enabled(settings, key)
-            }, rows, ordered=settings.team_testing and not full_preview)
+            }, rows, ordered=(settings.team_testing or settings.hosted_team_testing) and not full_preview)
             if settings.vision_student_flow and world["id"] == "visual_intelligence"
             else {**world, "lessons": nodes}
         )
@@ -396,7 +400,7 @@ def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Dat
             existing is None or existing.release == vision_stations.VERSION
         ):
             raise AccessError(404, "LESSON_UNAVAILABLE", "This lesson is not available.")
-        if station and settings.team_testing:
+        if station and (settings.team_testing or settings.hosted_team_testing):
             vision_lab.require_previous_station(
                 lesson_key, {key for key, row in rows.items() if row.completed}
             )

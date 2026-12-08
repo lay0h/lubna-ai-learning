@@ -1,4 +1,6 @@
+from base64 import b64encode
 from contextlib import asynccontextmanager
+from hmac import compare_digest
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -17,6 +19,7 @@ from app.api.learning import router as learning_router
 from app.api.micro import router as micro_router
 from app.api.teacher import router as teacher_router
 from app.config import (
+    HOSTED_TEAM_SCHOOL_SLUG,
     LOOPBACK_HOSTS,
     TEAM_TESTING_DATABASE_PREFIX,
     TEAM_TESTING_SCHOOL_SLUG,
@@ -26,6 +29,7 @@ from app.database.connection import (
     create_database_engine,
     create_session_factory,
     verify_hosted_demo_runtime,
+    verify_hosted_team_runtime,
     verify_team_testing_runtime,
 )
 from app.database.models import PREVIEW_SCHOOL_SLUG
@@ -89,6 +93,10 @@ def _problem(
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings if settings is not None else Settings()
     hosted_demo = config.hosted_demo_school_slug
+    hosted_team = config.hosted_team_testing
+    team_authorization = b""
+    if hosted_team and hosted_demo != HOSTED_TEAM_SCHOOL_SLUG:
+        raise RuntimeError("Hosted team testing requires the dedicated synthetic-render school.")
     hosted_host = urlsplit(config.hosted_demo_origin).netloc if config.hosted_demo_origin else None
     if bool(hosted_demo) != bool(hosted_host):
         raise RuntimeError("Set both hosted demo school and origin.")
@@ -105,6 +113,44 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise RuntimeError("Hosted demos require classroom mode and the local question bank.")
         if not _verified_supabase_url(config.runtime_url()):
             raise RuntimeError("Hosted demos require a verify-full Supabase runtime connection.")
+    if hosted_team:
+        if not all((
+            config.cv_dataset_root, config.cv_model_dir, config.cv_storage_project_url,
+            config.cv_storage_publishable_key, config.cv_storage_email, config.cv_storage_password,
+            config.t04_hosted_url, config.t04_hosted_model, config.t04_hosted_api_key,
+            config.hosted_team_access_password,
+        )):
+            raise RuntimeError("Hosted team testing requires the private storage, tutor and team access settings.")
+        if config.cv_storage_bucket != "labna-team-cv":
+            raise RuntimeError("Hosted team testing requires the private labna-team-cv bucket.")
+        database = config.runtime_url()
+        database_host = database.host or ""
+        if database_host.startswith("db.") and database_host.endswith(".supabase.co"):
+            project = database_host.removeprefix("db.").removesuffix(".supabase.co")
+        else:
+            _, _, project = (database.username or "").rpartition(".")
+        if not project or config.cv_storage_project_url.rstrip("/") != f"https://{project}.supabase.co":
+            raise RuntimeError("Hosted CV storage must use the same Supabase project as LABNA PostgreSQL.")
+        if config.flutter_web_dir and any(
+            path.resolve().is_relative_to(config.flutter_web_dir.resolve())
+            for path in (config.cv_dataset_root, config.cv_model_dir)
+        ):
+            raise RuntimeError("Private CV data and artifacts must be outside the static web directory.")
+        password = config.hosted_team_access_password.get_secret_value()
+        if len(password) < 32 or not password.isascii() or any(c.isspace() or not c.isprintable() for c in password):
+            raise RuntimeError("Use a random printable team access password of at least 32 characters.")
+        team_authorization = b64encode(b"labna-team:" + password.encode("ascii"))
+        config = config.model_copy(update={
+            "discovery_student_flow": True,
+            "vision_student_flow": True,
+            "language_student_flow": True,
+            "detective_v2_student_flow": True,
+            "prompt_lab_v2_student_flow": True,
+            "cv_student_enabled": True,
+            "cv_internal_preview_enabled": True,
+            "vision_mission_preview": True,
+            "t04_tutor_preview": True,
+        })
     if config.team_testing:
         config.validate_team_testing_database()
         if config.full_journey_preview or config.discovery_preview or config.local_demo_passwords:
@@ -125,11 +171,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if (
         config.cv_student_enabled or config.cv_internal_preview_enabled
         or config.vision_mission_preview
-    ) and not (synthetic_journey and config.vision_student_flow):
+    ) and not ((synthetic_journey or hosted_team) and config.vision_student_flow):
         raise RuntimeError("Draft vision stations require the synthetic Full Journey Preview or team testing.")
     if config.cv_student_enabled != config.cv_internal_preview_enabled:
         raise RuntimeError("T05 candidate training requires both internal CV flags.")
-    if config.t04_tutor_preview and not synthetic_journey:
+    if config.t04_tutor_preview and not (synthetic_journey or hosted_team):
         raise RuntimeError("T04 tutor requires the synthetic Full Journey Preview or team testing.")
     local_preview_database = False
     if config.full_journey_preview:
@@ -178,6 +224,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         app.state.settings = config
         app.state.cv_training_manager = None
+        app.state.cv_dataset_registry = None
         engine = None
         try:
             if config.database_url is not None:
@@ -188,10 +235,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 if hosted_demo:
                     try:
                         verify_hosted_demo_runtime(engine, hosted_demo)
+                        if hosted_team:
+                            verify_hosted_team_runtime(engine)
                     except OperationalError:
                         raise RuntimeError("The hosted demo database connection is unavailable.") from None
                 app.state.t01_sessions = create_session_factory(engine)
-                if config.cv_internal_preview_enabled:
+                if hosted_team:
+                    from app.services.cv_cloud_storage import CloudCVStorage
+
+                    storage = CloudCVStorage(
+                        project_url=config.cv_storage_project_url,
+                        publishable_key=config.cv_storage_publishable_key.get_secret_value(),
+                        email=config.cv_storage_email,
+                        password=config.cv_storage_password.get_secret_value(),
+                        bucket=config.cv_storage_bucket,
+                    )
+                    app.state.cv_dataset_registry = storage.dataset_registry(config.cv_dataset_root)
+                    app.state.cv_training_manager = CVTrainingManager(
+                        app.state.t01_sessions, config, cloud_storage=storage,
+                        dataset_registry=app.state.cv_dataset_registry,
+                    )
+                elif config.cv_internal_preview_enabled:
                     app.state.cv_training_manager = CVTrainingManager(app.state.t01_sessions, config)
             yield
         finally:
@@ -221,6 +285,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # Render terminates TLS. Use the configured public origin and the
             # socket client address instead of caller-supplied forwarding headers.
             request.scope["scheme"] = "https"
+            if hosted_team:
+                scheme, _, credential = request.headers.get("authorization", "").partition(" ")
+                if scheme.lower() != "basic" or not compare_digest(
+                    credential.encode("latin-1"), team_authorization
+                ):
+                    return _problem(
+                        401, "TEAM_AUTH_REQUIRED", "Authorized LABNA team access is required.",
+                        headers={
+                            "WWW-Authenticate": 'Basic realm="LABNA Team"',
+                            "Cache-Control": "no-store",
+                        },
+                    )
         if synthetic_journey:
             if (
                 request.client is None or request.client.host not in {"127.0.0.1", "::1"}
@@ -235,7 +311,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response = await call_next(request)
         if hosted_demo:
             response.headers["Permissions-Policy"] = "camera=(), microphone=()"
-        if request.url.path.startswith("/v1/schools/"):
+        if hosted_team or request.url.path.startswith("/v1/schools/"):
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -290,6 +366,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(teacher_router)
     app.include_router(cv_router)
     app.include_router(cv_improvement_router)
+    allow_remote_journey = config.full_journey_preview or hosted_team
     if config.language_student_flow:
         from app.api import (
             language_context,  # noqa: F401
@@ -298,20 +375,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         from app.api.language_lab import router as language_router
 
-        if config.runtime_url().host not in LOOPBACK_HOSTS and not config.full_journey_preview:
+        if config.runtime_url().host not in LOOPBACK_HOSTS and not allow_remote_journey:
             raise RuntimeError("The local Language Lab rollout requires a loopback database.")
         app.include_router(language_router)
         app.include_router(language_final.router)
-    if config.vision_student_flow and config.runtime_url().host not in LOOPBACK_HOSTS and not config.full_journey_preview:
+    if config.vision_student_flow and config.runtime_url().host not in LOOPBACK_HOSTS and not allow_remote_journey:
         raise RuntimeError("The local Visual Intelligence rollout requires a loopback database.")
     if config.detective_v2_student_flow:
-        if config.database_url is None or (config.runtime_url().host not in LOOPBACK_HOSTS and not config.full_journey_preview):
+        if config.database_url is None or (config.runtime_url().host not in LOOPBACK_HOSTS and not allow_remote_journey):
             raise RuntimeError("The local Detective V2 rollout requires a loopback database.")
         from app.api.detective_v2 import ROUTE as detective_v2_router
 
         app.include_router(detective_v2_router)
     if config.prompt_lab_v2_student_flow:
-        if config.database_url is None or (config.runtime_url().host not in LOOPBACK_HOSTS and not config.full_journey_preview):
+        if config.database_url is None or (config.runtime_url().host not in LOOPBACK_HOSTS and not allow_remote_journey):
             raise RuntimeError("The local Prompt Lab V2 rollout requires a loopback database.")
         from app.api.prompt_lab_v2 import ROUTE as prompt_lab_v2_router
 
@@ -323,7 +400,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         if config.database_url is None or (
             make_url(config.database_url.get_secret_value()).host not in LOOPBACK_HOSTS
-            and not config.full_journey_preview
+            and not allow_remote_journey
         ):
             raise RuntimeError("The local Discovery rollout requires a loopback database.")
         app.include_router(discovery_student_router)
