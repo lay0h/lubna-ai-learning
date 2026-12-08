@@ -193,4 +193,3 @@ The technical real-data API acceptance gate is **PASS**. The following are separ
 3. Provision a permanent private model-artifact location for deployment. The CI artifacts are evidence and short-lived handoff files, not production hosting.
 4. Complete independent T13/T15 skill-mapping approval. CV metrics remain separate from learner mastery.
 5. Complete T18's exact-main post-merge QA and team sign-off.
-
