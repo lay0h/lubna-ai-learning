@@ -151,6 +151,7 @@ jobs:
       - name: Compile authenticated API acceptance runner
         run: backend/.venv/bin/python -m py_compile ai/computer-vision/real_api_acceptance.py
       - name: Create disposable database, migrate, and seed synthetic student
+        working-directory: backend
         shell: bash
         run: |
           set -euo pipefail
@@ -158,16 +159,17 @@ jobs:
             -v ON_ERROR_STOP=1 -c "CREATE DATABASE lubna_test_real_cv"
           export LUBNA_T01_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
           echo "LUBNA_T01_SECRET_KEY=$LUBNA_T01_SECRET_KEY" >> "$GITHUB_ENV"
-          backend/.venv/bin/alembic upgrade head
-          backend/.venv/bin/python -m app.services.seed > "$RUNNER_TEMP/lubna-seed.json"
+          .venv/bin/alembic upgrade head
+          .venv/bin/python -m app.services.seed > "$RUNNER_TEMP/lubna-seed.json"
           student_password="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["student_password"])' "$RUNNER_TEMP/lubna-seed.json")"
           echo "::add-mask::$student_password"
           echo "LUBNA_CV_TEST_STUDENT_PASSWORD=$student_password" >> "$GITHUB_ENV"
       - name: Start integrated FastAPI application
+        working-directory: backend
         shell: bash
         run: |
           set -euo pipefail
-          nohup backend/.venv/bin/uvicorn app.main:app \
+          nohup .venv/bin/uvicorn app.main:app \
             --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/lubna-api.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/lubna-api.pid"
           for attempt in $(seq 1 60); do
