@@ -76,6 +76,7 @@ class EntryAuthScreen extends StatelessWidget {
                       ],
                       form,
                     ],
+                  ),
                 ),
               );
               final mascot = SizedBox(
