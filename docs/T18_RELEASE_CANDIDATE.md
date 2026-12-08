@@ -38,7 +38,7 @@ stub training.
 | T15 → T13 independent evidence and replay | PASS | Authenticated API and backend tests verify one independent observation and no additional observation on replay. Guided work and RGB practice remain outside independent mastery. |
 | T05 EDA and data/evaluation provenance | PASS | Original notebook Git blob `681c1fbfe160ad7a37c814b4bfef80d33755bbdd`; contract and recorded split hashes, plus four catalog cases. A contributor reported a fresh Colab Run all on December 6, 2026. |
 | T07 held-out report and T08 comparison contract | PASS | Archived held-out summaries recomputed from confusion matrices. Automated tests exercise fixed fingerprints, trained-model metadata and rejection of non-comparable runs. |
-| Real T07/T08 run through the integrated app | BLOCKED | Authorized prepared T05 workspace unavailable in QA. |
+| Real T07/T08 run through the integrated app | PASS on PR #39 | Authenticated V1/V2 training, persisted T08 comparison, fixed evaluation fingerprints, model checksums and PostgreSQL row verified in [Actions run #48120156019](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019). PR #39 is ready for review and not yet merged; the latest CI rerun is also in progress. |
 | Checked-in secrets | PASS in scope | Credential-pattern scan of 247 changed text/notebook files in the functional candidate found no matches. Binary assets and full Git history were outside this scan. The final documentation update adds only text evidence and links. |
 
 ## Academic reproducibility
@@ -101,7 +101,7 @@ stub training.
 
 ### Main merge conditions
 
-The exact combined candidate must pass the release checks on PR #34. Merge only after the T18 lead explicitly approves that SHA and GitHub permits the merge. Keep open tracks subject to their own acceptance criteria. The pending authenticated real-data CV run remains tracked separately in PR #35.
+The graduation release candidate was merged to `main` at `8e77dc21227ad63e842bdeaf51923b245351270f`. The authenticated real-data CV acceptance gate has passed on PR #39; that PR adds the reproducible runner, compatible ML runtime and main-branch validation. Review and merge PR #39 after team approval. Its main-branch triggers will rerun T05/T07 validation, the signed-in smoke and the real-data acceptance on the merged SHA. Keep track issues open until their own acceptance and owner approvals are complete.
 
 ### Track closure matrix
 
@@ -111,10 +111,10 @@ The exact combined candidate must pass the release checks on PR #34. Merge only 
 | T02 [#2](https://github.com/lay0h/lubna-ai-learning/issues/2) | Lujainalibrahim | Eligible after scoped owner acceptance | All three lessons work. Confirm age-appropriate content and evidence mapping, or keep the issue open for outstanding cross-track acceptance. |
 | T03 [#3](https://github.com/lay0h/lubna-ai-learning/issues/3) | Fay1Altheeb | Eligible after owner acceptance | Shared shell, two labs, persistence and handoff passed. Confirm merged curriculum contract. |
 | T04 [#4](https://github.com/lay0h/lubna-ai-learning/issues/4) | Fay1Altheeb | Keep open | Authenticated tutor, grounding, curriculum and privacy acceptance. |
-| T05 [#5](https://github.com/lay0h/lubna-ai-learning/issues/5) | Maljumhur | Keep open | Prepared asset access and classroom rights/approval. |
+| T05 [#5](https://github.com/lay0h/lubna-ai-learning/issues/5) | Maljumhur | Keep open | Technical candidate rebuild and manifest verification passed. Asset-rights/attribution review and classroom approval remain outstanding; release flags stay false. |
 | T06 [#6](https://github.com/lay0h/lubna-ai-learning/issues/6) | Lujainalibrahim | Keep open | Remaining walkthrough and resolution work. |
-| T07 [#7](https://github.com/lay0h/lubna-ai-learning/issues/7) | Maljumhur | Keep open until real-run acceptance | Authenticated real training and held-out evaluation. |
-| T08 [#8](https://github.com/lay0h/lubna-ai-learning/issues/8) | Maljumhur | Keep open until real comparison acceptance | Persisted real baseline/intervention and split provenance. |
+| T07 [#7](https://github.com/lay0h/lubna-ai-learning/issues/7) | Maljumhur | Keep open pending PR #39 merge and T13 evidence mapping | Authenticated real V1/V2 training and held-out evaluation passed; preserve separation from BKT/mastery. |
+| T08 [#8](https://github.com/lay0h/lubna-ai-learning/issues/8) | Maljumhur | Keep open pending PR #39 merge and T13 evidence mapping | Real V1/V2 comparison is persisted in PostgreSQL with matching evaluation fingerprints; no guaranteed improvement is claimed. |
 | T09 [#9](https://github.com/lay0h/lubna-ai-learning/issues/9) | Fay1Altheeb | Keep open | Production Language Patterns integration. |
 | T10 [#10](https://github.com/lay0h/lubna-ai-learning/issues/10) | Fay1Altheeb | Keep open | Production Language Prediction integration. |
 | T11 [#11](https://github.com/lay0h/lubna-ai-learning/issues/11) | Lujainalibrahim | Keep open | Full Detective lesson grading and persistence. |
