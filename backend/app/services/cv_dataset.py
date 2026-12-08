@@ -26,8 +26,8 @@ _REQUIRED_COLUMNS = {
     "sha256",
     "dataset_id",
     "dataset_version",
-    "usage_rights_status",
-    "approved_for_classroom_use",
+    "source_dataset",
+    "source_repository",
 }
 
 
@@ -54,10 +54,6 @@ class CVSelection:
 def hash_asset_ids(asset_ids: list[str] | tuple[str, ...]) -> str:
     payload = "\n".join(sorted(asset_ids)).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
-
-
-def _is_false(value: Any) -> bool:
-    return value is False or str(value).strip().lower() in {"false", "0", "no"}
 
 
 class DatasetRegistry:
@@ -120,6 +116,41 @@ class DatasetRegistry:
         ):
             raise DatasetContractError("T05 asset identifiers are invalid or duplicated.")
 
+        # Source-license declarations live in the dedicated licensing manifest.
+        # The dataset manifest remains the immutable identity/provenance record.
+        licensing_rel = contract.get("manifests", {}).get("licensing")
+        if licensing_rel != "manifests/licensing_manifest.csv":
+            raise DatasetContractError("Unexpected T05 licensing manifest location.")
+        licensing_path = (self.root / licensing_rel).resolve()
+        if not licensing_path.is_relative_to(self.root) or not licensing_path.is_file():
+            raise DatasetContractError("T05 licensing manifest is unavailable.")
+        try:
+            licensing_rows = list(csv.DictReader(io.StringIO(licensing_path.read_text(encoding="utf-8"))))
+        except (OSError, UnicodeDecodeError, csv.Error):
+            raise DatasetContractError("T05 licensing manifest cannot be read.") from None
+        licensing_by_id = {row.get("asset_id"): row for row in licensing_rows}
+        if len(licensing_by_id) != len(licensing_rows) or set(licensing_by_id) != set(ids):
+            raise DatasetContractError("T05 licensing manifest does not cover the exact asset inventory.")
+
+        source_policies = contract.get("sources", {})
+        for row in self.rows:
+            policy = source_policies.get(row["source_dataset"])
+            license_row = licensing_by_id[row["asset_id"]]
+            if not isinstance(policy, dict):
+                raise DatasetContractError("T05 source license policy is missing.")
+            for field in ("source_license", "license_url", "attribution", "license_obligations"):
+                if not policy.get(field) or license_row.get(field) != policy[field]:
+                    raise DatasetContractError(f"T05 source license metadata mismatch: {field}.")
+            if license_row.get("source_dataset") != row.get("source_dataset") or license_row.get("source_repository") != row.get("source_repository") or policy.get("repository") != row.get("source_repository"):
+                raise DatasetContractError("T05 licensing source repository mismatch.")
+            if (
+                license_row.get("usage_rights_status") != "SOURCE_LICENSE_DECLARED"
+                or not (license_row.get("approved_for_classroom_use") is True
+                        or str(license_row.get("approved_for_classroom_use", "")).strip().lower() in {"true", "1", "yes"})
+            ):
+                raise DatasetContractError("T05 source-license terms are not resolved.")
+            row.update(license_row)
+
         if len(self.rows) != contract.get("total_images"):
             raise DatasetContractError("T05 image count does not match its contract.")
         self.by_id = {row["asset_id"]: row for row in self.rows}
@@ -150,8 +181,11 @@ class DatasetRegistry:
         for row in self.rows:
             if row["dataset_id"] != DATASET_ID or row["dataset_version"] != DATASET_VERSION:
                 raise DatasetContractError("T05 row has a mismatched dataset identity.")
-            if not _is_false(row["approved_for_classroom_use"]):
-                raise DatasetContractError("T05 candidate unexpectedly changed release policy.")
+            if row.get("usage_rights_status") != "SOURCE_LICENSE_DECLARED" or not (
+                row.get("approved_for_classroom_use") is True
+                or str(row.get("approved_for_classroom_use", "")).strip().lower() in {"true", "1", "yes"}
+            ):
+                raise DatasetContractError("T05 asset is missing its declared classroom-use license.")
 
     def validate_selection(
         self,

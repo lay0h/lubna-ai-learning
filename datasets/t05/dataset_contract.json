@@ -66,15 +66,27 @@
   "sources": {
     "fruits": {
       "repository": "fruits-360/fruits-360-3-body-problem",
-      "revision": "f0f029370699ac3317e66d09878cf537af67a3ae"
+      "revision": "f0f029370699ac3317e66d09878cf537af67a3ae",
+      "source_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+      "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
     },
     "animals": {
       "repository": "Rapidata/Animals-10",
-      "revision": "6f5ed536105b1cc2492e113f34983ee4ef6fb9a5"
+      "revision": "6f5ed536105b1cc2492e113f34983ee4ef6fb9a5",
+      "source_license": "GPL-2.0",
+      "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+      "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
     },
     "sports": {
       "repository": "AIOmarRehan/Sports-Balls",
-      "revision": "720aadfeda003595c163ba354a8c9518917e962d"
+      "revision": "720aadfeda003595c163ba354a8c9518917e962d",
+      "source_license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+      "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
     }
   },
   "manifests": {
@@ -118,5 +130,12 @@
       "guaranteed_improvement": false
     }
   },
-  "quality_report": "reports/final_quality_report.json"
+  "quality_report": "reports/final_quality_report.json",
+  "licensing_policy": {
+    "authoritative_manifest": "manifests/licensing_manifest.csv",
+    "status": "SOURCE_LICENSE_DECLARED",
+    "approved_for_classroom_use": true,
+    "basis": "The source-published license declared by each pinned upstream dataset revision is mapped to every selected asset.",
+    "note": "Classroom asset-use rights are distinct from classroom_release_ready, which remains false until product integration, hosting, privacy, accessibility, and release checks pass."
+  }
 }

@@ -1,8 +1,10 @@
 # Optional runtime for the T07 MobileNetV2 + sklearn experiment.
 # Install separately from the FastAPI backend to avoid forcing TensorFlow
 # onto API-only environments and test jobs.
+# TensorFlow 2.21 on Python 3.13 requires NumPy >=2.0,<2.2.
+# This runtime is separate from the T05 notebook environment (NumPy 2.4.6).
 tensorflow==2.21.0
 scikit-learn==1.6.1
-numpy==2.4.6
+numpy==2.1.3
 Pillow==11.3.0
 joblib==1.6.0
