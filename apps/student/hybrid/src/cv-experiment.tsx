@@ -1,7 +1,7 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import type { CVCommand } from './activity-adapter';
 import { CompanionMessage } from './companion-message';
-import { LessonContinue } from './lesson-flow';
+import { LessonContinue, LessonPaused } from './lesson-flow';
 import './cv-experiment.css';
 
 export type ExperimentEvidence = { runId: string } | { comparisonId: string };
@@ -131,6 +131,7 @@ export function CVExperiment({ experiment, send, finish, previewNext, avatar, in
   const trainingTotal = Object.values(counts).reduce((total, value) => total + value, 0);
   const unequal = new Set(Object.values(counts)).size > 1;
   const pending = run && isRunning(run);
+  const paused = useContext(LessonPaused);
 
   useEffect(() => {
     mounted.current = true;
@@ -158,7 +159,7 @@ export function CVExperiment({ experiment, send, finish, previewNext, avatar, in
   }, [comparing, retry, send]);
 
   useEffect(() => {
-    if (!run || !isRunning(run) || errorResumed) return;
+    if (paused || !run || !isRunning(run) || errorResumed) return;
     let active = true;
     const timer = window.setTimeout(() => {
       void send<Run>({ action: 'cv', op: 'poll', runId: run.run_id }).then(value => {
@@ -166,10 +167,10 @@ export function CVExperiment({ experiment, send, finish, previewNext, avatar, in
       }).catch(issue => { if (active) { setError(toMessage(issue)); setErrorResumed(true); } });
     }, 1000);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [errorResumed, run, send]);
+  }, [errorResumed, paused, run, send]);
 
   useEffect(() => {
-    if (!run || run.status !== 'completed' || errorResumed) return;
+    if (paused || !run || run.status !== 'completed' || errorResumed) return;
     let active = true;
     void send<Result>({ action: 'cv', op: 'result', runId: run.run_id }).then(async result => {
       if (!active) return;
@@ -186,7 +187,7 @@ export function CVExperiment({ experiment, send, finish, previewNext, avatar, in
       }
     }).catch(issue => { if (active) { setError(toMessage(issue)); setErrorResumed(true); } });
     return () => { active = false; };
-  }, [errorResumed, first?.run_id, run, send]);
+  }, [errorResumed, first?.run_id, paused, run, send]);
 
   async function action(task: () => Promise<void>) {
     if (working) return;

@@ -1022,6 +1022,7 @@ class _EntryState extends State<Entry> with SingleTickerProviderStateMixin {
       request: request,
       cvRequest: gateway is ApiAuth ? (gateway as ApiAuth).cvRequest : null,
       avatar: avatarConfig(),
+      studentName: flow.username,
       onExit: exit,
       onWardrobe: (reward) => setState(() {
         wardrobeReward = reward;

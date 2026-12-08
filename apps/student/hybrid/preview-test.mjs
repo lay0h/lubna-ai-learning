@@ -155,6 +155,7 @@ try {
       const questions = ui.locator('.question');
       await questions.first().waitFor();
       assert.equal(await ui.locator('[data-unit-start]').count(), 0);
+      await ui.getByRole('button', { name: 'أبي مساعدة', exact: true }).waitFor();
       const back = ui.getByRole('button', { name: 'رجوع للعالم', exact: true });
       assert.equal(await back.count(), 1);
       assert.equal(await ui.getByRole('button', { name: /رجوع إلى المسار|العودة إلى المسار|رجوع للمحطات/ }).count(), 0);
@@ -174,6 +175,7 @@ try {
       }
       await ui.getByRole('button', { name: 'أنهيت النشاط' }).click();
       await ui.getByText(/الحين عرفت إن المهم تعرف كيف يشتغل الجهاز/).waitFor();
+      assert.equal(await ui.getByRole('button', { name: 'أبي مساعدة', exact: true }).count(), 0);
       assert.equal(await ui.locator('.question .qnum').count(), 0);
       assert.equal(await page.evaluate(() => window.received.filter(m => m.action === 'answer').length), 9);
       await page.screenshot({ path: fileURLToPath(new URL(`${name}-activity.png`, folder)) });

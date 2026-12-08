@@ -1,5 +1,8 @@
 import asyncio
+from contextlib import nullcontext
 from pathlib import Path
+from types import SimpleNamespace
+from uuid import uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -27,6 +30,29 @@ def test_full_preview_requires_its_own_loopback_database():
         create_app(preview_settings(database="lubna_dev_shared"))
     with pytest.raises(RuntimeError, match="requires a PostgreSQL connection"):
         create_app(Settings(_env_file=None, database_url=None, full_journey_preview=True))
+
+
+def test_t14_research_requires_loopback_preview_and_matches_one_principal(monkeypatch):
+    import app.api.learning as learning
+
+    researcher = uuid4()
+    settings = preview_settings()
+    settings.t14_adult_research_student_id = researcher
+    create_app(settings)
+    with pytest.raises(RuntimeError, match="T14 adult research requires the local"):
+        create_app(settings.model_copy(update={"full_journey_preview": False}))
+
+    account = SimpleNamespace(id=researcher)
+    monkeypatch.setattr(learning, "principal", lambda *_: SimpleNamespace(account=account))
+    monkeypatch.setattr(learning, "scoped_rows", lambda *_: {})
+    request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(settings=settings)))
+    db = SimpleNamespace(begin=nullcontext)
+    assert learning.worlds("synthetic-preview", None, db, request)["engagementResearch"] is True
+    account.id = uuid4()
+    assert "engagementResearch" not in learning.worlds("synthetic-preview", None, db, request)
+    account.id = researcher
+    settings.full_journey_preview = False
+    assert "engagementResearch" not in learning.worlds("synthetic-preview", None, db, request)
 
 
 def test_full_preview_enables_only_currently_registered_student_world_routes():

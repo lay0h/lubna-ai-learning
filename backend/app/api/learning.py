@@ -258,6 +258,11 @@ def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database, request: 
             "release": CURRENT,
             "achievements": achievements(journey, {key for key, row in rows.items() if row.completed}),
             **({"tutorPreview": True} if settings.t04_tutor_preview else {}),
+            **(
+                {"engagementResearch": True}
+                if settings.full_journey_preview and p.account.id == settings.t14_adult_research_student_id
+                else {}
+            ),
         }
 
 

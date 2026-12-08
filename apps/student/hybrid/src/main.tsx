@@ -22,7 +22,7 @@ import { StationProp } from './station_prop';
 import { DiscoveryPreview, discoveryStages } from './discovery-preview';
 import { CompanionMessage } from './companion-message';
 import { LessonProgress } from './lesson-progress';
-import { LessonContinue, LessonIntro } from './lesson-flow';
+import { LessonContinue, LessonIntro, LessonPaused } from './lesson-flow';
 import type { DiscoveryState } from './discovery-preview';
 import { DetectiveV2 } from './detective-v2';
 import type { DetectiveState } from './detective-v2';
@@ -32,11 +32,13 @@ import type { ChapterReward, LessonNode as Node, World } from './journey-navigat
 import { JourneyFinish, type JourneyFinishState } from './journey-finish';
 import { AchievementsPage, type Achievements } from './achievements';
 import { AskLabna, type TutorReply } from './ask-labna';
+import { EngagementSupportOverlay } from './engagement/overlay';
+import { useEngagement, type CameraCommand, type CameraEvent } from './engagement/use-engagement';
 import './style.css';
 import './prototype-theme.css';
 import './lesson-presentation.css';
 
-type Initial = { worlds: World[]; achievements?: Achievements; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; discoveryPreview?: boolean; fullJourneyPreview?: boolean; wardrobe?: boolean; tutorPreview?: boolean };
+type Initial = { worlds: World[]; achievements?: Achievements; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; discoveryPreview?: boolean; fullJourneyPreview?: boolean; wardrobe?: boolean; tutorPreview?: boolean; studentName?: string; engagementResearch?: boolean };
 type JourneySnapshot = { worlds: World[]; achievements?: Achievements };
 const art: Record<string, string> = {
   discover_ai: town, visual_intelligence: vision, language_lab: library,
@@ -50,6 +52,10 @@ let channel = '';
 let port: MessagePort;
 let nextRequest = 0;
 const awaiting = new Map<number, (result: { value?: unknown; error?: string }) => void>();
+const cameraEvents = new EventTarget();
+function sendCamera(action: CameraCommand) {
+  port?.postMessage(JSON.stringify({ type: 'engagement-camera', channel, version: protocolVersion, action }));
+}
 const initial = new Promise<Initial>(resolve => {
   window.addEventListener('message', event => {
     if (event.source !== window.parent || typeof event.data !== 'string') return;
@@ -61,7 +67,12 @@ const initial = new Promise<Initial>(resolve => {
         port.onmessage = ({ data }) => {
           try {
             const reply = JSON.parse(data);
-            if (reply.type === 'response' && reply.version === protocolVersion && reply.channel === channel) awaiting.get(reply.id)?.(reply);
+            if (reply.version !== protocolVersion || reply.channel !== channel) return;
+            if (reply.type === 'response') awaiting.get(reply.id)?.(reply);
+            if (reply.type === 'engagement-camera-state' &&
+              ['active', 'permission-denied', 'unavailable', 'revoked', 'trigger'].includes(reply.event)) {
+              cameraEvents.dispatchEvent(new CustomEvent<CameraEvent>('camera', { detail: reply.event }));
+            }
           } catch { /* unrelated message */ }
         };
         resolve(message.value);
@@ -144,6 +155,7 @@ function App({ data }: { data: Initial }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [readyToContinue, setReadyToContinue] = useState(false);
+  const [unitFinished, setUnitFinished] = useState(false);
   const [finish, setFinish] = useState<JourneyFinishState>();
   const [rewardOverview, setRewardOverview] = useState(data.achievements);
   const [achievementsVisible, setAchievementsVisible] = useState(false);
@@ -169,6 +181,14 @@ function App({ data }: { data: Initial }) {
   const nextScene = progress?.lesson.scenes[sceneIndex + 1];
   const practicing = !!scene?.activity;
   const genericLesson = progress && !progress.vision && !progress.lesson.lab ? progress : undefined;
+  const playing = Boolean(progress || language || discovery || detective || promptLab || finish);
+  const unitComplete = Boolean(progress?.completed ||
+    [language, discovery?.state, detective, promptLab].some(value => value && activityCompleted(value)));
+  const engagement = useEngagement({
+    active: embedded && playing && !finish && !unitFinished && !unitComplete,
+    visible, busy, researchCamera: data.engagementResearch === true, camera: sendCamera, cameraEvents,
+  });
+  const endEngagement = engagement.end;
   const openIndex = active?.lessons.findIndex(node => node.id === openedLesson.current?.id) ?? -1;
   const nextVisionPreview = data.fullJourneyPreview && active?.id === 'visual_intelligence' && openIndex >= 0
     ? followingLesson(active, openIndex) : undefined;
@@ -199,15 +219,17 @@ function App({ data }: { data: Initial }) {
     return () => { current = false; };
   }, [active?.id]);
   const clearLesson = React.useCallback(() => {
+    endEngagement();
     openedLesson.current = undefined;
     setReadyToContinue(false);
+    setUnitFinished(false);
     setFinish(undefined);
     setProgress(undefined);
     setDiscovery(undefined);
     setLanguage(undefined);
     setDetective(undefined);
     setPromptLab(undefined);
-  }, []);
+  }, [endEngagement]);
   const refreshJourney = React.useCallback(async (): Promise<JourneySnapshot> => {
     const snapshot = data.achievements
       ? await request<JourneySnapshot>({ action: 'journey' })
@@ -226,9 +248,10 @@ function App({ data }: { data: Initial }) {
     }
   }, [clearLesson, refreshJourney, showRoadmap]);
   const closeDiscovery = React.useCallback(() => {
+    endEngagement();
     setDiscovery(undefined);
     void request<World[]>({ action: 'worlds' }).then(setWorlds).catch(ex => setError(ex.message));
-  }, []);
+  }, [endEngagement]);
   const back = React.useCallback(() => {
     if (busy) return;
     if (achievementsVisible) setAchievementsVisible(false);
@@ -238,27 +261,45 @@ function App({ data }: { data: Initial }) {
     else if (embedded && !data.wardrobe) void request({ action: 'exit' }).catch(error => setError(error.message));
   }, [achievementsVisible, active, busy, close, closeDiscovery, data.wardrobe, detective, discovery, finish, progress, language, promptLab]);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') back(); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && !engagement.open) back();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [back]);
+  }, [back, engagement.open]);
   const observe = React.useCallback(async <T extends object>(
     pending: Promise<T>, completion: (response: T) => boolean,
   ) => {
     const opened = openedLesson.current;
     const state = await pending;
-    if (opened && opened === openedLesson.current && !showRoadmap) {
-      setReadyToContinue(opened.state !== 'completed' && completion(state));
+    if (opened === openedLesson.current) {
+      const completed = completion(state);
+      if (completed) {
+        endEngagement();
+        setUnitFinished(true);
+      }
+      if (opened && !showRoadmap) setReadyToContinue(opened.state !== 'completed' && completed);
     }
     return state;
-  }, [showRoadmap]);
-  const watch = <T extends object>(command: BridgeCommand) =>
-    observe(request<T>(command), state => activityCompleted(state));
+  }, [endEngagement, showRoadmap]);
+  async function watch<T extends object>(command: BridgeCommand) {
+    const opened = openedLesson.current;
+    const state = await observe(request<T>(command), activityCompleted);
+    if (opened === openedLesson.current && 'command' in command && command.command === 'hint') engagement.hintRequested();
+    return state;
+  }
   const answer = React.useCallback((item: string, choice: Answer, resolution?: number) =>
     observe(request<Feedback>({ action: 'answer', item, choice, resolution }), state => state.progress.completed), [observe]);
-  const hint = React.useCallback((item: string) => request<Hint>({ action: 'hint', item }), []);
+  const hintRequested = engagement.hintRequested;
+  const hint = React.useCallback(async (item: string) => {
+    const opened = openedLesson.current;
+    const response = await request<Hint>({ action: 'hint', item });
+    if (opened === openedLesson.current) hintRequested();
+    return response;
+  }, [hintRequested]);
   async function begin(node: Node, index = world) {
     if (busy || !embedded || !node.playable || index === null) return;
+    endEngagement();
     setBusy(true);
     setError('');
     try {
@@ -292,6 +333,7 @@ function App({ data }: { data: Initial }) {
       }
       openedLesson.current = { ...node };
       setReadyToContinue(false);
+      setUnitFinished(false);
       setFinish(undefined);
       setWorld(index);
       setCue({ name: 'challenge' });
@@ -387,23 +429,35 @@ function App({ data }: { data: Initial }) {
   }
   const journeyEntryVisible = active?.id === 'language_lab' && !!journey &&
     (journey.showPicker || !!journey.selected);
-  const playing = Boolean(progress || language || discovery || detective || promptLab || finish);
-  return <main data-world={world ?? 0} data-view={achievementsVisible ? 'achievements' : playing ? 'lesson' : 'map'} className={data.reduced ? 'reduce' : ''}>
+  return <LessonPaused.Provider value={engagement.open}><main data-world={world ?? 0}
+    data-view={achievementsVisible ? 'achievements' : playing ? 'lesson' : 'map'} className={data.reduced ? 'reduce' : ''}>
     {!progress && <div className="atmosphere" aria-hidden="true"><i /><i /><i /></div>}
     <header className="bar">
       <span className="bar-wordmark"><img src={wordmark} alt="لَبِنة LABINA" /></span>
       <div className="bar-actions">
+        {engagement.canRequest && <button className="back engagement-help" type="button" disabled={busy}
+          onClick={engagement.show}>أبي مساعدة</button>}
         {!active && !playing && !achievementsVisible && data.wardrobe &&
           <button type="button" className="back" onClick={() => void request({ action: 'wardrobe' }).catch(error => setError(error.message))}>خزانتي</button>}
         {!active && !playing && !achievementsVisible && rewardOverview &&
           <button type="button" className="back" disabled={busy} onClick={() => void openAchievements()}>إنجازاتي</button>}
+        {engagement.canOptIn && <button className="back engagement-camera-toggle" type="button"
+          onClick={engagement.toggleCamera}>
+          {engagement.cameraOptIn ? 'إيقاف الكاميرا' : 'السماح بالكاميرا'}
+        </button>}
+        {engagement.canStartResumedCamera &&
+          <button className="back engagement-camera-toggle" type="button" disabled={busy} onClick={engagement.startResumedCamera}>
+            شغّل الكاميرا لهالدرس
+          </button>}
         {(achievementsVisible || active || playing || (embedded && !data.wardrobe)) &&
           <button type="button" className="back" disabled={busy} onClick={back}>
             {achievementsVisible ? 'رجوع للخريطة' : active || playing ? 'رجوع للعالم' : 'رجوع'}
           </button>}
+        {engagement.canOptIn && <small className="engagement-camera-status" role="status">{engagement.cameraStatus}</small>}
       </div>
     </header>
-    <div className={playing && !finish ? 'experience lesson-experience' : 'experience'}>
+    <div ref={engagement.content} onClickCapture={engagement.startIntent}
+      className={playing && !finish ? 'experience lesson-experience' : 'experience'}>
       {!playing && !achievementsVisible && <div className="intro">
         <h1 ref={heading} tabIndex={-1}>{active?.title ?? 'رحلة لَبِنة'}</h1>
         {!active && <p>اختر عالمًا لاستكشاف تحدياته</p>}
@@ -519,7 +573,9 @@ function App({ data }: { data: Initial }) {
     {!playing && !achievementsVisible && !journeyEntryVisible && <Companion data={data} cue={cue} />}
     {embedded && data.tutorPreview && !playing && !achievementsVisible && <AskLabna key={active?.id ?? 'hub'} disabled={busy}
       ask={question => request<TutorReply>({ action: 'tutor-question', question, world: active?.id })} />}
-  </main>;
+    {engagement.open && <EngagementSupportOverlay name={data.studentName} close={engagement.dismiss}
+      companion={name => <Companion data={data} cue={{ name }} />} />}
+  </main></LessonPaused.Provider>;
 }
 
 const root = createRoot(document.getElementById('root')!);

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,6 +21,7 @@ class HybridExperience extends StatefulWidget {
     required this.onSessionRejected,
     this.onWardrobe,
     this.cvRequest,
+    this.studentName,
   });
 
   final LearningRequest request;
@@ -27,6 +29,7 @@ class HybridExperience extends StatefulWidget {
   final Map<String, dynamic> avatar;
   final VoidCallback onExit, onSessionRejected;
   final ValueChanged<String?>? onWardrobe;
+  final String? studentName;
 
   @override
   State<HybridExperience> createState() => _HybridExperienceState();
@@ -42,6 +45,9 @@ class _HybridExperienceState extends State<HybridExperience> {
   bool busy = false;
   bool discoveryPreview = false;
   bool tutorPreview = false;
+  bool engagementResearch = false;
+  static const researchEnabled =
+      kIsWeb && kDebugMode && bool.fromEnvironment('LABNA_T14_RESEARCH_CAMERA');
   static const fullJourneyPreview = bool.fromEnvironment(
     'LABNA_FULL_JOURNEY_PREVIEW',
   );
@@ -89,6 +95,8 @@ class _HybridExperienceState extends State<HybridExperience> {
           worlds = publicWorlds(data);
           achievements = data['achievements'];
           tutorPreview = data['tutorPreview'] == true;
+          engagementResearch =
+              researchEnabled && data['engagementResearch'] == true;
         });
       }
     } catch (exception) {
@@ -890,6 +898,7 @@ class _HybridExperienceState extends State<HybridExperience> {
             )
           : HybridPlatform(
               document: html,
+              researchCamera: engagementResearch,
               initial: jsonEncode({
                 'type': 'init',
                 'version': protocolVersion,
@@ -904,6 +913,8 @@ class _HybridExperienceState extends State<HybridExperience> {
                   'fullJourneyPreview': fullJourneyPreview,
                   'wardrobe': widget.onWardrobe != null,
                   'tutorPreview': tutorPreview,
+                  'studentName': widget.studentName,
+                  'engagementResearch': engagementResearch,
                 },
               }),
               receive: receive,

@@ -1,4 +1,5 @@
 from pathlib import Path
+from uuid import UUID
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -44,6 +45,7 @@ class Settings(BaseSettings):
     discovery_preview_state: Path | None = None
     t04_tutor_preview: bool = False
     t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
+    t14_adult_research_student_id: UUID | None = None
 
     @field_validator("cv_dataset_root", "cv_model_dir")
     @classmethod

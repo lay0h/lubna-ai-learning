@@ -124,6 +124,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         config.prompt_lab_v2_student_flow = True
         config.allow_loopback_http_cookie = True
         config.local_demo_passwords = local_preview_database and config.local_demo_passwords
+    if config.t14_adult_research_student_id is not None and not local_preview_database:
+        raise RuntimeError("T14 adult research requires the local synthetic Full Journey Preview.")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):

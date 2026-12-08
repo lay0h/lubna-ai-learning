@@ -1,0 +1,49 @@
+.engagement-overlay {
+  inset: 0 0 auto;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0 0 30px 30px;
+  padding: max(16px, env(safe-area-inset-top)) clamp(14px, 4vw, 40px) 24px;
+  background: linear-gradient(159deg, #e8faff, #fffaf1 66%, #eee5ff);
+  color: #222d48;
+  box-shadow: 0 6px 0 #c3afe7, 0 15px 45px #20244138;
+  overscroll-behavior: contain;
+}
+.engagement-overlay[open] { animation: engagement-drop 340ms cubic-bezier(.18,.8,.22,1) both; }
+.engagement-overlay::backdrop { background: #222d487d; }
+.engagement-panel { position: relative; max-width: 820px; margin: auto; text-align: center; }
+.engagement-dismiss { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 44px; min-height: 44px; font-size: 1.4rem; z-index: 1; }
+.engagement-hero { padding-inline-end: 46px; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 24px); }
+.engagement-hero h2 { margin: 0; font-size: clamp(1.15rem, 3.5vw, 1.85rem); line-height: 1.45; }
+.engagement-avatar { position: relative; inline-size: clamp(64px, 14vw, 116px); block-size: clamp(64px, 14vw, 116px); flex: none; }
+.engagement-avatar .companion { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.engagement-break .engagement-avatar { animation: engagement-drift 3.8s ease-in-out infinite; }
+.engagement-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.engagement-actions > button { min-height: 44px; flex: 0 1 auto; inline-size: auto; margin: 0; }
+.engagement-difficulty { display: inline-flex; gap: .65rem; align-items: center; }
+.engagement-difficulty select { min-height: 44px; font: inherit; border-radius: 12px; background: white; color: inherit; }
+.engagement-game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-inline-size: min(220px, 85vw);
+  margin: 12px auto;
+}
+.engagement-game-board button { aspect-ratio: 1; min-height: 44px; border: 1px solid #d8caee; border-radius: 14px; box-shadow: 0 4px #d8caee; background: white; color: #222d48; font: inherit; font-size: 1.5rem; font-weight: 800; }
+.engagement-game-board button[data-mark="X"] { background: #d4f5ec; }
+.engagement-game-board button[data-mark="O"] { background: #f0e3ff; }
+.engagement-overlay :focus-visible { outline: 3px solid #6342b2; outline-offset: 3px; }
+.bar-actions .engagement-help { min-height: 44px; }
+.bar-actions .engagement-camera-toggle { white-space: nowrap; }
+.engagement-camera-status { flex-basis: 100%; text-align: end; color: #222d48; }
+.engagement-camera-status:empty { display: none; }
+@keyframes engagement-drop { from { transform: translateY(-105%); } to { transform: translateY(0); } }
+@keyframes engagement-drift { 50% { transform: translateY(-5px); } }
+.reduce .engagement-overlay, .reduce .engagement-break .engagement-avatar { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .engagement-overlay, .engagement-break .engagement-avatar { animation: none; }
+}

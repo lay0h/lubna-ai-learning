@@ -1,4 +1,6 @@
-import { useId, useState, type ReactNode } from 'react';
+import { createContext, useId, useState, type ReactNode } from 'react';
+
+export const LessonPaused = createContext(false);
 
 export function LessonContinue({ onClick, disabled = false, children = 'كمّل!', unitStart = false }: {
   onClick: () => void;
