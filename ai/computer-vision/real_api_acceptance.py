@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import UUID
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -245,6 +245,12 @@ def main() -> None:
     engine = create_engine(database_url, hide_parameters=True)
     session_factory = create_session_factory(engine)
     try:
+        with engine.connect() as connection:
+            role_flags = connection.execute(
+                text("SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user")
+            ).one()
+            if role_flags.rolsuper or role_flags.rolbypassrls:
+                raise RuntimeError("Persistence verification must use a non-superuser, non-BYPASSRLS database role.")
         with session_factory() as db:
             # CV tables enforce school-level RLS through this transaction-local scope.
             db.info["school_slug"] = SCHOOL_SLUG
@@ -267,6 +273,14 @@ def main() -> None:
             }
             if persisted.comparison != api_comparison_payload:
                 raise RuntimeError("The persisted comparison payload differs from the API response.")
+        with session_factory() as db:
+            # Prove that the same non-privileged runtime role cannot read the row
+            # after the transaction-local school scope is changed.
+            db.info["school_slug"] = "unrelated-school-scope"
+            if db.get(CVRunComparison, UUID(comparison_id)) is not None:
+                raise RuntimeError("Cross-school RLS check exposed a comparison row.")
+            if db.get(CVTrainingRun, UUID(v1["run_id"])) is not None:
+                raise RuntimeError("Cross-school RLS check exposed a training run.")
     finally:
         engine.dispose()
 
@@ -308,6 +322,8 @@ def main() -> None:
             "validation_test_fingerprints_match": True,
             "postgresql_run_rows_verified": True,
             "postgresql_comparison_row_verified": True,
+            "database_role_bypasses_rls": False,
+            "cross_school_rls_isolation_verified": True,
             "classroom_release_flags_unchanged": True,
             "student_mastery_not_emitted": True,
             "camera_required": False,
