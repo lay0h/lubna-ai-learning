@@ -1,14 +1,8 @@
 # T18 graduation release candidate
 
-Review `integration/final-release-candidate` against `main`. The verified
-functional snapshot is `991e6eeb855e8ebf93730f55fe4b31f2cac109e6`.
-The submission documentation and attribution follow that snapshot without
-changing runtime or notebook files. The draft PR identifies the documentation
-head SHA and its checks.
+The graduation submission includes [Learning Worlds PR #36](https://github.com/lay0h/lubna-ai-learning/pull/36) and [practice support PR #37](https://github.com/lay0h/lubna-ai-learning/pull/37). The combined runtime merge is `ff635f74dc7e052b975716ca324f35925003971c`. [PR #34](https://github.com/lay0h/lubna-ai-learning/pull/34) records the exact documentation head and its final acceptance checks.
 
-**Decision: CONDITIONAL GO.** Open the draft for review. Keep the final main
-merge on hold until the prepared-data T07/T08 run is accepted and team
-review is complete. Keep feature PRs and issues open during review.
+The accepted scope includes the three published Discover AI lessons, RGB practice with camera-free support, and existing T13/T15 adaptive assessment. Draft lessons, learner tutoring and child camera support retain their existing approval gates. The [offline ML evidence](T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) is included with the original reported checksums. Authenticated real-data CV remains outside the accepted submission scope pending its separate acceptance.
 
 ## Pinned sources
 
@@ -25,7 +19,7 @@ review is complete. Keep feature PRs and issues open during review.
 
 ## Acceptance record
 
-The [exact functional snapshot CI](https://github.com/lay0h/lubna-ai-learning/actions/runs/48034289457)
+The [verified runtime source CI](https://github.com/lay0h/lubna-ai-learning/actions/runs/48104374042)
 completed successfully. The signed-in browser check used synthetic accounts,
 the production Flutter/React web build, FastAPI and disposable PostgreSQL.
 The tests for the CV bridge and T07/T08 APIs use synthetic submissions and
@@ -33,19 +27,19 @@ stub training.
 
 | Requirement | Status | Evidence and scope |
 | --- | --- | --- |
-| Release candidate build and automated tests | PASS | 242 backend tests. Flutter analysis and widget tests, Flutter web and React production builds, Arabic viewport and keyboard checks, and T15/CV bridge checks passed. |
+| Release candidate build and automated tests | PASS | 244 backend tests. Flutter analysis and widget tests, Flutter web and React production builds, Arabic viewport and keyboard checks, and T15/CV bridge checks passed. |
 | Single Alembic head | PASS | Fresh test database upgraded through `0009_t08_class_balance`. No preview migrations. |
 | Registration, session and isolation | PASS | Synthetic student registration and teacher sign-in in the browser. Role, school and classroom scoping in backend tests. |
 | Arabic RTL and accessibility | PASS | Automated responsive and keyboard checks on the browser and Flutter widget checks. |
 | Native-device and full assistive-technology acceptance | NOT RUN | Requires a manual QA pass. |
 | Camera-off and microphone-off web journey | PASS | Browser smoke passed with neither permission granted. Reviewed student paths declare neither platform permission. |
 | Camera consent, revocation and device research validation | NOT RUN | Camera runtime remains disabled. |
-| Persisted learning and locked curriculum | PASS | All three T02 lessons, RGB practice and hints, reload/resume and the locked Detective case. |
+| Persisted learning and locked curriculum | PASS | All three T02 lessons, RGB practice, resolution controls, optional practice support with unchanged learner state, reload/resume and locked draft activities. |
 | T15 → T13 independent evidence and replay | PASS | Authenticated API and backend tests verify one independent observation and no additional observation on replay. Guided work and RGB practice remain outside independent mastery. |
 | T05 EDA and data/evaluation provenance | PASS | Original notebook Git blob `681c1fbfe160ad7a37c814b4bfef80d33755bbdd`; contract and recorded split hashes, plus four catalog cases. A contributor reported a fresh Colab Run all on December 6, 2026. |
 | T07 held-out report and T08 comparison contract | PASS | Archived held-out summaries recomputed from confusion matrices. Automated tests exercise fixed fingerprints, trained-model metadata and rejection of non-comparable runs. |
 | Real T07/T08 run through the integrated app | BLOCKED | Authorized prepared T05 workspace unavailable in QA. |
-| Checked-in secrets | PASS in scope | Credential-pattern scan of 247 changed text/notebook files in the functional candidate found no matches. Binary assets and full Git history were outside this scan. The submission update adds only docs and a CI trigger. |
+| Checked-in secrets | PASS in scope | Credential-pattern scan of 247 changed text/notebook files in the functional candidate found no matches. Binary assets and full Git history were outside this scan. The final documentation update adds only text evidence and links. |
 
 ## Academic reproducibility
 
@@ -107,18 +101,7 @@ stub training.
 
 ### Main merge conditions
 
-- **Maljumhur** supplies the authorized, verified workspace and real T07/T08
-  run with the evidence above. Keep CV default off for classroom deployment
-  pending attribution, permissions and rollout approval.
-- **Fay1Altheeb** reviews auth/curriculum boundaries, locked progression and
-  the exclusion of T04/T14 research from the student runtime.
-- **Lujainalibrahim** reviews the integrated T02/T06 content and records which
-  remaining lab scope goes forward separately.
-- **lay0h (T18)** confirms the exact draft head's passing required checks,
-  validates the synthetic journey and replay rules, and obtains maintainer
-  approval of the diff against refreshed `main`. Merge only after the above
-  evidence is recorded. Leave feature PRs and issues untouched until a
-  separate closure review.
+The exact combined candidate must pass the release checks on PR #34. Merge only after the T18 lead explicitly approves that SHA and GitHub permits the merge. Keep open tracks subject to their own acceptance criteria. The pending authenticated real-data CV run remains tracked separately in PR #35.
 
 ### Track closure matrix
 

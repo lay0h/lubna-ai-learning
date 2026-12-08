@@ -9,10 +9,10 @@ journey with a configurable mascot.
 
 | Status | Features |
 | --- | --- |
-| Integrated | T01 student registration and authentic student/teacher sessions. T02 Discover AI, Human vs AI and Responsible AI. T03 versioned lessons, server grading, saved progress and resume. T06 RGB practice and pixel exploration. T13 adaptive estimates and next-step recommendations. T15 independent challenges with deterministic grading and replay-safe evidence. |
+| Integrated | T01 student registration and authentic student/teacher sessions. T02 Discover AI, Human vs AI and Responsible AI. T03 versioned lessons, server grading, saved progress and resume. T06 RGB practice, pixel and resolution exploration, and optional camera-free practice support. T13 adaptive estimates and next-step recommendations. T15 independent challenges with deterministic grading and replay-safe evidence. |
 | Integrated, default off | T05 candidate dataset pipeline and T07/T08 authenticated CV training and model comparison. A real integrated run requires the authorized prepared-image workspace. |
 | Research-only | T04 curriculum RAG and T14 adult camera-policy research. Learner tutoring and camera support are disabled. |
-| Incomplete | The rest of T06, full T09–T12 lesson activities, T16 persisted teacher approvals, and T17 live progress and final mission. T15 offers supplemental micro-challenges in other worlds. |
+| Approval-gated or incomplete | Explorer Challenge, the remaining T06 assessment, full T09–T12 lesson activities, T16 persisted teacher approvals, and T17 live progress and final mission. T15 offers supplemental micro-challenges in other worlds. |
 
 ## How it works
 
@@ -35,6 +35,8 @@ journey with a configurable mascot.
 See the [API contracts](docs/API_CONTRACTS.md) and [T18 QA record](docs/T18_RELEASE_CANDIDATE.md).
 
 ## Evidence and notebooks
+
+The [offline V1/V2 evidence](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) preserves the reported model checksums and fixed evaluation fingerprints. The authenticated real-data CV comparison remains pending.
 
 See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATION.md) for artifact provenance, reproduction and release gates.
 
