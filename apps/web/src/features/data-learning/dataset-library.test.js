@@ -11,14 +11,19 @@ test("V2 preview catalog identity, totals and release gate", () => {
   assert.equal(catalog.catalog_mode, "preview");
   assert.equal(all.length, 80);
   assert.equal(new Set(all.map(x => x.label)).size, 10);
+  assert.equal(all[0].usage_rights_status, "SOURCE_LICENSE_DECLARED");
+  assert.equal(all[0].approved_for_classroom_use, true);
+  assert.ok(all.every(x => x.source_license && x.license_url && x.attribution && x.license_obligations));
   for (const label of new Set(all.map(x => x.label))) assert.equal(all.filter(x => x.label === label).length, 8);
 });
-test("reject evaluation assets, duplicate IDs, invalid paths and false approval", () => {
+test("reject evaluation assets, duplicate IDs, invalid paths and missing license approval", () => {
   for (const mutation of [
     c => c.categories[0].samples[0].split = "test",
     c => c.categories[0].samples[1] = c.categories[0].samples[0],
     c => c.categories[0].samples[0].image_path = "../private.jpg",
-    c => c.categories[0].samples[0].approved_for_classroom_use = true,
+    c => c.categories[0].samples[0].approved_for_classroom_use = false,
+    c => c.categories[0].samples[0].usage_rights_status = "REVIEW_REQUIRED",
+    c => c.categories[0].samples[0].license_url = "",
     c => c.version = "1.0.0-candidate",
     c => c.catalog_mode = "full"
   ]) {
