@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -20,6 +21,11 @@ from uuid import UUID
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
+
+ROOT = Path(__file__).resolve().parents[2]
+BACKEND = ROOT / "backend"
+if str(BACKEND) not in sys.path:
+    sys.path.insert(0, str(BACKEND))
 
 from app.database.cv_comparisons import CVRunComparison
 from app.database.cv_training import CVTrainingRun
@@ -233,7 +239,12 @@ def main() -> None:
                 raise RuntimeError("One or both API training run rows are not persisted as completed.")
             if len({row.membership_id for row in persisted_runs}) != 1:
                 raise RuntimeError("V1 and V2 are not owned by the same authenticated student membership.")
-            if persisted.comparison != comparison.get("comparison"):
+            api_comparison_payload = {
+                key: value
+                for key, value in comparison.items()
+                if key not in {"comparison_id", "change_type", "rationale"}
+            }
+            if persisted.comparison != api_comparison_payload:
                 raise RuntimeError("The persisted comparison payload differs from the API response.")
     finally:
         engine.dispose()
