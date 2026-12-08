@@ -1,6 +1,6 @@
 # T05 V2 reproducible dataset
 
-Open `T05_Dataset_Library_V2_Validated.ipynb` from this branch in Colab (CPU) and run all cells. A fresh runtime workspace is generated under /content. No Google Drive, personal storage links, or raw image archives are required in Git. Public source revisions and package versions are pinned. The notebook stops if the manifest SHA-256 or split identities differ from the reference.
+Open `T05_Dataset_Library_V2_Validated.ipynb` from this branch in Colab (CPU) and run all cells. A fresh runtime workspace is generated under /content. No Google Drive, personal storage links, or raw image archives are required in Git. Public source revisions and package versions are pinned. The notebook stops if the manifest SHA-256 or split identities differ from the reference, and verifies the published license declaration at each pinned source revision before building the per-asset licensing manifest.
 
 Successful completion prints **T05 V2 RUN ALL: PASS** and the workspace path. Use that path as the dataset root in downstream notebooks; do not hard-code another contributor's runtime path. The generated manifests, prepared images and reports are local artifacts, not committed files. Download or transfer them only through a team-authorized mechanism when needed.
 
