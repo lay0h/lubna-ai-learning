@@ -76,7 +76,7 @@ jobs:
           mkdir -p /content
       - name: Rebuild the pinned T05 V2 workspace from public source revisions
         run: |
-          python -m jupyter nbconvert \
+          python -m nbconvert \
             --to notebook \
             --execute datasets/t05/T05_Dataset_Library_V2_Validated.ipynb \
             --output-dir "$RUNNER_TEMP" \
