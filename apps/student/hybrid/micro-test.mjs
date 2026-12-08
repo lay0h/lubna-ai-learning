@@ -4,7 +4,11 @@ import { chromium } from 'playwright-core';
 const origin = new URL(process.env.LUBNA_T15_TEST_ORIGIN ?? 'http://127.0.0.1:4391/');
 assert.equal(origin.hostname, '127.0.0.1');
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
+  ...(process.env.CHROMIUM_PATH
+    ? { executablePath: process.env.CHROMIUM_PATH }
+    : process.env.CHROMIUM_CHANNEL
+      ? { channel: process.env.CHROMIUM_CHANNEL }
+      : {}),
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
 });
 try {

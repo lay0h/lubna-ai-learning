@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "lubna-interest-collections",
+  "dataset_version": "2.0.0-candidate",
+  "parent_dataset_version": "1.0.0-candidate",
+  "status": "candidate",
+  "classroom_release_ready": false,
+  "total_images": 3320,
+  "total_classes": 10,
+  "categories": {
+    "fruits": [
+      "apple",
+      "cherry",
+      "tomato"
+    ],
+    "animals": [
+      "cat",
+      "dog",
+      "horse"
+    ],
+    "sports-balls": [
+      "basketball",
+      "football",
+      "tennis_ball",
+      "volleyball"
+    ]
+  },
+  "class_counts": {
+    "apple": 500,
+    "cat": 500,
+    "tomato": 500,
+    "cherry": 500,
+    "dog": 500,
+    "horse": 500,
+    "basketball": 80,
+    "football": 80,
+    "tennis_ball": 80,
+    "volleyball": 80
+  },
+  "split_counts": {
+    "train": 2324,
+    "test": 498,
+    "validation": 498
+  },
+  "split_identifiers": {
+    "train": {
+      "asset_count": 2324,
+      "asset_ids_sha256": "a6da9a4bc377ef22380a224c044b5820f5532ff82ae088904964377712b93a15"
+    },
+    "validation": {
+      "asset_count": 498,
+      "asset_ids_sha256": "3d5eb21da46c1b6d502295eb78ed55badcb6397e17cc1309c008b050ee98ee71"
+    },
+    "test": {
+      "asset_count": 498,
+      "asset_ids_sha256": "d8af58fa59b02dc249055ca362ee2a45ceaf20bc8be6916fb6477f1581dd2af7"
+    }
+  },
+  "sampling": {
+    "seed": 42,
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15,
+    "balanced_within_category": true
+  },
+  "sources": {
+    "fruits": {
+      "repository": "fruits-360/fruits-360-3-body-problem",
+      "revision": "f0f029370699ac3317e66d09878cf537af67a3ae"
+    },
+    "animals": {
+      "repository": "Rapidata/Animals-10",
+      "revision": "6f5ed536105b1cc2492e113f34983ee4ef6fb9a5"
+    },
+    "sports": {
+      "repository": "AIOmarRehan/Sports-Balls",
+      "revision": "720aadfeda003595c163ba354a8c9518917e962d"
+    }
+  },
+  "manifests": {
+    "dataset": "manifests/dataset_manifest.csv",
+    "classes": "manifests/class_manifest.csv",
+    "splits": "manifests/split_manifest.csv",
+    "provenance": "manifests/provenance_manifest.csv",
+    "licensing": "manifests/licensing_manifest.csv"
+  },
+  "dataset_manifest_sha256": "fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e",
+  "image_storage": {
+    "format": "JPEG",
+    "color_mode": "RGB",
+    "path_type": "package_relative",
+    "root": "data/splits",
+    "google_drive_required": false
+  },
+  "quality_policy": {
+    "minimum_image_dimension": 32,
+    "unique_source_hashes": true,
+    "unique_source_pixel_hashes": true,
+    "perceptual_hash_threshold": 4,
+    "fruit_variety_isolation": true,
+    "original_fruit_test_preserved": true,
+    "prepared_file_validation_pending": false,
+    "prepared_file_validation_status": "PASS",
+    "cross_split_perceptual_matches": 0
+  },
+  "integration": {
+    "T07": {
+      "training_split": "train",
+      "validation_split": "validation",
+      "evaluation_split": "test",
+      "student_selected_training_assets": true
+    },
+    "T08": {
+      "fixed_test_split": true,
+      "fixed_validation_split": true,
+      "record_dataset_changes": true,
+      "compare_model_versions": true,
+      "guaranteed_improvement": false
+    }
+  },
+  "quality_report": "reports/final_quality_report.json"
+}

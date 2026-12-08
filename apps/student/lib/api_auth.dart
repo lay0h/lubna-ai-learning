@@ -86,6 +86,13 @@ class ApiAuth implements AuthGateway {
     Map<String, dynamic>? body,
   }) => _request(method, 'learning/$path', body: body);
 
+  /// T07 CV endpoints share the same authenticated school session as learning.
+  Future<Map<String, dynamic>> cvRequest(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) => _request(method, 'cv/$path', body: body);
+
   Future<T> _onDevice<T>(Future<T> Function() action) async {
     try {
       return await action();

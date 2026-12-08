@@ -13,11 +13,12 @@ import detective from '../../assets/worlds/detective.webp';
 import studio from '../../assets/worlds/studio.webp';
 import { StationProp } from './station_prop';
 import { MicroActivity, microSkills } from './micro-activity';
+import { CVTrainingPanel } from './cv-training';
 import './style.css';
 
 type Node = { id: string; title: string; state: string; playable?: boolean };
 type World = { id: string; title: string; lessons: Node[] };
-type Initial = { worlds: World[]; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string };
+type Initial = { worlds: World[]; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; cvAvailable?: boolean };
 const art: Record<string, string> = {
   discover_ai: town, visual_intelligence: vision, language_lab: library,
   ai_detective: detective, prompt_lab: studio,
@@ -256,6 +257,7 @@ function App({ data }: { data: Initial }) {
             </li>;
           })}
         </ol>
+        {active.id === 'visual_intelligence' && embedded && data.cvAvailable && <CVTrainingPanel send={request} cue={activityCue} />}
         {busy && <p role="status">جارٍ فتح التحدي…</p>}
       </section>}
       {progress && scene && !practicing && <section className="question story">

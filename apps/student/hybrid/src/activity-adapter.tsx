@@ -45,7 +45,12 @@ export type BridgeCommand =
   | { action: 'checkpoint'; scene: string }
   | { action: 'answer'; item: string; choice: Answer }
   | { action: 'hint'; item: string }
-  | MicroCommand;
+  | MicroCommand
+  | { action: 'cv-catalog'; category: 'animals' | 'fruits' | 'sports-balls' }
+  | { action: 'cv-preview'; assetId: string }
+  | { action: 'cv-start'; payload: Record<string, unknown> }
+  | { action: 'cv-poll' | 'cv-cancel' | 'cv-result'; runId: string }
+  | { action: 'cv-compare'; payload: { v1_run_id: string; v2_run_id: string; change_type: 'class_balance' | 'data_quality_improvement'; rationale: string } };
 
 export type AdapterContext = {
   initial: Progress;
