@@ -32,13 +32,14 @@ import type { ChapterReward, LessonNode as Node, World } from './journey-navigat
 import { JourneyFinish, type JourneyFinishState } from './journey-finish';
 import { AchievementsPage, type Achievements } from './achievements';
 import { AskLabna, type TutorReply } from './ask-labna';
+import { MicroActivity, microSkills } from './micro-activity';
 import { EngagementSupportOverlay } from './engagement/overlay';
 import { useEngagement, type CameraCommand, type CameraEvent } from './engagement/use-engagement';
 import './style.css';
 import './prototype-theme.css';
 import './lesson-presentation.css';
 
-type Initial = { worlds: World[]; achievements?: Achievements; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; discoveryPreview?: boolean; fullJourneyPreview?: boolean; wardrobe?: boolean; tutorPreview?: boolean; studentName?: string; engagementResearch?: boolean };
+type Initial = { worlds: World[]; achievements?: Achievements; avatar: string; config: Record<string, unknown>; reduced: boolean; initialWorld?: string; discoveryPreview?: boolean; fullJourneyPreview?: boolean; wardrobe?: boolean; tutorPreview?: boolean; studentName?: string; engagementResearch?: boolean; microAvailable?: boolean };
 type JourneySnapshot = { worlds: World[]; achievements?: Achievements };
 const art: Record<string, string> = {
   discover_ai: town, visual_intelligence: vision, language_lab: library,
@@ -159,6 +160,7 @@ function App({ data }: { data: Initial }) {
   const [finish, setFinish] = useState<JourneyFinishState>();
   const [rewardOverview, setRewardOverview] = useState(data.achievements);
   const [achievementsVisible, setAchievementsVisible] = useState(false);
+  const [microSkill, setMicroSkill] = useState<string>();
   const openedLesson = useRef<Node | undefined>(undefined);
   const [cue, setCue] = useState<{ name: CompanionCue }>({ name: 'arrival' });
   const [turns, setTurns] = useState(0);
@@ -254,12 +256,15 @@ function App({ data }: { data: Initial }) {
   }, [endEngagement]);
   const back = React.useCallback(() => {
     if (busy) return;
-    if (achievementsVisible) setAchievementsVisible(false);
+    if (microSkill) {
+      setMicroSkill(undefined);
+      void request({ action: 'close' }).catch(error => setError(error.message));
+    } else if (achievementsVisible) setAchievementsVisible(false);
     else if (discovery?.preview) closeDiscovery();
     else if (finish || progress || language || discovery || detective || promptLab) close();
     else if (active) { setWorld(null); setCue({ name: 'rest' }); }
     else if (embedded && !data.wardrobe) void request({ action: 'exit' }).catch(error => setError(error.message));
-  }, [achievementsVisible, active, busy, close, closeDiscovery, data.wardrobe, detective, discovery, finish, progress, language, promptLab]);
+  }, [achievementsVisible, active, busy, close, closeDiscovery, data.wardrobe, detective, discovery, finish, progress, language, microSkill, promptLab]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !event.defaultPrevented && !engagement.open) back();
@@ -430,17 +435,22 @@ function App({ data }: { data: Initial }) {
   const journeyEntryVisible = active?.id === 'language_lab' && !!journey &&
     (journey.showPicker || !!journey.selected);
   return <LessonPaused.Provider value={engagement.open}><main data-world={world ?? 0}
-    data-view={achievementsVisible ? 'achievements' : playing ? 'lesson' : 'map'} className={data.reduced ? 'reduce' : ''}>
+    data-view={microSkill ? 'micro' : achievementsVisible ? 'achievements' : playing ? 'lesson' : 'map'} className={data.reduced ? 'reduce' : ''}>
     {!progress && <div className="atmosphere" aria-hidden="true"><i /><i /><i /></div>}
     <header className="bar">
       <span className="bar-wordmark"><img src={wordmark} alt="لَبِنة LABINA" /></span>
       <div className="bar-actions">
         {engagement.canRequest && <button className="back engagement-help" type="button" disabled={busy}
           onClick={engagement.show}>أبي مساعدة</button>}
-        {!active && !playing && !achievementsVisible && data.wardrobe &&
+        {!active && !playing && !achievementsVisible && !microSkill && data.wardrobe &&
           <button type="button" className="back" onClick={() => void request({ action: 'wardrobe' }).catch(error => setError(error.message))}>خزانتي</button>}
-        {!active && !playing && !achievementsVisible && rewardOverview &&
+        {!active && !playing && !achievementsVisible && !microSkill && rewardOverview &&
           <button type="button" className="back" disabled={busy} onClick={() => void openAchievements()}>إنجازاتي</button>}
+        {!active && !playing && !achievementsVisible && !microSkill && data.microAvailable &&
+          <button type="button" className="back" disabled={busy} onClick={() => {
+            setError('');
+            setMicroSkill('DA-01');
+          }}>تحديات إضافية</button>}
         {engagement.canOptIn && <button className="back engagement-camera-toggle" type="button"
           onClick={engagement.toggleCamera}>
           {engagement.cameraOptIn ? 'إيقاف الكاميرا' : 'السماح بالكاميرا'}
@@ -449,22 +459,34 @@ function App({ data }: { data: Initial }) {
           <button className="back engagement-camera-toggle" type="button" disabled={busy} onClick={engagement.startResumedCamera}>
             شغّل الكاميرا لهالدرس
           </button>}
-        {(achievementsVisible || active || playing || (embedded && !data.wardrobe)) &&
+        {(microSkill || achievementsVisible || active || playing || (embedded && !data.wardrobe)) &&
           <button type="button" className="back" disabled={busy} onClick={back}>
-            {achievementsVisible ? 'رجوع للخريطة' : active || playing ? 'رجوع للعالم' : 'رجوع'}
+            {microSkill || achievementsVisible ? 'رجوع للخريطة' : active || playing ? 'رجوع للعالم' : 'رجوع'}
           </button>}
         {engagement.canOptIn && <small className="engagement-camera-status" role="status">{engagement.cameraStatus}</small>}
       </div>
     </header>
     <div ref={engagement.content} onClickCapture={engagement.startIntent}
       className={playing && !finish ? 'experience lesson-experience' : 'experience'}>
-      {!playing && !achievementsVisible && <div className="intro">
+      {!playing && !achievementsVisible && !microSkill && <div className="intro">
         <h1 ref={heading} tabIndex={-1}>{active?.title ?? 'رحلة لَبِنة'}</h1>
         {!active && <p>اختر عالمًا لاستكشاف تحدياته</p>}
       </div>}
       {error && <p className="notice" role="alert">{error}</p>}
+      {microSkill && <div className="micro-journey">
+        <h1 className="lesson-title">تحديات إضافية</h1>
+        <label className="micro-skill-picker">اختر فكرة
+          <select value={microSkill} onChange={event => setMicroSkill(event.currentTarget.value)}>
+            {worlds.filter(entry => microSkills[entry.id]).map(entry => <optgroup key={entry.id} label={entry.title}>
+              {microSkills[entry.id].map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </optgroup>)}
+          </select>
+        </label>
+        <MicroActivity key={microSkill} skill={microSkill} send={request} cue={activityCue}
+          avatar={<Companion data={data} cue={cue} />} />
+      </div>}
       {achievementsVisible && rewardOverview && <AchievementsPage summary={rewardOverview} avatar={<Companion data={data} cue={cue} />} />}
-      {!progress && !active && !achievementsVisible && <ol className="trail" aria-label="عوالم لَبِنة">
+      {!progress && !active && !achievementsVisible && !microSkill && <ol className="trail" aria-label="عوالم لَبِنة">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M79 88 C76 75 24 86 26 70 S78 63 73 51 S14 50 25 35 S68 32 62 14" vectorEffect="non-scaling-stroke" /></svg>
         {worlds.map((entry, i) => {
           const tally = rewardOverview?.worlds.find(item => item.id === entry.id);
@@ -570,8 +592,8 @@ function App({ data }: { data: Initial }) {
         onNext={() => { const next = active?.lessons.find(node => node.id === finish.next); if (next) void begin(next); }}
         onWear={wearReward} onMap={back} onAchievements={() => void openAchievements()} />}
     </div>
-    {!playing && !achievementsVisible && !journeyEntryVisible && <Companion data={data} cue={cue} />}
-    {embedded && data.tutorPreview && !playing && !achievementsVisible && <AskLabna key={active?.id ?? 'hub'} disabled={busy}
+    {!playing && !achievementsVisible && !journeyEntryVisible && !microSkill && <Companion data={data} cue={cue} />}
+    {embedded && data.tutorPreview && !playing && !achievementsVisible && !microSkill && <AskLabna key={active?.id ?? 'hub'} disabled={busy}
       ask={question => request<TutorReply>({ action: 'tutor-question', question, world: active?.id })} />}
     {engagement.open && <EngagementSupportOverlay name={data.studentName} close={engagement.dismiss}
       companion={name => <Companion data={data} cue={{ name }} />} />}

@@ -1,10 +1,14 @@
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urlsplit
 from uuid import UUID
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import ArgumentError
+
+from app.services.adaptive_learning import DifficultyBounds
 
 ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
 
@@ -46,6 +50,22 @@ class Settings(BaseSettings):
     t04_tutor_preview: bool = False
     t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
     t14_adult_research_student_id: UUID | None = None
+    adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(default_factory=dict)
+    t15_generation_version: Literal["v1", "v2"] = "v1"
+    t15_provider: Literal["bank", "mock", "hosted"] = "bank"
+    t15_url: str = "https://api.openai.com/v1/chat/completions"
+    t15_model: str = "gpt-4.1-mini"
+    t15_api_key: SecretStr | None = Field(default=None, repr=False)
+
+    @field_validator("t15_url")
+    @classmethod
+    def secure_t15_endpoint(cls, value: str) -> str:
+        url = urlsplit(value)
+        if url.scheme != "https" or not url.hostname or any(
+            (url.username, url.password, url.query, url.fragment)
+        ):
+            raise ValueError("Expected an HTTPS completion endpoint without embedded credentials.")
+        return value
 
     @field_validator("cv_dataset_root", "cv_model_dir")
     @classmethod

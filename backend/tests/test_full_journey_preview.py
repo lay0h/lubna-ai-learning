@@ -46,7 +46,7 @@ def test_t14_research_requires_loopback_preview_and_matches_one_principal(monkey
     monkeypatch.setattr(learning, "principal", lambda *_: SimpleNamespace(account=account))
     monkeypatch.setattr(learning, "scoped_rows", lambda *_: {})
     request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(settings=settings)))
-    db = SimpleNamespace(begin=nullcontext)
+    db = SimpleNamespace(begin=nullcontext, info={}, scalar=lambda _: False)
     assert learning.worlds("synthetic-preview", None, db, request)["engagementResearch"] is True
     account.id = uuid4()
     assert "engagementResearch" not in learning.worlds("synthetic-preview", None, db, request)

@@ -8,10 +8,12 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import OperationalError
 
 from app.api.access import router as access_router
+from app.api.adaptive import router as adaptive_router
 from app.api.cv import router as cv_router
 from app.api.cv_improvement import router as cv_improvement_router
 from app.api.health import router as health_router
 from app.api.learning import router as learning_router
+from app.api.micro import router as micro_router
 from app.api.teacher import router as teacher_router
 from app.config import Settings
 from app.database.connection import create_database_engine, create_session_factory
@@ -219,6 +221,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router)
     app.include_router(access_router)
     app.include_router(learning_router)
+    app.include_router(adaptive_router)
+    app.include_router(micro_router)
     app.include_router(teacher_router)
     app.include_router(cv_router)
     app.include_router(cv_improvement_router)

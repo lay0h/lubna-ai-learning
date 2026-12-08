@@ -1,5 +1,6 @@
 """T16 classroom reporting and audited decisions using the T01 session."""
 
+from collections import defaultdict
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
@@ -9,12 +10,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from sqlalchemy import and_, func, select, text
 
 from app.api.access import Database, SchoolSlug, SessionToken
+from app.api.adaptive import T15_SKILLS, estimate_skill
 from app.api.learning import release, roadmap
 from app.database.learning import ActivityAttempt, LessonProgress
+from app.database.micro_challenges import MicroAssignment, MicroEvent
 from app.database.models import Account, ClassroomMembership
 from app.database.teacher import TeacherEvent
 from app.services.access import authenticate
 from app.services.access_errors import AccessError, classroom_not_found
+from app.services.micro_evidence import assessment_available, learning_event
+from app.services.t03_evidence import read_classroom_student_evidence
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/teacher/classrooms/{classroom_id}",
@@ -328,6 +333,55 @@ def controls_available(db):
     return db.scalar(text("SELECT to_regclass('lubna.teacher_events') IS NOT NULL"))
 
 
+def attach_assessment_estimates(db, teacher, students):
+    if not students or not assessment_available(db):
+        return
+    by_id = {student["id"]: student for student in students}
+    pairs = db.execute(
+        select(MicroAssignment, MicroEvent).join(
+            MicroEvent,
+            and_(
+                MicroEvent.assignment_id == MicroAssignment.id,
+                MicroEvent.school_id == MicroAssignment.school_id,
+                MicroEvent.membership_id == MicroAssignment.membership_id,
+            ),
+        ).where(
+            *classroom_scope(MicroAssignment, teacher),
+            MicroAssignment.membership_id.in_(by_id),
+            MicroEvent.kind == "attempt",
+        )
+    )
+    grouped = defaultdict(lambda: defaultdict(list))
+    for assignment, event in pairs:
+        if assignment.skill_id in T15_SKILLS:
+            grouped[assignment.membership_id][assignment.skill_id].append(learning_event(assignment, event))
+    if not grouped:
+        return
+    members = db.scalars(select(ClassroomMembership).where(
+        *classroom_scope(ClassroomMembership, teacher),
+        ClassroomMembership.id.in_(grouped),
+        ClassroomMembership.role == "student",
+        ClassroomMembership.ended_at.is_(None),
+    ))
+    for member in members:
+        skills = grouped[member.id]
+        snapshot = read_classroom_student_evidence(db, teacher, member) if any(
+            T15_SKILLS[key].get("t03") for key in skills
+        ) else None
+        estimates = []
+        for key, events in sorted(skills.items()):
+            skill = T15_SKILLS[key]
+            state = estimate_skill(str(member.id), skill, snapshot, events)
+            estimates.append({
+                "skill_id": key,
+                "title": skill["titleAr"],
+                "assessed_attempts": len(events),
+                "independent_observations": state.independent_count,
+                "mastery_probability": state.mastery if state.independent_count else None,
+            })
+        by_id[member.id]["assessment_skills"] = estimates
+
+
 def teacher_events(db, teacher, *, lock=False):
     if not controls_available(db):
         raise AccessError(
@@ -432,6 +486,7 @@ def dashboard(
         teacher = teacher_of(db, school_slug, token, classroom_id)
         catalog = lessons(request.app.state.settings)
         report = performance(db, teacher, catalog)
+        attach_assessment_estimates(db, teacher, report["students"])
         controls = None
         if controls_available(db):
             actors = {

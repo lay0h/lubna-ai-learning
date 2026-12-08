@@ -325,7 +325,7 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
     children: [
       _summary(
         data['summary'] as Map,
-        records(controls?['pending']).length,
+        records(controls?['pending'] ?? const []).length,
         controls != null,
       ),
       _worlds(records(data['worlds']), students.length),
@@ -551,6 +551,7 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
 
   Widget _students(List<Map<String, dynamic>> students) {
     final selected = students.where((s) => s['id'] == studentId).firstOrNull;
+    final skillEstimates = records(selected?['assessment_skills'] ?? const []);
     return _Panel(
       title: 'الطلاب',
       child: students.isEmpty
@@ -603,6 +604,20 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
                     Text(
                       'مراجعة مقترحة · ${signal['title']} (${signal['independent_errors']} إجابات مستقلة تحتاج مراجعة)',
                     ),
+                  if (skillEstimates.isNotEmpty) ...[
+                    const Divider(),
+                    Text('تقديرات المهارات', style: theme.heading(20)),
+                    for (final skill in skillEstimates)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(skill['title'] as String),
+                        subtitle: Text(
+                          skill['mastery_probability'] == null
+                              ? 'تحتاج إجابة مستقلة لتقدير المهارة'
+                              : '${rate(skill['mastery_probability'])} تقدير مبدئي · ${skill['independent_observations']} إجابات مستقلة',
+                        ),
+                      ),
+                  ],
                   for (final lesson in records(selected['lessons']))
                     ListTile(
                       contentPadding: EdgeInsets.zero,
@@ -791,7 +806,9 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
                         if (approval['reason'] case final String reason)
                           Text(reason),
                         if (approval['beyond_bounds'] == true)
-                          const Text('المستوى المطلوب خارج حدود الفصل الحالية.'),
+                          const Text(
+                            'المستوى المطلوب خارج حدود الفصل الحالية.',
+                          ),
                         Wrap(
                           spacing: 8,
                           children: [

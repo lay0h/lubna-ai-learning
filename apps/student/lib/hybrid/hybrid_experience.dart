@@ -45,6 +45,9 @@ class _HybridExperienceState extends State<HybridExperience> {
   bool busy = false;
   bool discoveryPreview = false;
   bool tutorPreview = false;
+  bool microAvailable = false;
+  String? microActive;
+  ({String operation, String event})? microRetry;
   bool engagementResearch = false;
   static const researchEnabled =
       kIsWeb && kDebugMode && bool.fromEnvironment('LABNA_T14_RESEARCH_CAMERA');
@@ -95,6 +98,7 @@ class _HybridExperienceState extends State<HybridExperience> {
           worlds = publicWorlds(data);
           achievements = data['achievements'];
           tutorPreview = data['tutorPreview'] == true;
+          microAvailable = data['microAvailable'] == true;
           engagementResearch =
               researchEnabled && data['engagementResearch'] == true;
         });
@@ -131,6 +135,15 @@ class _HybridExperienceState extends State<HybridExperience> {
       }
       if (exception.code == 'PROGRESS_CHANGED') {
         return 'تغيّر تقدّمك. أعد فتح التحدي ثم حاول مجددًا.';
+      }
+      if (exception.code == 'CHALLENGE_CHANGED') {
+        return 'افتح المهمة من جديد عشان تكمل من آخر خطوة.';
+      }
+      if (exception.code == 'ASSESSMENT_UNAVAILABLE') {
+        return 'التحديات الإضافية غير متاحة الآن.';
+      }
+      if (exception.code == 'REFLECTION_ALREADY_SAVED') {
+        return 'فكرتك وصلت لَلَبِنة من قبل.';
       }
       if (exception.code == 'DISCOVERY_INSUFFICIENT') {
         return 'ما بقي موقف جديد يناسب الشروط. اختر مرحلة أخرى أو راجع المشرف.';
@@ -213,6 +226,11 @@ class _HybridExperienceState extends State<HybridExperience> {
   Future<Object?> execute(Map<String, dynamic> message) async {
     final action = message['action'];
     switch (action) {
+      case 'micro-next':
+      case 'micro-attempt':
+      case 'micro-hint':
+      case 'micro-reflection':
+        return executeMicro(message);
       case 'cv':
         return executeCV(message);
       case 'tutor-question':
@@ -272,6 +290,8 @@ class _HybridExperienceState extends State<HybridExperience> {
       case 'close':
         progress = null;
         pending = null;
+        microActive = null;
+        microRetry = null;
         return null;
       case 'exit':
         widget.onExit();
@@ -412,6 +432,88 @@ class _HybridExperienceState extends State<HybridExperience> {
       default:
         throw const FormatException();
     }
+  }
+
+  Future<Object?> executeMicro(Map<String, dynamic> message) async {
+    if (!microAvailable) throw const FormatException();
+    final action = message['action'];
+    if (action == 'micro-next') {
+      final skill = message['skill'];
+      final after = message['after'];
+      final interest = message['interest'];
+      if (skill is! String ||
+          !RegExp(r'^(DA-01|VI-02|t13-[a-z-]{1,40})$').hasMatch(skill) ||
+          (after != null && after != microActive) ||
+          (interest != null &&
+              interest != 'gaming' &&
+              interest != 'football')) {
+        throw const FormatException();
+      }
+      final served = await widget.request(
+        'POST',
+        'micro/skills/$skill/next',
+        body: {
+          'after': ?after,
+          'practice': message['practice'] == true,
+          'interest': ?interest,
+        },
+      );
+      if (served['id'] case final String id) {
+        microActive = id;
+        microRetry = null;
+      }
+      return served;
+    }
+
+    final id = microActive;
+    if (id == null || message['challenge'] != id) throw const FormatException();
+    final fields = <String, dynamic>{};
+    final String path;
+    switch (action) {
+      case 'micro-attempt':
+        final answers = message['answers'];
+        bool option(Object? value) =>
+            value is String && RegExp(r'^[a-z0-9]{1,8}$').hasMatch(value);
+        if (answers is! Map ||
+            answers.isEmpty ||
+            answers.length > 3 ||
+            answers.entries.any(
+              (entry) =>
+                  !option(entry.key) ||
+                  !(option(entry.value) ||
+                      entry.value is List &&
+                          (entry.value as List).length <= 3 &&
+                          (entry.value as List).every(option)),
+            )) {
+          throw const FormatException();
+        }
+        fields['answers'] = answers;
+        path = 'attempts';
+      case 'micro-hint':
+        path = 'hints';
+      case 'micro-reflection':
+        final text = message['text'];
+        if (text is! String || text.trim().isEmpty || text.length > 220) {
+          throw const FormatException();
+        }
+        fields['text'] = text;
+        path = 'reflection';
+      default:
+        throw const FormatException();
+    }
+    final operation = jsonEncode([action, id, fields]);
+    final retry = microRetry;
+    final event = retry != null && retry.operation == operation
+        ? retry.event
+        : newEvent();
+    microRetry = (operation: operation, event: event);
+    final response = await widget.request(
+      'POST',
+      'micro/assignments/$id/$path',
+      body: {'event': event, ...fields},
+    );
+    microRetry = null;
+    return response;
   }
 
   Future<Object?> executeDiscovery(
@@ -913,6 +1015,7 @@ class _HybridExperienceState extends State<HybridExperience> {
                   'fullJourneyPreview': fullJourneyPreview,
                   'wardrobe': widget.onWardrobe != null,
                   'tutorPreview': tutorPreview,
+                  'microAvailable': microAvailable,
                   'studentName': widget.studentName,
                   'engagementResearch': engagementResearch,
                 },

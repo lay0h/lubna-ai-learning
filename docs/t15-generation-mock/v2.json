@@ -1,0 +1,899 @@
+{
+  "version": "v2",
+  "provider": "deterministic-mock-v2",
+  "mode": "mock",
+  "sample_size": 10,
+  "request_cap": null,
+  "rates_usd_per_million": null,
+  "summary": {
+    "provider_requests": 10,
+    "provider_responses": 10,
+    "provider_response_rate": 1.0,
+    "hosted_response_success_rate": null,
+    "validation_accepted": 10,
+    "validation_acceptance_rate_per_response": 1.0,
+    "validated_question_rate": 1.0,
+    "served_questions": 10,
+    "genuine_novelty_rate": 1.0,
+    "fallback_rate": 0.0,
+    "duplicate_proposal_rate": 0.0,
+    "served_uniqueness_rate": 1.0,
+    "skill_alignment_rate": 1.0,
+    "difficulty_alignment_rate": 1.0,
+    "deterministic_key_verification_rate": 1.0,
+    "rejection_categories": {},
+    "median_provider_latency_ms": 0.009,
+    "median_total_latency_ms": 0.32,
+    "usage_reported_requests": 0,
+    "usage_reported_totals": null,
+    "estimated_cost_covered_requests": 0,
+    "estimated_cost_reported_usd": null,
+    "human_educational_validity": null
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "lab": "discover_ai",
+      "skill": "DA-01",
+      "difficulty": 1,
+      "role": "guided",
+      "instructional_action": "guided_practice",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.015,
+      "total_latency_ms": 0.864,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "discover_ai",
+        "skill_id": "DA-01",
+        "objective_id": "DA-01",
+        "template_id": "t15:discover_ai:guided",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 1,
+        "mode": "guided",
+        "story": "أنا لُبنى، أحتاج مساعدتك في مهمّة إنقاذ! خلّنا نجرّب مع بعض.",
+        "instructions": "في حديقة المدرسة جهاز يفرز الملاحظات حسب الموضوع بعد التدرّب على أمثلة، وجهاز آخر يفتح درج الأدوات عند إدخال الرمز الصحيح. أيهما يستفيد من نمط تعلّمه؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "المكان نفسه"
+              },
+              {
+                "id": "o1",
+                "label": "يفرز الملاحظات حسب الموضوع بعد التدرّب على أمثلة"
+              },
+              {
+                "id": "o2",
+                "label": "يفتح درج الأدوات عند إدخال الرمز الصحيح"
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": true
+      }
+    },
+    {
+      "sample": 2,
+      "lab": "visual_intelligence",
+      "skill": "t13-class-balance",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.013,
+      "total_latency_ms": 0.57,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "visual_intelligence",
+        "skill_id": "t13-class-balance",
+        "objective_id": "t13-class-balance",
+        "template_id": "t15:visual_intelligence:independent",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، عندي لغز صغير! شوف الدليل واختر قرارك.",
+        "instructions": "نموذج لُبنى تدرّب على 24 صورة لفئة سناجب و18 لفئة أرانب. كم صورة جديدة تضيف للفئة الأصغر ليصبح العدد متساويًا؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "number",
+            "label": "اكتب عدد الصور الإضافية.",
+            "options": []
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "الفئة الثانية فيها 18 صورة."
+              },
+              {
+                "id": "c1",
+                "label": "لون إطار الشاشة يحدد الإجابة."
+              },
+              {
+                "id": "c2",
+                "label": "الفئة الأولى فيها 24 صورة."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": true,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 3,
+      "lab": "language_lab",
+      "skill": "t13-word-context",
+      "difficulty": 3,
+      "role": "followup",
+      "instructional_action": "harder_challenge",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.01,
+      "total_latency_ms": 0.143,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "language_lab",
+        "skill_id": "t13-word-context",
+        "objective_id": "t13-word-context",
+        "template_id": "t15:language_lab:followup",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 3,
+        "mode": "followup",
+        "story": "يا مستكشف، عندي لغز صغير! خلّنا نجرّب الفكرة في موقف جديد.",
+        "instructions": "اقرأ «وضعت سلمى المفتاح في القفل ففتح الباب». وش معنى «مفتاح» هنا؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "أداة لفتح الباب"
+              },
+              {
+                "id": "o1",
+                "label": "زر يعزف نغمة"
+              },
+              {
+                "id": "o2",
+                "label": "رقم في نتيجة المباراة"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "نقرأ الجملة كاملة قبل اختيار المعنى."
+              },
+              {
+                "id": "c1",
+                "label": "لون إطار الشاشة يحدد الإجابة."
+              },
+              {
+                "id": "c2",
+                "label": "الجملة فيها كلمة «قفل»."
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "type": "single",
+            "label": "وش الخطوة التي تتأكد بها من قرارك؟",
+            "options": [
+              {
+                "id": "v0",
+                "label": "أقارن قراري بالدليل المذكور في المهمّة."
+              },
+              {
+                "id": "v1",
+                "label": "أختار أطول إجابة دائمًا."
+              },
+              {
+                "id": "v2",
+                "label": "أتجاهل الدليل وأكرر اختياري."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 4,
+      "lab": "ai_detective",
+      "skill": "t13-claim-status",
+      "difficulty": 1,
+      "role": "guided",
+      "instructional_action": "guided_practice",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.009,
+      "total_latency_ms": 0.332,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "ai_detective",
+        "skill_id": "t13-claim-status",
+        "objective_id": "t13-claim-status",
+        "template_id": "t15:ai_detective:guided",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 1,
+        "mode": "guided",
+        "story": "أنا لُبنى، أحتاج مساعدتك في مهمّة إنقاذ! خلّنا نجرّب مع بعض.",
+        "instructions": "قال مساعد إن كتلة عيّنة اليوم 21 غرامًا. البطاقة تسجّل 33 غرامًا لعيّنة ثانية. ما علاقة الدليل بالادعاء؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "يناقض الادعاء"
+              },
+              {
+                "id": "o1",
+                "label": "لا يكفي للتحقّق"
+              },
+              {
+                "id": "o2",
+                "label": "يدعم الادعاء"
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": true
+      }
+    },
+    {
+      "sample": 5,
+      "lab": "prompt_lab",
+      "skill": "t13-prompt-improvement",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.009,
+      "total_latency_ms": 0.268,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "prompt_lab",
+        "skill_id": "t13-prompt-improvement",
+        "objective_id": "t13-prompt-improvement",
+        "template_id": "t15:prompt_lab:independent",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، عندي لغز صغير! شوف الدليل واختر قرارك.",
+        "instructions": "تحتاج لُبنى شرحًا عن فرز النفايات في المدرسة يناسب أصدقاء النادي ويأتي في بطاقة من جملة واحدة. أي طلب يحقق الشروط كلها؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "اشرح فرز النفايات في المدرسة في بطاقة من جملة واحدة من دون تحديد القرّاء."
+              },
+              {
+                "id": "o1",
+                "label": "اشرح فرز النفايات في المدرسة بما يناسب أصدقاء النادي في بطاقة من جملة واحدة."
+              },
+              {
+                "id": "o2",
+                "label": "اشرح فرز النفايات في المدرسة بما يناسب أصدقاء النادي في نقطتين قصيرتين."
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "الشرح موجّه إلى أصدقاء النادي."
+              },
+              {
+                "id": "c1",
+                "label": "شكل الشرح المطلوب هو بطاقة من جملة واحدة."
+              },
+              {
+                "id": "c2",
+                "label": "لون إطار الشاشة يحدد الإجابة."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 6,
+      "lab": "discover_ai",
+      "skill": "DA-01",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.008,
+      "total_latency_ms": 0.337,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "discover_ai",
+        "skill_id": "DA-01",
+        "objective_id": "DA-01",
+        "template_id": "t15:discover_ai:independent",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، عندي لغز صغير! شوف الدليل واختر قرارك.",
+        "instructions": "في محطة الفضاء جهاز يفرز الملاحظات حسب الموضوع بعد التدرّب على أمثلة، وجهاز آخر يحوّل الثواني إلى دقائق بقسمة العدد على ستين. أيهما يستفيد من نمط تعلّمه؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "يفرز الملاحظات حسب الموضوع بعد التدرّب على أمثلة"
+              },
+              {
+                "id": "o1",
+                "label": "يحوّل الثواني إلى دقائق بقسمة العدد على ستين"
+              },
+              {
+                "id": "o2",
+                "label": "المكان نفسه"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "الجهاز الثاني يتبع طريقة ثابتة."
+              },
+              {
+                "id": "c1",
+                "label": "لون إطار الشاشة يحدد الإجابة."
+              },
+              {
+                "id": "c2",
+                "label": "الجهاز الأول يستفيد من أمثلة سابقة."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 7,
+      "lab": "visual_intelligence",
+      "skill": "t13-class-balance",
+      "difficulty": 3,
+      "role": "followup",
+      "instructional_action": "harder_challenge",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.008,
+      "total_latency_ms": 0.53,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "visual_intelligence",
+        "skill_id": "t13-class-balance",
+        "objective_id": "t13-class-balance",
+        "template_id": "t15:visual_intelligence:followup",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 3,
+        "mode": "followup",
+        "story": "يا مستكشف، عندي لغز صغير! خلّنا نجرّب الفكرة في موقف جديد.",
+        "instructions": "نموذج لُبنى تدرّب على 27 صورة لفئة سناجب و18 لفئة أرانب. كم صورة جديدة تضيف للفئة الأصغر ليصبح العدد متساويًا؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "number",
+            "label": "اكتب عدد الصور الإضافية.",
+            "options": []
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "لون إطار الشاشة يحدد الإجابة."
+              },
+              {
+                "id": "c1",
+                "label": "الفئة الأولى فيها 27 صورة."
+              },
+              {
+                "id": "c2",
+                "label": "الفئة الثانية فيها 18 صورة."
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "type": "single",
+            "label": "وش الخطوة التي تتأكد بها من قرارك؟",
+            "options": [
+              {
+                "id": "v0",
+                "label": "أختار أطول إجابة دائمًا."
+              },
+              {
+                "id": "v1",
+                "label": "أتجاهل الدليل وأكرر اختياري."
+              },
+              {
+                "id": "v2",
+                "label": "أقارن قراري بالدليل المذكور في المهمّة."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": true,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 8,
+      "lab": "language_lab",
+      "skill": "t13-word-context",
+      "difficulty": 1,
+      "role": "guided",
+      "instructional_action": "guided_practice",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.008,
+      "total_latency_ms": 0.105,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "language_lab",
+        "skill_id": "t13-word-context",
+        "objective_id": "t13-word-context",
+        "template_id": "t15:language_lab:guided",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 1,
+        "mode": "guided",
+        "story": "أنا لُبنى، أحتاج مساعدتك في مهمّة إنقاذ! خلّنا نجرّب مع بعض.",
+        "instructions": "اقرأ «زار الأطفال جناح الروبوتات داخل المعرض». وش معنى «جناح» هنا؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "قسم داخل مبنى"
+              },
+              {
+                "id": "o1",
+                "label": "جزء من جسم الطائر"
+              },
+              {
+                "id": "o2",
+                "label": "رقم في نتيجة المباراة"
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": true
+      }
+    },
+    {
+      "sample": 9,
+      "lab": "ai_detective",
+      "skill": "t13-claim-status",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.008,
+      "total_latency_ms": 0.297,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "ai_detective",
+        "skill_id": "t13-claim-status",
+        "objective_id": "t13-claim-status",
+        "template_id": "t15:ai_detective:independent",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، عندي لغز صغير! شوف الدليل واختر قرارك.",
+        "instructions": "قال مساعد إن كتلة عيّنة اليوم 24 غرامًا. ميزان المختبر سجّل 33 غرامًا للعيّنة نفسها اليوم. ما علاقة الدليل بالادعاء؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "يدعم الادعاء"
+              },
+              {
+                "id": "o1",
+                "label": "لا يكفي للتحقّق"
+              },
+              {
+                "id": "o2",
+                "label": "يناقض الادعاء"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "لون إطار الشاشة يحدد الإجابة."
+              },
+              {
+                "id": "c1",
+                "label": "القياس يخص العيّنة نفسها واليوم نفسه."
+              },
+              {
+                "id": "c2",
+                "label": "الادعاء يذكر 24 غرامًا للعيّنة الأولى."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 10,
+      "lab": "prompt_lab",
+      "skill": "t13-prompt-improvement",
+      "difficulty": 3,
+      "role": "followup",
+      "instructional_action": "harder_challenge",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": true,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-trusted-facts",
+      "prompt_version": "t15-trusted-facts-v2",
+      "model": "deterministic-mock-v2",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.009,
+      "total_latency_ms": 0.308,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "prompt_lab",
+        "skill_id": "t13-prompt-improvement",
+        "objective_id": "t13-prompt-improvement",
+        "template_id": "t15:prompt_lab:followup",
+        "template_version": "2",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 3,
+        "mode": "followup",
+        "story": "يا مستكشف، عندي لغز صغير! خلّنا نجرّب الفكرة في موقف جديد.",
+        "instructions": "تحتاج لُبنى شرحًا عن ترشيد الماء في البيت يناسب أصدقاء النادي ويأتي في بطاقة من جملة واحدة. أي طلب يحقق الشروط كلها؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "اشرح ترشيد الماء في البيت بما يناسب أصدقاء النادي في بطاقة من جملة واحدة."
+              },
+              {
+                "id": "o1",
+                "label": "اشرح ترشيد الماء في البيت بما يناسب أصدقاء النادي في نقطتين قصيرتين."
+              },
+              {
+                "id": "o2",
+                "label": "اشرح ترشيد الماء في البيت في بطاقة من جملة واحدة من دون تحديد القرّاء."
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "شكل الشرح المطلوب هو بطاقة من جملة واحدة."
+              },
+              {
+                "id": "c1",
+                "label": "لون إطار الشاشة يحدد الإجابة."
+              },
+              {
+                "id": "c2",
+                "label": "الشرح موجّه إلى أصدقاء النادي."
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "type": "single",
+            "label": "وش الخطوة التي تتأكد بها من قرارك؟",
+            "options": [
+              {
+                "id": "v0",
+                "label": "أقارن قراري بالدليل المذكور في المهمّة."
+              },
+              {
+                "id": "v1",
+                "label": "أختار أطول إجابة دائمًا."
+              },
+              {
+                "id": "v2",
+                "label": "أتجاهل الدليل وأكرر اختياري."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    }
+  ]
+}

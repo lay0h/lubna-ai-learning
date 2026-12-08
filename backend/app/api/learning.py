@@ -248,6 +248,8 @@ def scoped_rows(db, p):
 
 @router.get("/worlds")
 def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database, request: Request):
+    from app.services.micro_evidence import assessment_available
+
     with db.begin():
         p = principal(db, school_slug, token)
         settings = request.app.state.settings
@@ -257,6 +259,7 @@ def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database, request: 
             "worlds": journey,
             "release": CURRENT,
             "achievements": achievements(journey, {key for key, row in rows.items() if row.completed}),
+            **({"microAvailable": True} if assessment_available(db) else {}),
             **({"tutorPreview": True} if settings.t04_tutor_preview else {}),
             **(
                 {"engagementResearch": True}

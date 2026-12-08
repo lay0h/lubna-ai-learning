@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { MicroCommand } from './micro-activity';
 import { mountDiscoverAI } from './upstream/discover-ai-ui.js';
 import { createColourLabScreen } from './upstream/t06/screens/colour-lab.js';
 
@@ -73,6 +74,7 @@ export type CVCommand =
   | { action: 'cv'; op: 'compare'; runId: string; alternative: string };
 export type BridgeCommand =
   | CVCommand
+  | MicroCommand
   | { action: 'discovery' | 'discovery-student' | 'language-student'; stage: string; command: string; value?: string; interests?: string[] }
   | { action: 'detective-v2'; stage: string; command: string; value?: string }
   | ({ action: 'prompt-lab-v2'; stage: string; command: PromptLabCommand } & PromptLabData)
