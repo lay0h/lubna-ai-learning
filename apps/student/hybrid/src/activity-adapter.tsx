@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { mountDiscoverAI } from './upstream/discover-ai-ui.js';
 import { createColourLabScreen } from './upstream/t06/screens/colour-lab.js';
+import { createPixelDiscoveryScreen } from './upstream/t06/screens/pixel-discovery.js';
+import { createRocketCanvas } from './upstream/t06/sample-image.js';
 
 export const protocolVersion = 1;
 export type Answer = string | [number, number, number];
-type Item = { id: string; prompt: string; target?: [number, number, number]; hintCount: number };
+type Item = { id: string; prompt: string; target?: [number, number, number]; options?: Option[]; hintCount: number };
 type Option = { id: string; label: string };
 type Scene = { id: string; activity?: string; dialogue?: string; prompt?: string };
 type ItemState = { attempts: number; lastAnswer?: Answer; lastCorrect?: boolean; hints: string[] };
@@ -64,7 +66,7 @@ const classification: ActivityAdapter = {
     const content = { version: initial.release, activities: [{
       activityId: lesson.activity, title: lesson.title, instructions: lesson.instructions,
       items: lesson.items.map(item => ({
-        ...item, options: (lesson.options ?? []).map(({ id, label }) => ({ id, text: label })),
+        ...item, options: (item.options ?? lesson.options ?? []).map(({ id, label }) => ({ id, text: label })),
       })),
     }], examplesNote: lesson.note };
     mountDiscoverAI(root, {
@@ -120,9 +122,24 @@ const colourLab: ActivityAdapter = {
     const title = document.createElement('h1');
     title.textContent = lesson.title;
     title.tabIndex = -1;
-    root.replaceChildren(back, title, node);
+    const explorer = document.createElement('details');
+    explorer.className = 'pixel-explorer';
+    const summary = document.createElement('summary');
+    summary.textContent = 'استكشف البكسلات';
+    const canvas = createRocketCanvas();
+    const source = { canvas, image: canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height) };
+    const pixels = createPixelDiscoveryScreen({
+      lesson: { pixelDiscovery: { zoomLevels: [1, 2, 4, 8] } },
+      screen: { dialogue: ['كبّر الصورة واختر بكسلًا لترى أرقامه.'] },
+      source,
+    });
+    explorer.append(summary, pixels.node);
+    root.replaceChildren(back, title, explorer, node);
     title.focus();
-    return () => root.replaceChildren();
+    return () => {
+      pixels.dispose();
+      root.replaceChildren();
+    };
   },
 };
 

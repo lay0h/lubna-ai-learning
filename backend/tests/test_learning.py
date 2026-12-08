@@ -23,13 +23,21 @@ def test_release_hierarchy_and_packages():
         block_reason({"approval": "major-transition"}, {})
         == "TEACHER_APPROVAL_REQUIRED"
     )
+    for key in ("human-vs-ai", "responsible-ai"):
+        lesson = manifest["lessons"][key]
+        public = public_lesson(lesson)
+        assert "threshold" not in public
+        for private_item, public_item in zip(lesson["items"], public["items"], strict=True):
+            assert public_item["options"] == private_item["options"]
+            assert private_item["answer"] in {option["id"] for option in public_item["options"]}
+            assert set(public_item) == {"id", "prompt", "options", "hintCount"}
     for lesson in manifest["lessons"].values():
         assert lesson["adapter"] in {"classification", "rgb"}
         assert len({item["id"] for item in lesson["items"]}) == len(lesson["items"])
         assert all("answer" not in item for item in public_lesson(lesson)["items"])
 
 
-def test_both_reference_activities_persist_and_resume(database):  # noqa: F811
+def test_published_activities_persist_and_resume(database):  # noqa: F811
     settings, _, alpha, beta, _ = database
 
     async def scenario():
@@ -81,6 +89,17 @@ def test_both_reference_activities_persist_and_resume(database):  # noqa: F811
                 assert replayed_hint.json() == hint_reply.json()
                 progress = hint_reply.json()["progress"]
                 assert progress["itemState"][item["id"]]["hints"] == [item["hint"]]
+                if "options" in item:
+                    assert progress["lesson"]["items"][0]["options"] == item["options"]
+                    problem(
+                        await client.post(
+                            f"{resource}/attempts",
+                            headers=headers,
+                            json={**data, "revision": progress["revision"], "answer": "not-an-option"},
+                        ),
+                        422,
+                        "INVALID_ACTIVITY_RESPONSE",
+                    )
                 if lesson["adapter"] == "rgb":
                     invalid = await client.post(
                         f"{resource}/attempts",
@@ -134,6 +153,9 @@ def test_both_reference_activities_persist_and_resume(database):  # noqa: F811
                 assert envelope["lessonCompleted"] == progress["completed"]
                 assert envelope["evidenceKind"] == ("practice" if lesson["adapter"] == "rgb" else "activity")
                 assert len(envelope["hints"]) == 1
+                assert len(envelope["attempts"]) == len(lesson["items"]) + (
+                    lesson["adapter"] == "rgb"
+                )
                 assert all(entry["recordedAt"] for entry in envelope["attempts"] + envelope["hints"])
             teacher = await sign_in(client, alpha, "teacher")
             problem(

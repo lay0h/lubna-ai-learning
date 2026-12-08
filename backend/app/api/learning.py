@@ -41,6 +41,7 @@ class Checkpoint(BaseModel):
 
 
 Channel = Annotated[StrictInt, Field(ge=0, le=255)]
+Choice = Annotated[str, Field(pattern=r"^[a-z0-9-]{1,64}$")]
 
 
 class Attempt(BaseModel):
@@ -48,7 +49,7 @@ class Attempt(BaseModel):
     event: UUID
     revision: Annotated[StrictInt, Field(ge=1)]
     item: Annotated[str, Field(min_length=1, max_length=64)]
-    answer: Literal["ai", "not-ai"] | tuple[Channel, Channel, Channel]
+    answer: Choice | tuple[Channel, Channel, Channel]
 
 
 class HintRequest(BaseModel):
@@ -61,7 +62,7 @@ class HintRequest(BaseModel):
 class AttemptEvidence(BaseModel):
     id: UUID
     itemId: str
-    response: Literal["ai", "not-ai"] | tuple[Channel, Channel, Channel]
+    response: Choice | tuple[Channel, Channel, Channel]
     correct: bool
     recordedAt: datetime
 
@@ -114,7 +115,7 @@ def public_lesson(lesson):
         **{k: v for k, v in lesson.items() if k not in {"items", "threshold"}},
         "items": [
             {
-                **{k: v for k, v in item.items() if k in {"id", "prompt", "target"}},
+                **{k: v for k, v in item.items() if k in {"id", "prompt", "target", "options"}},
                 "hintCount": len(hint_texts(item)),
             }
             for item in lesson["items"]
@@ -404,6 +405,13 @@ def attempt(
         answer = data.model_dump(mode="json")["answer"]
         is_rgb = lesson["adapter"] == "rgb"
         if item is None or isinstance(data.answer, tuple) != is_rgb:
+            raise AccessError(
+                422,
+                "INVALID_ACTIVITY_RESPONSE",
+                "This response does not match the activity.",
+            )
+        choices = item.get("options", lesson.get("options", []))
+        if not is_rgb and not any(option["id"] == answer for option in choices):
             raise AccessError(
                 422,
                 "INVALID_ACTIVITY_RESPONSE",

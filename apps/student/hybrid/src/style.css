@@ -204,3 +204,12 @@ main{isolation:isolate}
 .micro-mission details { margin-block-start: .9rem; }
 .micro-skill-picker { display: flex; gap: .6rem; align-items: center; max-width: 41rem; margin: 1rem auto; }
 .micro-skill-picker select { font: inherit; padding: .35rem; border-radius: .5rem; }
+
+.pixel-explorer { padding: 1rem; border: 1px solid #57436b70; border-radius: 1rem; }
+.pixel-explorer > summary { cursor: pointer; font-weight: 700; }
+.pixel-explorer .zoom-view { display: block; width: min(100%, 24rem); image-rendering: pixelated; }
+.pixel-explorer .seg-group { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.pixel-explorer button { min-height: 44px; }
+.pixel-explorer button[aria-pressed="true"] { border: 2px solid currentColor; font-weight: 700; }
+.pixel-explorer :focus-visible { outline: 3px solid #6439a7; outline-offset: 3px; }
+.pixel-explorer .pixel-info { display: flex; align-items: center; gap: .75rem; }
