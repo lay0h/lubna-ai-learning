@@ -12,8 +12,8 @@ This record now contains both the earlier offline experiment and the completed r
 - **Offline T05 data verification:** PASS (3,320 candidate images, pinned manifest and split checks).
 - **Offline T07 V1/V2 training:** PASS (two completed runs using the repository training implementation).
 - **Offline T08 comparison:** PASS (recomputed comparison matches the archived report).
-- **Authenticated integrated API run:** **PASS** (GitHub Actions run [#48120156019](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019)).
-- **Persisted PostgreSQL comparison row:** **PASS** (Comparison ID `a8dfd59b-966f-4e82-b183-27e22af88db6`).
+- **Authenticated integrated API run:** **PASS** (GitHub Actions run [#48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543)).
+- **Persisted PostgreSQL comparison row:** **PASS** (Comparison ID `30c68287-b4f4-42cc-9e1d-c48a9267689f`).
 - **Overall real API acceptance gate:** **PASS** on the reviewed PR branch; PR #39 is ready for review and has not been merged.
 
 The automated run rebuilt the exact T05 V2 workspace from pinned public source revisions, verified the manifest and split identities, trained two distinct runs through the authenticated student API, persisted the T08 comparison, verified model checksums and PostgreSQL records, and kept classroom approval flags false.
@@ -116,7 +116,7 @@ This is a local comparison of offline run reports. It has **no API comparison ID
 
 | Field | Verified value |
 |---|---|
-| GitHub Actions run | [#48120156019](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019) |
+| GitHub Actions run | [#48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543) |
 | Acceptance status | `PASS` |
 | Dataset | `lubna-interest-collections` / `2.0.0-candidate` |
 | Manifest SHA-256 | `fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e` |
@@ -128,13 +128,13 @@ This is a local comparison of offline run reports. It has **no API comparison ID
 
 | Field | V1 baseline | V2 class-balance experiment |
 |---|---|---|
-| API run ID | `473bd15d-12bb-465d-ab98-a106f684f201` | `db771e3b-044b-41d1-b9c4-eff89bc71a8b` |
+| API run ID | `dca9ff4a-5783-4a60-bace-486b2fac5226` | `021f4d15-d5f6-4597-904f-0d4119bcab35` |
 | Selection mode | `balanced` | `class_balance_experiment` |
 | Training class counts | 10 / 10 / 10 | 20 / 10 / 5 |
 | Training samples | 30 | 35 |
 | Held-out validation/test | 225 / 225 | 225 / 225 |
-| Model ID | `t07-fruits-473bd15d-12bb-465d-ab98-a106f684f201` | `t07-fruits-db771e3b-044b-41d1-b9c4-eff89bc71a8b` |
-| Model SHA-256 | `3e5f070f8135e0983150d33224c7f92798073f142e3661de3bf9feb8fa16aac3` | `cab5a8551b7e84dffdbfc04c6694d3fee3dae286a7b7546bf761c1896565298e` |
+| Model ID | `t07-fruits-dca9ff4a-5783-4a60-bace-486b2fac5226` | `t07-fruits-021f4d15-d5f6-4597-904f-0d4119bcab35` |
+| Model SHA-256 | `b3fea85cfbc2cd5bd2f0853051a236dd506aed8f8b4f1c31e3ea6376748eec69` | `3bc5ec481c10a7cf724fb14b0250916cc452ff8d7f842280a3194b001c1e1680` |
 | Artifact size | 63,636 bytes | 63,652 bytes |
 
 ### Real held-out results
@@ -164,7 +164,7 @@ The V2 decrease is a valid experimental result. It is not reported as a model im
 
 ### T08 comparison and safety verification
 
-- Comparison ID: `a8dfd59b-966f-4e82-b183-27e22af88db6`.
+- Comparison ID: `30c68287-b4f4-42cc-9e1d-c48a9267689f`.
 - `comparable=true`; no comparison rejection reasons.
 - `change_type=class_balance`.
 - V1/V2 validation fingerprint: `69065f91ae41ea8d95550d5fbd3c5a11d40c9e0662e8e28aec38fba8cf89241a`.
@@ -182,7 +182,7 @@ The GitHub Actions run contains two private-repository artifacts:
 - `lubna-real-t05-t07-t08-acceptance-evidence` (redacted evidence JSON).
 - `lubna-real-t07-api-models` (the two `classifier.joblib` files; no raw images or source archives).
 
-Download them from the [Actions run](https://github.com/lay0h/lubna-ai-learning/actions/runs/48120156019). The artifacts follow the repository's Actions retention policy; they are not a permanent production model registry.
+Download them from the [Actions run](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543). The artifacts follow the repository's Actions retention policy; they are not a permanent production model registry.
 
 ## 6. Remaining approvals and scope
 
