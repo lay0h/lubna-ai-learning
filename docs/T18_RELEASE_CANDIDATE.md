@@ -48,8 +48,10 @@ stub training.
   images, 10 classes, and a 2,324/498/498 train/validation/test split. Manifest
   SHA-256 is `fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e`.
   [Attribution and source licenses](../datasets/t05/README.md#dataset-sources--attribution)
-  accompany the pinned revisions. Classroom use and redistribution await
-  asset-rights and rollout approval.
+  accompany the pinned revisions. The per-asset licensing manifest records source-declared licenses, attribution
+  and obligations. Preserve the applicable terms for copying or redistribution;
+  the combined collection has no blanket license. The top-level classroom-release
+  flag remains false pending separate private hosting and T18 rollout acceptance.
 - [T07 method](T07_CV_MODEL_TRAINING.md#reproducible-fruits-and-sports-balls-held-out-evaluation)
   uses frozen MobileNetV2 features, StandardScaler and logistic regression.
   The [archived held-out report](../ai/computer-vision/reports/t07-held-out-evaluation.json)
@@ -101,7 +103,7 @@ stub training.
 
 ### Main merge conditions
 
-The graduation release candidate was merged to `main` at `8e77dc21227ad63e842bdeaf51923b245351270f`. The authenticated real-data CV acceptance gate has passed on PR #39; that PR adds the reproducible runner, compatible ML runtime and main-branch validation. Review and merge PR #39 after team approval. Its main-branch triggers will rerun T05/T07 validation, the signed-in smoke and the real-data acceptance on the merged SHA. Keep track issues open until their own acceptance and owner approvals are complete.
+The graduation release candidate was merged to `main` at `8e77dc21227ad63e842bdeaf51923b245351270f`. The authenticated real-data CV acceptance gate has passed on PR #39; that PR adds the reproducible runner, compatible ML runtime and main-branch validation. Review and merge PR #39 after team approval. Its main-branch triggers will rerun T05/T07 validation, the signed-in smoke and the real-data acceptance on the merged SHA. Keep track issues open until their own acceptance and owner approvals are complete. T07 reuses the existing T13 assessment skills `t13-label-quality` and `t13-prediction-errors`; final rubric/evidence mapping sign-off remains with the T13/T15 owner. T08 `class_balance` and `data_quality_improvement` are learning concepts, not newly approved T13 skill IDs. Do not emit BKT evidence from CV metrics or training completion.
 
 ### Track closure matrix
 
@@ -111,7 +113,7 @@ The graduation release candidate was merged to `main` at `8e77dc21227ad63e842bde
 | T02 [#2](https://github.com/lay0h/lubna-ai-learning/issues/2) | Lujainalibrahim | Eligible after scoped owner acceptance | All three lessons work. Confirm age-appropriate content and evidence mapping, or keep the issue open for outstanding cross-track acceptance. |
 | T03 [#3](https://github.com/lay0h/lubna-ai-learning/issues/3) | Fay1Altheeb | Eligible after owner acceptance | Shared shell, two labs, persistence and handoff passed. Confirm merged curriculum contract. |
 | T04 [#4](https://github.com/lay0h/lubna-ai-learning/issues/4) | Fay1Altheeb | Keep open | Authenticated tutor, grounding, curriculum and privacy acceptance. |
-| T05 [#5](https://github.com/lay0h/lubna-ai-learning/issues/5) | Maljumhur | Keep open | Technical candidate rebuild and manifest verification passed. Asset-rights/attribution review and classroom approval remain outstanding; release flags stay false. |
+| T05 [#5](https://github.com/lay0h/lubna-ai-learning/issues/5) | Maljumhur | Keep open | Technical rebuild, manifest verification, and per-asset source-license declaration checks passed. Preserve source-specific attribution and obligations; the top-level classroom-release flag remains false pending private hosting and product rollout acceptance. |
 | T06 [#6](https://github.com/lay0h/lubna-ai-learning/issues/6) | Lujainalibrahim | Keep open | Remaining walkthrough and resolution work. |
 | T07 [#7](https://github.com/lay0h/lubna-ai-learning/issues/7) | Maljumhur | Keep open pending PR #39 merge and T13 evidence mapping | Authenticated real V1/V2 training and held-out evaluation passed; preserve separation from BKT/mastery. |
 | T08 [#8](https://github.com/lay0h/lubna-ai-learning/issues/8) | Maljumhur | Keep open pending PR #39 merge and T13 evidence mapping | Real V1/V2 comparison is persisted in PostgreSQL with matching evaluation fingerprints; no guaranteed improvement is claimed. |
