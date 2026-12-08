@@ -48,14 +48,14 @@ The backend exposes `GET /v1/schools/{school_slug}/cv/catalog/{category_id}` thr
 - It returns asset IDs and sample numbers only. It does not return image bytes, source paths, manifest rows, validation records, or test records.
 - The route requires an authenticated student membership and returns a generic unavailable response if the private T05 workspace cannot be validated.
 - The catalog exposes `preview_available` only when `LUBNA_CV_INTERNAL_PREVIEW_ENABLED=true`; this is an internal development switch, not classroom approval.
-- T05 PR #25 remains a draft and leaves deployment hosting, classroom authorization, and release approval open. Candidate data must retain `classroom_release_ready=false` and `approved_for_classroom_use=false`.
+- T05 PR #25 remains open and leaves deployment hosting, classroom authorization, and release approval open. Candidate data must retain `classroom_release_ready=false` and `approved_for_classroom_use=false`.
 
 The catalog contract is covered by a PostgreSQL-backed API test that verifies authentication, expected class coverage, unique identifiers, train-only membership, and omission of filesystem/image fields. On the latest T07 validation run, backend tests and the migration-chain check passed; the hybrid type-check/build and preview/bridge checks also passed.
 
 ## Remaining acceptance work
 
-1. Complete an internal end-to-end run using the mounted T05 workspace and both T07 development flags; verify the student sees actual training-image previews, can select the required IDs, train, and view held-out results.
-2. Confirm deployment hosting, classroom authorization, and release approval with T05 before any classroom exposure. Do not change candidate release flags for internal testing.
+1. The authenticated API training and persisted T08 comparison gate has passed. Complete a separate signed-in student UI smoke for the internal train-image preview and result display. The real API acceptance workflow deliberately leaves the internal preview flag disabled; enable it only in an isolated development environment for this UI check.
+2. Confirm persistent deployment hosting, classroom authorization, and release approval with T05 before any classroom exposure. Do not change candidate release flags for internal testing.
 3. Obtain T13 owner confirmation of the proposed `t13-label-quality` and `t13-prediction-errors` skill/rubric mapping. T15 remains the sole evidence producer; training metrics remain model metrics, not learner mastery.
 4. Complete cross-track accessibility and camera-off parity checks.
 
@@ -124,13 +124,23 @@ T08 comparison endpoint, and verifies the corresponding PostgreSQL rows and
 private classifier artifact checksums.
 
 The runner is invoked by the `real-data-api-acceptance` job in
-`.github/workflows/t05-t07-t08-real-acceptance.yml` after the workflow is merged:
-the job runs on relevant `main` pushes and can also be started manually with
-`workflow_dispatch`. The workflow rebuilds the authoritative T05 workspace
-from the notebook's pinned public source revisions. It keeps classroom approval flags false and
-uploads only redacted evidence plus the small classifier artifacts as private
-GitHub Actions artifacts; raw image archives and prepared images are not
-uploaded or committed.
+`.github/workflows/t05-t07-t08-real-acceptance.yml`. The workflow runs on
+relevant pull requests and `main` pushes, and can also be started manually
+with `workflow_dispatch`. It rebuilds the authoritative T05 workspace from
+the notebook's pinned public source revisions. It keeps classroom approval
+flags false and uploads only redacted evidence plus the small classifier
+artifacts as private GitHub Actions artifacts with 30-day retention; raw image
+archives and prepared images are not uploaded or committed.
 
-A successful run is the required real API acceptance evidence. Offline
-Colab reports and synthetic API tests remain supporting evidence only.
+**Latest acceptance: PASS** in [GitHub Actions run #48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543):
+- V1 run: `dca9ff4a-5783-4a60-bace-486b2fac5226`
+- V2 run: `021f4d15-d5f6-4597-904f-0d4119bcab35`
+- Persisted T08 comparison: `30c68287-b4f4-42cc-9e1d-c48a9267689f`
+- PostgreSQL persistence and non-superuser cross-school RLS checks passed.
+- Model artifacts match their recorded SHA-256 checksums.
+- Student mastery was not emitted.
+
+This is real authenticated API acceptance, not a substitute for the separate
+signed-in student UI preview smoke, classroom rights approval, or production
+storage configuration. Offline Colab reports remain supporting historical
+evidence.
