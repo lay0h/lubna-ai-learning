@@ -3,7 +3,7 @@
   "version": "2.0.0-candidate",
   "status": "candidate",
   "classroom_release_ready": false,
-  "description": "Internal technical candidate; no classroom release approval.",
+  "description": "Source-published licenses are recorded per asset; full classroom rollout remains gated on product integration and release checks.",
   "manifest_sha256": "fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e",
   "catalog_mode": "preview",
   "totals": {
@@ -28,8 +28,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "3f355d23a34cec37ce3af14c15ff15adcebf5481e6fc89af77e59dc074476c5b",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "01100d9670169b5529ce3068",
@@ -40,8 +44,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "26a1e7868f6f2bf6d0faacbb2861c7cd4746586a44bfa2c7fe65c2a1a6016579",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "01b92340af8e981abd6951e8",
@@ -52,8 +60,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "2e772ccc43d454e50f4178771a0f37ff3261ff2776c74303387357dcaf3ffb55",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "01ec7894ddb8db4700f5c5dd",
@@ -64,8 +76,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "aed35be0b86bd909fad0b3d8d47c9a3821766ec1a65832a3a1341066e3708e21",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "03e2114048bee8e8dc4af90b",
@@ -76,8 +92,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "86f808ebebd745583d91cd36cc7649c7c4bcee656fc8e1e2d034b7862bdcf32c",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "0438d4f0088e5de6070e189f",
@@ -88,8 +108,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "ee4b21f591361e31df1c64c20b0967a7e28a6a0cd5d93c3c2a31f2860164c58d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "05f4e9740b835a0fcc910d9a",
@@ -100,8 +124,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "0c09ddf23a959cdf82ebd6af8058b43cbbcad703ab21a2443db0904927bcb516",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "06075f5c265d39885a7d89cf",
@@ -112,8 +140,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "e7f4612b1dfa471e8cf5207899f7334712c8697a6c5977cc50b2f3af4f85233f",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "011a728bb102985014b1fa2e",
@@ -124,8 +156,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "2685ce504fd9c7ab62c8a3d6140e8f108e7dcf7cf6e893cdb8ece6fe89c31521",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "01b9227e431b824eb6ad8e5f",
@@ -136,8 +172,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "c92d78447725925dded3a8ad04274f7e4ac97637c3dad93f68f9130eedd72b33",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "01e8c65aa4c9ce77884f09a7",
@@ -148,8 +188,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "b3e8fab92cf61243c0d9de41465cbc564c149dc425bd1e1bf6299eee838a43e1",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "02f7cad5aa74f7b6d3442b48",
@@ -160,8 +204,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "5aac2b2a0740e9c5096aafbf053e6d8ea65a823a63b76d913389ecd5689fd2aa",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "0473632130f6ca67752455b1",
@@ -172,8 +220,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "0dfa43d2bbb089d7b00049be7eb8553aa93afb098c367f7d8ea9cd500a429fe4",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "04bce91d3c19a3d4e9a21b7d",
@@ -184,8 +236,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "133e4a54374860b4a22862599da55206c98df8e24d925217132aee5e84265f06",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "0567bfc957a1ff634f62f3dd",
@@ -196,8 +252,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "43260c2c5f3c5b1271b751f98923cee3b15755e656e2154a5cf975e85ba89c4b",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "0615f9765d35f34d9ecb149c",
@@ -208,8 +268,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "7d48034473ef23647aa719450562ac65aff5124f5c2361af61b28d2b4afcf0df",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "0180e1b231e1b24e655e01ff",
@@ -220,8 +284,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "2c3cd17c61d9cc8418513273bf01f229aac10581bef878bd448cb1487cb8faf0",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "02f0eb6b2f97d23551b98db5",
@@ -232,8 +300,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "ea3eb4d4ae30b3c13b4bd50b69a24f420029e66e6f53083058fe1bcaf89fd720",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "035d9d754a1746ed9eac56b2",
@@ -244,8 +316,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "08331561f49067ada901437a50e897ca7b98ec9877911e0813854a36d62aa6dd",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "04f379cd39ffa11e155b327c",
@@ -256,8 +332,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "30925fcd05a6d8b080ff60ef52e6bab80fbc305779d3136b9e9c51aefc23bcfc",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "056c8183c8b9d7bf47299308",
@@ -268,8 +348,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "3053d68f9ecbc43bd44b1c92b9bdc5a50f575d0dd4155858059ea8f4636e7487",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "05d3b6edd6aec990481e1d49",
@@ -280,8 +364,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "e213f0c826a351ae99173716df157ac668f45d715f2afb38ff15cf3378942a9a",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "0664a7618777697b4bf2f216",
@@ -292,8 +380,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "53b8acdc33793b220258dd3a279f6d9994b31b626a1366c652f8a4a84d7452ff",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         },
         {
           "asset_id": "06e27c966771e91adcc3b833",
@@ -304,8 +396,12 @@
           "source_dataset": "fruits",
           "source_repository": "fruits-360/fruits-360-3-body-problem",
           "sha256": "a85d1b0bc23ff614608f812043eff19550d24c3b4297352a1447cb850599cc68",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Mihai Oltean, Fruits-360 dataset (2017–); source: fruits-360/fruits-360-3-body-problem.",
+          "license_obligations": "Credit the author, link the license, indicate LUBNA's RGB/JPEG preparation changes, and share adaptations under CC BY-SA 4.0."
         }
       ]
     },
@@ -324,8 +420,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "26927e65ef4b609033c9e93916a84702c8e59518b25a951e523e9369abf8647f",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "00944540c025babc07b9da4c",
@@ -336,8 +436,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "d75a6f10b78b88b517779a4d4dce8a86b7302bdc43352a1f477826d5d4f550de",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "01dda731cfab5d69c26e0be5",
@@ -348,8 +452,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "f3f15168c01db0c36866f2b791a63397c64b01568bc09f7201d1e199616ed528",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "02c67571fc340fd0d633e3ad",
@@ -360,8 +468,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "23b00f3e8f61bb9166bc921276230e97998e0a4646d366fdb6a1171c68facb3d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "04e57744d6ddef397299523c",
@@ -372,8 +484,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "6c86b311adbef4dfdabc0b7694efeba2ff0c1b06d21da0e3dcca3cb264f9393d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "069481fefb1b85c72c0f6556",
@@ -384,8 +500,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "81e4fc2b2bcae1381fa4781626e327f7cc095d133553d3603f3d2255ba4edb12",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "07c984077abb5517dd95c40d",
@@ -396,8 +516,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "bb2b13e4c77aa08bb22cb7eb1e1870670d390c25982663f2217bbb39dd3cbeed",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "07f1cf2d8f23b212711fe0e1",
@@ -408,8 +532,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "87a43dab1afbb9fffc8c0773f4071e4913f43f6bf76b3df0d4acc8265509e514",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "006b40778c31aaaf1f4a6532",
@@ -420,8 +548,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "96850f77e386383b7ab165a81698d02f5c0376a96ee1869edf5e9f38c4c3ebbf",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "015ac727195a04aa7cd4eff7",
@@ -432,8 +564,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "b7b0bd6bdbab1af78aba8f4fb4567fb1bf1cee2bd9fd6bf64edab9dc1502c46d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "0228a37db1be5d3940e104b4",
@@ -444,8 +580,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "6ffb84d44e2c7625dc42adf33e768ddaf98b11bf0c668316ab8b7c62e770c780",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "023314a2cac65e58f2104a2d",
@@ -456,8 +596,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "fd31c4ab1d41e004631106c2a4e2a29e543379715acb8e696b6e311552a838ca",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "024ad5a99fabe4ac7e860cbb",
@@ -468,8 +612,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "25725ac365be7376e46acb994fca61f57255adea672d714bb268511cbe187268",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "04a47829875e1becdf1ab69e",
@@ -480,8 +628,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "6ee16b54cb0db95c0a9474f5eb9ac28d028008959ba5d1b641ebb015d667dafb",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "062908535847f8dc340ae182",
@@ -492,8 +644,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "509988a628df70d5db4430cd2e24fc92166a556d1aaa49e5dce01b345f2f9ffe",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "06b7b88a5bd8449731e00c47",
@@ -504,8 +660,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "21fbc62fa7825ac96783c1a05281b8b5fb58df74e52f3e397148b248d7d39b98",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "005f2e0415c877f64dfe8316",
@@ -516,8 +676,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "2b51b2c23444b93a20d34e64931ab250edd9b807efc3c9abe9c56e1cc403133d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "006e2e97d4cab6f1b82760e1",
@@ -528,8 +692,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "2d293b46255142470a475ebc4d889474bb72030f889c642fc5bb79ea4e4d74f7",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "01ad8bc273102b9ab88f7c3d",
@@ -540,8 +708,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "5ba8131dfb4891b9da11c124af360291db2506857862d03e5ad7321ce238c2ed",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "02202cc9b633d544ae4dc98d",
@@ -552,8 +724,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "f250cf43f6cadba0ff45dadd5d8fb0eebd2f7e4496dca40408fa6ce661854117",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "023a2efb2c98cc6edebd9aed",
@@ -564,8 +740,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "58f60005843965994147610e729f207f4754ba842d0bda212bb2f84b24a4ba65",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "023cde8245972acb26a9a7eb",
@@ -576,8 +756,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "8c3907523875e080ca6ce2173565027a003ba3efc17d7650173d2aff886fc164",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "03b6ceec45ea1ca373c3f24d",
@@ -588,8 +772,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "e6d536b752e2838e13d561a91eef11ecbd495046976dde4d3047af7ab5f48b8c",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         },
         {
           "asset_id": "04aa040efb335d23546bd22a",
@@ -600,8 +788,12 @@
           "source_dataset": "animals",
           "source_repository": "Rapidata/Animals-10",
           "sha256": "a537e32025533c445e6576bc7f91111fbeab5bdf4d8d6fd09528b51683bfd806",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "GPL-2.0",
+          "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "attribution": "Original Animals-10 by Alessio Corrado; Rapidata-curated version by @canwiper, funded by Rapidata; source: Rapidata/Animals-10.",
+          "license_obligations": "For redistributed copies or adaptations, retain the GPL-2.0 terms and notices and comply with the source-declared GPL-2.0 distribution conditions."
         }
       ]
     },
@@ -620,8 +812,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "6a53ddd36aef57a83ac8943f41f2f0ead594490c06ee24552fe3886482dd35e1",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "04e80502e54a19c1d3076906",
@@ -632,8 +828,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "d6fd353c23be72b74fd8ad966eee9184c448b77e5929755722a0696fe20a9850",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "061d75f7000965f818ccccb6",
@@ -644,8 +844,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "790fd04ccdf4c73e564ea42baee06deeef2926af116b01dc277a822f65fe0e3d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "084ec25070bb6a392f61c66d",
@@ -656,8 +860,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "6563a4e9df631a1fd77d26a3f146888dd28fadfcb778c94efb443c9bb72af745",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0a13620cef360a4a212badd3",
@@ -668,8 +876,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "d94a68157fa2cc00b31d12b5c169a9baf1c059a801568262c99d342033f3f41f",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0ba2aabc462733bd0a760468",
@@ -680,8 +892,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "89d016a750d42f4a9245bb6dbd51c920f1a44f9f9a6f9962a00b8eed6a98381d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0bff63d1fd55cdc337d72fa6",
@@ -692,8 +908,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "2a41e6d7bf19aaeb0b06e14337e8e58da173801c690bc77b16f79552cfe2921c",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0e71ec70b622f7a79074c578",
@@ -704,8 +924,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "e99cac4b3d62c09f4dbd7dcbc9322b6ad6c98d94e5d7fe8139b667995c623795",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "035eac3a1c47c30a60bd8b93",
@@ -716,8 +940,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "532d2205006b6e922b7afbb890865b72f3c042f4c390f7c90eccb0a6eb160aca",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0ad18cddc4db42f79a39ffbe",
@@ -728,8 +956,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "91db75243231aed7841e493a2d96224c395590053f0926277afbbf5b4e36507c",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0d1a2b49da6ee86d7f8baa4b",
@@ -740,8 +972,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "d663b702bec64eec02b5c72094819e1c613208df358adcc9c48c8220ab77fb73",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0e31b1002568cdb52a3a19e6",
@@ -752,8 +988,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "4836072a1e21ed793e8de255c327c35e093815c8edf2ca565f1c6e6063754e2e",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "1c433488c79fd8f529f684c5",
@@ -764,8 +1004,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "06a29365067b4ec9da825f94c91244303ad770605d542682e1a4e28a015d0162",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "1ec9e3e31afc42881246d220",
@@ -776,8 +1020,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "62c349fee849e6173cecf4d5889555848f97c96368ae53db2edeff1c6c4ae71f",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "1f4bfefbce06b43e6c57f53c",
@@ -788,8 +1036,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "2a7edf28fc38f9b022eb59dc3db2c2144ec9fe1cfed897d6a32330ff42f668bc",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "2751d67a3839c7fe14137013",
@@ -800,8 +1052,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "719723a2c85c21ab774eb8fddb464725e925d0dcbde3567d62f9bdea23ab4e47",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0018c661fa49ab818169ff28",
@@ -812,8 +1068,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "4fc0b3f115231e36fe13ff160f42a8ad4d7daae149d44e7289ffc62e68469d56",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "04df34c1f56a79bb019f28f8",
@@ -824,8 +1084,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "f804eaf2ffa22174f9e8586f7db99869aef2aae3281a7fe88d83182d1eb88f55",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "052b38d70f9dbc451337ab06",
@@ -836,8 +1100,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "211e76edf658b6a8e2d4eba0977091ffbc44dae83276c1572b4a57a9c09484c2",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "10b44e85051eb7cb6bd43f58",
@@ -848,8 +1116,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "bd6f053770cf519e9ebe8dd06c68cf94a826e1699ad3d642a165ad9bc390210d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "1b57b6d1eaab8d04de44ed67",
@@ -860,8 +1132,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "9389db96ef2951c3a920785c227f08317f758f21a4a61e6d6d913fb157e666ad",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "1b5b1e4cce49cbe19d3e0a8b",
@@ -872,8 +1148,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "6c337c0c5d0fdfe8865f2bc7d897da28c63c2ca5de44b0b157343635da84938d",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "1dc699ab800dc9efbfd90386",
@@ -884,8 +1164,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "6a7ce96cfffe99961921a5d20e93d9d66e34a849378d2c8bee9666f7c6190710",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "25c7e5092a07252e47ea8a09",
@@ -896,8 +1180,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "26fe0ddce2cff9f23d27184aa4f6c3f3445bca5c8984a65876df409048595bbb",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "039151182c4cd532133f9a40",
@@ -908,8 +1196,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "2d291771ded03e389227eba828ae91277851450486aa3014a7cfa5314ec877c9",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "05a9aeddb9e8d602e9086dae",
@@ -920,8 +1212,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "3702a47d87f34852f832ffc05ca4be7e46d3e64ff651c7baf61633cf6e673e51",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0733aa6c74271baf83fef4d7",
@@ -932,8 +1228,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "0cc6431a0fd7206533ab03d8d1244f7b5dd42c568419acaf52ec9d47a8b9c822",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "0f6c6d64a46f6d0088471070",
@@ -944,8 +1244,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "3738458264f1f8cc59bfedfd4b3cf9f8bd4a3b2095d4def2c1d6e5a119f99712",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "12f4dc860294a8d2697e6b13",
@@ -956,8 +1260,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "632ab3a1790fc21bf4b769481b1ec89f590dca9b285d7072be960a02c13f653b",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "165faeb6a7cdd07a51679452",
@@ -968,8 +1276,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "2d1d41be47bd238d1140308af4ccac37b3dcb79fb617da8353cfee423bee8108",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "2806e4907727f2d793122df1",
@@ -980,8 +1292,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "f17ab640dbe145d5173b7454ec1b1d690e0d5db49cf54753242d7e46ca269288",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         },
         {
           "asset_id": "2c2ed6ccf03db93e9709e79e",
@@ -992,8 +1308,12 @@
           "source_dataset": "sports",
           "source_repository": "AIOmarRehan/Sports-Balls",
           "sha256": "b6745cef23054a58a1a9e910cec98b6f94cd776783b86262e077a6d98eaa75ea",
-          "usage_rights_status": "REVIEW_REQUIRED",
-          "approved_for_classroom_use": false
+          "usage_rights_status": "SOURCE_LICENSE_DECLARED",
+          "approved_for_classroom_use": true,
+          "source_license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "AIOmarRehan, Sports-Balls dataset; source: AIOmarRehan/Sports-Balls.",
+          "license_obligations": "CC0 places the work in the public domain to the extent permitted by law; LUBNA retains source attribution as provenance."
         }
       ]
     }
