@@ -1,0 +1,34 @@
+name: T05 Dataset Library Tests
+
+on:
+  pull_request:
+    paths:
+      - "apps/web/src/features/data-learning/**"
+      - ".github/workflows/t05-dataset-library.yml"
+  push:
+    branches:
+      - "feature/t05-dataset-library"
+      - "integration/final-release-candidate"
+    paths:
+      - "apps/web/src/features/data-learning/**"
+      - ".github/workflows/t05-dataset-library.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  dataset-library-tests:
+    name: T05 catalog tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run T05 tests
+        working-directory: apps/web/src/features/data-learning
+        run: npm test
+      - name: Check whitespace
+        run: git diff --check

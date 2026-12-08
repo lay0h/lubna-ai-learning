@@ -12,3 +12,16 @@ __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
+
+# Local source references
+/local-reference/
+
+# Generated T03 browser captures
+/design/hybrid-prototype/
+/design/hybrid-unified/
+/design/t03-*-previews/
+/design/t03-previews/
+
+# Keep raw hosted generation reports and notebook execution outputs local.
+/t15-generation-reports/
+/.venv-eval/

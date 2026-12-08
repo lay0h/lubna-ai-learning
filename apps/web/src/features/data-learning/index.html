@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lubna-dataset-base-url" content="./">
+  <title>مكتبة الصور | لُبنى</title>
+  <link rel="stylesheet" href="./dataset-library.css">
+</head>
+<body>
+  <main class="library" aria-labelledby="page-title">
+    <header class="library__header">
+      <p class="eyebrow">لُبنى · عالم الرؤية</p>
+      <h1 id="page-title">اختر صورك</h1>
+      <p class="intro">اختر موضوعًا يهمك، ثم اختر الصور التي تريد أن يتعلم منها النموذج.</p>
+      <p id="library-status" class="status" role="status" aria-live="polite">يتم تحميل المكتبة…</p>
+    </header>
+    <section aria-labelledby="categories-title">
+      <div class="section-heading"><h2 id="categories-title">المجموعات</h2><span id="category-count" class="muted"></span></div>
+      <div id="category-list" class="category-list" role="group" aria-label="مجموعات البيانات"></div>
+    </section>
+    <section aria-labelledby="samples-title" class="samples-section">
+      <div class="section-heading">
+        <div><h2 id="samples-title">صور التدريب</h2><p id="selection-help" class="muted">اختر مجموعة لعرض صورها.</p></div>
+        <p id="selected-count" class="selected-count" aria-live="polite">0 صورة مختارة</p>
+      </div>
+      <label for="class-filter">الفئة</label>
+      <select id="class-filter" disabled><option value="">كل الفئات</option></select>
+      <div id="sample-list" class="sample-list"></div>
+      <nav class="library__footer" aria-label="صفحات الصور">
+        <button id="previous-page" class="button button--secondary" type="button" disabled>السابق</button>
+        <span id="page-status" role="status"></span>
+        <button id="next-page" class="button button--secondary" type="button" disabled>التالي</button>
+      </nav>
+    </section>
+    <footer class="library__footer">
+      <button id="clear-selection" class="button button--secondary" type="button" disabled>مسح الاختيار</button>
+      <button id="confirm-selection" class="button" type="button" disabled>استخدم الصور المختارة</button>
+    </footer>
+  </main>
+  <script type="module" src="./dataset-library.js"></script>
+</body>
+</html>

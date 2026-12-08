@@ -1,0 +1,114 @@
+from pathlib import Path
+from typing import Literal
+from urllib.parse import urlsplit
+from uuid import UUID
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL, make_url
+from sqlalchemy.exc import ArgumentError
+
+from app.services.adaptive_learning import DifficultyBounds
+
+ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="LUBNA_",
+        env_file=ROOT_ENV,
+        env_file_encoding="utf-8",
+        env_ignore_empty=True,
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+
+    database_url: SecretStr | None = None
+    migration_database_url: SecretStr | None = None
+    t01_secret_key: SecretStr | None = Field(default=None, repr=False)
+    session_ttl_seconds: int = Field(default=1800, ge=1, le=86400)
+    auth_ip_limit: int = Field(default=60, ge=1)
+    auth_identity_limit: int = Field(default=10, ge=1)
+    flutter_web_dir: Path | None = None
+    allow_loopback_http_cookie: bool = False
+    local_demo_passwords: bool = False
+    adaptive_classroom_bounds: dict[UUID, DifficultyBounds] = Field(
+        default_factory=dict
+    )
+
+    t15_generation_version: Literal["v1", "v2"] = "v1"
+    t15_provider: Literal["bank", "mock", "hosted"] = "bank"
+    t15_url: str = "https://api.openai.com/v1/chat/completions"
+    t15_model: str = "gpt-4.1-mini"
+    t15_api_key: SecretStr | None = Field(default=None, repr=False)
+
+    # T07's image/model runtime is mounted separately from the backend package.
+    # Student access stays off until T05 grants classroom release approval.
+    cv_student_enabled: bool = False
+    # Internal candidate previews only; never enable in a classroom deployment.
+    cv_internal_preview_enabled: bool = False
+    cv_dataset_root: Path | None = None
+    cv_model_dir: Path | None = None
+    cv_runtime_budget_seconds: int = Field(default=120, ge=30, le=600)
+    cv_max_active_runs: int = Field(default=2, ge=1, le=8)
+
+    @field_validator("t15_url")
+    @classmethod
+    def secure_t15_endpoint(cls, value: str) -> str:
+        url = urlsplit(value)
+        if (
+            url.scheme != "https"
+            or not url.hostname
+            or url.username
+            or url.password
+            or url.query
+            or url.fragment
+        ):
+            raise ValueError(
+                "Expected an HTTPS completion endpoint without embedded credentials."
+            )
+        return value
+
+    def access_key(self) -> bytes:
+        value = self.t01_secret_key
+        if value is None or len(key := value.get_secret_value().encode()) < 32:
+            raise RuntimeError("Set LUBNA_T01_SECRET_KEY to at least 32 bytes.")
+        return key
+
+    @field_validator("database_url", "migration_database_url")
+    @classmethod
+    def validate_database_url(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is not None:
+            try:
+                url = make_url(value.get_secret_value())
+            except (ArgumentError, ValueError):
+                raise ValueError("Expected a PostgreSQL connection URL.") from None
+            if (
+                url.drivername not in {"postgresql", "postgresql+psycopg"}
+                or not url.database
+            ):
+                raise ValueError(
+                    "Expected a PostgreSQL connection URL with a database name."
+                )
+        return value
+
+    @field_validator("cv_dataset_root", "cv_model_dir")
+    @classmethod
+    def validate_cv_directories(cls, value: Path | None) -> Path | None:
+        if value is not None and not value.is_absolute():
+            raise ValueError("T07 data and model directories must be absolute paths.")
+        return value
+
+    def runtime_url(self) -> URL:
+        return self._require_url(self.database_url, "LUBNA_DATABASE_URL")
+
+    def migration_url(self) -> URL:
+        return self._require_url(
+            self.migration_database_url, "LUBNA_MIGRATION_DATABASE_URL"
+        )
+
+    @staticmethod
+    def _require_url(value: SecretStr | None, variable: str) -> URL:
+        if value is None:
+            raise RuntimeError(f"Set {variable} before connecting to PostgreSQL.")
+        return make_url(value.get_secret_value()).set(drivername="postgresql+psycopg")

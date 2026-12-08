@@ -1,0 +1,899 @@
+{
+  "version": "v1",
+  "provider": "deterministic-mock-v1",
+  "mode": "mock",
+  "sample_size": 10,
+  "request_cap": null,
+  "rates_usd_per_million": null,
+  "summary": {
+    "provider_requests": 10,
+    "provider_responses": 10,
+    "provider_response_rate": 1.0,
+    "hosted_response_success_rate": null,
+    "validation_accepted": 10,
+    "validation_acceptance_rate_per_response": 1.0,
+    "validated_question_rate": 1.0,
+    "served_questions": 10,
+    "genuine_novelty_rate": 0.0,
+    "fallback_rate": 0.0,
+    "duplicate_proposal_rate": 0.0,
+    "served_uniqueness_rate": 1.0,
+    "skill_alignment_rate": 1.0,
+    "difficulty_alignment_rate": 1.0,
+    "deterministic_key_verification_rate": 1.0,
+    "rejection_categories": {},
+    "median_provider_latency_ms": 0.005,
+    "median_total_latency_ms": 0.035,
+    "usage_reported_requests": 0,
+    "usage_reported_totals": null,
+    "estimated_cost_covered_requests": 0,
+    "estimated_cost_reported_usd": null,
+    "human_educational_validity": null
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "lab": "discover_ai",
+      "skill": "DA-01",
+      "difficulty": 1,
+      "role": "guided",
+      "instructional_action": "guided_practice",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.045,
+      "total_latency_ms": 0.933,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "discover_ai",
+        "skill_id": "DA-01",
+        "objective_id": "DA-01",
+        "template_id": "t15:discover_ai:guided",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 1,
+        "mode": "guided",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "أداة تتوقع المطر. الفريق سيقرر إن كانت الرحلة تستمر. من يتحقق ويتخذ القرار؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "الفريق والمشرف بعد مراجعة المصادر"
+              },
+              {
+                "id": "o1",
+                "label": "الأداة تختار وحدها"
+              },
+              {
+                "id": "o2",
+                "label": "من كتب أول رسالة"
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": true
+      }
+    },
+    {
+      "sample": 2,
+      "lab": "visual_intelligence",
+      "skill": "t13-class-balance",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.015,
+      "total_latency_ms": 0.145,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "visual_intelligence",
+        "skill_id": "t13-class-balance",
+        "objective_id": "t13-class-balance",
+        "template_id": "t15:visual_intelligence:independent",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "في تحدّي صور الميداليات، عدد الفئة الأولى 15 والثانية 6. عندك صور جديدة للفئة الأصغر، ونبغى العدد نفسه للفئتين.",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "number",
+            "label": "كم صورة جديدة تضيف للفئة الأصغر؟",
+            "options": []
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "العدد الأصغر 6."
+              },
+              {
+                "id": "c1",
+                "label": "اسم المجموعة يغيّر العدد."
+              },
+              {
+                "id": "c2",
+                "label": "العدد الأكبر 15."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": true,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 3,
+      "lab": "language_lab",
+      "skill": "t13-word-context",
+      "difficulty": 3,
+      "role": "followup",
+      "instructional_action": "harder_challenge",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.008,
+      "total_latency_ms": 0.051,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "language_lab",
+        "skill_id": "t13-word-context",
+        "objective_id": "t13-word-context",
+        "template_id": "t15:language_lab:followup",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 3,
+        "mode": "followup",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "في «جاء دور مها تمسك الكرة» وش معنى دور؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "طابق في المبنى"
+              },
+              {
+                "id": "o1",
+                "label": "شكل دائري"
+              },
+              {
+                "id": "o2",
+                "label": "جاءت نوبتها"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "لون إطار النشاط يحدد القرار."
+              },
+              {
+                "id": "c1",
+                "label": "مها تنتظر مشاركتها."
+              },
+              {
+                "id": "c2",
+                "label": "تمسك الكرة فعل في اللعب."
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "type": "single",
+            "label": "وش الخطوة التي تتأكد بها من قرارك؟",
+            "options": [
+              {
+                "id": "v0",
+                "label": "أختار الجواب الأطول دون قراءة الدليل."
+              },
+              {
+                "id": "v1",
+                "label": "أغيّر الدليل حتى يناسب قراري."
+              },
+              {
+                "id": "v2",
+                "label": "أرجع إلى الدليل في المهمة وأقارن النتيجة به."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 4,
+      "lab": "ai_detective",
+      "skill": "t13-claim-status",
+      "difficulty": 1,
+      "role": "guided",
+      "instructional_action": "guided_practice",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.006,
+      "total_latency_ms": 0.034,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "ai_detective",
+        "skill_id": "t13-claim-status",
+        "objective_id": "t13-claim-status",
+        "template_id": "t15:ai_detective:guided",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 1,
+        "mode": "guided",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "يدّعي روبوت أن معرض الصخور يوم السبت. رسالة المنظم لهذا الأسبوع تقول: معرض الصخور يوم السبت. ما الحكم؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "الدليل يناقضه"
+              },
+              {
+                "id": "o1",
+                "label": "الدليل لا علاقة له بالمعرض"
+              },
+              {
+                "id": "o2",
+                "label": "الدليل المذكور يدعم الادعاء"
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": true
+      }
+    },
+    {
+      "sample": 5,
+      "lab": "prompt_lab",
+      "skill": "t13-prompt-improvement",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.005,
+      "total_latency_ms": 0.035,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "prompt_lab",
+        "skill_id": "t13-prompt-improvement",
+        "objective_id": "t13-prompt-improvement",
+        "template_id": "t15:prompt_lab:independent",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "ساعد لُبنى في طلب جدول لثلاث قصص عربية قصيرة دون اختراع أسماء كتب. أي تعليمات تحقق الهدف؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "اخترع كتبًا جديدة ثم رتّبها"
+              },
+              {
+                "id": "o1",
+                "label": "اكتب قصة واحدة بلا جدول"
+              },
+              {
+                "id": "o2",
+                "label": "رتّب القصص الثلاث المعطاة فقط في جدول بالعناوين"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "لون إطار النشاط يحدد القرار."
+              },
+              {
+                "id": "c1",
+                "label": "المصادر هي القصص المعطاة."
+              },
+              {
+                "id": "c2",
+                "label": "الشكل المطلوب جدول."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 6,
+      "lab": "discover_ai",
+      "skill": "DA-01",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.005,
+      "total_latency_ms": 0.033,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "discover_ai",
+        "skill_id": "DA-01",
+        "objective_id": "DA-01",
+        "template_id": "t15:discover_ai:independent",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "مؤقت يسقي كل اثنتي عشرة ساعة، وأداة تتوقع حاجة النبات للماء باستخدام أمثلة سابقة. أيهما يتوقع من نمط؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "الأداة المبنية على الأمثلة"
+              },
+              {
+                "id": "o1",
+                "label": "المؤقت الثابت"
+              },
+              {
+                "id": "o2",
+                "label": "وعاء النبات"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "الأداة تعتمد على أمثلة سابقة."
+              },
+              {
+                "id": "c1",
+                "label": "لون إطار النشاط يحدد القرار."
+              },
+              {
+                "id": "c2",
+                "label": "المؤقت يعمل في وقت ثابت."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 7,
+      "lab": "visual_intelligence",
+      "skill": "t13-class-balance",
+      "difficulty": 3,
+      "role": "followup",
+      "instructional_action": "harder_challenge",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.005,
+      "total_latency_ms": 0.06,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "visual_intelligence",
+        "skill_id": "t13-class-balance",
+        "objective_id": "t13-class-balance",
+        "template_id": "t15:visual_intelligence:followup",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 3,
+        "mode": "followup",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "في تحدّي صور الجوائز، عدد الفئة الأولى 13 والثانية 4. عندك صور جديدة للفئة الأصغر، ونبغى العدد نفسه للفئتين.",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "number",
+            "label": "كم صورة جديدة تضيف للفئة الأصغر؟",
+            "options": []
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "اسم المجموعة يغيّر العدد."
+              },
+              {
+                "id": "c1",
+                "label": "العدد الأكبر 13."
+              },
+              {
+                "id": "c2",
+                "label": "العدد الأصغر 4."
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "type": "single",
+            "label": "وش الخطوة التي تتأكد بها من قرارك؟",
+            "options": [
+              {
+                "id": "v0",
+                "label": "أغيّر اسم الفئة."
+              },
+              {
+                "id": "v1",
+                "label": "أستخدم صور الاختبار في التدريب."
+              },
+              {
+                "id": "v2",
+                "label": "أجمع الإضافة مع العدد الأصغر وأقارن المجموع بالعدد الأكبر."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": true,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 8,
+      "lab": "language_lab",
+      "skill": "t13-word-context",
+      "difficulty": 1,
+      "role": "guided",
+      "instructional_action": "guided_practice",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.005,
+      "total_latency_ms": 0.034,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "language_lab",
+        "skill_id": "t13-word-context",
+        "objective_id": "t13-word-context",
+        "template_id": "t15:language_lab:guided",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 1,
+        "mode": "guided",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "ما الكلمة الأنسب بعد «أطفأ عمر المصباح فصار المكان»؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "مالحًا"
+              },
+              {
+                "id": "o1",
+                "label": "مستديرًا"
+              },
+              {
+                "id": "o2",
+                "label": "مظلمًا"
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": true
+      }
+    },
+    {
+      "sample": 9,
+      "lab": "ai_detective",
+      "skill": "t13-claim-status",
+      "difficulty": 2,
+      "role": "independent",
+      "instructional_action": "independent_check",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.004,
+      "total_latency_ms": 0.03,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "ai_detective",
+        "skill_id": "t13-claim-status",
+        "objective_id": "t13-claim-status",
+        "template_id": "t15:ai_detective:independent",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 2,
+        "mode": "independent",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "يدّعي روبوت أن كل الطيور تطير. بطاقة موثوقة تقول إن البطريق طائر لا يطير. وش تستنتج؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "لا علاقة للطيران بالادعاء"
+              },
+              {
+                "id": "o1",
+                "label": "المثال يناقض كلمة كل"
+              },
+              {
+                "id": "o2",
+                "label": "البطريق يدعم كلمة كل"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "البطريق من الطيور."
+              },
+              {
+                "id": "c1",
+                "label": "البطريق لا يطير."
+              },
+              {
+                "id": "c2",
+                "label": "لون إطار النشاط يحدد القرار."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    },
+    {
+      "sample": 10,
+      "lab": "prompt_lab",
+      "skill": "t13-prompt-improvement",
+      "difficulty": 3,
+      "role": "followup",
+      "instructional_action": "harder_challenge",
+      "provider_attempted": true,
+      "provider_responded": true,
+      "hosted_response_success": null,
+      "provider_validation_accepted": true,
+      "served_question": true,
+      "genuine_novelty": false,
+      "served_facts_unique": true,
+      "duplicate_proposal": false,
+      "fallback": false,
+      "rejection_or_error": null,
+      "source": "mock-llm",
+      "validation": "verified-closed-variant",
+      "prompt_version": "t15-closed-variants-v1",
+      "model": "deterministic-mock-v1",
+      "provider_response_model": null,
+      "skill_aligned": true,
+      "difficulty_aligned": true,
+      "deterministic_key_verified": true,
+      "human_educational_validity": null,
+      "provider_latency_ms": 0.004,
+      "total_latency_ms": 0.031,
+      "usage": null,
+      "estimated_cost_usd": null,
+      "public_question": {
+        "schema_version": 1,
+        "lab_id": "prompt_lab",
+        "skill_id": "t13-prompt-improvement",
+        "objective_id": "t13-prompt-improvement",
+        "template_id": "t15:prompt_lab:followup",
+        "template_version": "1",
+        "rubric_id": "t15-objective-parts",
+        "rubric_version": "1",
+        "curriculum_version": "1.0.0",
+        "difficulty": 3,
+        "mode": "followup",
+        "story": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
+        "instructions": "الروبوت كتب دعوة طويلة لمباراة. نحتاج بطاقة عربية قصيرة بلا بيانات شخصية. أي تعديل أفضل؟",
+        "parts": [
+          {
+            "id": "decision",
+            "type": "single",
+            "label": "اختر القرار الذي يناسب الدليل.",
+            "options": [
+              {
+                "id": "o0",
+                "label": "اكتب بطاقة عربية قصيرة للمباراة من دون أسماء أو أرقام خاصة"
+              },
+              {
+                "id": "o1",
+                "label": "اكتب تقريرًا طويلًا بأسماء اللاعبين وأرقامهم"
+              },
+              {
+                "id": "o2",
+                "label": "اكتب أي كلام عن كرة القدم"
+              }
+            ]
+          },
+          {
+            "id": "clues",
+            "type": "set",
+            "label": "حدّد الدليلين اللذين يدعمان قرارك.",
+            "options": [
+              {
+                "id": "c0",
+                "label": "المعلومات الشخصية خارج المطلوب."
+              },
+              {
+                "id": "c1",
+                "label": "لون إطار النشاط يحدد القرار."
+              },
+              {
+                "id": "c2",
+                "label": "الناتج بطاقة قصيرة."
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "type": "single",
+            "label": "وش الخطوة التي تتأكد بها من قرارك؟",
+            "options": [
+              {
+                "id": "v0",
+                "label": "أرجع إلى الدليل في المهمة وأقارن النتيجة به."
+              },
+              {
+                "id": "v1",
+                "label": "أختار الجواب الأطول دون قراءة الدليل."
+              },
+              {
+                "id": "v2",
+                "label": "أغيّر الدليل حتى يناسب قراري."
+              }
+            ]
+          }
+        ],
+        "theme": null,
+        "illustrative": false,
+        "hint_available": false
+      }
+    }
+  ]
+}

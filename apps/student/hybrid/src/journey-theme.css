@@ -1,0 +1,66 @@
+/* Visual tokens adapted from Full Journey Preview 2631e7b. */
+@font-face {
+  font-family: 'BalooBhaijaan2';
+  src: url('../../assets/fonts/entry/BalooBhaijaan2.ttf?inline') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+main[data-view] {
+  --journey-ink: #24304f;
+  --journey-sky: #a9e4ff;
+  --journey-lilac: #e9e2ff;
+  --journey-cream: #fff3d6;
+  font-family: 'BalooBhaijaan2', Tahoma, sans-serif;
+  color: var(--journey-ink);
+}
+
+main[data-view="map"] {
+  background: linear-gradient(180deg, var(--journey-sky), #d6f5e6 45%, #a8e6be);
+}
+
+main[data-view="lesson"] {
+  background: linear-gradient(180deg, var(--journey-lilac), var(--journey-cream));
+}
+
+main[data-view] .world-label {
+  background: #fff;
+  border: 1px solid #eff8fc;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #9ccfe0;
+}
+
+main[data-view] button:focus-visible {
+  outline: 3px solid #7051e4;
+  outline-offset: 3px;
+}
+
+main[data-view="journey"] {
+  background: linear-gradient(180deg, var(--journey-sky), #d6f5e6 55%, #a8e6be);
+}
+
+main[data-view] .world-progress {
+  display: block;
+  height: .35rem;
+  margin-block-start: .24rem;
+  border-radius: 1rem;
+  background: #e5edf1;
+}
+
+main[data-view] .world-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #13826d;
+}
+
+main[data-view="map"] .steps button:not(:disabled) .node {
+  background: #22b8a6;
+  color: var(--journey-ink);
+  border-color: #8ce5d3;
+}
+
+main[data-view="map"] .steps [data-state="current"] button:not(:disabled) .node {
+  background: #ffb463;
+  border-color: #ffe27a;
+}

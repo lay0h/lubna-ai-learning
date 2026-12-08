@@ -1,0 +1,34 @@
+{
+  "source": "user-reported-hosted-summary",
+  "evaluation_date": "2026-12-07",
+  "versions": {
+    "v1": {
+      "requests": 5,
+      "provider_calls": 5,
+      "provider_responses": 4,
+      "accepted_proposals": 4,
+      "novel_fact_sets": 0,
+      "fallbacks": 1,
+      "served_questions": 5,
+      "skill_matches": 5,
+      "difficulty_matches": 5,
+      "verified_keys": 5,
+      "median_provider_latency_ms": 1676,
+      "reported_tokens": 1210
+    },
+    "v2": {
+      "requests": 5,
+      "provider_calls": 5,
+      "provider_responses": 5,
+      "accepted_proposals": 5,
+      "novel_fact_sets": 5,
+      "fallbacks": 0,
+      "served_questions": 5,
+      "skill_matches": 5,
+      "difficulty_matches": 5,
+      "verified_keys": 5,
+      "median_provider_latency_ms": 1686,
+      "reported_tokens": 1663
+    }
+  }
+}

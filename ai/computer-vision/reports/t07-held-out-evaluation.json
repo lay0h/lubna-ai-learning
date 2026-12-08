@@ -1,0 +1,545 @@
+{
+  "summary_schema_version": "1.0.0",
+  "evaluation_protocol": "t05-fixed-splits-v1",
+  "dataset_id": "lubna-interest-collections",
+  "dataset_version": "2.0.0-candidate",
+  "manifest_sha256": "fd527b7a49a5fdf54f1239e54a1758790e2f0f01a982fe5a6afe23166e70e57e",
+  "classroom_release_ready": false,
+  "results": {
+    "fruits": {
+      "run_id": "b4ef43ed-2d9a-4284-a79e-d4e85faf9122",
+      "model_id": "t07-fruits-b4ef43ed-2d9a-4284-a79e-d4e85faf9122",
+      "model_sha256": "e9011373f31c027af312ecb1aa5259c164fd1fedc37b74c06509177d49eba753",
+      "selected_asset_ids": [
+        "00174fea4d9cabc7c4c7d33d",
+        "01100d9670169b5529ce3068",
+        "011a728bb102985014b1fa2e",
+        "0180e1b231e1b24e655e01ff",
+        "01b9227e431b824eb6ad8e5f",
+        "01b92340af8e981abd6951e8",
+        "01e8c65aa4c9ce77884f09a7",
+        "01ec7894ddb8db4700f5c5dd",
+        "02f0eb6b2f97d23551b98db5",
+        "02f7cad5aa74f7b6d3442b48",
+        "035d9d754a1746ed9eac56b2",
+        "03e2114048bee8e8dc4af90b",
+        "0438d4f0088e5de6070e189f",
+        "0473632130f6ca67752455b1",
+        "04bce91d3c19a3d4e9a21b7d",
+        "04f379cd39ffa11e155b327c",
+        "0567bfc957a1ff634f62f3dd",
+        "056c8183c8b9d7bf47299308",
+        "05d3b6edd6aec990481e1d49",
+        "05f4e9740b835a0fcc910d9a",
+        "06075f5c265d39885a7d89cf",
+        "0615f9765d35f34d9ecb149c",
+        "0664a7618777697b4bf2f216",
+        "066bdd7a345095ecac2f6cbe",
+        "067559b5da485b3cab35fd0f",
+        "06e27c966771e91adcc3b833",
+        "07b2bb6fe7638d7d9f6191ea",
+        "07bc8506d9b60f37b1b687a6",
+        "083cad0571d47f321d2c24ba",
+        "084409fda7bfc9fef0a7333f"
+      ],
+      "selected_asset_ids_sha256": "9fbfe9e4387ebc3676b44c05b9c9b38a817883b34f8f7d5f8d2642ae98fddeb3",
+      "split_hashes": {
+        "training_selected": "9fbfe9e4387ebc3676b44c05b9c9b38a817883b34f8f7d5f8d2642ae98fddeb3",
+        "validation": "69065f91ae41ea8d95550d5fbd3c5a11d40c9e0662e8e28aec38fba8cf89241a",
+        "test": "c7d5365b926468a48c0ce69723c4a4692dd3e0406c7a97910069b581db8722df"
+      },
+      "test_split_sha256": "c7d5365b926468a48c0ce69723c4a4692dd3e0406c7a97910069b581db8722df",
+      "model_config": {
+        "backbone": "MobileNetV2",
+        "backbone_weights": "imagenet",
+        "backbone_trainable": false,
+        "feature_dimension": 1280,
+        "classifier": "LogisticRegression",
+        "feature_scaling": "StandardScaler",
+        "solver": "lbfgs",
+        "C": 1,
+        "max_iter": 1000,
+        "class_weight": null,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "image_size": [
+          224,
+          224
+        ],
+        "color_mode": "RGB",
+        "resize_method": "aspect_ratio_preserving_padding",
+        "resampling": "bilinear",
+        "padding_color": [
+          0,
+          0,
+          0
+        ],
+        "dtype": "uint8",
+        "normalization": "MobileNetV2 preprocess_input"
+      },
+      "metrics": {
+        "training": {
+          "accuracy": 1,
+          "macro_f1": 1,
+          "classification_report": {
+            "apple": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 10
+            },
+            "cherry": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 10
+            },
+            "tomato": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 10
+            },
+            "accuracy": 1,
+            "macro avg": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 30
+            },
+            "weighted avg": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 30
+            }
+          },
+          "confusion_matrix": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              10
+            ]
+          ]
+        },
+        "validation": {
+          "accuracy": 0.6577777777777778,
+          "macro_f1": 0.6535147392290249,
+          "classification_report": {
+            "apple": {
+              "precision": 0.5619834710743802,
+              "recall": 0.9066666666666666,
+              "f1-score": 0.6938775510204082,
+              "support": 75
+            },
+            "cherry": {
+              "precision": 0.9743589743589743,
+              "recall": 0.5066666666666667,
+              "f1-score": 0.6666666666666666,
+              "support": 75
+            },
+            "tomato": {
+              "precision": 0.6461538461538462,
+              "recall": 0.56,
+              "f1-score": 0.6,
+              "support": 75
+            },
+            "accuracy": 0.6577777777777778,
+            "macro avg": {
+              "precision": 0.7274987638624002,
+              "recall": 0.6577777777777778,
+              "f1-score": 0.6535147392290249,
+              "support": 225
+            },
+            "weighted avg": {
+              "precision": 0.7274987638624003,
+              "recall": 0.6577777777777778,
+              "f1-score": 0.6535147392290249,
+              "support": 225
+            }
+          },
+          "confusion_matrix": [
+            [
+              68,
+              0,
+              7
+            ],
+            [
+              21,
+              38,
+              16
+            ],
+            [
+              32,
+              1,
+              42
+            ]
+          ]
+        },
+        "test": {
+          "accuracy": 0.6355555555555555,
+          "macro_f1": 0.6264160712436574,
+          "classification_report": {
+            "apple": {
+              "precision": 0.5818181818181818,
+              "recall": 0.8533333333333334,
+              "f1-score": 0.6918918918918919,
+              "support": 75
+            },
+            "cherry": {
+              "precision": 0.6428571428571429,
+              "recall": 0.6,
+              "f1-score": 0.6206896551724138,
+              "support": 75
+            },
+            "tomato": {
+              "precision": 0.7555555555555555,
+              "recall": 0.4533333333333333,
+              "f1-score": 0.5666666666666667,
+              "support": 75
+            },
+            "accuracy": 0.6355555555555555,
+            "macro avg": {
+              "precision": 0.6600769600769602,
+              "recall": 0.6355555555555555,
+              "f1-score": 0.6264160712436574,
+              "support": 225
+            },
+            "weighted avg": {
+              "precision": 0.66007696007696,
+              "recall": 0.6355555555555555,
+              "f1-score": 0.6264160712436574,
+              "support": 225
+            }
+          },
+          "confusion_matrix": [
+            [
+              64,
+              2,
+              9
+            ],
+            [
+              28,
+              45,
+              2
+            ],
+            [
+              18,
+              23,
+              34
+            ]
+          ]
+        }
+      },
+      "test_evaluated": true,
+      "student_mastery_emitted": false,
+      "camera_required": false
+    },
+    "sports-balls": {
+      "run_id": "b196bad1-7717-4475-b4d5-8295df880259",
+      "model_id": "t07-sports-balls-b196bad1-7717-4475-b4d5-8295df880259",
+      "model_sha256": "b1a7da9a2e38b2478d269c346e59828a7850519a94521c027597b04f555636d7",
+      "selected_asset_ids": [
+        "0018c661fa49ab818169ff28",
+        "001aeaf0e225b088c7791614",
+        "035eac3a1c47c30a60bd8b93",
+        "039151182c4cd532133f9a40",
+        "04df34c1f56a79bb019f28f8",
+        "04e80502e54a19c1d3076906",
+        "052b38d70f9dbc451337ab06",
+        "05a9aeddb9e8d602e9086dae",
+        "061d75f7000965f818ccccb6",
+        "0733aa6c74271baf83fef4d7",
+        "084ec25070bb6a392f61c66d",
+        "0a13620cef360a4a212badd3",
+        "0ad18cddc4db42f79a39ffbe",
+        "0ba2aabc462733bd0a760468",
+        "0bff63d1fd55cdc337d72fa6",
+        "0d1a2b49da6ee86d7f8baa4b",
+        "0e31b1002568cdb52a3a19e6",
+        "0e71ec70b622f7a79074c578",
+        "0f6c6d64a46f6d0088471070",
+        "0fed5a6adcb78628131d0ed6",
+        "10b44e85051eb7cb6bd43f58",
+        "12f4dc860294a8d2697e6b13",
+        "1583aed1b5d498b5417f91b1",
+        "165faeb6a7cdd07a51679452",
+        "1b57b6d1eaab8d04de44ed67",
+        "1b5b1e4cce49cbe19d3e0a8b",
+        "1c433488c79fd8f529f684c5",
+        "1dc699ab800dc9efbfd90386",
+        "1ec9e3e31afc42881246d220",
+        "1f4bfefbce06b43e6c57f53c",
+        "25c7e5092a07252e47ea8a09",
+        "2751d67a3839c7fe14137013",
+        "2806e4907727f2d793122df1",
+        "280a4b3400bd3861e3cf986c",
+        "283dce3daf854f968b153621",
+        "2aa2bede995b9fa4a9ec21c6",
+        "2c2ed6ccf03db93e9709e79e",
+        "2eed424372ee362e0d792147",
+        "2ff7415e2d6299af9934f31f",
+        "3b5c14619c3c3fd325bf2b50"
+      ],
+      "selected_asset_ids_sha256": "ceef7c02a119b9883010c28f47d90c16ab9bd0584226eb95e5544b82d7c71d74",
+      "split_hashes": {
+        "training_selected": "ceef7c02a119b9883010c28f47d90c16ab9bd0584226eb95e5544b82d7c71d74",
+        "validation": "e607806eb5a49eea0ff7fa769e154be0e0c91e4d87b9409d30678e35de5f24f0",
+        "test": "a88af89fe5ffb17a34c9e2d7874d050bee37a9c2db0e2a89b246ab63661d877e"
+      },
+      "test_split_sha256": "a88af89fe5ffb17a34c9e2d7874d050bee37a9c2db0e2a89b246ab63661d877e",
+      "model_config": {
+        "backbone": "MobileNetV2",
+        "backbone_weights": "imagenet",
+        "backbone_trainable": false,
+        "feature_dimension": 1280,
+        "classifier": "LogisticRegression",
+        "feature_scaling": "StandardScaler",
+        "solver": "lbfgs",
+        "C": 1,
+        "max_iter": 1000,
+        "class_weight": null,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "image_size": [
+          224,
+          224
+        ],
+        "color_mode": "RGB",
+        "resize_method": "aspect_ratio_preserving_padding",
+        "resampling": "bilinear",
+        "padding_color": [
+          0,
+          0,
+          0
+        ],
+        "dtype": "uint8",
+        "normalization": "MobileNetV2 preprocess_input"
+      },
+      "metrics": {
+        "training": {
+          "accuracy": 1,
+          "macro_f1": 1,
+          "classification_report": {
+            "basketball": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 10
+            },
+            "football": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 10
+            },
+            "tennis_ball": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 10
+            },
+            "volleyball": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 10
+            },
+            "accuracy": 1,
+            "macro avg": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 40
+            },
+            "weighted avg": {
+              "precision": 1,
+              "recall": 1,
+              "f1-score": 1,
+              "support": 40
+            }
+          },
+          "confusion_matrix": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10
+            ]
+          ]
+        },
+        "validation": {
+          "accuracy": 0.7291666666666666,
+          "macro_f1": 0.7291808641133979,
+          "classification_report": {
+            "basketball": {
+              "precision": 0.9,
+              "recall": 0.75,
+              "f1-score": 0.8181818181818182,
+              "support": 12
+            },
+            "football": {
+              "precision": 0.9,
+              "recall": 0.75,
+              "f1-score": 0.8181818181818182,
+              "support": 12
+            },
+            "tennis_ball": {
+              "precision": 0.6470588235294118,
+              "recall": 0.9166666666666666,
+              "f1-score": 0.7586206896551724,
+              "support": 12
+            },
+            "volleyball": {
+              "precision": 0.5454545454545454,
+              "recall": 0.5,
+              "f1-score": 0.5217391304347826,
+              "support": 12
+            },
+            "accuracy": 0.7291666666666666,
+            "macro avg": {
+              "precision": 0.7481283422459893,
+              "recall": 0.7291666666666666,
+              "f1-score": 0.7291808641133979,
+              "support": 48
+            },
+            "weighted avg": {
+              "precision": 0.7481283422459893,
+              "recall": 0.7291666666666666,
+              "f1-score": 0.7291808641133978,
+              "support": 48
+            }
+          },
+          "confusion_matrix": [
+            [
+              9,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              9,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              11,
+              0
+            ],
+            [
+              1,
+              0,
+              5,
+              6
+            ]
+          ]
+        },
+        "test": {
+          "accuracy": 0.7916666666666666,
+          "macro_f1": 0.7814702354176037,
+          "classification_report": {
+            "basketball": {
+              "precision": 0.7857142857142857,
+              "recall": 0.9166666666666666,
+              "f1-score": 0.8461538461538461,
+              "support": 12
+            },
+            "football": {
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.8333333333333334,
+              "support": 12
+            },
+            "tennis_ball": {
+              "precision": 0.7333333333333333,
+              "recall": 0.9166666666666666,
+              "f1-score": 0.8148148148148148,
+              "support": 12
+            },
+            "volleyball": {
+              "precision": 0.8571428571428571,
+              "recall": 0.5,
+              "f1-score": 0.631578947368421,
+              "support": 12
+            },
+            "accuracy": 0.7916666666666666,
+            "macro avg": {
+              "precision": 0.8023809523809524,
+              "recall": 0.7916666666666666,
+              "f1-score": 0.7814702354176037,
+              "support": 48
+            },
+            "weighted avg": {
+              "precision": 0.8023809523809523,
+              "recall": 0.7916666666666666,
+              "f1-score": 0.7814702354176039,
+              "support": 48
+            }
+          },
+          "confusion_matrix": [
+            [
+              11,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              11,
+              0
+            ],
+            [
+              3,
+              1,
+              2,
+              6
+            ]
+          ]
+        }
+      },
+      "test_evaluated": true,
+      "student_mastery_emitted": false,
+      "camera_required": false
+    }
+  }
+}

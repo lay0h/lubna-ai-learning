@@ -1,0 +1,121 @@
+{
+  "mode": "mock",
+  "sample_size_per_version": 10,
+  "metrics": [
+    {
+      "metric": "provider_requests",
+      "v1": 10,
+      "v2": 10
+    },
+    {
+      "metric": "provider_responses",
+      "v1": 10,
+      "v2": 10
+    },
+    {
+      "metric": "provider_response_rate",
+      "v1": 1.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "hosted_response_success_rate",
+      "v1": null,
+      "v2": null
+    },
+    {
+      "metric": "validation_accepted",
+      "v1": 10,
+      "v2": 10
+    },
+    {
+      "metric": "validation_acceptance_rate_per_response",
+      "v1": 1.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "validated_question_rate",
+      "v1": 1.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "served_questions",
+      "v1": 10,
+      "v2": 10
+    },
+    {
+      "metric": "genuine_novelty_rate",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "fallback_rate",
+      "v1": 0.0,
+      "v2": 0.0
+    },
+    {
+      "metric": "duplicate_proposal_rate",
+      "v1": 0.0,
+      "v2": 0.0
+    },
+    {
+      "metric": "served_uniqueness_rate",
+      "v1": 1.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "skill_alignment_rate",
+      "v1": 1.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "difficulty_alignment_rate",
+      "v1": 1.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "deterministic_key_verification_rate",
+      "v1": 1.0,
+      "v2": 1.0
+    },
+    {
+      "metric": "rejection_categories",
+      "v1": {},
+      "v2": {}
+    },
+    {
+      "metric": "median_provider_latency_ms",
+      "v1": 0.005,
+      "v2": 0.009
+    },
+    {
+      "metric": "median_total_latency_ms",
+      "v1": 0.035,
+      "v2": 0.32
+    },
+    {
+      "metric": "usage_reported_requests",
+      "v1": 0,
+      "v2": 0
+    },
+    {
+      "metric": "usage_reported_totals",
+      "v1": null,
+      "v2": null
+    },
+    {
+      "metric": "estimated_cost_covered_requests",
+      "v1": 0,
+      "v2": 0
+    },
+    {
+      "metric": "estimated_cost_reported_usd",
+      "v1": null,
+      "v2": null
+    },
+    {
+      "metric": "human_educational_validity",
+      "v1": null,
+      "v2": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: lubna_entry
+description: Lubna mobile-first T01 prototype
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.1'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  http: ^1.6.0
+  webview_flutter: ^4.10.0
+  web: ^1.1.1
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/avatar.html
+    - assets/labna-wordmark.png
+    - assets/learning_preview.json
+    - assets/worlds/
+  fonts:
+    - family: BalooBhaijaan2
+      fonts:
+        - asset: assets/fonts/entry/BalooBhaijaan2.ttf
