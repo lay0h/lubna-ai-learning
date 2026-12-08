@@ -20,6 +20,8 @@ on:
       - "apps/student/lib/**"
       - "docs/T07_CV_MODEL_TRAINING.md"
       - ".github/workflows/t07-cv-validation.yml"
+      - "README.md"
+      - "docs/T18_RELEASE_CANDIDATE.md"
 
 permissions:
   contents: read
