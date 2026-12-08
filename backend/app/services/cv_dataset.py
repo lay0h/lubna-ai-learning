@@ -26,6 +26,8 @@ _REQUIRED_COLUMNS = {
     "sha256",
     "dataset_id",
     "dataset_version",
+    "source_dataset",
+    "source_repository",
 }
 
 
