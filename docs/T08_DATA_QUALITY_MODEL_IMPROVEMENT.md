@@ -79,7 +79,7 @@ The automated tests use synthetic fixtures for the T07/T08 run and comparison fl
 ## Dependencies and remaining acceptance work
 
 1. Complete one internal end-to-end V1/V2 run through the authenticated T07 API using the privately mounted T05 workspace and optional ML runtime. Verify the two real run summaries, fixed validation/test identities, selected training asset changes, persisted comparison, and student result display.
-2. Keep the top-level T05 `classroom_release_ready=false` until private hosting and product rollout checks pass. Per-asset source-license eligibility is recorded in `licensing_manifest.csv`; classroom use is under the published source-license terms and obligations. Public redistribution must preserve each source's applicable license.
+2. Keep T05 at `classroom_release_ready=false` and `approved_for_classroom_use=false`. Dataset hosting, asset-rights review, classroom authorization, and release approval remain with T05; internal testing does not approve classroom use or redistribution.
 3. Obtain the T13/T15 owners' confirmation of stable skill IDs and rubric/evidence mapping before linking T08 learning evidence. The current comparison does not emit T13 mastery evidence. Existing T15 `t13-class-balance` content is not, by itself, proof that the skill is approved in the live T13 catalog; `data_quality_improvement` also has no confirmed T13 skill ID.
 4. Keep the current T07 skills (`t13-label-quality` and `t13-prediction-errors`) provisional until the T13/T15 owners confirm the mapping and independent assessment events.
 5. Complete cross-track T18 accessibility, camera-off parity, and integrated student-journey acceptance.

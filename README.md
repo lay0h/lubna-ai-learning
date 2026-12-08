@@ -36,7 +36,7 @@ See the [API contracts](docs/API_CONTRACTS.md) and [T18 QA record](docs/T18_RELE
 
 ## Evidence and notebooks
 
-The [T05/T07/T08 evidence](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) records the authenticated V1/V2 API acceptance and persisted T08 comparison from [Actions run #48121924543](https://github.com/lay0h/lubna-ai-learning/actions/runs/48121924543). This PR also maps source-published licenses to every selected asset; its updated CI is rechecking the new licensing manifest.
+The [offline V1/V2 evidence](docs/T05_T07_T08_REAL_ACCEPTANCE_EVIDENCE.md) preserves the reported model checksums and fixed evaluation fingerprints. The authenticated real-data CV comparison remains pending.
 
 See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATION.md) for artifact provenance, reproduction and release gates.
 
@@ -52,12 +52,9 @@ See the [graduation evidence and runtime index](docs/T18_GRADUATION_CONSOLIDATIO
 
 The dataset sources are Fruits-360, Rapidata's curated Animals-10, and
 Sports-Balls. Their source-declared licenses are CC BY-SA 4.0, GPL-2.0, and
-CC0 1.0, respectively. Each selected asset inherits its source license in the
-T05 licensing manifest; LUBNA's classroom demonstration uses those published
-licenses subject to their attribution and share-alike/copyleft conditions.
-The overall application rollout remains separately gated by integration,
-hosting, privacy, accessibility and T18 acceptance. See the [T05 license
-compliance policy](docs/T05_LICENSE_COMPLIANCE.md) and [dataset attribution](datasets/t05/README.md#dataset-sources--attribution).
+CC0 1.0, respectively. Refer to the cited source revisions, per-source
+attribution and asset-level review before redistribution or classroom use.
+Keep the prepared workspace private. [Dataset attribution](datasets/t05/README.md#dataset-sources--attribution)
 
 ## Run the signed-in candidate locally
 

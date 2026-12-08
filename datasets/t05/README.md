@@ -1,6 +1,6 @@
 # T05 V2 reproducible dataset
 
-Open `T05_Dataset_Library_V2_Validated.ipynb` from this branch in Colab (CPU) and run all cells. A fresh runtime workspace is generated under /content. No Google Drive, personal storage links, or raw image archives are required in Git. Public source revisions and package versions are pinned. The notebook stops if the manifest SHA-256 or split identities differ from the reference, and verifies the published license declaration at each pinned source revision before building the per-asset licensing manifest.
+Open `T05_Dataset_Library_V2_Validated.ipynb` from this branch in Colab (CPU) and run all cells. A fresh runtime workspace is generated under /content. No Google Drive, personal storage links, or raw image archives are required in Git. Public source revisions and package versions are pinned. The notebook stops if the manifest SHA-256 or split identities differ from the reference.
 
 Successful completion prints **T05 V2 RUN ALL: PASS** and the workspace path. Use that path as the dataset root in downstream notebooks; do not hard-code another contributor's runtime path. The generated manifests, prepared images and reports are local artifacts, not committed files. Download or transfer them only through a team-authorized mechanism when needed.
 
@@ -28,4 +28,4 @@ T05 V2 uses the following three public dataset sources:
 2. **Animals-10** — Original dataset author: Alessio Corrado. The version used here is the Rapidata-curated dataset (curated by @canwiper; funded by Rapidata). Source: [Rapidata/Animals-10](https://huggingface.co/datasets/Rapidata/Animals-10). License listed by the source: [GNU General Public License v2.0 (GPL-2.0)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 3. **Sports-Balls** — Dataset publisher: [AIOmarRehan](https://huggingface.co/AIOmarRehan). Source: [AIOmarRehan/Sports-Balls](https://huggingface.co/datasets/AIOmarRehan/Sports-Balls). License listed by the source: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 
-The author, curator, publisher, and license details above follow the attribution information published with each source. The pinned source license is inherited by every selected asset from that dataset. The generated licensing manifest records the license ID, URL, attribution, obligations, and classroom-use basis for every asset. See the [T05 license compliance policy](../../docs/T05_LICENSE_COMPLIANCE.md).
+The author, curator, publisher, and license details above follow the attribution information published with each source.

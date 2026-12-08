@@ -7,7 +7,6 @@ on:
       - ".github/workflows/t05-dataset-library.yml"
   push:
     branches:
-      - "main"
       - "feature/t05-dataset-library"
       - "integration/final-release-candidate"
     paths:
