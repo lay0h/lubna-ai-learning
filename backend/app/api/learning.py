@@ -34,6 +34,29 @@ def release(version=CURRENT):
     )
 
 
+@lru_cache
+def roadmap(version=CURRENT):
+    """Expose unreleased lessons through the same gate as published lessons."""
+    content = release(version)
+    pending = json.loads(
+        (RELEASES / f"approval-gated-roadmap-{version}.json").read_text(encoding="utf-8")
+    )
+    worlds = []
+    for world in content["worlds"]:
+        nodes = {node["id"]: node for node in world["lessons"]}
+        drafts = pending.get(world["id"], [])
+        if any(draft["id"] in content["lessons"] for draft in drafts):
+            raise ValueError("The approval-gated roadmap lists a published lesson.")
+        for draft in drafts:
+            key = draft["id"]
+            base = nodes.get(key, {})
+            requires = list(dict.fromkeys([*base.get("requires", []), *draft.get("requires", [])]))
+            nodes[key] = {**base, **draft, "requires": requires, "approval": "curriculum-release"}
+        ordered = [nodes.pop(draft["id"]) for draft in drafts]
+        worlds.append({**world, "lessons": [*ordered, *nodes.values()]})
+    return worlds
+
+
 class Checkpoint(BaseModel):
     model_config = ConfigDict(extra="forbid")
     scene: Annotated[str, Field(pattern=r"^[a-z0-9-]{1,32}$")]
@@ -209,7 +232,7 @@ def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database):
         rows = scoped_rows(db, p)
         content = release()
         result = []
-        for world in content["worlds"]:
+        for world in roadmap():
             nodes = []
             for node in world["lessons"]:
                 row = rows.get(node["id"])
@@ -243,7 +266,7 @@ def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Dat
         node = next(
             (
                 node
-                for world in content["worlds"]
+                for world in roadmap(content["version"])
                 for node in world["lessons"]
                 if node["id"] == lesson_key
             ),

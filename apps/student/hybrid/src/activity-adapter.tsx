@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { mountDiscoverAI } from './upstream/discover-ai-ui.js';
 import { createColourLabScreen } from './upstream/t06/screens/colour-lab.js';
 import { createPixelDiscoveryScreen } from './upstream/t06/screens/pixel-discovery.js';
+import { createResolutionExplorer } from './upstream/t06/screens/resolution.js';
 import { createRocketCanvas } from './upstream/t06/sample-image.js';
 
 export const protocolVersion = 1;
@@ -138,10 +139,12 @@ const colourLab: ActivityAdapter = {
       screen: { dialogue: ['كبّر الصورة واختر بكسلًا لترى أرقامه.'] },
       source,
     });
-    explorer.append(summary, pixels.node);
+    const resolution = createResolutionExplorer({ levels: [4, 8, 16, 32, 64], source });
+    explorer.append(summary, pixels.node, resolution.node);
     root.replaceChildren(back, title, explorer, node);
     title.focus();
     return () => {
+      resolution.dispose();
       pixels.dispose();
       root.replaceChildren();
     };
