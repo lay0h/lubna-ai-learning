@@ -1,8 +1,8 @@
 # T05 → T07 → T08 real-data acceptance evidence
 
-**Review date:** 2026-12-08  
-**Repository:** https://github.com/lay0h/lubna-ai-learning  
-**Release-candidate base:** `integration/final-release-candidate`  
+**Review date:** 2026-12-08
+**Repository:** https://github.com/lay0h/lubna-ai-learning
+**Release-candidate base:** `integration/final-release-candidate`
 **Release-candidate commit:** `52df96ed323925f138d7e4b2402b1b0c32c77bd4`
 
 ## Executive result
