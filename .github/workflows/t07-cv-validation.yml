@@ -11,6 +11,7 @@ on:
       - ".github/workflows/t07-cv-validation.yml"
   push:
     branches:
+      - "main"
       - feature/t07-cv-model-training-integration
       - "integration/final-release-candidate"
       - "integration/complete-learning-worlds"
@@ -73,7 +74,6 @@ jobs:
         env:
           CHROMIUM_CHANNEL: msedge
         run: npm run test:cv
-
 
   flutter:
     runs-on: ubuntu-latest
