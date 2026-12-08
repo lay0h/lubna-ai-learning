@@ -14,4 +14,6 @@ for (const match of html.matchAll(/<(script|link)[^>]+(?:src|href)="\/?(assets\/
 // An inline, self-contained document can run in an opaque-origin sandbox.
 html = html.replace('<head>', `<head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src about:; connect-src 'none'; base-uri 'none'; form-action 'none'">`);
+// Bundled shader source can retain trailing spaces that fail the PR whitespace check.
+html = html.replace(/[ \t]+(?=\r?$)/gm, '');
 await writeFile(new URL('../assets/worlds/hybrid_experience.html', import.meta.url), html);
