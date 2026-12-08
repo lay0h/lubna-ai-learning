@@ -164,6 +164,15 @@ jobs:
           student_password="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["student_password"])' "$RUNNER_TEMP/lubna-seed.json")"
           echo "::add-mask::$student_password"
           echo "LUBNA_CV_TEST_STUDENT_PASSWORD=$student_password" >> "$GITHUB_ENV"
+          runtime_password="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "::add-mask::$runtime_password"
+          psql postgresql://postgres:postgres@127.0.0.1:5432/postgres \
+            -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE lubna_cv_app LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD '$runtime_password'"
+          psql postgresql://postgres:postgres@127.0.0.1:5432/lubna_test_real_cv \
+            -v ON_ERROR_STOP=1 \
+            -c "GRANT CONNECT ON DATABASE lubna_test_real_cv TO lubna_cv_app; GRANT USAGE ON SCHEMA lubna TO lubna_cv_app; GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA lubna TO lubna_cv_app; GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA lubna TO lubna_cv_app; ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA lubna GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO lubna_cv_app; ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA lubna GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO lubna_cv_app"
+          echo "LUBNA_DATABASE_URL=postgresql://lubna_cv_app:$runtime_password@127.0.0.1:5432/lubna_test_real_cv" >> "$GITHUB_ENV"
       - name: Start integrated FastAPI application
         working-directory: backend
         shell: bash
