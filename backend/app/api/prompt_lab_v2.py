@@ -20,6 +20,7 @@ from app.api.access import Database, SchoolSlug, SessionToken
 from app.api.learning import activity_events, principal, scoped
 from app.database.learning import ActivityAttempt, ActivityHint, LessonProgress
 from app.services.access_errors import AccessError
+from app.services.world_progression import require_world_access
 
 VERSION = "t12-v2-proposal.1"
 WORLD = "prompt_lab"
@@ -342,6 +343,7 @@ def station(stage: str, data: StationCommand, school_slug: SchoolSlug, token: Se
         raise AccessError(404, "LESSON_UNAVAILABLE", "This Prompt Lab station is unavailable.")
     with db.begin():
         student = principal(db, school_slug, token)
+        require_world_access(db, student, WORLD)
         from app.api.learning import block_reason, release as learning_release, scoped_rows
 
         learning_data = learning_release()
@@ -542,6 +544,7 @@ def result(stage: str, school_slug: SchoolSlug, token: SessionToken, db: Databas
         raise AccessError(404, "LESSON_UNAVAILABLE", "This Prompt Lab station is unavailable.")
     with db.begin():
         student = principal(db, school_slug, token)
+        require_world_access(db, student, WORLD)
         row = _row(db, student, stage)
         if row is None or row.release != VERSION:
             raise AccessError(404, "PROGRESS_NOT_FOUND", "No saved station was found.")

@@ -12,12 +12,15 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.api.access import Database, SchoolSlug, SessionToken
 from app.api.learning import principal
+from app.api.vision_lab import require_previous_station
+from app.config import TEAM_TESTING_SCHOOL_SLUG
 from app.database.cv_training import CVTrainingRun, bind_cv_membership
 from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.schemas.cv import AssetId, CreateCVRun, CVRunView
 from app.services.access_errors import AccessError
 from app.services.cv_dataset import DatasetContractError, DatasetRegistry
 from app.services.cv_runs import CVTrainingQueueFull
+from app.services.world_progression import completed_stations, require_world_access
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/cv",
@@ -136,17 +139,22 @@ def image_preview(registry, asset_id, split):
 
 
 def cv_student(db, slug, token, settings):
-    if not (
-        settings.cv_internal_preview_enabled
-        and db.info.get("full_journey_preview")
-        and slug == PREVIEW_SCHOOL_SLUG
-    ):
+    preview = db.info.get("full_journey_preview") and slug == PREVIEW_SCHOOL_SLUG
+    team = db.info.get("team_testing") and slug == TEAM_TESTING_SCHOOL_SLUG
+    if not (settings.cv_internal_preview_enabled and (preview or team)):
         raise AccessError(
             404, "CV_ACTIVITY_UNAVAILABLE", "This learning activity is not available."
         )
     student = principal(db, slug, token)
+    if team:
+        require_world_access(db, student, "visual_intelligence")
     bind_cv_membership(db, student.membership.id)
     return student
+
+
+def require_cv_station(db, student, station):
+    if db.info.get("team_testing"):
+        require_previous_station(station, completed_stations(db, student))
 
 
 def dataset(settings):
@@ -239,6 +247,10 @@ def create_run(
     settings = request.app.state.settings
     with db.begin():
         student = cv_student(db, school_slug, token, settings)
+        require_cv_station(
+            db, student,
+            "vi-train-model" if data.selection_mode == "balanced" else "why-ai-makes-mistakes",
+        )
         manager = getattr(request.app.state, "cv_training_manager", None)
         if manager is None:
             raise AccessError(

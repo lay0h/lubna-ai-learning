@@ -46,7 +46,7 @@ STATIONS = {
 
 
 def enabled(settings, key):
-    if not settings.full_journey_preview:
+    if not (settings.full_journey_preview or settings.team_testing):
         return False
     return (
         settings.vision_mission_preview

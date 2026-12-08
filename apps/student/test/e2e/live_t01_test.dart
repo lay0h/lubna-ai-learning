@@ -28,6 +28,7 @@ class _LoopbackTransport extends http.BaseClient {
             origin.replace(path: request.url.path, query: request.url.query),
           )
           ..followRedirects = false
+          ..persistentConnection = false
           ..headers.addAll(request.headers)
           ..bodyBytes = await request.finalize().toBytes();
     final response = await client.send(forwarded);
@@ -80,7 +81,7 @@ void main() {
         );
       }
       fail(
-        'Expected screen text was not rendered. HTTP statuses: ${transport.statuses}',
+        'Expected "$label". HTTP statuses: ${transport.statuses}',
       );
     }
 
@@ -166,7 +167,7 @@ void main() {
     await tap('تاج');
     await tap('نظارة');
     await tap('حفظ', next: 'تعديل رفيقي');
-    await tap('تسجيل الخروج', next: 'أنا طالب');
+    await tap('تسجيل الخروج', next: 'يلّا نبدأ!');
     await tester.pumpWidget(const SizedBox());
     auth = gateway();
     await tester.runAsync(() => tester.pumpWidget(app(auth)));
@@ -186,7 +187,7 @@ void main() {
     await tap('أنا معلم', next: 'تسجيل الدخول');
     await enter('اسم المستخدم', 'teacher');
     await enter('كلمة المرور', fixture['teacherPassword'] as String);
-    await tap('تسجيل الدخول', next: 'الفصول المتاحة');
+    await tap('تسجيل الدخول', next: 'بدأوا الرحلة');
     final before = auth.session!.classroomCode;
     final room = auth.session!.classroomName == 'Synthetic classroom A'
         ? 'Synthetic classroom B'
@@ -203,7 +204,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
     }
     expect(auth.session!.classroomCode, isNot(before));
-    await tap('خروج', next: 'أنا طالب');
+    await awaitText('بدأوا الرحلة');
+    await tap('تسجيل الخروج', next: 'أنا طالب');
     expect(auth.session, isNull);
     await tester.pumpWidget(const SizedBox());
   }, skip: !enabled);

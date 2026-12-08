@@ -19,6 +19,7 @@ from app.api.language_lab import LL05_VERSION, WORLD, roadmap
 from app.api.learning import activity_events, principal, release, scoped, scoped_rows
 from app.database.learning import ActivityAttempt, LessonProgress
 from app.services.access_errors import AccessError
+from app.services.world_progression import record_station_completion, require_world_access
 
 LESSON = "ll-transfer"
 JOURNEY = "language-journey"
@@ -94,6 +95,7 @@ class JourneyCommand(BaseModel):
 def journey(data: JourneyCommand, school_slug: SchoolSlug, token: SessionToken, db: Database):
     with db.begin():
         student = principal(db, school_slug, token)
+        require_world_access(db, student, WORLD)
         final = final_row(db, student, lock=data.command == "select-starter")
         progress = journey_row(db, student, lock=data.command == "select-starter")
         if data.command == "resume":
@@ -314,6 +316,7 @@ def new_progress(db, student, starter_id, selected_at_entry):
 def run(data: FinalCommand, school_slug: SchoolSlug, token: SessionToken, db: Database):
     with db.begin():
         student = principal(db, school_slug, token)
+        require_world_access(db, student, WORLD)
         rows = scoped_rows_for(db, student)
         world = next(entry for entry in release()["worlds"] if entry["id"] == WORLD)
         node = roadmap(
@@ -372,5 +375,7 @@ def run(data: FinalCommand, school_slug: SchoolSlug, token: SessionToken, db: Da
         row.revision += 1
         row.updated_at = now
         row.scene = "complete" if state["index"] >= 2 else "assessment" if state["index"] == 1 else "intro"
-        row.completed = row.completed or state["index"] >= 2
+        if not row.completed and state["index"] >= 2:
+            row.completed = True
+            record_station_completion(db, student, row.lesson)
         return public(row)

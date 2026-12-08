@@ -179,8 +179,12 @@ async function verifyResearchCamera() {
     });
   });
   const live = await openPage(phone);
+  const writes = [];
   const researchFiles = [];
-  live.page.on('request', req => { if (req.url().includes('/t14-runtime/')) researchFiles.push(req); });
+  live.page.on('request', req => {
+    if (req.url().includes('/t14-runtime/')) researchFiles.push(req);
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method())) writes.push(req);
+  });
   const optIn = live.button('السماح بالكاميرا');
   const optOut = live.button('إيقاف الكاميرا');
   const cameraButtonGroup = live.ui.locator('.bar-actions');
@@ -253,6 +257,17 @@ async function verifyResearchCamera() {
   await optIn.waitFor();
   await live.page.waitForFunction(() => window.t14TestStreams.every(stream => stream.getTracks().every(track => track.readyState === 'ended')));
   assert.ok(researchFiles.every(req => new URL(req.url()).origin === baseURL.origin && req.method() === 'GET' && !req.postData()));
+  assert.ok(writes.length > 0);
+  for (const request of writes) {
+    const { origin, pathname } = new URL(request.url());
+    assert.equal(origin, baseURL.origin);
+    assert.ok(
+      (request.method() === 'POST' && pathname === api + '/learning/lessons/how-ai-sees/start' && !request.postData()) ||
+      (request.method() === 'PATCH' && pathname.startsWith(api + '/learning/progress/') && pathname.endsWith('/checkpoint') &&
+        Object.keys(request.postDataJSON()).every(key => ['revision', 'scene'].includes(key))),
+      'Camera testing issued a write outside the ordinary lesson start and checkpoint contract.',
+    );
+  }
   await phone.close();
   console.log('PASS camera access on fresh and resumed lessons, explicit Start, permission guidance, revocation, track cleanup and local MediaPipe');
 }

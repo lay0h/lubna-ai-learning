@@ -12,12 +12,25 @@ export type LessonNode = {
   lastActive?: string;
   reward?: ChapterReward;
 };
-export type World = { id: string; title: string; lessons: LessonNode[] };
+export type World = {
+  id: string;
+  title: string;
+  lessons: LessonNode[];
+  access?: 'open' | 'locked' | 'pending' | 'rejected' | 'unavailable';
+};
+
+export const worldLockLabels = {
+  locked: 'مغلق',
+  pending: 'بانتظار موافقة المعلم',
+  rejected: 'لم يوافق المعلم',
+  unavailable: 'الموافقة غير متاحة الآن',
+};
 
 const canOpen = (node: LessonNode) => node.playable === true &&
   ['current', 'available', 'completed'].includes(node.state);
 
 export function resumeLesson(world: World) {
+  if (world.access && world.access !== 'open') return undefined;
   const playable = world.lessons.filter(node => canOpen(node) && !node.omitFromSequence);
   const started = playable.filter(node => node.state === 'current');
   started.sort((a, b) => (b.lastActive ?? '').localeCompare(a.lastActive ?? ''));

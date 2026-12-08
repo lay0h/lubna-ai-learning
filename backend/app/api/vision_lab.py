@@ -3,13 +3,20 @@
 import base64
 import json
 from functools import lru_cache
+from itertools import pairwise
 from pathlib import Path
+
+from app.services.access_errors import AccessError
+from app.services.journey_rewards import WORLDS
 
 VIRTUAL_RELEASE = "1.1.0"
 LESSON = "how-ai-sees"
 PACK = Path(__file__).resolve().parents[3] / "curriculum/drafts/vi-01/LABNA_VI01_Integration_Pack"
 ASSETS = PACK / "assets/T06_Interest_Image_Pack"
 ALIASES = {"science": "science_experiments", "nature": "animals_nature"}
+PREVIOUS_STATION = {following: previous for previous, following in pairwise(
+    WORLDS["visual_intelligence"].stations
+)}
 
 
 @lru_cache
@@ -64,7 +71,12 @@ def public_lab(lesson, plan):
     }
 
 
-def roadmap(world, nodes, extra, rows):
+def require_previous_station(key, completed):
+    if PREVIOUS_STATION[key] not in completed:
+        raise AccessError(403, "PREREQUISITES_REQUIRED", "Finish the previous station first.")
+
+
+def roadmap(world, nodes, extra, rows, *, ordered=False):
     stations = draft("world_map.draft.json")["stations"]
     ids = [LESSON, "how-ai-recognises", "vi-train-model", "why-ai-makes-mistakes", "vi-vision-mission"]
     existing = {node["id"]: node for node in nodes}
@@ -78,6 +90,11 @@ def roadmap(world, nodes, extra, rows):
     for entry in entries[1:]:
         key = entry["id"]
         if key in extra:
+            if ordered:
+                previous = rows.get(PREVIOUS_STATION[key])
+                if previous is None or not previous.completed:
+                    entry.update(state="locked", reason="PREREQUISITES_REQUIRED")
+                    continue
             row = rows.get(key)
             entry.update(
                 release=extra[key], presentation="vision-station", playable=True, reason=None,

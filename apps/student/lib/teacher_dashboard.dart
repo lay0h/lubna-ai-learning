@@ -794,9 +794,22 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
                           '${approval['student_name']}',
                           style: theme.heading(19),
                         ),
-                        Text(
-                          'المستوى ${approval['from_level']} ← المستوى ${approval['to_level']}',
-                        ),
+                        if (approval['scope'] == 'world') ...[
+                          Text(
+                            '${approval['from_world_title']} ← ${approval['to_world_title']}',
+                          ),
+                          Text(
+                            'أكمل ${approval['completed_stations']} من ${approval['total_stations']} محطات',
+                          ),
+                          for (final skill in records(approval['assessment_skills']))
+                            if (skill['mastery_probability'] case final num estimate)
+                              Text(
+                                '${skill['title']} · ${rate(estimate)} تقدير مبدئي · ${skill['independent_observations']} إجابات مستقلة',
+                              ),
+                        ] else
+                          Text(
+                            'المستوى ${approval['from_level']} ← المستوى ${approval['to_level']}',
+                          ),
                         if (approval['mastery_probability']
                             case final num estimate)
                           Text('تقدير الإتقان ${rate(estimate)}'),
@@ -854,7 +867,9 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
                             [
                               (event['actor_name'] as String?) ??
                                   (event['kind'] == 'approval-requested'
-                                      ? 'المحرك التكيفي'
+                                      ? ((event['details'] as Map)['scope'] == 'world'
+                                            ? 'رحلة لَبِنة'
+                                            : 'المحرك التكيفي')
                                       : 'المعلم'),
                               if (event['student_name']
                                   case final String student)

@@ -27,7 +27,7 @@ import type { DiscoveryState } from './discovery-preview';
 import { DetectiveV2 } from './detective-v2';
 import type { DetectiveState } from './detective-v2';
 import { PromptLabV2 } from './prompt-lab-v2';
-import { activityCompleted, followingLesson, resumeLesson, worldCompleted } from './journey-navigation';
+import { activityCompleted, followingLesson, resumeLesson, worldCompleted, worldLockLabels } from './journey-navigation';
 import type { ChapterReward, LessonNode as Node, World } from './journey-navigation';
 import { JourneyFinish, type JourneyFinishState } from './journey-finish';
 import { AchievementsPage, type Achievements } from './achievements';
@@ -240,6 +240,19 @@ function App({ data }: { data: Initial }) {
     setRewardOverview(snapshot.achievements);
     return snapshot;
   }, [data.achievements]);
+  const waitingOnMap = embedded && visible && !active && !playing && !busy &&
+    !achievementsVisible && !microSkill && worlds.some(entry => entry.access === 'pending');
+  useEffect(() => {
+    if (!waitingOnMap) return;
+    let stopped = false;
+    let timer = window.setTimeout(check, 8_000);
+    async function check() {
+      try { await refreshJourney(); }
+      catch { /* The next poll can recover from a temporary connection error. */ }
+      if (!stopped) timer = window.setTimeout(check, 8_000);
+    }
+    return () => { stopped = true; window.clearTimeout(timer); };
+  }, [waitingOnMap, refreshJourney]);
   const close = React.useCallback(() => {
     clearLesson();
     if (!showRoadmap) setWorld(null);
@@ -493,10 +506,12 @@ function App({ data }: { data: Initial }) {
           const complete = tally?.completed ?? entry.lessons.filter(n => n.state === 'completed').length;
           const current = entry.lessons.find(n => n.state === 'current') ?? entry.lessons.find(n => n.state === 'available');
           const completeWorld = tally ? tally.completed === tally.total : worldCompleted(entry);
-          const status = current ? stateLabels[current.state] : completeWorld ? '✓ مكتمل' : entry.lessons.some(n => n.state === 'unfinished') ? 'قيد الإعداد' : 'مغلق';
+          const lock = entry.access && entry.access !== 'open' ? entry.access : undefined;
+          const status = lock ? worldLockLabels[lock] : current ? stateLabels[current.state] :
+            completeWorld ? '✓ مكتمل' : entry.lessons.some(n => n.state === 'unfinished') ? 'قيد الإعداد' : 'مغلق';
           const resume = resumeLesson(entry);
-          return <li key={entry.id} data-island={i} data-state={current?.state ?? (completeWorld ? 'completed' : 'unfinished')}><button className="world-button" type="button"
-            disabled={busy || (!roadmapMode(entry) && !resume)} ref={entry.id === currentWorldId ? currentWorld : undefined} onClick={() => {
+          return <li key={entry.id} data-island={i} data-state={lock ? 'locked' : current?.state ?? (completeWorld ? 'completed' : 'unfinished')}><button className="world-button" type="button"
+            disabled={busy || !!lock || (!roadmapMode(entry) && !resume)} ref={entry.id === currentWorldId ? currentWorld : undefined} onClick={() => {
             journeyScroll.current = window.scrollY;
             setError('');
             if (roadmapMode(entry)) { setWorld(i); setCue({ name: 'world' }); }

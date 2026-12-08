@@ -20,6 +20,7 @@ from app.api.language_lab import RANDOM, WORLD, roadmap, router
 from app.api.learning import activity_events, principal, release, scoped, scoped_rows
 from app.database.learning import ActivityAttempt, LessonProgress
 from app.services.access_errors import AccessError
+from app.services.world_progression import record_station_completion, require_world_access
 
 LESSON = "patterns"
 VERSION = "1.0.0-draft.ll02.library.1"
@@ -248,6 +249,7 @@ def run_station(data, school_slug, token, db, *, lesson, version, activity, posi
                 fresh_state, transition, public, evidence_context):
     with db.begin():
         student = principal(db, school_slug, token)
+        require_world_access(db, student, WORLD)
         world = next(entry for entry in release()["worlds"] if entry["id"] == WORLD)
         node = roadmap(
             world,
@@ -298,6 +300,8 @@ def run_station(data, school_slug, token, db, *, lesson, version, activity, posi
         row.visual_plan = state
         row.revision += 1
         row.updated_at = now
-        row.completed = row.completed or state["index"] >= len(steps)
         row.scene = steps[state["index"]]["id"] if state["index"] < len(steps) else "complete"
+        if not row.completed and state["index"] >= len(steps):
+            row.completed = True
+            record_station_completion(db, student, row.lesson)
         return public(row)

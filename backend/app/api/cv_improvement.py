@@ -6,7 +6,7 @@ from fastapi import APIRouter, Request
 from sqlalchemy import select
 
 from app.api.access import Database, SchoolSlug, SessionToken
-from app.api.cv import cv_student
+from app.api.cv import cv_student, require_cv_station
 from app.database.cv_comparisons import CVRunComparison
 from app.database.cv_training import CVTrainingRun
 from app.schemas.cv_improvement import CreateCVComparison
@@ -39,6 +39,7 @@ def create_comparison(
         )
     with db.begin():
         student = cv_student(db, school_slug, token, request.app.state.settings)
+        require_cv_station(db, student, "why-ai-makes-mistakes")
         member = student.membership
         runs = db.scalars(
             select(CVTrainingRun)

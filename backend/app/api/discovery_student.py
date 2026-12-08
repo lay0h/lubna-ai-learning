@@ -18,6 +18,7 @@ from app.api.discovery_preview import (
 from app.api.learning import CURRENT, block_reason, principal, release, scoped, scoped_rows
 from app.database.learning import ActivityAttempt, LessonProgress
 from app.services.profiles import get_profile
+from app.services.world_progression import record_station_completion
 
 router = APIRouter(prefix="/v1/schools/{school_slug}/learning/discovery/v1", tags=["T03 Discovery"])
 OBJECTIVES = dict(zip(STAGES, ("DA-01", "DA-02", "DA-03", "DA-04"), strict=True))
@@ -233,8 +234,9 @@ def run(stage: str, data: Command, school_slug: SchoolSlug, token: SessionToken,
         row.visual_plan = current
         row.revision += 1
         row.updated_at = now
-        if current["index"] == len(current["steps"]):
+        if not row.completed and current["index"] == len(current["steps"]):
             row.completed = True
+            record_station_completion(db, student, stage)
         return public_state(row)
 
 

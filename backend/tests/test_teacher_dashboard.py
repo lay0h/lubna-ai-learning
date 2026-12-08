@@ -193,6 +193,8 @@ def test_classroom_checkpoint_student_completion_and_teacher_decision(database):
             report = await client.get(dashboard, headers=teacher_returning)
             assert report.status_code == 200
             assert report.json()["summary"]["completed"] == 1
+            assert report.json()["summary"]["mastered"] == 1
+            assert report.json()["summary"]["mastery_recorded"] == 1
             controls = report.json()["controls"]
             assert controls["pending"] == []
             assert sum(event["kind"] == "approval-approved" for event in controls["audit"]) == 1

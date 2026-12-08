@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Header, Path, Request, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.config import TEAM_TESTING_SCHOOL_SLUG
 from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.schemas.access import (
     Avatar,
@@ -46,9 +47,11 @@ IfMatch = Annotated[str | None, Header(alias="If-Match")]
 
 
 def database_session(request: Request, school_slug: SchoolSlug):
-    preview_mode = bool(request.app.state.settings.full_journey_preview)
-    if (preview_mode and school_slug != PREVIEW_SCHOOL_SLUG) or (
-        not preview_mode and school_slug == PREVIEW_SCHOOL_SLUG
+    settings = request.app.state.settings
+    preview_mode = settings.full_journey_preview
+    if (
+        preview_mode != (school_slug == PREVIEW_SCHOOL_SLUG)
+        or settings.team_testing != (school_slug == TEAM_TESTING_SCHOOL_SLUG)
     ):
         raise AccessError(404, "PREVIEW_UNAVAILABLE", "This preview is unavailable.")
     factory = getattr(request.app.state, "t01_sessions", None)
@@ -57,12 +60,11 @@ def database_session(request: Request, school_slug: SchoolSlug):
             503, "CONNECTION_ERROR", "The access service is unavailable. Try again."
         )
     with factory() as db:
-        db.info["school_slug"] = school_slug
-        db.info["full_journey_preview"] = bool(
-            request.app.state.settings.full_journey_preview
+        db.info.update(
+            school_slug=school_slug, full_journey_preview=preview_mode,
+            preview_mode=preview_mode, team_testing=settings.team_testing,
+            settings=settings,
         )
-        db.info["preview_mode"] = preview_mode
-        db.info["settings"] = request.app.state.settings
         yield db
 
 

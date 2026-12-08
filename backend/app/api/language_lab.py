@@ -20,6 +20,7 @@ from app.api.learning import activity_events, block_reason, principal, release, 
 from app.database.learning import ActivityAttempt, LessonProgress
 from app.services.access_errors import AccessError
 from app.services.profiles import get_profile
+from app.services.world_progression import record_station_completion, require_world_access
 
 LESSON = "ll-01"
 VERSION = "1.0.0-draft.ll01.1"
@@ -227,6 +228,7 @@ def transition(state, data, entries, interests):
 def run(data: Command, school_slug: SchoolSlug, token: SessionToken, db: Database):
     with db.begin():
         student = principal(db, school_slug, token)
+        require_world_access(db, student, WORLD)
         world = next(entry for entry in release()["worlds"] if entry["id"] == WORLD)
         node = roadmap(
             world,
@@ -281,6 +283,8 @@ def run(data: Command, school_slug: SchoolSlug, token: SessionToken, db: Databas
         row.visual_plan = state
         row.revision += 1
         row.updated_at = now
-        row.completed = row.completed or state["scene"] == 5
         row.scene = load("content/lesson.json")["scenes"][state["scene"]]["id"] if state["scene"] < 5 else "complete"
+        if not row.completed and state["scene"] == 5:
+            row.completed = True
+            record_station_completion(db, student, row.lesson)
         return view(row)

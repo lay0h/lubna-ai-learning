@@ -5,6 +5,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.database.learning import ActivityAttempt, LessonProgress
+from app.database.teacher import TeacherEvent
 from test_access_api import authorization, client_for, database, path, sign_in
 
 
@@ -59,6 +60,24 @@ def test_visual_student_flow_evidence_and_isolation(database):  # noqa: F811
                 assert all("answer" not in item and "correct" not in item
                            for item in result["events"] if item["activityType"] == "independent-assessment")
 
+            room = alpha.classroom_ids[0]
+            switched = await client.post(
+                path(alpha, "auth/session/classroom"), headers=teacher, json={"classroom_id": str(room)},
+            )
+            assert switched.status_code == 200
+            report = await client.get(
+                path(alpha, f"teacher/classrooms/{room}/dashboard"),
+                headers=authorization(switched.json()["session_token"]),
+            )
+            assert report.status_code == 200
+            learner = report.json()["students"][0]
+            assert learner["completed"] == len(stages) and learner["mastery_recorded"] == 0
+            assert all(lesson["mastery"] is None for lesson in learner["lessons"])
+            # The lesson committed the request before the student reopens the map.
+            pending, = report.json()["controls"]["pending"]
+            assert pending["scope"] == "world" and pending["to_world"] == "visual_intelligence"
+            assert pending["completed_stations"] == pending["total_stations"] == len(stages)
+
     try:
         asyncio.run(scenario())
         with Session(engine) as db:
@@ -73,4 +92,5 @@ def test_visual_student_flow_evidence_and_isolation(database):  # noqa: F811
         # The fixture downgrades this disposable database. The migration guards
         # against rolling back a database which holds actual visual evidence.
         with Session(engine) as db, db.begin():
+            db.execute(delete(TeacherEvent).where(TeacherEvent.payload["scope"].astext == "world"))
             db.execute(delete(LessonProgress).where(LessonProgress.visual_plan.is_not(None)))

@@ -11,6 +11,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -36,6 +37,20 @@ class TeacherEvent(Base):
         Index(
             "ix_teacher_events_classroom_order", "school_id", "classroom_id", "sequence"
         ),
+        Index(
+            "uq_teacher_world_request", "school_id", "classroom_id",
+            text("(payload->>'student_id')"), text("(payload->>'to_world')"),
+            unique=True, postgresql_where=text(
+                "kind = 'approval-requested' AND payload->>'scope' = 'world'"
+            ),
+        ),
+        Index(
+            "uq_teacher_world_decision", "school_id", "classroom_id",
+            text("(payload->>'approval_id')"),
+            unique=True, postgresql_where=text(
+                "kind IN ('approval-approved', 'approval-rejected') AND payload->>'scope' = 'world'"
+            ),
+        ),
         CheckConstraint(
             "kind IN ('bounds-set', 'lesson-assigned', 'approval-requested', "
             "'approval-approved', 'approval-rejected')",
@@ -44,6 +59,16 @@ class TeacherEvent(Base):
         CheckConstraint(
             "(actor_membership_id IS NULL) = (kind = 'approval-requested')",
             name="event_actor",
+        ),
+        CheckConstraint(
+            "(payload->>'scope') IS DISTINCT FROM 'world' OR ("
+            "kind IN ('approval-requested', 'approval-approved', 'approval-rejected') "
+            "AND COALESCE(payload->>'student_id', '') <> '' "
+            "AND COALESCE(payload->>'from_world', '') <> '' "
+            "AND COALESCE(payload->>'to_world', '') <> '' "
+            "AND payload->>'from_world' <> payload->>'to_world' "
+            "AND (kind = 'approval-requested' OR COALESCE(payload->>'approval_id', '') <> ''))",
+            name="world_payload",
         ),
     )
 

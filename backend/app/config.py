@@ -11,6 +11,10 @@ from sqlalchemy.exc import ArgumentError
 from app.services.adaptive_learning import DifficultyBounds
 
 ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "localhost"})
+TEAM_TESTING_DATABASE_PREFIX = "lubna_preview_team_"
+TEAM_TESTING_SCHOOL_SLUG = "synthetic-team-testing"
+TEAM_TESTING_RESEARCH_USERNAME = "adult-research"
 
 
 class Settings(BaseSettings):
@@ -46,6 +50,7 @@ class Settings(BaseSettings):
     detective_v2_student_flow: bool = False
     prompt_lab_v2_student_flow: bool = False
     full_journey_preview: bool = False
+    team_testing: bool = False
     discovery_preview_state: Path | None = None
     t04_tutor_preview: bool = False
     t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
@@ -104,6 +109,20 @@ class Settings(BaseSettings):
         return self._require_url(
             self.migration_database_url, "LUBNA_MIGRATION_DATABASE_URL"
         )
+
+    def validate_team_testing_database(self) -> None:
+        runtime, owner = self.runtime_url(), self.migration_url()
+        if (
+            runtime.host not in LOOPBACK_HOSTS
+            or (runtime.host, runtime.port, runtime.database)
+            != (owner.host, owner.port, owner.database)
+            or not (runtime.database or "").startswith(TEAM_TESTING_DATABASE_PREFIX)
+            or not runtime.username or not owner.username or runtime.username == owner.username
+            or runtime.query or owner.query
+        ):
+            raise RuntimeError(
+                "Team testing requires matching dedicated loopback databases and separate roles."
+            )
 
     @staticmethod
     def _require_url(value: SecretStr | None, variable: str) -> URL:

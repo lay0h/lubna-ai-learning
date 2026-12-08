@@ -13,12 +13,16 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.api import vision_lab, vision_stations
+from app.config import TEAM_TESTING_RESEARCH_USERNAME
 from app.api.access import Database, SchoolSlug, SessionToken
 from app.database.learning import ActivityAttempt, ActivityHint, LessonProgress
 from app.services.access import authenticate
 from app.services.access_errors import AccessError
 from app.services.journey_rewards import achievements
 from app.services.profiles import get_profile
+from app.services.world_progression import (
+    LOCK_CODES, STATION_WORLDS, record_station_completion, require_world_access, world_states,
+)
 
 router = APIRouter(prefix="/v1/schools/{school_slug}/learning", tags=["T03 learning"])
 CURRENT = "1.0.0"
@@ -114,6 +118,14 @@ def principal(db, slug, token):
     return authenticate(db, slug, token, datetime.now(UTC), role="student")
 
 
+@lru_cache
+def lesson_world(lesson):
+    return STATION_WORLDS.get(lesson) or next((
+        world["id"] for world in release()["worlds"]
+        if any(node["id"] == lesson for node in world["lessons"])
+    ), None)
+
+
 def scoped(p):
     return (
         LessonProgress.school_id == p.membership.school_id,
@@ -127,6 +139,7 @@ def progress(db, p, progress_id, *, write=False):
     row = db.scalar(query.with_for_update() if write else query)
     if row is None or (row.visual_plan is not None and row.release != vision_lab.VIRTUAL_RELEASE):
         raise AccessError(404, "PROGRESS_NOT_FOUND", "Lesson progress is unavailable.")
+    require_world_access(db, p, lesson_world(row.lesson))
     if row.release == vision_stations.VERSION and not vision_stations.enabled(
         db.info["settings"], row.lesson
     ):
@@ -255,15 +268,31 @@ def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database, request: 
         settings = request.app.state.settings
         rows = scoped_rows(db, p)
         journey = roadmap(settings, rows, full_preview=settings.full_journey_preview)
+        completed = {key for key, row in rows.items() if row.completed}
+        states = world_states(db, p, completed, enqueue=True)
+        for world in journey:
+            if state := states.get(world["id"]):
+                world["access"] = state
+                if reason := LOCK_CODES.get(state):
+                    world.update(state="locked", reason=reason)
+                    world["lessons"] = [
+                        {**node, "state": "locked", "reason": reason, "playable": False}
+                        for node in world["lessons"]
+                    ]
         return {
             "worlds": journey,
             "release": CURRENT,
-            "achievements": achievements(journey, {key for key, row in rows.items() if row.completed}),
+            "achievements": achievements(journey, completed),
             **({"microAvailable": True} if assessment_available(db) else {}),
             **({"tutorPreview": True} if settings.t04_tutor_preview else {}),
             **(
                 {"engagementResearch": True}
-                if settings.full_journey_preview and p.account.id == settings.t14_adult_research_student_id
+                if p.account.id == settings.t14_adult_research_student_id and (
+                    settings.full_journey_preview or (
+                        settings.team_testing
+                        and p.account.username_key == TEAM_TESTING_RESEARCH_USERNAME
+                    )
+                )
                 else {}
             ),
         }
@@ -309,8 +338,8 @@ def roadmap(settings, rows, *, full_preview=False):
         result.append(
             vision_lab.roadmap(world, nodes, {
                 key: vision_stations.VERSION for key in vision_stations.STATIONS
-                if full_preview and vision_stations.enabled(settings, key)
-            }, rows)
+                if vision_stations.enabled(settings, key)
+            }, rows, ordered=settings.team_testing and not full_preview)
             if settings.vision_student_flow and world["id"] == "visual_intelligence"
             else {**world, "lessons": nodes}
         )
@@ -321,6 +350,7 @@ def roadmap(settings, rows, *, full_preview=False):
 def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Database, request: Request):
     with db.begin():
         p = principal(db, school_slug, token)
+        require_world_access(db, p, lesson_world(lesson_key))
         rows = scoped_rows(db, p)
         existing = rows.get(lesson_key)
         settings = request.app.state.settings
@@ -329,6 +359,10 @@ def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Dat
             existing is None or existing.release == vision_stations.VERSION
         ):
             raise AccessError(404, "LESSON_UNAVAILABLE", "This lesson is not available.")
+        if station and settings.team_testing:
+            vision_lab.require_previous_station(
+                lesson_key, {key for key, row in rows.items() if row.completed}
+            )
         if (existing is not None and existing.visual_plan is not None
                 and existing.release != vision_lab.VIRTUAL_RELEASE) or (
             request.app.state.settings.discovery_student_flow and lesson_key in {
@@ -354,8 +388,7 @@ def start(lesson_key: str, school_slug: SchoolSlug, token: SessionToken, db: Dat
             raise AccessError(403, reason, "This lesson is locked.")
         if existing is not None:
             return view(db, existing)
-        # Only reviewed reference activities are published. Major transitions
-        # remain unavailable until an authoritative approval integration exists.
+        # Only published reference activities and enabled preview stations can start here.
         if lesson_key not in content["lessons"]:
             raise AccessError(
                 404, "LESSON_UNAVAILABLE", "This lesson is not published."
@@ -538,7 +571,9 @@ def attempt(
     db: Database,
 ):
     with db.begin():
-        row = progress(db, principal(db, school_slug, token), progress_id, write=True)
+        student = principal(db, school_slug, token)
+        row = progress(db, student, progress_id, write=True)
+        was_completed = row.completed
         lesson = release(row.release)["lessons"][row.lesson]
         item = next((item for item in lesson["items"] if item["id"] == data.item), None)
         answer = data.model_dump(mode="json")["answer"]
@@ -636,6 +671,8 @@ def attempt(
                 row.completed = all(item["id"] in record["tried"] for item in lesson["items"])
             elif not is_rgb:
                 row.completed = record["activityCompleted"]
+            if row.completed and not was_completed:
+                record_station_completion(db, student, row.lesson)
         return {
             "progress": view(db, row),
             "correct": correct,

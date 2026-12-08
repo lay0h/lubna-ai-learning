@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from threading import Event, Lock
 from uuid import UUID
 
-from app.config import Settings
+from app.config import TEAM_TESTING_SCHOOL_SLUG, Settings
 from app.database.cv_training import CVTrainingRun, bind_cv_membership
 from app.database.models import PREVIEW_SCHOOL_SLUG
 from app.services.cv_dataset import DatasetContractError, DatasetRegistry
@@ -27,6 +27,11 @@ class CVTrainingManager:
     def __init__(self, session_factory, settings: Settings):
         self._session_factory = session_factory
         self._settings = settings
+        self._scope = {
+            "school_slug": TEAM_TESTING_SCHOOL_SLUG if settings.team_testing else PREVIEW_SCHOOL_SLUG,
+            "preview_mode": settings.full_journey_preview,
+            "team_testing": settings.team_testing,
+        }
         self._executor = ThreadPoolExecutor(
             max_workers=1, thread_name_prefix="lubna-t07-cv"
         )
@@ -74,7 +79,7 @@ class CVTrainingManager:
         self, run_id: UUID, membership_id: UUID, stage: str, progress: int
     ) -> None:
         with self._session_factory() as db:
-            db.info.update(school_slug=PREVIEW_SCHOOL_SLUG, preview_mode=True)
+            db.info.update(self._scope)
             with db.begin():
                 bind_cv_membership(db, membership_id)
                 row = db.get(CVTrainingRun, run_id)
@@ -94,7 +99,7 @@ class CVTrainingManager:
         result: dict | None = None,
     ) -> None:
         with self._session_factory() as db:
-            db.info.update(school_slug=PREVIEW_SCHOOL_SLUG, preview_mode=True)
+            db.info.update(self._scope)
             with db.begin():
                 bind_cv_membership(db, membership_id)
                 row = db.get(CVTrainingRun, run_id)
@@ -117,7 +122,7 @@ class CVTrainingManager:
     def _execute(self, run_id: UUID, membership_id: UUID, cancel_event: Event) -> None:
         try:
             with self._session_factory() as db:
-                db.info.update(school_slug=PREVIEW_SCHOOL_SLUG, preview_mode=True)
+                db.info.update(self._scope)
                 with db.begin():
                     bind_cv_membership(db, membership_id)
                     row = db.get(CVTrainingRun, run_id)

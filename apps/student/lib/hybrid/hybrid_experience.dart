@@ -139,6 +139,14 @@ class _HybridExperienceState extends State<HybridExperience> {
       if (exception.code == 'CHALLENGE_CHANGED') {
         return 'افتح المهمة من جديد عشان تكمل من آخر خطوة.';
       }
+      final worldMessage = switch (exception.code) {
+        'WORLD_PREREQUISITES_REQUIRED' => 'أكمل العالم السابق أولًا.',
+        'TEACHER_APPROVAL_REQUIRED' => 'بانتظار موافقة المعلم',
+        'TEACHER_APPROVAL_REJECTED' => 'لم يوافق المعلم',
+        'TEACHER_CONTROLS_UNAVAILABLE' => 'الموافقة غير متاحة الآن.',
+        _ => null,
+      };
+      if (worldMessage != null) return worldMessage;
       if (exception.code == 'ASSESSMENT_UNAVAILABLE') {
         return 'التحديات الإضافية غير متاحة الآن.';
       }

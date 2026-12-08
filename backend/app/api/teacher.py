@@ -18,8 +18,10 @@ from app.database.models import Account, ClassroomMembership
 from app.database.teacher import TeacherEvent
 from app.services.access import authenticate
 from app.services.access_errors import AccessError, classroom_not_found
+from app.services.journey_rewards import WORLDS
 from app.services.micro_evidence import assessment_available, learning_event
 from app.services.t03_evidence import read_classroom_student_evidence
+from app.services.world_progression import NEXT_WORLD
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/teacher/classrooms/{classroom_id}",
@@ -115,6 +117,7 @@ def performance(db, teacher, catalog):
             LessonProgress.membership_id,
             LessonProgress.lesson,
             LessonProgress.release,
+            LessonProgress.visual_plan.is_(None).label("uses_published_items"),
             LessonProgress.completed,
             LessonProgress.updated_at,
         )
@@ -224,9 +227,10 @@ def performance(db, teacher, catalog):
         meta = catalog.get(
             row.lesson, {"title": row.lesson, "world": None, "world_id": None}
         )
+        # Short Discovery lessons share the release and lesson IDs of the original rubric.
         threshold = (
             published["lessons"].get(row.lesson, {}).get("threshold")
-            if row.release == published["version"]
+            if row.uses_published_items and row.release == published["version"]
             else None
         )
         graded, correct = row.graded or 0, row.correct or 0
@@ -421,7 +425,9 @@ def current_bounds(events):
 
 def control_view(events, students, actors):
     bounds = current_bounds(events)
-    names = {str(student["id"]): student["name"] for student in students}
+    learners = {str(student["id"]): student for student in students}
+    names = {key: learner["name"] for key, learner in learners.items()}
+    titles = {world["id"]: world["title"] for world in release()["worlds"]}
     decisions = {
         event.payload["approval_id"]
         for event in events
@@ -432,21 +438,36 @@ def control_view(events, students, actors):
         for event in events
         if event.kind == "approval-requested"
     }
-    pending = [
-        {
+    pending = []
+    for event in reversed(events):
+        if event.kind != "approval-requested" or str(event.event_id) in decisions:
+            continue
+        payload = event.payload
+        learner = learners.get(payload["student_id"])
+        if learner is None:
+            continue
+        entry = {
             "id": event.event_id,
-            "student_name": names[event.payload["student_id"]],
-            **event.payload,
+            "student_name": learner["name"],
+            **payload,
             "created_at": event.created_at,
-            "beyond_bounds": not bounds["minimum"]
-            <= event.payload["to_level"]
-            <= bounds["maximum"],
         }
-        for event in reversed(events)
-        if event.kind == "approval-requested"
-        and str(event.event_id) not in decisions
-        and event.payload["student_id"] in names
-    ]
+        if payload.get("scope") == "world":
+            previous, target = payload["from_world"], payload["to_world"]
+            stations = WORLDS[previous].stations
+            entry.update(
+                from_world_title=titles[previous],
+                to_world_title=titles[target],
+                completed_stations=sum(
+                    lesson["completed"] and lesson["id"] in stations for lesson in learner["lessons"]
+                ),
+                total_stations=len(stations),
+                assessment_skills=learner.get("assessment_skills", []),
+                beyond_bounds=False,
+            )
+        else:
+            entry["beyond_bounds"] = not bounds["minimum"] <= payload["to_level"] <= bounds["maximum"]
+        pending.append(entry)
     return {
         "bounds": bounds,
         "pending": pending,
@@ -461,7 +482,12 @@ def control_view(events, students, actors):
                 "kind": event.kind,
                 "at": event.created_at,
                 "actor_name": actors.get(event.actor_membership_id),
-                "details": event.payload,
+                "details": {
+                    **event.payload,
+                    **({
+                        "title": f"{titles[event.payload['from_world']]} ← {titles[event.payload['to_world']]}",
+                    } if event.payload.get("scope") == "world" else {}),
+                },
                 "student_name": names.get(
                     event.payload.get("student_id")
                     or requests.get(event.payload.get("approval_id"), {}).get(
@@ -590,6 +616,11 @@ def decide(
             )
         kind = f"approval-{data.decision}"
         payload = {"approval_id": str(approval_id), "note": data.note.strip()}
+        world_request = approval.payload.get("scope") == "world"
+        if world_request:
+            payload.update({
+                key: approval.payload[key] for key in ("scope", "student_id", "from_world", "to_world")
+            })
         for event in events:
             if event.event_id == data.decision_id:
                 if (
@@ -623,17 +654,19 @@ def decide(
             raise AccessError(
                 404, "APPROVAL_NOT_FOUND", "Approval request unavailable."
             )
-        bounds = current_bounds(events)
-        if (
-            data.decision == "approved"
-            and not bounds["minimum"]
-            <= approval.payload["to_level"]
-            <= bounds["maximum"]
-        ):
-            raise AccessError(
-                409,
-                "BEYOND_BOUNDS",
-                "The requested level is outside the classroom limits.",
-            )
+        if data.decision == "approved":
+            if world_request:
+                previous, target = payload["from_world"], payload["to_world"]
+                completed = set(db.scalars(select(LessonProgress.lesson).where(
+                    *classroom_scope(LessonProgress, teacher),
+                    LessonProgress.membership_id == is_active,
+                    LessonProgress.completed.is_(True),
+                )))
+                if NEXT_WORLD.get(previous) != target or not completed.issuperset(WORLDS[previous].stations):
+                    raise AccessError(409, "WORLD_PREREQUISITES_REQUIRED", "Complete the previous world first.")
+            else:
+                bounds = current_bounds(events)
+                if not bounds["minimum"] <= approval.payload["to_level"] <= bounds["maximum"]:
+                    raise AccessError(409, "BEYOND_BOUNDS", "The requested level is outside the classroom limits.")
         add_event(db, teacher, kind, payload, event_id=data.decision_id)
         return {"status": data.decision}
