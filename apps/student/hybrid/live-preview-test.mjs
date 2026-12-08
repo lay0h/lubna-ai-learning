@@ -29,7 +29,18 @@ const release = JSON.parse(await readFile(new URL('../../../curriculum/grade-4/r
 const path = '/v1/schools/synthetic';
 const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
-  const context = await browser.newContext({ baseURL: base.origin, viewport: { width: 820, height: 1180 }, reducedMotion: 'reduce' });
+  const context = await browser.newContext({
+    baseURL: base.origin, viewport: { width: 820, height: 1180 }, reducedMotion: 'reduce', permissions: [],
+  });
+  let mediaRequests = 0;
+  await context.exposeBinding('recordUnexpectedMediaRequest', () => { mediaRequests += 1; });
+  await context.addInitScript(() => {
+    if (!navigator.mediaDevices) return;
+    navigator.mediaDevices.getUserMedia = async () => {
+      await window.recordUnexpectedMediaRequest();
+      throw new DOMException('No camera or microphone is available in this smoke test.', 'NotAllowedError');
+    };
+  });
   const headers = { Origin: base.origin, 'X-Lubna-Session': 'cookie' };
   let student = 'student';
   const page = await context.newPage();
@@ -136,16 +147,44 @@ try {
       assert.equal(verify.status(), 200);
       assert.equal((await verify.json()).completed, true);
     }
+    const explorer = await context.request.post(path + '/learning/lessons/explorer-challenge/start', { headers });
+    assert.equal(explorer.status(), 403);
+    assert.equal((await explorer.json()).code, 'TEACHER_APPROVAL_REQUIRED');
     await ui.getByRole('button', { name: 'رجوع', exact: true }).click();
     await ui.getByRole('button', { name: /عالم المحقق الذكي/ }).click();
+    assert.equal(await ui.locator('.steps button').filter({ hasText: 'مختبر الحقائق' }).isDisabled(), true);
     const secretCase = ui.locator('.steps button').filter({ hasText: 'القضية السرية' });
     assert.equal(await secretCase.isDisabled(), true);
     const blocked = await context.request.post(path + '/learning/lessons/secret-case/start', { headers });
     assert.equal(blocked.status(), 403);
     await ui.getByRole('button', { name: 'رجوع', exact: true }).click();
+    for (const [world, lesson, count] of [
+      [/عالم سر الكلام/, 'll-01', 5],
+      [/عالم الأوامر/, 'different-prompts', 5],
+    ]) {
+      await ui.getByRole('button', { name: world }).click();
+      const stations = ui.locator('.steps button:disabled');
+      await stations.nth(count - 1).waitFor();
+      assert.equal(await stations.count(), count);
+      const denied = await context.request.post(path + `/learning/lessons/${lesson}/start`, { headers });
+      assert.equal(denied.status(), 403);
+      assert.equal((await denied.json()).code, 'TEACHER_APPROVAL_REQUIRED');
+      await ui.getByRole('button', { name: 'رجوع', exact: true }).click();
+    }
     await ui.getByRole('button', { name: /عالم الرؤية/ }).click();
     await ui.locator('.steps button').first().click();
     await ui.getByRole('button', { name: 'ابدأ التحدي' }).click();
+    await ui.locator('.pixel-explorer summary').click();
+    const resolution = ui.getByRole('group', { name: 'جرّب دقّة الصورة' });
+    const higher = resolution.getByRole('button', { name: 'زِد البكسلات' });
+    assert.equal(await resolution.evaluate(node => getComputedStyle(node).direction), 'rtl');
+    await resolution.getByRole('img', { name: 'صورة مصغّرة بدقّة 4 × 4' }).waitFor();
+    await higher.focus();
+    await higher.press('Enter');
+    await resolution.getByRole('img', { name: 'صورة مصغّرة بدقّة 8 × 8' }).waitFor();
+    await resolution.getByRole('button', { name: 'قلّل البكسلات' }).press('Space');
+    await resolution.getByRole('img', { name: 'صورة مصغّرة بدقّة 4 × 4' }).waitFor();
+    await ui.locator('.pixel-explorer summary').click();
     await ui.getByRole('button', { name: 'تحقّق', exact: true }).click();
     await ui.getByText(/قريب! قارن لونك بالهدف/).waitFor();
     await ui.getByRole('button', { name: 'أحتاج تلميحًا' }).click();
@@ -180,8 +219,9 @@ try {
     assert.equal(envelope.attempts.length, 4);
     assert.equal(envelope.attempts.filter(attempt => attempt.correct === false).length, 1);
     assert.equal(envelope.hints.length, 1);
-    console.log('PASS registration, teacher sign-in, all T02 lessons, locked Detective case, RGB and practice resume');
+    console.log('PASS registration, teacher sign-in, all T02 lessons, locked Detective, Language and Prompt activities, keyboard resolution controls, RGB and practice resume');
   }
+  assert.equal(mediaRequests, 0, 'The learning journey must not ask for a camera or microphone.');
   console.log('PASS signed-in Flutter → sandboxed T02 → FastAPI → PostgreSQL, including reload');
 } finally {
   await browser.close();

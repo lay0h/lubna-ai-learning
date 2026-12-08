@@ -6,7 +6,7 @@ from test_access_api import authorization, client_for, database, path, problem, 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.learning import block_reason, public_lesson, release
+from app.api.learning import block_reason, public_lesson, release, roadmap
 from app.database.models import Account, ClassroomMembership, School
 from app.services.passwords import hash_password
 
@@ -249,3 +249,58 @@ def test_activity_evidence_requires_own_membership_and_restricted_school_scope(d
             ).scalar_one()
         finally:
             transaction.rollback()
+
+
+
+def test_review_roadmap_resolves_known_prerequisites_without_publishing_drafts():
+    for world in roadmap():
+        keys = {node["id"] for node in world["lessons"]}
+        for node in world["lessons"]:
+            assert set(node.get("requires", [])) <= keys
+            if node.get("approval"):
+                assert node["id"] not in release()["lessons"]
+
+
+def test_five_world_roadmap_enforces_gates_before_creating_progress(database):
+    from app.database.learning import LessonProgress
+
+    settings, engine, alpha, _, _ = database
+
+    async def scenario():
+        async with client_for(settings) as client:
+            student = await sign_in(client, alpha, "student")
+            headers = authorization(student["session_token"])
+            base = path(alpha, "learning")
+            response = await client.get(f"{base}/worlds", headers=headers)
+            assert response.status_code == 200
+            worlds = {world["id"]: world["lessons"] for world in response.json()["worlds"]}
+            assert [node["id"] for node in worlds["discover_ai"]] == [
+                "ai-around-me", "human-vs-ai", "responsible-ai", "explorer-challenge"
+            ]
+            assert [node["alias"] for node in worlds["language_lab"]] == [
+                "LL-01", "LL-02", "LL-03", "LL-04", "LL-05"
+            ]
+            gated = [
+                node for lessons in worlds.values() for node in lessons
+                if node.get("approval") == "curriculum-release"
+            ]
+            assert {node["id"] for node in gated} >= {
+                "explorer-challenge", "ll-01", "ll-transfer", "t11v2-secret", "refine-compare"
+            }
+            for node in gated:
+                assert node["state"] == "locked"
+                assert node["playable"] is False
+                assert node["reason"] in {"TEACHER_APPROVAL_REQUIRED", "PREREQUISITES_REQUIRED"}
+                problem(await client.post(f"{base}/lessons/{node['id']}/start", headers=headers),
+                        403, node["reason"])
+            for key in ("ai-around-me", "how-ai-sees"):
+                response = await client.post(f"{base}/lessons/{key}/start", headers=headers)
+                assert response.status_code == 200, response.text
+
+            teacher = await sign_in(client, alpha, "teacher")
+            assert (await client.get(f"{base}/worlds",
+                                     headers=authorization(teacher["session_token"]))).status_code == 403
+    asyncio.run(scenario())
+
+    with Session(engine) as session:
+        assert set(session.scalars(select(LessonProgress.lesson))) == {"ai-around-me", "how-ai-sees"}

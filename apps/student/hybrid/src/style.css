@@ -212,6 +212,9 @@ main{isolation:isolate}
 .pixel-explorer button { min-height: 44px; }
 .pixel-explorer button[aria-pressed="true"] { border: 2px solid currentColor; font-weight: 700; }
 .pixel-explorer :focus-visible { outline: 3px solid #6439a7; outline-offset: 3px; }
+.pixel-explorer .res-view { display: block; width: min(100%, 24rem); aspect-ratio: 1; image-rendering: pixelated; }
+.pixel-explorer .res-label { unicode-bidi: plaintext; }
+.pixel-explorer button[aria-disabled="true"] { opacity: .65; cursor: default; }
 .pixel-explorer .pixel-info { display: flex; align-items: center; gap: .75rem; }
 
 /* T07 sample selection and training status */

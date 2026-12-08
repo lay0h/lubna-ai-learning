@@ -1,0 +1,30 @@
+{
+  "discover_ai": [
+    {"id": "explorer-challenge", "requires": ["ai-around-me", "human-vs-ai", "responsible-ai"]}
+  ],
+  "language_lab": [
+    {"id": "ll-01", "alias": "LL-01", "title": "كيف تُقسَّم الجملة؟"},
+    {"id": "patterns", "alias": "LL-02", "requires": ["ll-01"]},
+    {"id": "context", "alias": "LL-03", "requires": ["patterns"]},
+    {"id": "prediction", "alias": "LL-04", "requires": ["context"]},
+    {"id": "ll-transfer", "alias": "LL-05", "title": "الحين عرفت سري!", "requires": ["prediction"]}
+  ],
+  "ai_detective": [
+    {"id": "t11v2-science", "title": "مختبر الحقائق"},
+    {"id": "t11v2-visual", "title": "عيون المحقق"},
+    {"id": "t11v2-numbers", "title": "لغز الأرقام"},
+    {"id": "t11v2-secret", "title": "السر الأخير", "requires": ["t11v2-science", "t11v2-visual", "t11v2-numbers"]},
+    {"id": "underwater"},
+    {"id": "space"},
+    {"id": "animal-museum"},
+    {"id": "science-lab"},
+    {"id": "secret-case"}
+  ],
+  "prompt_lab": [
+    {"id": "different-prompts"},
+    {"id": "add-context", "requires": ["different-prompts"]},
+    {"id": "create-prompt", "requires": ["add-context"]},
+    {"id": "prompt-coach", "requires": ["create-prompt"]},
+    {"id": "refine-compare", "requires": ["prompt-coach"]}
+  ]
+}
