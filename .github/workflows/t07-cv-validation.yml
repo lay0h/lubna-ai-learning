@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - "main"
+      - "main"
       - feature/t07-cv-model-training-integration
       - "integration/final-release-candidate"
       - "integration/complete-learning-worlds"
