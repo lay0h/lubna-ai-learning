@@ -24,6 +24,26 @@ def build_catalog(root, limit=None):
     rows = list(csv.DictReader(io.StringIO(data.decode("utf-8"))))
     if len(rows) != CONTRACT["total_images"] or len({r["asset_id"] for r in rows}) != len(rows):
         raise ValueError("Invalid dataset inventory")
+
+    # The immutable dataset manifest preserves its original identity. Rights
+    # are authoritatively resolved through the separately generated license
+    # manifest, which maps the source-published license to every selected asset.
+    licensing_path = root / CONTRACT["manifests"]["licensing"]
+    licensing_rows = list(csv.DictReader(licensing_path.open(encoding="utf-8", newline="")))
+    licensing_by_id = {row["asset_id"]: row for row in licensing_rows}
+    if len(licensing_by_id) != len(rows) or set(licensing_by_id) != {row["asset_id"] for row in rows}:
+        raise ValueError("Licensing manifest does not cover the exact T05 inventory")
+    for row in rows:
+        license_row = licensing_by_id[row["asset_id"]]
+        source_policy = CONTRACT["sources"][row["source_dataset"]]
+        for field in ("source_license", "license_url", "attribution", "license_obligations"):
+            if not license_row.get(field) or license_row[field] != source_policy[field]:
+                raise ValueError(f"Invalid T05 license metadata: {field}")
+        if license_row["source_repository"] != row["source_repository"]:
+            raise ValueError("Licensing source repository mismatch")
+        if license_row["usage_rights_status"] != "SOURCE_LICENSE_DECLARED" or license_row["approved_for_classroom_use"].lower() != "true":
+            raise ValueError("T05 source-license policy is not resolved")
+        row.update(license_row)
     if Counter(r["split"] for r in rows) != CONTRACT["split_counts"]:
         raise ValueError("Invalid split counts")
     if Counter(r["class_name"] for r in rows) != CONTRACT["class_counts"]:
@@ -41,11 +61,13 @@ def build_catalog(root, limit=None):
                 path = f"data/splits/train/{label}/{asset}.jpg"
                 if (not re.fullmatch(r"[0-9a-f]{24}", asset) or row["prepared_image_path"] != path
                     or row["dataset_id"] != CONTRACT["dataset_id"] or row["dataset_version"] != CONTRACT["dataset_version"]
-                    or row["usage_rights_status"] != "REVIEW_REQUIRED" or row["approved_for_classroom_use"].lower() != "false"):
+                    or row["usage_rights_status"] != "SOURCE_LICENSE_DECLARED" or row["approved_for_classroom_use"].lower() != "true"):
                     raise ValueError("Invalid training asset record")
                 samples.append({"asset_id": asset, "label": label, "label_ar": row["label_ar"], "split": "train",
                     "image_path": path, "source_dataset": row["source_dataset"], "source_repository": row["source_repository"],
-                    "sha256": row["sha256"], "usage_rights_status": "REVIEW_REQUIRED", "approved_for_classroom_use": False})
+                    "sha256": row["sha256"], "source_license": row["source_license"], "license_url": row["license_url"],
+                    "attribution": row["attribution"], "license_obligations": row["license_obligations"],
+                    "usage_rights_status": "SOURCE_LICENSE_DECLARED", "approved_for_classroom_use": True})
         groups.append({"id": category, "label": LABELS[category], "image_count": len(subset), "train_count": train_count, "samples": samples})
     if sum(g["train_count"] for g in groups) != CONTRACT["split_counts"]["train"]:
         raise ValueError("Invalid training category counts")
