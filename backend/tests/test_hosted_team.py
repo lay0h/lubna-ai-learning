@@ -42,6 +42,25 @@ def test_hosted_team_requires_synthetic_tenant_and_private_configuration(tmp_pat
         create_app(team_settings(tmp_path, hosted_team_access_password="short"))
 
 
+@pytest.mark.parametrize(
+    "field", ["t04_hosted_url", "t04_hosted_model", "t04_hosted_api_key"]
+)
+def test_hosted_tutor_provider_is_default_and_requires_complete_configuration(
+    tmp_path, field
+):
+    with pytest.raises(RuntimeError, match="provider mode requires"):
+        create_app(team_settings(tmp_path, **{field: None}))
+
+
+def test_hosted_tutor_retrieval_still_requires_private_storage(tmp_path):
+    with pytest.raises(RuntimeError, match="private storage"):
+        create_app(team_settings(
+            tmp_path,
+            t04_hosted_mode="retrieval",
+            cv_storage_password=None,
+        ))
+
+
 @pytest.mark.parametrize("unsafe", [
     {"team_testing": True}, {"full_journey_preview": True},
     {"t04_local_model_port": 18044}, {"t14_adult_research_student_id": uuid4()},
@@ -52,9 +71,16 @@ def test_hosted_team_cannot_enable_local_or_research_modes(tmp_path, unsafe):
         create_app(team_settings(tmp_path, **unsafe))
 
 
-def test_hosted_team_protects_all_routes_before_app_auth(tmp_path):
-    app = create_app(team_settings(tmp_path))
-    app.state.settings = team_settings(tmp_path)
+@pytest.mark.parametrize("tutor_mode", ["provider", "retrieval"])
+def test_hosted_team_protects_all_routes_before_app_auth(tmp_path, tutor_mode):
+    provider_fields = {}
+    if tutor_mode == "retrieval":
+        provider_fields = dict(
+            t04_hosted_url=None, t04_hosted_model=None, t04_hosted_api_key=None
+        )
+    config = team_settings(tmp_path, t04_hosted_mode=tutor_mode, **provider_fields)
+    app = create_app(config)
+    app.state.settings = config
     base = f"/v1/schools/{SCHOOL}/learning"
 
     async def scenario():

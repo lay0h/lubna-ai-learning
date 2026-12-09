@@ -45,5 +45,9 @@ def ask(
         data.question,
         data.world,
         settings.t04_local_model_port,
-        hosted=settings if settings.hosted_team_testing else None,
+        hosted=(
+            settings
+            if settings.hosted_team_testing and settings.t04_hosted_mode == "provider"
+            else None
+        ),
     )

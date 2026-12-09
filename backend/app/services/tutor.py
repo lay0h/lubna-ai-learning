@@ -185,6 +185,7 @@ def _request_source_choice(url, payload, count, *, timeout, key=None):
         headers = {"Content-Type": "application/json"}
         if key is not None:
             headers["Authorization"] = f"Bearer {key.get_secret_value()}"
+            headers["User-Agent"] = "LABNA-Tutor/1.0"
         opener = build_opener(ProxyHandler({}), _NoRedirect())
         request = Request(url, json.dumps(payload).encode(), headers, method="POST")
         with opener.open(request, timeout=timeout) as response:

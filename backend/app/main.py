@@ -117,10 +117,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not all((
             config.cv_dataset_root, config.cv_model_dir, config.cv_storage_project_url,
             config.cv_storage_publishable_key, config.cv_storage_email, config.cv_storage_password,
-            config.t04_hosted_url, config.t04_hosted_model, config.t04_hosted_api_key,
             config.hosted_team_access_password,
         )):
-            raise RuntimeError("Hosted team testing requires the private storage, tutor and team access settings.")
+            raise RuntimeError("Hosted team testing requires the private storage and team access settings.")
+        if config.t04_hosted_mode == "provider" and not all((
+            config.t04_hosted_url, config.t04_hosted_model, config.t04_hosted_api_key,
+        )):
+            raise RuntimeError("Hosted tutor provider mode requires the tutor endpoint, model and API key.")
         if config.cv_storage_bucket != "labna-team-cv":
             raise RuntimeError("Hosted team testing requires the private labna-team-cv bucket.")
         database = config.runtime_url()

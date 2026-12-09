@@ -65,6 +65,7 @@ class Settings(BaseSettings):
     discovery_preview_state: Path | None = None
     t04_tutor_preview: bool = False
     t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
+    t04_hosted_mode: Literal["provider", "retrieval"] = "provider"
     t04_hosted_url: str | None = None
     t04_hosted_model: str | None = None
     t04_hosted_api_key: SecretStr | None = Field(default=None, repr=False)

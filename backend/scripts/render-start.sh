@@ -15,9 +15,20 @@ if [[ "${LUBNA_HOSTED_TEAM_TESTING:-false}" == true ]]; then
   : "${LUBNA_CV_STORAGE_PUBLISHABLE_KEY:?Set the Supabase publishable key.}"
   : "${LUBNA_CV_STORAGE_EMAIL:?Set the dedicated CV storage account email.}"
   : "${LUBNA_CV_STORAGE_PASSWORD:?Set the dedicated CV storage account password.}"
-  : "${LUBNA_T04_HOSTED_URL:?Set the hosted tutor chat completions endpoint.}"
-  : "${LUBNA_T04_HOSTED_MODEL:?Set the hosted tutor model.}"
-  : "${LUBNA_T04_HOSTED_API_KEY:?Set the hosted tutor API key.}"
+  case "${LUBNA_T04_HOSTED_MODE:-provider}" in
+    provider)
+      : "${LUBNA_T04_HOSTED_URL:?Set the hosted tutor chat completions endpoint.}"
+      : "${LUBNA_T04_HOSTED_MODEL:?Set the hosted tutor model.}"
+      : "${LUBNA_T04_HOSTED_API_KEY:?Set the hosted tutor API key.}"
+      ;;
+    retrieval)
+      unset LUBNA_T04_HOSTED_URL LUBNA_T04_HOSTED_MODEL LUBNA_T04_HOSTED_API_KEY
+      ;;
+    *)
+      printf '%s\n' 'Set LUBNA_T04_HOSTED_MODE to provider or retrieval.' >&2
+      exit 1
+      ;;
+  esac
   # Match the one-worker CPU profile used to size hosted CV training.
   export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
   export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1

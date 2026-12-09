@@ -30,6 +30,7 @@ def mocked_provider(monkeypatch, content):
         captured["payload"] = json.loads(request.data)
         captured["method"] = request.get_method()
         captured["auth"] = request.get_header("Authorization")
+        captured["user_agent"] = request.get_header("User-agent")
         captured["timeout"] = timeout
         if isinstance(content, Exception):
             raise content
@@ -117,6 +118,7 @@ def test_hosted_tutor_only_sends_authored_teaching_concepts(monkeypatch):
     assert captured["url"] == HOSTED.t04_hosted_url
     assert captured["method"] == "POST"
     assert captured["auth"] == "Bearer synthetic-provider-key"
+    assert captured["user_agent"] == "LABNA-Tutor/1.0"
     assert captured["timeout"] == tutor.HOSTED_TIMEOUT
     assert captured["payload"]["model"] == HOSTED.t04_hosted_model
     serialized = json.dumps(captured["payload"], ensure_ascii=False)
@@ -157,11 +159,15 @@ def test_hosted_tutor_can_abstain(monkeypatch):
     assert reply["source"] is None
 
 
-def test_tutor_route_checks_session_before_contacting_hosted_provider(monkeypatch):
+@pytest.mark.parametrize("tutor_mode", ["provider", "retrieval"])
+def test_tutor_route_checks_session_and_contacts_only_enabled_provider(
+    monkeypatch, tutor_mode
+):
     captured = mocked_provider(monkeypatch, "1")
     app = create_app(Settings(_env_file=None))
     app.state.settings = SimpleNamespace(
-        **vars(HOSTED), hosted_team_testing=True, t04_local_model_port=None
+        **vars(HOSTED), hosted_team_testing=True, t04_local_model_port=None,
+        t04_hosted_mode=tutor_mode,
     )
     app.include_router(tutor_api.router)
     app.dependency_overrides[database_session] = lambda: SimpleNamespace(begin=nullcontext)
@@ -185,7 +191,12 @@ def test_tutor_route_checks_session_before_contacting_hosted_provider(monkeypatc
             )
             assert authorized.status_code == 200
             assert authorized.json()["source"]["id"] == "vi01-k-02"
-            assert "synthetic-session" not in json.dumps(captured)
+            if tutor_mode == "provider":
+                assert authorized.json()["mode"] == "model"
+                assert "synthetic-session" not in json.dumps(captured)
+            else:
+                assert authorized.json()["mode"] == "retrieval"
+                assert not captured
 
     asyncio.run(scenario())
 
