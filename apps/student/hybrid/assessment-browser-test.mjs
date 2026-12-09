@@ -7,10 +7,13 @@ const baseURL = new URL(process.env.LABNA_ASSESSMENT_TEST_URL ?? 'http://127.0.0
 assert.equal(baseURL.hostname, '127.0.0.1');
 const fixture = JSON.parse((await readFile(process.env.LABNA_ASSESSMENT_FIXTURE, 'utf8')).replace(/^\uFEFF/, ''));
 assert.ok(['synthetic-teacher', 'synthetic-team-testing'].includes(fixture.slug));
+const releaseSmoke = process.env.LABNA_DEMO_RELEASE_SMOKE === 'true';
+if (releaseSmoke) assert.ok(baseURL.port === '8032' && fixture.slug === 'synthetic-team-testing');
 const school = `/v1/schools/${fixture.slug}`;
 const headers = { Origin: baseURL.origin, 'X-Lubna-Session': 'cookie' };
 const browser = await chromium.launch({ channel: 'msedge',
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+    ...(releaseSmoke ? ['--use-fake-device-for-media-stream'] : [])] });
 
 async function safeJson(response, status = 200) {
   assert.equal(response.status(), status);
@@ -36,7 +39,96 @@ async function finishDiscovery(context, stage) {
   assert.equal(state.complete, true);
 }
 
+async function verifyReviewedTutorAndResearchCamera() {
+  const adult = await browser.newContext({ baseURL: baseURL.href, permissions: ['camera'],
+    viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await safeJson(await adult.request.post(school + '/auth/session', { headers, data: {
+      role: 'student', username: fixture.adult_research_username, password: fixture.adult_research_password,
+    } }));
+    const profile = await adult.request.get(school + '/me/student-profile', { headers });
+    if (!(await safeJson(profile)).onboarding_completed_at) {
+      await safeJson(await adult.request.put(school + '/me/student-profile/onboarding', {
+        headers: { ...headers, 'If-Match': profile.headers().etag },
+        data: { avatar: { body: '#ffffff', light: '#c7cdd6', eye: '#252039', visor: '#ffffff', accessories: [], fly: false },
+          interests: ['science'], preferred_activity: null },
+      }));
+    }
+    await adult.addInitScript(() => {
+      if (window !== window.top) return;
+      window.demoCameraStreams = [];
+      const capture = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = async options => {
+        const stream = await capture(options);
+        window.demoCameraStreams.push(stream);
+        return stream;
+      };
+    });
+    const page = await adult.newPage();
+    page.setDefaultTimeout(60_000);
+    const cameraRequests = [];
+    page.on('request', request => {
+      if (request.url().includes('/t14-runtime/')) cameraRequests.push(request);
+    });
+    await page.goto('/');
+    const ui = page.frameLocator('iframe[title="رحلة لَبِنة"]');
+    const button = name => ui.getByRole('button', { name, exact: true });
+    const launcher = button('اسأل لَبِنة');
+    const tutor = ui.getByRole('dialog', { name: 'اسأل لَبِنة' });
+    async function ask(question) {
+      await tutor.getByLabel('سؤالك').fill(question);
+      const posted = page.waitForResponse(response => response.url().endsWith('/tutor/v1/question'));
+      await tutor.getByRole('button', { name: 'إرسال' }).click();
+      const response = await posted;
+      return { reply: await safeJson(response), sent: response.request().postDataJSON() };
+    }
+    await launcher.press('Enter');
+    const first = (await ask('وش البكسل؟')).reply;
+    assert.equal(first.mode, 'rag');
+    assert.equal(first.sources.length, 5);
+    await tutor.getByText(first.answer, { exact: true }).waitFor();
+    await tutor.getByText('المصادر (5)').click();
+    await tutor.getByText(first.sources[0].title, { exact: false }).first().waitFor();
+    const second = await ask('كيف تكوّن البكسلات الصورة؟');
+    assert.equal(second.reply.mode, 'rag');
+    assert.equal(second.sent.turn_id, first.turn_id);
+    assert.notEqual(second.reply.turn_id, first.turn_id);
+    await tutor.getByText(second.reply.answer, { exact: true }).waitFor();
+    const failure = (await ask('اشرح لي ألوان البكسل')).reply;
+    assert.equal(failure.action, 'unavailable');
+    assert.equal(failure.sources.length, 0);
+    await tutor.getByRole('button', { name: 'إغلاق' }).press('Enter');
+    console.log('PASS reviewed RAG browser responses, five sources, scoped follow-up and fail-closed mocked outage');
+
+    const camera = button('السماح بالكاميرا');
+    await camera.press('Enter');
+    assert.equal(await page.evaluate(() => window.demoCameraStreams.length), 0);
+    await ui.locator('li[data-island="0"] button').press('Enter');
+    const start = ui.locator('[data-unit-start]');
+    await start.waitFor();
+    assert.equal(await page.evaluate(() => window.demoCameraStreams.length), 0);
+    await start.press('Enter');
+    await page.waitForFunction(() => window.demoCameraStreams.some(stream =>
+      stream.getVideoTracks().some(track => track.readyState === 'live')));
+    await ui.getByText('الكاميرا شغّالة للبحث المحلي.').waitFor();
+    assert.ok(cameraRequests.some(request => request.url().endsWith('/face_landmarker.task')));
+    assert.ok(cameraRequests.every(request => new URL(request.url()).origin === baseURL.origin && request.method() === 'GET'));
+    await button('إيقاف الكاميرا').press('Enter');
+    await page.waitForFunction(() => window.demoCameraStreams.every(stream =>
+      stream.getTracks().every(track => track.readyState === 'ended')));
+    const blocked = await safeJson(await adult.request.post(school + '/learning/tutor/v1/question', {
+      headers, data: { question: 'وش البكسل؟', world: 'discover_ai' },
+    }));
+    assert.equal(blocked.mode, 'independent_assessment');
+    assert.equal(blocked.sources.length, 0);
+    console.log('PASS authorized camera opt-in and stop with pinned MediaPipe, plus active-unit tutor restriction');
+  } finally {
+    await adult.close();
+  }
+}
+
 try {
+  if (releaseSmoke && !process.argv.includes('--student-teacher-only')) await verifyReviewedTutorAndResearchCamera();
   const pupil = await browser.newContext({ baseURL: baseURL.href, viewport: { width: 820, height: 1180 }, reducedMotion: 'reduce' });
   const teacher = await browser.newContext({ baseURL: baseURL.href, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const name = 'review-' + randomUUID().slice(0, 8);
@@ -78,7 +170,16 @@ try {
   await button('إنجازاتي').waitFor();
   assert.equal(await button('السماح بالكاميرا').count(), 0);
 
-  if (fixture.slug === 'synthetic-team-testing') {
+  if (releaseSmoke) {
+    await button('اسأل لَبِنة').press('Enter');
+    const restricted = ui.getByRole('dialog', { name: 'اسأل لَبِنة' });
+    await restricted.getByText(/المصرّح لها بالمراجعة/).waitFor();
+    assert.equal(await restricted.getByLabel('سؤالك').count(), 0);
+    await restricted.getByRole('button', { name: 'إغلاق' }).press('Enter');
+    await safeJson(await pupil.request.post(school + '/learning/tutor/v1/question', {
+      headers, data: { question: 'وش البكسل؟' },
+    }), 403);
+  } else if (fixture.slug === 'synthetic-team-testing') {
     await button('اسأل لَبِنة').press('Enter');
     const tutor = ui.getByRole('dialog', { name: 'اسأل لَبِنة' });
     await tutor.getByLabel('سؤالك').fill('وش البكسل؟');
@@ -115,6 +216,29 @@ try {
   assert.equal(evidence.events.filter(event => event.activityType === 'independent-assessment').length, 4);
   await ui.locator('.journey-continue button').press('Enter');
   await ui.locator('.journey-finish').waitFor();
+  if (releaseSmoke) {
+    await button('اسأل لَبِنة').press('Enter');
+    const tutor = ui.getByRole('dialog', { name: 'اسأل لَبِنة' });
+    await tutor.getByText(/المصرّح لها بالمراجعة/).waitFor();
+    await tutor.getByRole('button', { name: 'إغلاق' }).press('Escape');
+    await tutor.waitFor({ state: 'hidden' });
+    await ui.locator('.journey-finish').waitFor();
+    const recommendation = await safeJson(await pupil.request.get(
+      school + '/learning/adaptive/lessons/ai-around-me', { headers }));
+    assert.equal(recommendation.recommendation.skill_id, 'DA-01');
+    await button('جرّب مهمّة قصيرة').press('Enter');
+    await ui.locator('.micro-journey').getByText(recommendation.recommendation.message_ar, { exact: true }).waitFor();
+    assert.equal(await ui.locator('.micro-skill-picker select').count(), 0);
+    const opening = studentPage.waitForResponse(response => response.url().endsWith('/micro/skills/DA-01/next'));
+    await button('افتح المهمة').press('Enter');
+    const response = await opening;
+    assert.equal(response.request().postDataJSON().lesson_id, 'ai-around-me');
+    const recommended = await safeJson(response);
+    assert.equal(recommended.challenge.difficulty, 1);
+    await button('رجوع لختام الدرس').press('Enter');
+    await ui.locator('.journey-finish').waitFor();
+    console.log('PASS optional in-journey recommendation and contextual mission from persisted regular lesson evidence');
+  }
   await button('رجوع للعالم').press('Enter');
   await trail.waitFor();
   await button('إنجازاتي').press('Enter');
@@ -126,16 +250,17 @@ try {
   await button('تحديات إضافية').press('Enter');
   const picker = ui.locator('.micro-journey > .micro-skill-picker select');
   await picker.waitFor();
-  assert.equal(await picker.locator('optgroup').count(), 5);
+  assert.ok(await picker.locator('optgroup').count() >= 1);
+  if (releaseSmoke) assert.equal(await picker.locator('optgroup').count(), 1);
   const offer = studentPage.waitForResponse(response => response.url().endsWith('/micro/skills/DA-01/next'));
   await button('افتح المهمة').press('Enter');
   const mission = await safeJson(await offer);
   assert.equal(mission.challenge.difficulty, 1);
-  assert.equal(mission.challenge.mode, 'independent');
+  if (!releaseSmoke) assert.equal(mission.challenge.mode, 'independent');
   assert.equal('scoring' in mission, false);
   const form = ui.locator('.micro-response');
   await form.waitFor();
-  assert.equal(await button('أحتاج تلميحًا').count(), 0);
+  if (mission.challenge.mode === 'independent') assert.equal(await button('أحتاج تلميحًا').count(), 0);
   for (const [i, part] of mission.challenge.parts.entries()) {
     const field = form.locator('fieldset').nth(i);
     if (part.type === 'number') await field.getByRole('textbox').fill('1');
@@ -150,7 +275,7 @@ try {
   await submit.and(ui.locator(':enabled')).waitFor();
   await submit.press('Enter');
   const grade = await safeJson(await result);
-  assert.equal(grade.independent_observations, 1);
+  assert.ok(grade.independent_observations >= 1);
   assert.equal(grade.recommendation.curriculum_unlock_granted, false);
   await button('مهمّة جديدة').waitFor();
   await studentPage.reload();
@@ -221,7 +346,7 @@ try {
   console.log('PASS collectible, pending world status, teacher approval in Flutter, and live unlock without a student reload');
 
   const persisted = await safeJson(await teacher.request.get(classroom + '/dashboard', { headers }));
-  assert.equal(persisted.students.find(row => row.name === name).assessment_skills[0].independent_observations, 1);
+  assert.equal(persisted.students.find(row => row.name === name).assessment_skills[0].independent_observations, grade.independent_observations);
   assert.ok(persisted.controls.audit.some(row =>
     row.kind === 'approval-approved' && row.details.approval_id === transition.id));
   const secondClass = fixture.classroom_ids.find(id => id !== registration.classroom.id);

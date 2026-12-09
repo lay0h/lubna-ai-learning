@@ -4,10 +4,21 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 school_slug=${LUBNA_HOSTED_DEMO_SCHOOL_SLUG:?Set the dedicated hosted demo school slug.}
 hosted_team=${LUBNA_HOSTED_TEAM_TESTING:-false}
+hosted_camera=${LUBNA_T14_HOSTED_CAMERA:-false}
+if [[ "$hosted_camera" == true && ("$hosted_team" != true || "$school_slug" != synthetic-render) ]]; then
+  printf '%s\n' 'Hosted camera assets are only for the synthetic team research build.' >&2
+  exit 1
+fi
 # Keep runtime credentials out of build subprocesses and frontend assets.
 unset LUBNA_DATABASE_URL LUBNA_MIGRATION_DATABASE_URL LUBNA_T01_SECRET_KEY LUBNA_T15_API_KEY
 unset LUBNA_HOSTED_TEAM_ACCESS_PASSWORD LUBNA_T04_HOSTED_API_KEY
+unset LUBNA_T04_HOSTED_MODE LUBNA_T04_REVIEWED_RAG_OPENAI_KEY
+unset LUBNA_T04_REVIEWED_RAG_DIR LUBNA_T04_REVIEWED_RAG_PROVIDER LUBNA_T04_REVIEWED_RAG_STUDENT_ID
+unset LUBNA_T04_REVIEWED_RAG_EXTERNAL_AUTHORIZED LUBNA_T04_REVIEWED_RAG_HOSTED_CORPUS_SHA256
+unset LUBNA_T04_REVIEWED_RAG_HOSTED_QUESTIONS
+unset LUBNA_T04_REVIEWED_RAG_STORAGE_EMAIL LUBNA_T04_REVIEWED_RAG_STORAGE_PASSWORD
 unset LUBNA_CV_STORAGE_PUBLISHABLE_KEY LUBNA_CV_STORAGE_EMAIL LUBNA_CV_STORAGE_PASSWORD
+unset LUBNA_T14_HOSTED_ADULT_RESEARCH_STUDENT_ID LUBNA_T14_HOSTED_RUNTIME_DIR
 
 python -m pip install --disable-pip-version-check 'uv==0.13.13'
 (
@@ -61,7 +72,28 @@ cd apps/student
 "$flutter_sdk/bin/flutter" build web --release --no-pub --no-web-resources-cdn \
   --output build/hosted-classroom \
   --dart-define=T03_HYBRID=true \
-  --dart-define="T01_SCHOOL_SLUG=$school_slug"
+  --dart-define="T01_SCHOOL_SLUG=$school_slug" \
+  --dart-define="LABNA_T14_HOSTED_CAMERA=$hosted_camera"
 test -s build/hosted-classroom/index.html
 test -s build/hosted-classroom/assets/assets/worlds/hybrid_experience.html
 test ! -e build/hosted-classroom/t14-runtime
+if [[ "$hosted_camera" == true ]]; then
+  t14_inputs="$(mktemp -d)"
+  npm install --prefix "$t14_inputs" --ignore-scripts --no-save --no-audit --no-fund \
+    @mediapipe/tasks-vision@0.10.21
+  python - "$t14_inputs/face_landmarker.task" <<'PY'
+import sys
+from pathlib import Path
+from urllib.request import urlopen
+
+url = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+size = 3_758_596
+with urlopen(url, timeout=60) as response:
+    payload = response.read(size + 1)
+if len(payload) != size:
+    raise SystemExit("The MediaPipe Face Landmarker model size is unexpected.")
+Path(sys.argv[1]).write_bytes(payload)
+PY
+  node ../../ai/engagement/stage-research-runtime.mjs \
+    "$t14_inputs/node_modules/@mediapipe/tasks-vision" "$t14_inputs/face_landmarker.task" hosted-t14-research
+fi

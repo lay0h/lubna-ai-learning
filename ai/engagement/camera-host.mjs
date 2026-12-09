@@ -23,6 +23,14 @@ export function hasResearchOnset(current, previous) {
     (current.turn && !previous.turn);
 }
 
+export function allowsResearchCameraOrigin(page, moduleUrl, secureContext) {
+  const module = new URL(moduleUrl);
+  if (module.origin !== page.origin) return false;
+  if (['127.0.0.1', '[::1]', 'localhost'].includes(page.hostname)) return true;
+  return secureContext && page.protocol === 'https:'
+    && module.pathname === '/v1/schools/synthetic-render/learning/t14-research/camera-host.mjs';
+}
+
 async function loadModel() {
   const { FaceLandmarker, FilesetResolver } = await import('./vision_bundle.mjs');
   const wasm = new URL('./wasm/', import.meta.url).href.replace(/\/$/, '');
@@ -38,7 +46,7 @@ export function createResearchCamera(notify, openModel = loadModel) {
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
-  const loopback = ['127.0.0.1', '[::1]', 'localhost'].includes(location.hostname);
+  const allowedOrigin = allowsResearchCameraOrigin(location, import.meta.url, window.isSecureContext);
   let consent = false, requestedForeground = false, foreground = false, generation = 0, animation = 0;
   let model, lastSample = -Infinity, lastVideoTime = -1, previousFlags = {};
   let permission, previousPermission;
@@ -152,7 +160,7 @@ export function createResearchCamera(notify, openModel = loadModel) {
   };
   async function enable() {
     if (consent) return;
-    if (!loopback || !media) { unavailable(); return; }
+    if (!allowedOrigin || !media) { unavailable(); return; }
     consent = true;
     camera.setAdultResearchConsent(true);
     navigator.permissions?.query({ name: 'camera' }).then(status => {

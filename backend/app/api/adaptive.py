@@ -7,9 +7,13 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, Request
+from sqlalchemy import select
 
 from app.api.access import Database, SchoolSlug, SessionToken
-from app.api.learning import principal, release
+from app.api import vision_stations
+from app.api.learning import lesson_world, principal, release, scoped
+from app.database.learning import LessonProgress
+from app.database.micro_challenges import MicroAssignment
 from app.services.access_errors import AccessError
 from app.services.adaptive_learning import (
     MODEL_VERSION,
@@ -20,6 +24,7 @@ from app.services.adaptive_learning import (
 )
 from app.services.micro_challenges import CONTENT
 from app.services.micro_evidence import (
+    assignment_scope,
     bind_student_assessment,
     classroom_bounds,
     preferred_theme,
@@ -27,6 +32,8 @@ from app.services.micro_evidence import (
 )
 from app.services.t03_evidence import read_student_evidence
 from app.services.t03_recommendations import RecommendationResult
+from app.services.t13_journey import LESSONS, MAPPED_SKILLS, mapped_event
+from app.services.world_progression import require_world_access
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/learning/adaptive", tags=["T13 adaptive"]
@@ -44,31 +51,48 @@ T15_SKILLS = {
 assert CONTENT.keys() == T15_SKILLS.keys()
 
 
-def skill_state(db, student, skill, *, available=True, pending=()):
+def skill_uses_t03(skill):
+    return "t03" in skill or skill["id"] in MAPPED_SKILLS
+
+
+def skill_state(db, student, skill, *, available=True, pending=(), snapshot=None):
     member = student.membership
     membership_id = str(member.id)
     t15_events = (
         trusted_events(db, member, skill["id"]) if available and skill["id"] in T15_SKILLS else ()
     )
-    snapshot = read_student_evidence(db, student) if skill.get("t03") else None
-    return estimate_skill(membership_id, skill, snapshot, chain(t15_events, pending))
+    if snapshot is None and skill_uses_t03(skill):
+        snapshot = read_student_evidence(db, student)
+    served = db.execute(select(MicroAssignment.fingerprint, MicroAssignment.created_at).where(
+        *assignment_scope(member), MicroAssignment.skill_id == skill["id"],
+    )) if available and snapshot is not None else ()
+    return estimate_skill(membership_id, skill, snapshot, chain(t15_events, pending), served=served)
 
 
-def estimate_skill(membership_id, skill, snapshot, assessments):
+def estimate_skill(membership_id, skill, snapshot, assessments, *, served=()):
+    exposure = {f"t15:{fingerprint}": time for fingerprint, time in served}
+    lesson_events = (
+        event for event in _t03_events(snapshot, skill)
+        if event.challenge_id not in exposure or event.timestamp < exposure[event.challenge_id]
+    )
     return estimate(
-        membership_id, skill["id"], chain(_t03_events(snapshot, skill), assessments)
+        membership_id, skill["id"], chain(lesson_events, assessments)
     )
 
 
 def _t03_events(snapshot, skill):
     mapping = skill.get("t03")
-    if snapshot is None or mapping is None:
+    if snapshot is None:
         return
 
-    # Only the published reference activities are approved producers for T13 v1.
     for event in snapshot.events:
+        mapped = mapped_event(event)
+        if mapped is not None and mapped.skill_id == skill["id"]:
+            yield mapped
+            continue
         if (
-            event.skill_id == skill["id"]
+            mapping
+            and event.skill_id == skill["id"]
             and event.lesson_id == mapping["lesson"]
             and event.activity_id == mapping["activity"]
             and event.curriculum_version == CATALOG["referenceRelease"]
@@ -76,6 +100,55 @@ def _t03_events(snapshot, skill):
             payload = event.t13_v1()
             if payload is not None:
                 yield LearningEvidence(**payload)
+
+
+def completed_context(db, student, lesson_id, settings):
+    lesson = LESSONS.get(lesson_id)
+    if lesson is None:
+        return None
+    require_world_access(db, student, lesson_world(lesson_id))
+    if lesson.version == vision_stations.VERSION and not vision_stations.enabled(settings, lesson_id):
+        return None
+    return db.scalar(select(LessonProgress.id).where(
+        *scoped(student),
+        LessonProgress.lesson == lesson_id,
+        LessonProgress.completed.is_(True),
+    ))
+
+
+@router.get("/lessons/{lesson_id}")
+def lesson_recommendation(
+    lesson_id: str, school_slug: SchoolSlug, token: SessionToken, db: Database, request: Request
+):
+    with db.begin():
+        student = principal(db, school_slug, token)
+        if not bind_student_assessment(db, student, required=False):
+            return {"recommendation": None}
+        settings = request.app.state.settings
+        if not completed_context(db, student, lesson_id, settings):
+            return {"recommendation": None}
+        snapshot = read_student_evidence(db, student)
+        recent = sorted(
+            (event for event in snapshot.events if event.lesson_id == lesson_id),
+            key=lambda event: (event.timestamp, event.event_id),
+            reverse=True,
+        )
+        graded = [item for event in recent if (item := mapped_event(event)) is not None]
+        if not graded:
+            return {"recommendation": None}
+
+        # Prefer a concept that caused difficulty in this station, then let the
+        # full evidence history decide what support the learner still needs.
+        focus = next((event for event in graded if not event.correct), graded[0])
+        skill = T15_SKILLS[focus.skill_id]
+        state = skill_state(db, student, skill, snapshot=snapshot)
+        bounds = classroom_bounds(db, student.membership, settings, available=True)
+        advice = recommend(state, bounds)
+        return {"recommendation": {
+            "skill_id": focus.skill_id,
+            "action": advice.action,
+            "message_ar": advice.message_ar,
+        }}
 
 
 @router.get("/skills/{skill_id}", response_model=RecommendationResult)
@@ -95,6 +168,7 @@ def adaptive_skill(
             raise AccessError(
                 404, "SKILL_NOT_AVAILABLE", "This adaptive skill is unavailable."
             )
+        require_world_access(db, student, skill["labId"])
         member = student.membership
         state = skill_state(db, student, skill, available=available)
         settings = request.app.state.settings

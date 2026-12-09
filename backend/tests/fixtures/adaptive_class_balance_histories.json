@@ -1,0 +1,30 @@
+{
+  "skill_id": "t13-class-balance",
+  "classroom_bounds": {"minimum": 1, "maximum": 3},
+  "learners": [
+    {
+      "id": "synthetic-confident",
+      "events": [
+        {"kind": "independent", "difficulty": 1, "correct": true, "hints": 0},
+        {"kind": "independent", "difficulty": 1, "correct": true, "hints": 0},
+        {"kind": "independent", "difficulty": 2, "correct": true, "hints": 0},
+        {"kind": "independent", "difficulty": 2, "correct": true, "hints": 0}
+      ],
+      "expected_actions": ["independent_check", "harder_challenge", "independent_check", "harder_challenge"],
+      "expected_difficulties": [1, 2, 2, 3],
+      "expected_observations": [1, 2, 3, 4]
+    },
+    {
+      "id": "synthetic-supported",
+      "events": [
+        {"kind": "independent", "difficulty": 1, "correct": false, "hints": 0, "support_key": "decision"},
+        {"kind": "guided", "difficulty": 1, "correct": false, "hints": 0, "support_key": "decision"},
+        {"kind": "guided", "difficulty": 1, "correct": true, "hints": 1},
+        {"kind": "independent", "difficulty": 1, "correct": true, "hints": 0}
+      ],
+      "expected_actions": ["alternative_explanation", "guided_practice", "independent_check", "independent_check"],
+      "expected_difficulties": [1, 1, 1, 1],
+      "expected_observations": [1, 1, 1, 2]
+    }
+  ]
+}

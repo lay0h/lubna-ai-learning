@@ -51,6 +51,7 @@ class LearningEvidence:
     timestamp: datetime
     evidence_kind: EvidenceKind
     schema_version: Literal[1] = 1
+    support_key: str | None = None
 
     def __post_init__(self):
         ids = (

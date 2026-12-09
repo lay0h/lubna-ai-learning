@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: labna-demo
+    name: labna-demo-release
     runtime: python
-    plan: free
-    branch: main
+    plan: 1c-2g
+    branch: release/demo-ready
     autoDeployTrigger: 'off'
     buildCommand: bash backend/scripts/render-build.sh
     startCommand: bash backend/scripts/render-start.sh
@@ -14,8 +14,28 @@ services:
       - key: NODE_VERSION
         value: '24.22.0'
       - key: LUBNA_HOSTED_DEMO_SCHOOL_SLUG
+        value: synthetic-render
+      - key: LUBNA_HOSTED_TEAM_TESTING
+        value: 'true'
+      - key: LUBNA_HOSTED_TEAM_ACCESS_PASSWORD
         sync: false
       - key: LUBNA_DATABASE_URL
         sync: false
       - key: LUBNA_T01_SECRET_KEY
         sync: false
+      - key: LUBNA_CV_STORAGE_PROJECT_URL
+        sync: false
+      - key: LUBNA_CV_STORAGE_BUCKET
+        value: labna-team-cv
+      - key: LUBNA_CV_STORAGE_PUBLISHABLE_KEY
+        sync: false
+      - key: LUBNA_CV_STORAGE_EMAIL
+        sync: false
+      - key: LUBNA_CV_STORAGE_PASSWORD
+        sync: false
+      - key: LUBNA_T15_PROVIDER
+        value: bank
+      - key: LUBNA_T04_HOSTED_MODE
+        value: disabled
+      - key: LUBNA_T14_HOSTED_CAMERA
+        value: 'false'

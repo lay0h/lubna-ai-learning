@@ -4,12 +4,15 @@ from uuid import uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from pydantic import ValidationError
 from test_hosted_demo import ORIGIN, SCHOOL, demo_settings
 
 from app.main import create_app
+from app.services.reviewed_rag_index import CORPUS_HASH
 
 REVIEW_SECRET = uuid4().hex + uuid4().hex
 AUTH = "Basic " + b64encode(f"labna-team:{REVIEW_SECRET}".encode()).decode()
+REVIEWED_QUESTION = "ما هو البكسل؟"
 
 
 def team_settings(tmp_path, **overrides):
@@ -29,6 +32,25 @@ def team_settings(tmp_path, **overrides):
     return demo_settings(tmp_path, **(fields | overrides))
 
 
+def reviewed_settings(tmp_path, **overrides):
+    private_bundle = tmp_path / "private-review"
+    private_bundle.mkdir(exist_ok=True)
+    fields = {
+        "t04_hosted_mode": "reviewed",
+        "t04_hosted_url": None,
+        "t04_hosted_model": None,
+        "t04_hosted_api_key": None,
+        "t04_reviewed_rag_provider": "openai",
+        "t04_reviewed_rag_dir": private_bundle,
+        "t04_reviewed_rag_student_id": uuid4(),
+        "t04_reviewed_rag_openai_key": uuid4().hex,
+        "t04_reviewed_rag_external_authorized": True,
+        "t04_reviewed_rag_hosted_corpus_sha256": CORPUS_HASH,
+        "t04_reviewed_rag_hosted_questions": (REVIEWED_QUESTION,),
+    }
+    return team_settings(tmp_path, **(fields | overrides))
+
+
 def test_hosted_team_requires_synthetic_tenant_and_private_configuration(tmp_path):
     with pytest.raises(RuntimeError, match="dedicated synthetic-render"):
         create_app(team_settings(tmp_path, hosted_demo_school_slug="synthetic-other"))
@@ -45,11 +67,11 @@ def test_hosted_team_requires_synthetic_tenant_and_private_configuration(tmp_pat
 @pytest.mark.parametrize(
     "field", ["t04_hosted_url", "t04_hosted_model", "t04_hosted_api_key"]
 )
-def test_hosted_tutor_provider_is_default_and_requires_complete_configuration(
+def test_hosted_tutor_provider_requires_complete_configuration(
     tmp_path, field
 ):
     with pytest.raises(RuntimeError, match="provider mode requires"):
-        create_app(team_settings(tmp_path, **{field: None}))
+        create_app(team_settings(tmp_path, t04_hosted_mode="provider", **{field: None}))
 
 
 def test_hosted_tutor_retrieval_still_requires_private_storage(tmp_path):
@@ -59,6 +81,66 @@ def test_hosted_tutor_retrieval_still_requires_private_storage(tmp_path):
             t04_hosted_mode="retrieval",
             cv_storage_password=None,
         ))
+
+
+def test_hosted_release_supports_starting_with_tutor_and_camera_disabled(tmp_path):
+    config = team_settings(
+        tmp_path,
+        t04_hosted_mode="disabled",
+        t04_hosted_url=None,
+        t04_hosted_model=None,
+        t04_hosted_api_key=None,
+    )
+    paths = create_app(config).openapi()["paths"]
+    assert "/v1/schools/{school_slug}/learning/tutor/v1/question" not in paths
+    assert not any("/t14-research/" in path for path in paths)
+    assert "/v1/schools/{school_slug}/learning/worlds" in paths
+    assert "/v1/schools/{school_slug}/learning/micro/skills/{skill_id}/next" in paths
+    with pytest.raises(RuntimeError, match="only to the reviewed hosted profile"):
+        create_app(config.model_copy(update={"t04_reviewed_rag_hosted_corpus_sha256": CORPUS_HASH}))
+
+
+@pytest.mark.parametrize("overrides", [
+    {"hosted_team_testing": False},
+    {"t04_hosted_mode": "retrieval"},
+    {"t04_reviewed_rag_external_authorized": False},
+    {"t04_reviewed_rag_provider": "local"},
+    {"t04_reviewed_rag_openai_key": None},
+    {"t04_reviewed_rag_dir": None},
+    {"t04_reviewed_rag_student_id": None},
+    {"t04_reviewed_rag_hosted_corpus_sha256": None},
+    {"t04_reviewed_rag_hosted_corpus_sha256": "0" * 64},
+    {"t04_reviewed_rag_hosted_questions": ()},
+])
+def test_hosted_reviewed_tutor_requires_exact_corpus_and_explicit_provider_approval(
+    tmp_path, overrides,
+):
+    with pytest.raises((RuntimeError, ValidationError)):
+        create_app(reviewed_settings(tmp_path, **overrides))
+
+
+def test_hosted_reviewed_tutor_registers_existing_route_without_legacy_provider(tmp_path):
+    app = create_app(reviewed_settings(tmp_path))
+    assert "/v1/schools/{school_slug}/learning/tutor/v1/question" in app.openapi()["paths"]
+
+
+def test_hosted_reviewed_tutor_accepts_one_dedicated_private_bundle_source(tmp_path):
+    fields = {
+        "t04_reviewed_rag_dir": None,
+        "t04_reviewed_rag_storage_email": "review-reader@example.test",
+        "t04_reviewed_rag_storage_password": uuid4().hex,
+    }
+    app = create_app(reviewed_settings(tmp_path, **fields))
+    assert "/v1/schools/{school_slug}/learning/tutor/v1/question" in app.openapi()["paths"]
+
+    for invalid in (
+        {"t04_reviewed_rag_storage_password": None},
+        {"t04_reviewed_rag_dir": tmp_path / "mount"},
+        {"t04_reviewed_rag_storage_email": "FIXTURE@example.test"},
+        {"t04_hosted_mode": "retrieval"},
+    ):
+        with pytest.raises(RuntimeError):
+            create_app(reviewed_settings(tmp_path, **(fields | invalid)))
 
 
 @pytest.mark.parametrize("unsafe", [

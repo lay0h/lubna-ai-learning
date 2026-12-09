@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from sqlalchemy import func, select
 
 from app.api.access import Database, SchoolSlug, SessionToken
-from app.api.adaptive import T15_SKILLS, skill_state
+from app.api.adaptive import T15_SKILLS, completed_context, skill_state, skill_uses_t03
 from app.api.learning import principal
 from app.database.micro_challenges import MicroAssignment, MicroEvent
 from app.services.access_errors import AccessError
@@ -21,6 +21,8 @@ from app.services.adaptive_learning import (
     POLICY_VERSION,
     recommend,
 )
+from app.services.adaptive_support import support_for
+from app.services.balance_missions import SKILL_ID as BALANCE_SKILL, select_mission
 from app.services.micro_challenges import (
     Blueprint,
     formative_feedback,
@@ -36,6 +38,9 @@ from app.services.micro_evidence import (
     preferred_theme,
 )
 from app.services.micro_generation_v2 import MockV2Provider, generate
+from app.services.t03_evidence import read_student_evidence
+from app.services.t13_journey import LESSONS, mapped_event, shared_fingerprint
+from app.services.world_progression import require_world_access
 
 router = APIRouter(
     prefix="/v1/schools/{school_slug}/learning/micro", tags=["T15 micro-challenges"]
@@ -48,6 +53,7 @@ class Serve(BaseModel):
     after: UUID | None = None
     practice: bool = False
     interest: Literal["gaming", "football"] | None = None
+    lesson_id: Annotated[str, Field(min_length=1, max_length=64)] | None = None
 
 
 class EventRequest(BaseModel):
@@ -129,10 +135,19 @@ def view(db, assignment):
     }
 
 
-def profile(db, student, skill_id, settings, interest=None, *, pending=()):
-    state = skill_state(db, student, T15_SKILLS[skill_id], pending=pending)
+def profile(db, student, skill_id, settings, interest=None, *, pending=(), snapshot=None):
+    state = skill_state(db, student, T15_SKILLS[skill_id], pending=pending, snapshot=snapshot)
     bounds = classroom_bounds(db, student.membership, settings, available=True)
     return state, recommend(state, bounds, interest=interest)
+
+
+def lesson_exposure(snapshot, skill_id):
+    if snapshot is None:
+        return set()
+    return {
+        digest for challenge in snapshot.exposed_challenge_ids
+        if (digest := shared_fingerprint(skill_id, challenge)) is not None
+    }
 
 
 @router.post("/skills/{skill_id}/next")
@@ -154,6 +169,24 @@ def serve(
             raise AccessError(
                 404, "SKILL_NOT_AVAILABLE", "This adaptive skill is unavailable."
             )
+        require_world_access(db, student, skill["labId"])
+        snapshot = None
+        if data.lesson_id is not None:
+            lesson = LESSONS.get(data.lesson_id)
+            if (
+                lesson is None
+                or skill_id not in lesson.objectives.values()
+                or not completed_context(db, student, data.lesson_id, settings)
+            ):
+                raise AccessError(404, "ADAPTIVE_CONTEXT_UNAVAILABLE", "Finish the lesson first.")
+            snapshot = read_student_evidence(db, student)
+            if not any(
+                event.lesson_id == data.lesson_id
+                and (mapped := mapped_event(event)) is not None
+                and mapped.skill_id == skill_id
+                for event in snapshot.events
+            ):
+                raise AccessError(404, "ADAPTIVE_CONTEXT_UNAVAILABLE", "This lesson has no eligible activity.")
         lock(db, member)
         current = latest(db, member, skill_id)
         if current is not None:
@@ -169,7 +202,9 @@ def serve(
             raise not_found()
 
         interest = preferred_theme(db, student, data.interest)
-        state, instruction = profile(db, student, skill_id, settings, interest)
+        if snapshot is None and skill_uses_t03(skill):
+            snapshot = read_student_evidence(db, student)
+        state, instruction = profile(db, student, skill_id, settings, interest, snapshot=snapshot)
         guided = instruction.action in {"alternative_explanation", "guided_practice"}
         role = (
             "guided"
@@ -184,6 +219,7 @@ def serve(
                 )
             )
         )
+        seen.update(lesson_exposure(snapshot, skill_id))
         theme = interest or (
             current.content["theme"] if current is not None else None
         )
@@ -194,15 +230,20 @@ def serve(
             if version == "v2" and settings.t15_provider == "mock"
             else provider_for(settings)
         )
-        selected = generate(
-            blueprint,
-            seen,
-            provider,
-            version=version,
-            action=instruction.action,
-            theme=theme,
-            missing_key=settings.t15_provider == "hosted" and not settings.t15_api_key,
+        selected = (
+            select_mission(blueprint.difficulty, seen, role)
+            if data.lesson_id is not None and skill_id == BALANCE_SKILL else None
         )
+        if selected is None:
+            selected = generate(
+                blueprint,
+                seen,
+                provider,
+                version=version,
+                action=instruction.action,
+                theme=theme,
+                missing_key=settings.t15_provider == "hosted" and not settings.t15_api_key,
+            )
         if selected is None:
             return {"schema_version": 1, "status": "no_fresh_assessment"}
         content, scoring, provenance = selected
@@ -213,11 +254,8 @@ def serve(
                 reason="optional_learning_practice",
                 message_ar="خلّنا نتدرّب مع لُبنى قبل ما تجرّب بنفسك.",
             )
-        explanation = None
-        if current is not None and instruction.action in {
-            "alternative_explanation",
-            "guided_practice",
-        }:
+        explanation = support_for(state) if guided else None
+        if guided and current is not None and explanation is None:
             explanation = current.scoring["explanation"]
         provenance["instruction"] = {
             "action": reason["action"],
@@ -253,14 +291,17 @@ def current_challenge(
     with db.begin():
         student = principal(db, school_slug, token)
         bind_student_assessment(db, student)
-        member = student.membership
-        assignment = latest(db, member, skill_id)
+        if skill_id not in T15_SKILLS:
+            raise not_found()
+        require_world_access(db, student, T15_SKILLS[skill_id]["labId"])
+        assignment = latest(db, student.membership, skill_id)
         if assignment is None:
             raise not_found()
         return view(db, assignment)
 
 
-def begin_event(db, member, challenge_id, event_id, kind, payload):
+def begin_event(db, student, challenge_id, event_id, kind, payload):
+    member = student.membership
     lock(db, member)
     assignment = db.scalar(
         select(MicroAssignment).where(
@@ -268,8 +309,9 @@ def begin_event(db, member, challenge_id, event_id, kind, payload):
             MicroAssignment.id == challenge_id,
         )
     )
-    if assignment is None:
+    if assignment is None or assignment.skill_id not in T15_SKILLS:
         raise not_found()
+    require_world_access(db, student, T15_SKILLS[assignment.skill_id]["labId"])
     event = db.get(MicroEvent, (member.school_id, member.id, event_id))
     if event is not None:
         if (
@@ -317,12 +359,12 @@ def attempt(
             for key, value in data.answers.items()
         }
         assignment, replay = begin_event(
-            db, student.membership, challenge_id, data.event, "attempt", answers
+            db, student, challenge_id, data.event, "attempt", answers
         )
         if replay is not None:
             return replay
         try:
-            _, score, maximum = grade(assignment.content, assignment.scoring, answers)
+            normalized, score, maximum = grade(assignment.content, assignment.scoring, answers)
         except ValueError as exc:
             raise AccessError(422, "INVALID_ACTIVITY_RESPONSE", str(exc)) from None
         events = events_for(db, assignment)
@@ -330,9 +372,12 @@ def attempt(
         hints = sum(event.kind == "hint" for event in events)
         correct = score == maximum
         mode = assignment.content["mode"]
+        skill = T15_SKILLS[assignment.skill_id]
+        snapshot = read_student_evidence(db, student) if skill_uses_t03(skill) else None
+        exposed = assignment.fingerprint in lesson_exposure(snapshot, assignment.skill_id)
         if mode == "guided":
             kind = "guided"
-        elif index == 1 and hints == 0 and score in {0, maximum}:
+        elif index == 1 and hints == 0 and score in {0, maximum} and not exposed:
             kind = "independent"
         else:
             kind = "formative"
@@ -347,6 +392,12 @@ def attempt(
             "feedback": assignment.scoring["explanation"],
             "rubric_version": assignment.content["rubric_version"],
         }
+        if not correct:
+            key = assignment.scoring["answer"]
+            part = next(part for part in normalized if normalized[part] != key[part])
+            cues = assignment.scoring.get("support_keys", {}).get(part, {})
+            selected = normalized[part]
+            accepted["support_key"] = cues.get(selected, part) if isinstance(selected, str) else part
         row = MicroEvent(
             school_id=assignment.school_id,
             membership_id=assignment.membership_id,
@@ -364,6 +415,7 @@ def attempt(
             request.app.state.settings,
             assignment.content["theme"],
             pending=(learning_event(assignment, row),),
+            snapshot=snapshot,
         )
         result = {
             **accepted,
@@ -391,9 +443,8 @@ def hint(
     with db.begin():
         student = principal(db, school_slug, token)
         bind_student_assessment(db, student)
-        member = student.membership
         assignment, replay = begin_event(
-            db, member, challenge_id, data.event, "hint", {}
+            db, student, challenge_id, data.event, "hint", {}
         )
         if replay is not None:
             return replay
@@ -436,7 +487,7 @@ def reflection(
         ).hexdigest()
         payload = {"digest": digest}
         assignment, replay = begin_event(
-            db, member, challenge_id, data.event, "reflection", payload
+            db, student, challenge_id, data.event, "reflection", payload
         )
         if replay is not None:
             return replay

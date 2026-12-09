@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from sqlalchemy import and_, func, select, text
 
 from app.api.access import Database, SchoolSlug, SessionToken
-from app.api.adaptive import T15_SKILLS, estimate_skill
+from app.api.adaptive import T15_SKILLS, estimate_skill, skill_uses_t03
 from app.api.learning import journey_roadmap, release
 from app.database.learning import ActivityAttempt, LessonProgress
 from app.database.micro_challenges import MicroAssignment, MicroEvent
@@ -342,22 +342,26 @@ def attach_assessment_estimates(db, teacher, students):
         return
     by_id = {student["id"]: student for student in students}
     pairs = db.execute(
-        select(MicroAssignment, MicroEvent).join(
+        select(MicroAssignment, MicroEvent).outerjoin(
             MicroEvent,
             and_(
                 MicroEvent.assignment_id == MicroAssignment.id,
                 MicroEvent.school_id == MicroAssignment.school_id,
                 MicroEvent.membership_id == MicroAssignment.membership_id,
+                MicroEvent.kind == "attempt",
             ),
         ).where(
             *classroom_scope(MicroAssignment, teacher),
             MicroAssignment.membership_id.in_(by_id),
-            MicroEvent.kind == "attempt",
         )
     )
     grouped = defaultdict(lambda: defaultdict(list))
+    exposures = defaultdict(lambda: defaultdict(dict))
     for assignment, event in pairs:
-        if assignment.skill_id in T15_SKILLS:
+        if assignment.skill_id not in T15_SKILLS:
+            continue
+        exposures[assignment.membership_id][assignment.skill_id][assignment.fingerprint] = assignment.created_at
+        if event is not None:
             grouped[assignment.membership_id][assignment.skill_id].append(learning_event(assignment, event))
     if not grouped:
         return
@@ -370,12 +374,14 @@ def attach_assessment_estimates(db, teacher, students):
     for member in members:
         skills = grouped[member.id]
         snapshot = read_classroom_student_evidence(db, teacher, member) if any(
-            T15_SKILLS[key].get("t03") for key in skills
+            skill_uses_t03(T15_SKILLS[key]) for key in skills
         ) else None
         estimates = []
         for key, events in sorted(skills.items()):
             skill = T15_SKILLS[key]
-            state = estimate_skill(str(member.id), skill, snapshot, events)
+            state = estimate_skill(
+                str(member.id), skill, snapshot, events, served=exposures[member.id][key].items()
+            )
             estimates.append({
                 "skill_id": key,
                 "title": skill["titleAr"],

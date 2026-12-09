@@ -45,12 +45,19 @@ class _HybridExperienceState extends State<HybridExperience> {
   bool busy = false;
   bool discoveryPreview = false;
   bool tutorPreview = false;
+  bool tutorResearchRequired = false;
   bool microAvailable = false;
   String? microActive;
   ({String operation, String event})? microRetry;
   bool engagementResearch = false;
-  static const researchEnabled =
+  static const hostedCameraResearch =
+      kIsWeb &&
+      kReleaseMode &&
+      bool.fromEnvironment('LABNA_T14_HOSTED_CAMERA') &&
+      String.fromEnvironment('T01_SCHOOL_SLUG') == 'synthetic-render';
+  static const localCameraResearch =
       kIsWeb && kDebugMode && bool.fromEnvironment('LABNA_T14_RESEARCH_CAMERA');
+  static const researchEnabled = hostedCameraResearch || localCameraResearch;
   static const fullJourneyPreview = bool.fromEnvironment(
     'LABNA_FULL_JOURNEY_PREVIEW',
   );
@@ -98,6 +105,7 @@ class _HybridExperienceState extends State<HybridExperience> {
           worlds = publicWorlds(data);
           achievements = data['achievements'];
           tutorPreview = data['tutorPreview'] == true;
+          tutorResearchRequired = data['tutorResearchRequired'] == true;
           microAvailable = data['microAvailable'] == true;
           engagementResearch =
               researchEnabled && data['engagementResearch'] == true;
@@ -239,12 +247,22 @@ class _HybridExperienceState extends State<HybridExperience> {
       case 'micro-hint':
       case 'micro-reflection':
         return executeMicro(message);
+      case 'adaptive-recommendation':
+        final lesson = message['lesson'];
+        if (!microAvailable ||
+            lesson is! String ||
+            !RegExp(r'^[a-z0-9][a-z0-9-]{0,79}$').hasMatch(lesson)) {
+          throw const FormatException();
+        }
+        return widget.request('GET', 'adaptive/lessons/$lesson');
       case 'cv':
         return executeCV(message);
       case 'tutor-question':
         final question = message['question'];
         final world = message['world'];
+        final turnId = message['turn_id'];
         if (!tutorPreview ||
+            tutorResearchRequired ||
             message.keys.any(
               (key) => !const {
                 'channel',
@@ -253,11 +271,18 @@ class _HybridExperienceState extends State<HybridExperience> {
                 'action',
                 'question',
                 'world',
+                'turn_id',
               }.contains(key),
             ) ||
             question is! String ||
             question.trim().length < 2 ||
             question.length > 300 ||
+            (turnId != null &&
+                (turnId is! String ||
+                    turnId.length != 36 ||
+                    !RegExp(
+                      r'^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$',
+                    ).hasMatch(turnId))) ||
             (world != null &&
                 !(worlds ?? []).any((entry) => entry['id'] == world))) {
           throw const FormatException();
@@ -265,7 +290,11 @@ class _HybridExperienceState extends State<HybridExperience> {
         return widget.request(
           'POST',
           'tutor/v1/question',
-          body: {'question': question.trim(), 'world': ?world},
+          body: {
+            'question': question.trim(),
+            'world': ?world,
+            'turn_id': ?turnId,
+          },
         );
       case 'language-student':
         return executeDiscovery(message, preview: false, language: true);
@@ -449,9 +478,13 @@ class _HybridExperienceState extends State<HybridExperience> {
       final skill = message['skill'];
       final after = message['after'];
       final interest = message['interest'];
+      final lesson = message['lesson'];
       if (skill is! String ||
           !RegExp(r'^(DA-01|VI-02|t13-[a-z-]{1,40})$').hasMatch(skill) ||
           (after != null && after != microActive) ||
+          (lesson != null &&
+              (lesson is! String ||
+                  !RegExp(r'^[a-z0-9][a-z0-9-]{0,79}$').hasMatch(lesson))) ||
           (interest != null &&
               interest != 'gaming' &&
               interest != 'football')) {
@@ -464,6 +497,7 @@ class _HybridExperienceState extends State<HybridExperience> {
           'after': ?after,
           'practice': message['practice'] == true,
           'interest': ?interest,
+          'lesson_id': ?lesson,
         },
       );
       if (served['id'] case final String id) {
@@ -1009,6 +1043,9 @@ class _HybridExperienceState extends State<HybridExperience> {
           : HybridPlatform(
               document: html,
               researchCamera: engagementResearch,
+              researchCameraScript: hostedCameraResearch
+                  ? '/v1/schools/synthetic-render/learning/t14-research/camera-host.mjs'
+                  : 't14-runtime/camera-host.mjs',
               initial: jsonEncode({
                 'type': 'init',
                 'version': protocolVersion,
@@ -1023,6 +1060,7 @@ class _HybridExperienceState extends State<HybridExperience> {
                   'fullJourneyPreview': fullJourneyPreview,
                   'wardrobe': widget.onWardrobe != null,
                   'tutorPreview': tutorPreview,
+                  'tutorResearchRequired': tutorResearchRequired,
                   'microAvailable': microAvailable,
                   'studentName': widget.studentName,
                   'engagementResearch': engagementResearch,

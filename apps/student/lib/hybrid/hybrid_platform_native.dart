@@ -10,11 +10,13 @@ class HybridPlatform extends StatefulWidget {
     required this.initial,
     required this.receive,
     this.researchCamera = false,
+    this.researchCameraScript = 't14-runtime/camera-host.mjs',
   });
 
   final String document, initial;
   final Future<String?> Function(String) receive;
   final bool researchCamera;
+  final String researchCameraScript;
 
   @override
   State<HybridPlatform> createState() => _HybridPlatformState();

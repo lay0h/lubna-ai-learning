@@ -19,11 +19,10 @@ STORIES = {
     "rescue": "تحتاج لُبنى مساعدتك قبل ما يختلط عليها الدليل.",
     "explorer": "يا مستكشف، خلّنا نجرّب فكرة جديدة مع لُبنى.",
 }
-CONTENT = json.loads(
-    (
-        Path(__file__).resolve().parents[3] / "curriculum/grade-4/t15-missions-v1.json"
-    ).read_text(encoding="utf-8")
-)
+BANK_DIR = Path(__file__).resolve().parents[3] / "curriculum/grade-4"
+CONTENT = json.loads((BANK_DIR / "t15-missions-v1.json").read_text(encoding="utf-8"))
+for skill_id, cases in json.loads((BANK_DIR / "t15-journey-cases-v1.json").read_text(encoding="utf-8")).items():
+    CONTENT[skill_id].extend(cases)
 
 
 @dataclass(frozen=True)
@@ -350,7 +349,9 @@ def choose(
     available = [
         case for case in bank if fingerprint(blueprint.skill, case) not in used
     ]
-    available.sort(key=lambda case: (theme not in case.get("themes", []), case["id"]))
+    available.sort(key=lambda case: (
+        theme not in case.get("themes", []), case["id"].startswith("journey-"), case["id"],
+    ))
     selected = available[0] if available else None
     storyline = "rescue" if blueprint.role == "guided" else "mystery"
     validation = "missing-key-fallback" if missing_key else "verified-bank"

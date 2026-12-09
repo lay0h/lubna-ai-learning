@@ -15,17 +15,25 @@ if [[ "${LUBNA_HOSTED_TEAM_TESTING:-false}" == true ]]; then
   : "${LUBNA_CV_STORAGE_PUBLISHABLE_KEY:?Set the Supabase publishable key.}"
   : "${LUBNA_CV_STORAGE_EMAIL:?Set the dedicated CV storage account email.}"
   : "${LUBNA_CV_STORAGE_PASSWORD:?Set the dedicated CV storage account password.}"
-  case "${LUBNA_T04_HOSTED_MODE:-provider}" in
+  case "${LUBNA_T04_HOSTED_MODE:-disabled}" in
     provider)
       : "${LUBNA_T04_HOSTED_URL:?Set the hosted tutor chat completions endpoint.}"
       : "${LUBNA_T04_HOSTED_MODEL:?Set the hosted tutor model.}"
       : "${LUBNA_T04_HOSTED_API_KEY:?Set the hosted tutor API key.}"
       ;;
-    retrieval)
+    disabled|retrieval)
       unset LUBNA_T04_HOSTED_URL LUBNA_T04_HOSTED_MODEL LUBNA_T04_HOSTED_API_KEY
       ;;
+    reviewed)
+      unset LUBNA_T04_HOSTED_URL LUBNA_T04_HOSTED_MODEL LUBNA_T04_HOSTED_API_KEY
+      : "${LUBNA_T04_REVIEWED_RAG_OPENAI_KEY:?Set the restricted OpenAI project key.}"
+      if [[ -z "${LUBNA_T04_REVIEWED_RAG_DIR:-}" ]]; then
+        : "${LUBNA_T04_REVIEWED_RAG_STORAGE_EMAIL:?Set the dedicated private T04 Storage reader.}"
+        : "${LUBNA_T04_REVIEWED_RAG_STORAGE_PASSWORD:?Set the private T04 Storage reader password.}"
+      fi
+      ;;
     *)
-      printf '%s\n' 'Set LUBNA_T04_HOSTED_MODE to provider or retrieval.' >&2
+      printf '%s\n' 'Set LUBNA_T04_HOSTED_MODE to disabled, provider, retrieval, or reviewed.' >&2
       exit 1
       ;;
   esac
@@ -44,6 +52,11 @@ if [[ "${LUBNA_HOSTED_TEAM_TESTING:-false}" == true ]]; then
   export LUBNA_CV_MODEL_DIR="$cv_workspace/models"
   mkdir "$LUBNA_CV_DATASET_ROOT" "$LUBNA_CV_MODEL_DIR"
   export LUBNA_CV_RUNTIME_BUDGET_SECONDS="${LUBNA_CV_RUNTIME_BUDGET_SECONDS:-480}"
+fi
+
+if [[ "${LUBNA_T14_HOSTED_CAMERA:-false}" == true ]]; then
+  : "${LUBNA_T14_HOSTED_ADULT_RESEARCH_STUDENT_ID:?Set the exact authorized adult student ID.}"
+  export LUBNA_T14_HOSTED_RUNTIME_DIR="$PWD/apps/student/build/hosted-t14-research"
 fi
 
 cd backend

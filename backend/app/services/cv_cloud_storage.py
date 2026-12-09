@@ -1,4 +1,4 @@
-"""Private Supabase Storage for the pinned T05 dataset and T07 classifiers."""
+"""Private Supabase Storage transport and the T05/T07 artifact store."""
 
 from __future__ import annotations
 
@@ -45,6 +45,12 @@ class CloudCVStorageError(DatasetContractError):
         self.status = status
 
 
+class PrivateStorageError(RuntimeError):
+    def __init__(self, status: int | None = None):
+        super().__init__("Private storage is unavailable or returned invalid data.")
+        self.status = status
+
+
 class _NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -82,8 +88,10 @@ def read_model_artifact(model_dir: Path, run_id: UUID, digest: str) -> bytes:
     return payload
 
 
-class CloudCVStorage:
+class PrivateSupabaseStorage:
     """Use a dedicated ordinary Supabase Auth user subject to Storage RLS."""
+
+    error_type = PrivateStorageError
 
     def __init__(
         self,
@@ -97,9 +105,9 @@ class CloudCVStorage:
         if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", origin):
             raise ValueError("Use the Supabase project HTTPS origin.")
         if not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", publishable_key):
-            raise ValueError("Private CV storage requires a Supabase publishable key.")
+            raise ValueError("Private storage requires a Supabase publishable key.")
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", bucket):
-            raise ValueError("Invalid private CV bucket name.")
+            raise ValueError("Invalid private storage bucket name.")
         self._origin = origin
         self._project_key = publishable_key
         self._login = json.dumps({"email": email, "password": password}).encode()
@@ -131,11 +139,11 @@ class CloudCVStorage:
         except HTTPError as exc:
             status = exc.code
             exc.close()
-            raise CloudCVStorageError(status) from None
+            raise self.error_type(status) from None
         except (OSError, HTTPException):
-            raise CloudCVStorageError() from None
+            raise self.error_type() from None
         if len(data) > limit:
-            raise CloudCVStorageError()
+            raise self.error_type()
         return data
 
     def _access_token(self, rejected: str | None = None) -> str:
@@ -152,7 +160,7 @@ class CloudCVStorage:
                 body = json.dumps({"refresh_token": self._refresh_token}).encode()
             try:
                 response = self._auth_grant(grant, body)
-            except CloudCVStorageError as exc:
+            except self.error_type as exc:
                 if grant != "refresh_token" or exc.status not in {400, 401}:
                     raise
                 self._token = self._refresh_token = None
@@ -172,7 +180,7 @@ class CloudCVStorage:
                 ):
                     raise ValueError()
             except (KeyError, TypeError, ValueError):
-                raise CloudCVStorageError() from None
+                raise self.error_type() from None
             self._token = token
             self._refresh_token = refresh_token
             self._refresh_at = monotonic() + expires - min(60, expires / 2)
@@ -197,7 +205,7 @@ class CloudCVStorage:
         limit: int,
     ) -> bytes:
         if "\\" in key or any(part in {"", ".", ".."} for part in key.split("/")):
-            raise CloudCVStorageError()
+            raise self.error_type()
         base = "/storage/v1/object"
         if method == "GET":
             base += "/authenticated"
@@ -227,7 +235,7 @@ class CloudCVStorage:
                 headers={**headers, "Authorization": f"Bearer {token}"},
                 limit=limit,
             )
-        except CloudCVStorageError as exc:
+        except self.error_type as exc:
             if exc.status != 401:
                 raise
         token = self._access_token(rejected=token)
@@ -249,13 +257,20 @@ class CloudCVStorage:
         try:
             bucket = json.loads(payload)
         except ValueError:
-            raise CloudCVStorageError() from None
+            raise self.error_type() from None
         if (
             not isinstance(bucket, dict)
             or bucket.get("id") != self._bucket
             or bucket.get("public") is not False
         ):
-            raise CloudCVStorageError()
+            raise self.error_type()
+
+    def read_private_object(self, key: str, *, limit: int) -> bytes:
+        return self._object("GET", key, limit=limit)
+
+
+class CloudCVStorage(PrivateSupabaseStorage):
+    error_type = CloudCVStorageError
 
     def dataset_registry(self, cache_root: Path) -> DatasetRegistry:
         self.verify_private_bucket()

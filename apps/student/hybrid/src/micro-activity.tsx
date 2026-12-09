@@ -22,31 +22,33 @@ export const microSkills: Readonly<Record<string, ReadonlyArray<readonly [string
 type Theme = 'gaming' | 'football';
 type Answers = Record<string, string | string[]>;
 export type MicroCommand =
-  | { action: 'micro-next'; skill: string; after?: string; practice?: boolean; interest?: Theme }
+  | { action: 'micro-next'; skill: string; after?: string; practice?: boolean; interest?: Theme; lesson?: string }
   | { action: 'micro-attempt'; challenge: string; answers: Answers }
   | { action: 'micro-hint'; challenge: string }
   | { action: 'micro-reflection'; challenge: string; text: string };
 
 type Outcome = { score: number; maximum: number; correct: boolean; feedback: string };
 type Part = { id: string; type: 'single' | 'set' | 'number'; label: string; options: { id: string; label: string }[] };
+type MissionVisual = { title: string; caption: string; rows: { label: string; count: number; symbol: string }[] };
 type Mission = {
   id: string;
   source: string;
   fallback: boolean;
   instruction: { message_ar: string; explanation?: string };
   challenge: { story: string; instructions: string; mode: string; difficulty: number;
-    illustrative: boolean; hint_available: boolean; parts: Part[] };
+    illustrative: boolean; hint_available: boolean; parts: Part[]; visual?: MissionVisual };
   hint: string | null;
   last_attempt: Outcome | null;
   reflection_feedback?: string | null;
 };
 type Serve = Mission | { status: 'no_fresh_assessment' };
 
-export function MicroActivity({ skill, send, cue, avatar }: {
+export function MicroActivity({ skill, send, cue, avatar, context }: {
   skill: string;
   send: <T>(command: MicroCommand) => Promise<T>;
   cue: (value: 'challenge' | 'encourage' | 'celebrate') => void;
   avatar?: ReactNode;
+  context?: { lesson: string; message: string };
 }) {
   const [mission, setMission] = useState<Mission>();
   const [answers, setAnswers] = useState<Answers>({});
@@ -72,7 +74,7 @@ export function MicroActivity({ skill, send, cue, avatar }: {
 
   function next(after?: string, practice = false) {
     return run(async () => {
-      const result = await send<Serve>({ action: 'micro-next', skill, after, practice, interest });
+      const result = await send<Serve>({ action: 'micro-next', skill, after, practice, interest, lesson: context?.lesson });
       if ('status' in result) {
         setExhausted(true);
         return;
@@ -108,18 +110,19 @@ export function MicroActivity({ skill, send, cue, avatar }: {
   return <section className="micro-mission question" dir="rtl" aria-labelledby="micro-title" aria-busy={busy}>
     <h2 ref={heading} tabIndex={-1} id="micro-title">مهمّة مع لُبنى</h2>
     {!mission && !exhausted && <>
-      <p>ألغاز قصيرة تساعدك تجرّب فكرة وتكتشف الدليل.</p>
-      <label className="micro-skill-picker">أمثلة تهمّني
+      {context && avatar ? <CompanionMessage scene={context.lesson} message={context.message} avatar={avatar} />
+        : <p>{context?.message ?? 'ألغاز قصيرة تساعدك تجرّب فكرة وتكتشف الدليل.'}</p>}
+      {!context && <label className="micro-skill-picker">أمثلة تهمّني
         <select value={interest ?? ''} onChange={event => {
           const value = event.target.value;
           setInterest(value === 'gaming' || value === 'football' ? value : undefined);
         }}>
           <option value="">أي مثال</option><option value="football">كرة القدم</option><option value="gaming">الألعاب</option>
         </select>
-      </label>
+      </label>}
       <div className="micro-actions">
         <button type="button" className="primary" disabled={busy} onClick={() => void next()}>افتح المهمة</button>
-        <button type="button" className="secondary" disabled={busy} onClick={() => void next(undefined, true)}>تدرّب أولًا</button>
+        {!context && <button type="button" className="secondary" disabled={busy} onClick={() => void next(undefined, true)}>تدرّب أولًا</button>}
       </div>
     </>}
     {mission && task && <>
@@ -128,6 +131,16 @@ export function MicroActivity({ skill, send, cue, avatar }: {
         : <p>{mission.instruction.message_ar}</p>}
       {mission.instruction.explanation && <p className="micro-clue">{mission.instruction.explanation}</p>}
       <p>{task.story}</p>
+      {task.visual && <figure className="micro-visual">
+        <figcaption><strong>{task.visual.title}</strong>{task.visual.caption && <span>{task.visual.caption}</span>}</figcaption>
+        <dl>{task.visual.rows.map(row => <div key={row.label}>
+          <dt>{row.label}</dt>
+          <dd><bdi>{row.count}</bdi><span className="micro-visual-marks" aria-hidden="true">
+            {Array.from({ length: Math.min(20, Math.max(0, row.count)) }, (_, index) =>
+              <span className="micro-visual-mark" key={index}>{row.symbol}</span>)}
+          </span></dd>
+        </div>)}</dl>
+      </figure>}
       <p id="micro-scenario"><strong>{task.instructions}</strong></p>
       {task.illustrative && <p className="micro-note">بيانات توضيحية للمهمّة</p>}
       {mission.fallback && <p className="micro-note">هذه مهمّة من بنك لَبِنة.</p>}

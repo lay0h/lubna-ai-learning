@@ -317,11 +317,23 @@ def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database, request: 
             **({"microAvailable": True} if assessment_available(db) else {}),
             **({"tutorPreview": True} if settings.t04_tutor_preview else {}),
             **(
+                {"tutorResearchRequired": True}
+                if settings.t04_tutor_preview and settings.t04_reviewed_rag_student_id is not None
+                and not settings.allows_reviewed_rag_for(school_slug, p.account.id, p.account.username_key)
+                else {}
+            ),
+            **(
                 {"engagementResearch": True}
-                if p.account.id == settings.t14_adult_research_student_id and (
-                    settings.full_journey_preview or (
-                        settings.team_testing
-                        and p.account.username_key == TEAM_TESTING_RESEARCH_USERNAME
+                if (
+                    settings.t14_hosted_camera
+                    and settings.allows_hosted_camera_for(school_slug, p.account.id, p.account.username_key)
+                )
+                or (
+                    p.account.id == settings.t14_adult_research_student_id and (
+                        settings.full_journey_preview or (
+                            settings.team_testing
+                            and p.account.username_key == TEAM_TESTING_RESEARCH_USERNAME
+                        )
                     )
                 )
                 else {}

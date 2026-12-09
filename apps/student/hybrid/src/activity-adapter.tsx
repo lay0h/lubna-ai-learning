@@ -83,8 +83,9 @@ export type BridgeCommand =
   | { action: 'detective-v2'; stage: string; command: string; value?: string }
   | ({ action: 'prompt-lab-v2'; stage: string; command: PromptLabCommand } & PromptLabData)
   | { action: 'worlds' | 'journey' | 'exit' | 'close' | 'resume' | 'result' }
+  | { action: 'adaptive-recommendation'; lesson: string }
   | { action: 'wardrobe'; reward?: string }
-  | { action: 'tutor-question'; question: string; world?: string }
+  | { action: 'tutor-question'; question: string; world?: string; turn_id?: string }
   | { action: 'start'; lesson: string }
   | { action: 'checkpoint'; scene: string; runId?: string; comparisonId?: string }
   | { action: 'answer'; item: string; choice: Answer; resolution?: number }

@@ -2,8 +2,22 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cooldownMs, SupportSession } from '../../apps/student/hybrid/src/engagement/session.mjs';
 import { emptyBoard, playRound, result } from '../../apps/student/hybrid/src/engagement/tic-tac-toe.mjs';
-import { faceSignals, hasResearchOnset } from './camera-host.mjs';
+import { allowsResearchCameraOrigin, faceSignals, hasResearchOnset } from './camera-host.mjs';
 import { AdultMotionEngine, FINAL_CONFIG } from './engagement-policy.mjs';
+
+test('hosted camera requires HTTPS with the exact same-origin protected runtime', () => {
+  const prefix = '/v1/schools/synthetic-render/learning/t14-research/';
+  const page = new URL('https://demo.example.test/');
+  const runtime = new URL(prefix + 'camera-host.mjs', page);
+  assert.equal(allowsResearchCameraOrigin(page, runtime, true), true);
+  assert.equal(allowsResearchCameraOrigin(page, runtime, false), false);
+  assert.equal(allowsResearchCameraOrigin(page, 'https://another.example.test' + runtime.pathname, true), false);
+  assert.equal(allowsResearchCameraOrigin(page, new URL('/t14-runtime/camera-host.mjs', page), true), false);
+  const insecure = new URL('http://demo.example.test/');
+  assert.equal(allowsResearchCameraOrigin(insecure, new URL(runtime.pathname, insecure), true), false);
+  const local = new URL('http://127.0.0.1:8014/');
+  assert.equal(allowsResearchCameraOrigin(local, new URL('/t14-runtime/camera-host.mjs', local), true), true);
+});
 
 test('first notification is immediate, cooldown crosses lessons, expiry requires a new event', () => {
   let now = 0;

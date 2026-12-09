@@ -22,11 +22,13 @@ class HybridPlatform extends StatefulWidget {
     required this.initial,
     required this.receive,
     this.researchCamera = false,
+    this.researchCameraScript = 't14-runtime/camera-host.mjs',
   });
 
   final String document, initial;
   final Future<String?> Function(String) receive;
   final bool researchCamera;
+  final String researchCameraScript;
 
   @override
   State<HybridPlatform> createState() => _HybridPlatformState();
@@ -94,7 +96,7 @@ class _HybridPlatformState extends State<HybridPlatform> {
         } else if (cameraScript == null) {
           final script = web.HTMLScriptElement()
             ..type = 'module'
-            ..src = 't14-runtime/camera-host.mjs';
+            ..src = widget.researchCameraScript;
           cameraScript = script;
           script.onload = ((web.Event _) {
             if (!mounted) return;

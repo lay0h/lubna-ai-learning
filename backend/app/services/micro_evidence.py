@@ -107,4 +107,5 @@ def learning_event(assignment, event):
         hints_used=outcome["hints_used"],
         timestamp=event.created_at,
         evidence_kind=outcome["evidence_kind"],
+        support_key=outcome.get("support_key"),
     )

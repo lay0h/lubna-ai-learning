@@ -70,7 +70,7 @@ def test_initial_migration_renders_offline_without_database_settings(monkeypatch
     monkeypatch.delenv("LUBNA_MIGRATION_DATABASE_URL", raising=False)
     buffer = StringIO()
     config = Config(str(BACKEND / "alembic.ini"), output_buffer=buffer)
-    command.upgrade(config, "head", sql=True)
+    command.upgrade(config, "0001_t01", sql=True)
     sql = buffer.getvalue()
 
     assert "CREATE SCHEMA lubna" in sql

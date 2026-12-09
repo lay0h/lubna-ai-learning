@@ -4,6 +4,7 @@ import type { ChapterReward } from './journey-navigation';
 import './journey-finish.css';
 
 export type JourneyFinishState = {
+  lessonId: string;
   title: string;
   number: number;
   worldComplete: boolean;
