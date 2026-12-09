@@ -65,7 +65,15 @@ class Settings(BaseSettings):
     discovery_preview_state: Path | None = None
     t04_tutor_preview: bool = False
     t04_local_model_port: int | None = Field(default=None, ge=1024, le=65535)
-    t04_hosted_mode: Literal["provider", "retrieval"] = "provider"
+    t04_reviewed_rag_dir: Path | None = None
+    t04_reviewed_rag_student_id: UUID | None = None
+    t04_reviewed_rag_provider: Literal["local", "openai"] = "local"
+    t04_reviewed_rag_embedding_port: int | None = Field(default=None, ge=1024, le=65535)
+    t04_reviewed_rag_openai_key: SecretStr | None = Field(default=None, repr=False)
+    t04_reviewed_rag_external_authorized: bool = False
+    t04_reviewed_rag_hosted_corpus_sha256: str | None = None
+    t04_reviewed_rag_hosted_questions: frozenset[str] = Field(default_factory=frozenset, repr=False)
+    t04_hosted_mode: Literal["provider", "retrieval", "reviewed"] = "provider"
     t04_hosted_url: str | None = None
     t04_hosted_model: str | None = None
     t04_hosted_api_key: SecretStr | None = Field(default=None, repr=False)
@@ -107,6 +115,22 @@ class Settings(BaseSettings):
             raise ValueError("CV data and model directories must be absolute paths.")
         return value
 
+    @field_validator("t04_reviewed_rag_dir")
+    @classmethod
+    def validate_reviewed_rag_path(cls, value: Path | None) -> Path | None:
+        if value is not None and not value.is_absolute():
+            raise ValueError("Use an absolute path to the private T04 research bundle.")
+        return value
+
+    @field_validator("t04_reviewed_rag_hosted_questions")
+    @classmethod
+    def validate_reviewed_hosted_questions(cls, value: frozenset[str]) -> frozenset[str]:
+        if len(value) > 100 or any(
+            not 2 <= len(question) <= 300 or question != question.strip() for question in value
+        ):
+            raise ValueError("Set up to 100 exact approved synthetic questions of 2 to 300 characters.")
+        return value
+
     @field_validator("hosted_demo_school_slug")
     @classmethod
     def validate_hosted_demo_school(cls, value: str | None) -> str | None:
@@ -132,6 +156,20 @@ class Settings(BaseSettings):
         if value is None or len(key := value.get_secret_value().encode()) < 32:
             raise RuntimeError("Set LUBNA_T01_SECRET_KEY to at least 32 bytes.")
         return key
+
+    def allows_reviewed_rag_for(self, school_slug: str, account_id: UUID, username_key: str) -> bool:
+        return (
+            self.t04_reviewed_rag_student_id == account_id
+            and username_key == TEAM_TESTING_RESEARCH_USERNAME
+            and (
+                (self.team_testing and school_slug == TEAM_TESTING_SCHOOL_SLUG)
+                or (
+                    self.hosted_team_testing
+                    and self.t04_hosted_mode == "reviewed"
+                    and school_slug == self.hosted_demo_school_slug == HOSTED_TEAM_SCHOOL_SLUG
+                )
+            )
+        )
 
     @field_validator("database_url", "migration_database_url")
     @classmethod

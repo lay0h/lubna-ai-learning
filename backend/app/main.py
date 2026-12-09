@@ -94,6 +94,47 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings if settings is not None else Settings()
     hosted_demo = config.hosted_demo_school_slug
     hosted_team = config.hosted_team_testing
+    hosted_reviewed = config.t04_hosted_mode == "reviewed"
+    hosted_review_approval = (
+        config.t04_reviewed_rag_hosted_corpus_sha256, config.t04_reviewed_rag_hosted_questions,
+    )
+    reviewed_rag = any((
+        config.t04_reviewed_rag_dir, config.t04_reviewed_rag_student_id,
+        config.t04_reviewed_rag_embedding_port, config.t04_reviewed_rag_openai_key,
+        config.t04_reviewed_rag_external_authorized, config.t04_reviewed_rag_provider != "local",
+        hosted_reviewed, *hosted_review_approval,
+    ))
+    if reviewed_rag:
+        if hosted_reviewed:
+            from app.services.reviewed_rag_index import CORPUS_HASH
+
+            if not hosted_team or hosted_demo != HOSTED_TEAM_SCHOOL_SLUG or config.team_testing:
+                raise RuntimeError("Hosted reviewed RAG requires the dedicated synthetic-render team deployment.")
+            if config.t04_reviewed_rag_provider != "openai" or config.t04_reviewed_rag_embedding_port:
+                raise RuntimeError("Hosted reviewed RAG requires the pinned OpenAI profile and no local encoder.")
+            if config.t04_reviewed_rag_hosted_corpus_sha256 != CORPUS_HASH:
+                raise RuntimeError("Hosted reviewed RAG requires approval for the exact reviewed corpus hash.")
+            if not config.t04_reviewed_rag_hosted_questions:
+                raise RuntimeError("Hosted reviewed RAG requires approved synthetic questions.")
+        elif any(hosted_review_approval):
+            raise RuntimeError("Hosted reviewed RAG approvals apply only to the reviewed hosted profile.")
+        elif not config.team_testing or hosted_demo or hosted_team or config.full_journey_preview:
+            raise RuntimeError("Reviewed RAG requires the dedicated loopback team-testing mode.")
+        if config.t04_reviewed_rag_dir is None or config.t04_reviewed_rag_student_id is None:
+            raise RuntimeError("Set a private reviewed RAG bundle and the authorized adult student ID.")
+        if config.flutter_web_dir and config.t04_reviewed_rag_dir.resolve().is_relative_to(
+            config.flutter_web_dir.resolve()
+        ):
+            raise RuntimeError("The reviewed RAG bundle must be outside the static web directory.")
+        if config.t04_reviewed_rag_provider == "openai":
+            if not config.t04_reviewed_rag_external_authorized or not config.t04_reviewed_rag_openai_key:
+                raise RuntimeError("The reviewed OpenAI RAG requires explicit external authorization and credentials.")
+        elif not (config.t04_local_model_port and config.t04_reviewed_rag_embedding_port):
+            raise RuntimeError("Set the loopback generation and embedding ports for reviewed RAG.")
+        elif config.t04_reviewed_rag_openai_key or config.t04_reviewed_rag_external_authorized:
+            raise RuntimeError("Remove external provider settings when using local reviewed RAG.")
+        if not hosted_reviewed:
+            config = config.model_copy(update={"t04_tutor_preview": True})
     team_authorization = b""
     if hosted_team and hosted_demo != HOSTED_TEAM_SCHOOL_SLUG:
         raise RuntimeError("Hosted team testing requires the dedicated synthetic-render school.")
@@ -228,6 +269,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.settings = config
         app.state.cv_training_manager = None
         app.state.cv_dataset_registry = None
+        app.state.reviewed_tutor = None
         engine = None
         try:
             if config.database_url is not None:
@@ -260,8 +302,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     )
                 elif config.cv_internal_preview_enabled:
                     app.state.cv_training_manager = CVTrainingManager(app.state.t01_sessions, config)
+            if reviewed_rag:
+                from app.services.reviewed_rag import create_reviewed_tutor
+
+                app.state.reviewed_tutor = create_reviewed_tutor(config)
             yield
         finally:
+            app.state.reviewed_tutor = None
             if app.state.cv_training_manager is not None:
                 app.state.cv_training_manager.shutdown()
             if engine is not None:

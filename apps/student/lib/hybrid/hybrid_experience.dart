@@ -244,6 +244,7 @@ class _HybridExperienceState extends State<HybridExperience> {
       case 'tutor-question':
         final question = message['question'];
         final world = message['world'];
+        final turnId = message['turn_id'];
         if (!tutorPreview ||
             message.keys.any(
               (key) => !const {
@@ -253,11 +254,18 @@ class _HybridExperienceState extends State<HybridExperience> {
                 'action',
                 'question',
                 'world',
+                'turn_id',
               }.contains(key),
             ) ||
             question is! String ||
             question.trim().length < 2 ||
             question.length > 300 ||
+            (turnId != null &&
+                (turnId is! String ||
+                    turnId.length != 36 ||
+                    !RegExp(
+                      r'^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$',
+                    ).hasMatch(turnId))) ||
             (world != null &&
                 !(worlds ?? []).any((entry) => entry['id'] == world))) {
           throw const FormatException();
@@ -265,7 +273,11 @@ class _HybridExperienceState extends State<HybridExperience> {
         return widget.request(
           'POST',
           'tutor/v1/question',
-          body: {'question': question.trim(), 'world': ?world},
+          body: {
+            'question': question.trim(),
+            'world': ?world,
+            'turn_id': ?turnId,
+          },
         );
       case 'language-student':
         return executeDiscovery(message, preview: false, language: true);

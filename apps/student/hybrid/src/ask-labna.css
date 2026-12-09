@@ -66,6 +66,8 @@
 }
 .ask-labna-answer { background: #edf8f3; }
 .ask-labna-answer small { margin-top: 5px; }
+.ask-labna-sources summary { cursor: pointer; font-weight: 700; }
+.ask-labna-sources small, .ask-labna-sources bdi { display: block; }
 .ask-labna-question { justify-self: end; background: #f0e9fc; }
 .ask-labna-thread > [role] { margin-top: 10px; }
 .ask-labna-composer {

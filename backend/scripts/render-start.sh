@@ -24,8 +24,13 @@ if [[ "${LUBNA_HOSTED_TEAM_TESTING:-false}" == true ]]; then
     retrieval)
       unset LUBNA_T04_HOSTED_URL LUBNA_T04_HOSTED_MODEL LUBNA_T04_HOSTED_API_KEY
       ;;
+    reviewed)
+      unset LUBNA_T04_HOSTED_URL LUBNA_T04_HOSTED_MODEL LUBNA_T04_HOSTED_API_KEY
+      : "${LUBNA_T04_REVIEWED_RAG_DIR:?Mount the approved reviewed RAG bundle outside the web directory.}"
+      : "${LUBNA_T04_REVIEWED_RAG_OPENAI_KEY:?Set the restricted OpenAI project key.}"
+      ;;
     *)
-      printf '%s\n' 'Set LUBNA_T04_HOSTED_MODE to provider or retrieval.' >&2
+      printf '%s\n' 'Set LUBNA_T04_HOSTED_MODE to provider, retrieval, or reviewed.' >&2
       exit 1
       ;;
   esac

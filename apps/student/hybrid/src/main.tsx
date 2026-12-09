@@ -87,7 +87,7 @@ function request<T>(command: BridgeCommand): Promise<T> {
     const timer = window.setTimeout(() => {
       awaiting.delete(id);
       reject(new Error('تعذّر الاتصال. حاول مرة أخرى.'));
-    }, 15000);
+    }, command.action === 'tutor-question' ? 390_000 : 15_000);
     awaiting.set(id, result => {
       window.clearTimeout(timer);
       awaiting.delete(id);
@@ -609,7 +609,7 @@ function App({ data }: { data: Initial }) {
     </div>
     {!playing && !achievementsVisible && !journeyEntryVisible && !microSkill && <Companion data={data} cue={cue} />}
     {embedded && data.tutorPreview && !playing && !achievementsVisible && !microSkill && <AskLabna key={active?.id ?? 'hub'} disabled={busy}
-      ask={question => request<TutorReply>({ action: 'tutor-question', question, world: active?.id })} />}
+      ask={(question, turn_id) => request<TutorReply>({ action: 'tutor-question', question, world: active?.id, turn_id })} />}
     {engagement.open && <EngagementSupportOverlay name={data.studentName} close={engagement.dismiss}
       companion={name => <Companion data={data} cue={{ name }} />} />}
   </main></LessonPaused.Provider>;

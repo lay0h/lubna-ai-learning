@@ -315,7 +315,10 @@ def worlds(school_slug: SchoolSlug, token: SessionToken, db: Database, request: 
             "release": CURRENT,
             "achievements": achievements(journey, completed),
             **({"microAvailable": True} if assessment_available(db) else {}),
-            **({"tutorPreview": True} if settings.t04_tutor_preview else {}),
+            **({"tutorPreview": True} if settings.t04_tutor_preview and (
+                settings.t04_reviewed_rag_student_id is None
+                or settings.allows_reviewed_rag_for(school_slug, p.account.id, p.account.username_key)
+            ) else {}),
             **(
                 {"engagementResearch": True}
                 if p.account.id == settings.t14_adult_research_student_id and (

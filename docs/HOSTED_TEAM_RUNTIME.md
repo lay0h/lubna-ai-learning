@@ -63,6 +63,8 @@ Open the exact Render HTTPS origin. The browser prompts for username `labna-team
 
 Hosted research access uses the approved synthetic curriculum, private candidate CV assets and the existing T15 question bank. The release build keeps camera and microphone use disabled through both application configuration and response policy. Keep T14 camera verification on the separate allowlisted adult research setup.
 
+The reviewed notebook tutor has a separate, opt-in hosted research profile for a single authorized synthetic adult account. Its provider, content approvals, private mount and smoke checks are documented separately. [T04 reviewed hosted profile](T04_REVIEWED_RAG_INTEGRATION.md#hosted-adult-research-profile)
+
 ## Acceptance smoke checks
 
 - Confirm `/healthz` is live, the HTTPS origin challenges unauthenticated requests and requests to other school slugs are denied.

@@ -5,18 +5,32 @@ export type TutorReply = {
   version: 1;
   answer: string;
   source: { id: string; title: string } | null;
+  sources?: { id: string; title: string; reference?: string }[];
+  turn_id?: string | null;
+  mode?: 'fallback' | 'retrieval' | 'model' | 'rag';
 };
 
 type Turn = { question: string; reply?: TutorReply };
 
+function safeReference(reference?: string) {
+  if (!reference) return undefined;
+  try {
+    const url = new URL(reference);
+    if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+  } catch {
+    return undefined;
+  }
+}
+
 export function AskLabna({ ask, disabled }: {
-  ask: (question: string) => Promise<TutorReply>;
+  ask: (question: string, previousTurn?: string) => Promise<TutorReply>;
   disabled: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const thread = useRef<HTMLDivElement>(null);
   const sequence = useRef(0);
+  const previousTurn = useRef<string | undefined>(undefined);
   const [question, setQuestion] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [loading, setLoading] = useState(false);
@@ -28,6 +42,7 @@ export function AskLabna({ ask, disabled }: {
 
   function close() {
     sequence.current++;
+    previousTurn.current = undefined;
     setTurns([]);
     setQuestion('');
     setError('');
@@ -44,8 +59,9 @@ export function AskLabna({ ask, disabled }: {
     setLoading(true);
     setTurns(history => [...history.slice(-5), { question: text }]);
     try {
-      const reply = await ask(text);
+      const reply = await ask(text, previousTurn.current);
       if (sequence.current === current) {
+        previousTurn.current = reply.turn_id ?? undefined;
         setTurns(history => [...history.slice(0, -1), { question: text, reply }]);
       }
     } catch {
@@ -80,7 +96,15 @@ export function AskLabna({ ask, disabled }: {
           <p className="ask-labna-question">{text}</p>
           {reply && <div className="ask-labna-answer">
             <p>{reply.answer}</p>
-            {reply.source && <small>من الرحلة · {reply.source.title}</small>}
+            {reply.sources?.length ? <details className="ask-labna-sources">
+              <summary>المصادر ({reply.sources.length})</summary>
+              {reply.sources.map(source => {
+                const reference = safeReference(source.reference);
+                return <small key={source.id}>من الرحلة · {source.title}
+                  {reference && <bdi dir="ltr">{reference}</bdi>}
+                </small>;
+              })}
+            </details> : reply.source && <small>من الرحلة · {reply.source.title}</small>}
           </div>}
         </div>)}
         {loading && <p role="status">لَبِنة تفكّر…</p>}

@@ -146,11 +146,20 @@ class ApiAuth implements AuthGateway {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);
     }
+    final timeout = switch ((path, school)) {
+      ('learning/tutor/v1/question', 'synthetic-team-testing')
+          when const ['127.0.0.1', 'localhost', '::1'].contains(base.host) =>
+        const Duration(seconds: 385),
+      ('learning/tutor/v1/question', 'synthetic-render') => const Duration(
+        seconds: 145,
+      ),
+      _ => const Duration(seconds: 15),
+    };
     try {
       final response = await _client
           .send(request)
           .then(http.Response.fromStream)
-          .timeout(const Duration(seconds: 15));
+          .timeout(timeout);
       if (response.statusCode == 204) return {};
       if (response.statusCode >= 500 && serviceErrors.isEmpty) {
         throw const AuthConnectionException();
